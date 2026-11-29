@@ -1,15 +1,19 @@
+import '../../../post/presentation/post_garden.dart';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../../../core/services/weather_service.dart';
 import '../../../../core/theme/sky_theme.dart';
 import '../../../../core/utils/date_text.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../prayer/data/repositories/prayer_repository.dart';
 import '../../data/hijri_calendar.dart';
 import '../../data/prayer_tracker.dart';
+import '../widgets/bushra_bird.dart';
 import '../widgets/garden_plants.dart';
 import '../widgets/prayer_tree.dart';
+import 'month_ornament_screen.dart';
 import 'prayer_tracker_screen.dart';
 
 class _Plant {
@@ -50,6 +54,7 @@ class _PrayerGardenScreenState extends State<PrayerGardenScreen> with SingleTick
   List<_Day> _days = const [];
   List<DateTime?> _todayTimes = List.filled(5, null);
   SkyState? _sky;
+  WeatherNow? _weather;
   bool _loaded = false;
 
   bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
@@ -94,6 +99,13 @@ class _PrayerGardenScreenState extends State<PrayerGardenScreen> with SingleTick
       final sp = await SharedPreferences.getInstance();
       final lat = sp.getDouble('home_loc_lat') ?? sp.getDouble('last_latitude') ?? 30.0;
       _sky = SkyTheme.compute(DateTime.now(), x, lat);
+      final lng = sp.getDouble('home_loc_lng') ?? sp.getDouble('last_longitude');
+      if (lng != null && _weather == null) {
+        // the REAL weather of the user's place (rain / storm / dust / fog) — never blocks the garden
+        WeatherService.instance.current(lat, lng).then((w) {
+          if (mounted && w != null) setState(() => _weather = w);
+        });
+      }
     }
 
     final len = HijriCalendar.monthLength(_hy, _hm);
@@ -288,6 +300,12 @@ class _PrayerGardenScreenState extends State<PrayerGardenScreen> with SingleTick
               title: Text(t('حديقتي', 'My garden')),
               actions: [
                 IconButton(
+                  tooltip: t('زخرفة الشهر', 'Month ornament'),
+                  icon: const Icon(Icons.auto_awesome_rounded),
+                  onPressed: () => Navigator.push(
+                      context, MaterialPageRoute(builder: (_) => MonthOrnamentScreen(hijriYear: _hy, hijriMonth: _hm))),
+                ),
+                IconButton(
                   tooltip: t('الإحصائيات', 'Statistics'),
                   icon: const Icon(Icons.bar_chart_rounded),
                   onPressed: () async {
@@ -297,7 +315,7 @@ class _PrayerGardenScreenState extends State<PrayerGardenScreen> with SingleTick
                 ),
               ],
             ),
-            SliverToBoxAdapter(child: _hero(cs, pct, gardenLevel, night)),
+            SliverToBoxAdapter(child: _hero(cs, pct, gardenLevel, night, names)),
             if (!_loaded)
               const SliverFillRemaining(hasScrollBody: false, child: Center(child: CircularProgressIndicator()))
             else
@@ -316,7 +334,7 @@ class _PrayerGardenScreenState extends State<PrayerGardenScreen> with SingleTick
             child: RepaintBoundary(
               child: AnimatedBuilder(
                 animation: _anim,
-                builder: (_, __) => CustomPaint(painter: _AmbientPainter(_anim.value, night)),
+                builder: (_, __) => CustomPaint(painter: _AmbientPainter(_anim.value, night, _weather?.kind ?? GardenWeather.clear)),
               ),
             ),
           ),
@@ -325,7 +343,25 @@ class _PrayerGardenScreenState extends State<PrayerGardenScreen> with SingleTick
     );
   }
 
-  Widget _hero(ColorScheme cs, int pct, double level, bool night) {
+  String _weatherEmoji(GardenWeather w) => switch (w) {
+        GardenWeather.rain => '🌧️',
+        GardenWeather.storm => '⛈️',
+        GardenWeather.dust => '🌫️',
+        GardenWeather.fog => '🌁',
+        GardenWeather.snow => '❄️',
+        GardenWeather.clear => '☀️',
+      };
+
+  String _weatherLabel(GardenWeather w) => switch (w) {
+        GardenWeather.rain => t('مطر', 'Rain'),
+        GardenWeather.storm => t('عاصفة', 'Storm'),
+        GardenWeather.dust => t('غبار', 'Dust'),
+        GardenWeather.fog => t('ضباب', 'Fog'),
+        GardenWeather.snow => t('ثلج', 'Snow'),
+        GardenWeather.clear => t('صافي', 'Clear'),
+      };
+
+  Widget _hero(ColorScheme cs, int pct, double level, bool night, List<String> names) {
     final len = HijriCalendar.monthLength(_hy, _hm);
     final a = HijriCalendar.toGregorian(_hy, _hm, 1);
     final b = HijriCalendar.toGregorian(_hy, _hm, len);
@@ -397,10 +433,29 @@ class _PrayerGardenScreenState extends State<PrayerGardenScreen> with SingleTick
             Positioned.fill(child: CustomPaint(painter: _HillsPainter(night))),
             // the tree of the month
             PrayerTree(level: level, size: 138, doneToday: pct >= 60),
+            // the garden keeper
+            if (_isCurrent)
+              Positioned.fill(
+                child: PostGardenLayer(
+                  companion: Align(
+                    alignment: Alignment.bottomLeft,
+                    child: Padding(
+                      padding: const EdgeInsets.only(bottom: 2),
+                      child: BushraCompanion(
+                  prayerNames: names,
+                  size: 66,
+                  showBubble: false,
+                  weather: _weather?.kind,
+                ),
+                    ),
+                  ),
+                ),
+              ),
           ]),
         ),
         const SizedBox(height: 8),
         Wrap(alignment: WrapAlignment.center, spacing: 8, runSpacing: 8, children: [
+          if (_weather != null && _weather!.kind != GardenWeather.clear) chip(_weatherEmoji(_weather!.kind), _weatherLabel(_weather!.kind)),
           chip('🌳', '$_prayed/$_possible'),
           chip('⭐', t('$_perfectDays أيام كاملة', '$_perfectDays perfect days')),
           chip('🔥', t('أفضل سلسلة $_bestStreak', 'Best streak $_bestStreak')),
@@ -659,11 +714,54 @@ class _HillsPainter extends CustomPainter {
 class _AmbientPainter extends CustomPainter {
   final double t; // 0..1 looping
   final bool night;
-  _AmbientPainter(this.t, this.night);
+  final GardenWeather weather;
+  _AmbientPainter(this.t, this.night, this.weather);
 
   @override
   void paint(Canvas canvas, Size s) {
     final r = math.Random(5);
+    final w = s.width, h = s.height;
+    final wet = weather == GardenWeather.rain || weather == GardenWeather.storm;
+
+    // ---------------------------------------------------------------- real weather
+    if (weather == GardenWeather.dust) {
+      canvas.drawRect(Offset.zero & s, Paint()..color = const Color(0xFFD9A760).withValues(alpha: 0.24));
+      final p = Paint()..color = const Color(0xFFE9C98A).withValues(alpha: 0.55);
+      for (var i = 0; i < 46; i++) {
+        final x = (r.nextDouble() * w + t * w * 12 * (0.5 + r.nextDouble())) % w;
+        final y = r.nextDouble() * h + math.sin(t * math.pi * 2 * 3 + i) * 10;
+        canvas.drawCircle(Offset(x, y), 1 + r.nextDouble() * 1.8, p);
+      }
+    } else if (weather == GardenWeather.fog) {
+      for (var i = 0; i < 4; i++) {
+        final cx = w * (0.2 + 0.25 * i) + math.sin(t * math.pi * 2 + i) * 40;
+        final cy = h * (0.18 + 0.2 * i);
+        final rect = Rect.fromCenter(center: Offset(cx, cy), width: w * 0.9, height: h * 0.12);
+        canvas.drawOval(rect, Paint()..shader = RadialGradient(colors: [Colors.white.withValues(alpha: 0.30), Colors.white.withValues(alpha: 0)]).createShader(rect));
+      }
+    } else if (wet) {
+      final p = Paint()
+        ..color = const Color(0xFFBBDEFB).withValues(alpha: weather == GardenWeather.storm ? 0.75 : 0.55)
+        ..strokeWidth = 1.3;
+      final n = weather == GardenWeather.storm ? 90 : 60;
+      for (var i = 0; i < n; i++) {
+        final x = r.nextDouble() * w;
+        final y = (r.nextDouble() * h + t * h * 40) % (h + 20) - 10;
+        canvas.drawLine(Offset(x, y), Offset(x - 3, y + 14), p);
+      }
+      if (weather == GardenWeather.storm && (t * 40) % 1 > 0.94) {
+        canvas.drawRect(Offset.zero & s, Paint()..color = Colors.white.withValues(alpha: 0.18));
+      }
+    } else if (weather == GardenWeather.snow) {
+      final p = Paint()..color = Colors.white.withValues(alpha: 0.85);
+      for (var i = 0; i < 50; i++) {
+        final x = (r.nextDouble() * w + math.sin(t * math.pi * 2 * 4 + i) * 14);
+        final y = (r.nextDouble() * h + t * h * 6) % h;
+        canvas.drawCircle(Offset(x, y), 1.4 + r.nextDouble() * 1.6, p);
+      }
+    }
+    if (wet) return; // no butterflies / fireflies in the rain
+
     if (night) {
       for (var i = 0; i < 14; i++) {
         final bx = r.nextDouble() * s.width, by = s.height * (0.25 + r.nextDouble() * 0.7);
@@ -676,6 +774,7 @@ class _AmbientPainter extends CustomPainter {
       }
       return;
     }
+    if (weather == GardenWeather.dust || weather == GardenWeather.snow) return;
     final cols = [const Color(0xFFFF8A65), const Color(0xFFFFD54F), const Color(0xFF81D4FA)];
     for (var i = 0; i < 3; i++) {
       final ph = i * 2.1;
@@ -691,5 +790,5 @@ class _AmbientPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(_AmbientPainter o) => o.t != t || o.night != night;
+  bool shouldRepaint(_AmbientPainter o) => o.t != t || o.night != night || o.weather != weather;
 }

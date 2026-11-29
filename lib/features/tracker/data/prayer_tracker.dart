@@ -6,6 +6,9 @@ import '../../../core/notifications/notification_ids.dart';
 import '../../../core/services/notification_service.dart';
 import '../../../core/services/telemetry.dart';
 import 'pattern_analyzer.dart';
+import '../../widgets/data/widget_sync_service.dart';
+import '../presentation/widgets/bushra_bird.dart';
+import '../../bushra/data/bushra_life.dart';
 
 /// Prayer tracker data: one bit-mask per day (bit 0 = Fajr … bit 4 = Isha), stored as JSON in
 /// `tracker_v1`. The notification "I prayed ✓" button writes the same key natively.
@@ -80,10 +83,15 @@ class PrayerTracker {
     m[k] = done ? (cur | (1 << i)) : (cur & ~(1 << i));
     await _save(m);
     await _saveMarkTime(date, i, done);
+    if (done) {
+      BushraEvents.celebrate.value = DateTime.now(); // the bird cheers 🐦
+      unawaited(BushraLifeStore.instance.onPrayerLogged(date)); // …then flies to the mosque
+    }
     PatternAnalyzer.invalidate();
     final p = await SharedPreferences.getInstance();
     await p.setBool('tracker_used', true);
     Telemetry.log(done ? 'prayer_marked' : 'prayer_unmarked', {'i': i});
+    unawaited(WidgetSyncService.sync()); // the garden widget updates instantly
     final today = _day(DateTime.now());
     if (_day(date) == today && done) {
       await NotificationService().cancelId(NotificationIds.nudge(date, i));

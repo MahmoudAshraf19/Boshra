@@ -24,7 +24,9 @@ data class AdhanEntry(
     /** optional notification action payload, e.g. "prayed:2:2026-11-14" (label = [stop]) */
     val act: String = "",
     /** in-app route opened when the notification is tapped, e.g. "azkar:morning" */
-    val route: String = ""
+    val route: String = "",
+    /** 0..4 for a prayer notification, -1 otherwise (used by the optional visual/vibration alert) */
+    val pi: Int = -1
 )
 
 object AdhanStore {
@@ -39,7 +41,8 @@ object AdhanStore {
         j.optString("kind", "adhan"), j.optString("ch"), j.optString("chName"),
         j.optBoolean("silent", false), j.optBoolean("large", false),
         j.optString("act"),
-        j.optString("route")
+        j.optString("route"),
+        j.optInt("pi", -1)
     )
 
     fun all(c: Context): List<AdhanEntry> =
@@ -53,7 +56,7 @@ object AdhanStore {
             .put("title", e.title).put("body", e.body)
             .put("raw", e.raw).put("stop", e.stop)
             .put("kind", e.kind).put("ch", e.ch).put("chName", e.chName)
-            .put("silent", e.silent).put("large", e.large).put("act", e.act).put("route", e.route)
+            .put("silent", e.silent).put("large", e.large).put("act", e.act).put("route", e.route).put("pi", e.pi)
         prefs(c).edit().putString("a_${e.id}", j.toString()).commit()
     }
 

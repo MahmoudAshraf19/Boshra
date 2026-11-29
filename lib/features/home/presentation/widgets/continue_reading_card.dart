@@ -96,7 +96,7 @@ class _ContinueReadingCardState extends State<ContinueReadingCard> {
               Navigator.push(
                 context,
                 MaterialPageRoute(
-                  builder: (_) => const QuranScreen(),
+                  builder: (_) => QuranScreen(initialSurah: _lastReadSurah, initialAyah: _lastReadAyah),
                 ),
               );
             },

@@ -1,4 +1,6 @@
-import 'package:flutter/material.dart';
+﻿import 'package:flutter/material.dart';
+import '../../../post/presentation/post_settings_tile.dart';
+import 'package:flutter/services.dart';
 import 'package:boshra/l10n/app_localizations.dart';
 import 'storage_screen.dart';
 import 'privacy_screen.dart';
@@ -8,10 +10,30 @@ import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/theme/sky_theme.dart';
 import '../../../zakat/presentation/screens/zakat_screen.dart';
+import '../../../tasbih/presentation/screens/tasbih_screen.dart';
 import '../../../tracker/presentation/screens/weekly_summary_screen.dart';
 import '../../../diagnostics/presentation/screens/adhan_diagnostics_screen.dart';
 import '../../../sadaqa/presentation/screens/sadaqa_jariya_screen.dart';
 import '../../../tracker/presentation/screens/prayer_garden_screen.dart';
+import '../../../story/presentation/screens/hijri_story_screen.dart';
+import '../../../ghazawat/presentation/screens/ghazawat_screen.dart';
+import '../../../prophets/data/prophets_i18n.dart';
+import '../../../prophets/presentation/screens/prophets_screen.dart';
+import '../../../mawarith/data/mawarith_i18n.dart';
+import '../../../mawarith/presentation/screens/mawarith_screen.dart';
+import '../../../travel_prayer/data/travel_i18n.dart';
+import '../../../travel_prayer/presentation/screens/travel_prayer_screen.dart';
+import '../../../muslims_journey/data/journey_i18n.dart';
+import '../../../muslims_journey/presentation/screens/muslims_journey_screen.dart';
+import '../../../kaaba_history/data/kaaba_i18n.dart';
+import '../../../kaaba_history/presentation/screens/kaaba_history_screen.dart';
+import '../../../widgets/presentation/screens/widget_settings_screen.dart';
+import '../../../widgets/data/widget_strings.dart';
+import '../../../letters/presentation/screens/letters_screen.dart';
+import '../../../gratitude/presentation/screens/gratitude_screen.dart';
+import '../../../astro/presentation/screens/qibla_shadow_screen.dart';
+import '../../../astro/presentation/screens/moon_screen.dart';
+import '../../../accessibility/presentation/screens/access_alert_screen.dart';
 import '../../../tracker/presentation/screens/prayer_tracker_screen.dart';
 import '../../../prayer/presentation/screens/prayer_mode_screen.dart';
 import 'package:provider/provider.dart';
@@ -24,22 +46,74 @@ import '../widgets/theme_bottom_sheet.dart';
 class MoreScreen extends StatelessWidget {
   const MoreScreen({super.key});
 
+  // ── Section titles that are not in the ARB files yet ──────────────────────
+  // (move them to l10n later if you want; kept here so nothing else changes)
+  static const _worshipTools = {
+    'ar': 'أدوات العبادة',
+    'ur': 'عبادت کے اوزار',
+    'fa': 'ابزارهای عبادت',
+    'fr': 'Outils de dévotion',
+    'es': 'Herramientas de culto',
+    'it': 'Strumenti di culto',
+    'hi': 'इबादत के साधन',
+    'en': 'Worship Tools',
+  };
+  static const _myProgress = {
+    'ar': 'متابعتي وتقدّمي',
+    'ur': 'میری پیش رفت',
+    'fa': 'پیشرفت من',
+    'fr': 'Ma progression',
+    'es': 'Mi progreso',
+    'it': 'I miei progressi',
+    'hi': 'मेरी प्रगति',
+    'en': 'My Progress',
+  };
+  static const _exploreLearn = {
+    'ar': 'استكشف وتعلّم',
+    'ur': 'دریافت اور سیکھیں',
+    'fa': 'کاوش و یادگیری',
+    'fr': 'Explorer et apprendre',
+    'es': 'Explora y aprende',
+    'it': 'Esplora e impara',
+    'hi': 'जानें और सीखें',
+    'en': 'Explore & Learn',
+  };
+  static const _supportBoshra = {
+    'ar': 'ادعم بُشرى',
+    'ur': 'بشریٰ کی مدد کریں',
+    'fa': 'حمایت از بُشرا',
+    'fr': 'Soutenir Boshra',
+    'es': 'Apoya Boshra',
+    'it': 'Sostieni Boshra',
+    'hi': 'बुशरा का समर्थन करें',
+    'en': 'Support Boshra',
+  };
+
+  static String _pick(Map<String, String> m, String lang) => m[lang] ?? m['en']!;
+
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-    
+
     // Get current language from provider efficiently with select
     final currentLangCode = context.select<LocaleProvider, String>((p) => p.locale.languageCode);
     final currentLangName = LanguageBottomSheet.supportedLanguages.firstWhere(
       (lang) => lang['code'] == currentLangCode,
       orElse: () => {'name': 'English'},
     )['name']!;
-    
+
+    final isAr = Localizations.localeOf(context).languageCode == 'ar';
+    String t(String ar, String en) => isAr ? ar : en;
+
     // Use the same background as Azkar and Quran screens
     final backgroundColor = isDark ? const Color(0xFF1C221A) : Theme.of(context).scaffoldBackgroundColor;
+
+    void open(Widget screen) {
+      Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
+    }
 
     return Scaffold(
       backgroundColor: backgroundColor,
@@ -61,278 +135,356 @@ class MoreScreen extends StatelessWidget {
         physics: const BouncingScrollPhysics(parent: AlwaysScrollableScrollPhysics()),
         padding: const EdgeInsets.all(20.0),
         children: [
-          // Section 1: General
-          _SectionTitle(title: l10n.generalSettings),
-          RepaintBoundary(
-            child: _SettingsGroupCard(
-              children: [
-                _SettingsTile(
-                  iconData: Icons.palette_outlined,
-                  title: l10n.appearance,
-                  subtitle: _getThemeSubtitle(context, l10n),
-                  onTap: () {
-                    ThemeBottomSheet.show(context);
-                  },
+          // ───────────────────────────────────────────────────────────────
+          // 1) General: look, language, storage
+          // ───────────────────────────────────────────────────────────────
+          _Section(
+            title: l10n.generalSettings,
+            children: [
+              _SettingsTile(
+                iconData: Icons.palette_outlined,
+                title: l10n.appearance,
+                subtitle: _getThemeSubtitle(context, l10n),
+                onTap: () => ThemeBottomSheet.show(context),
+              ),
+              _SettingsTile(
+                iconData: Icons.wb_twilight_outlined,
+                title: t('المظهر الحي', 'Living theme'),
+                subtitle: t(
+                  'خلفية تتغيّر مع الشمس الحقيقية في مدينتك والفصل',
+                  'A sky that follows the real sun in your city and the season',
                 ),
-                _SettingsTile(
-                  iconData: Icons.language_outlined,
-                  title: l10n.appLanguage,
-                  subtitle: currentLangName,
-                  isLast: true,
-                  onTap: () {
-                    LanguageBottomSheet.show(context);
-                  },
-                ),
-              ],
-            ),
-          ),
-          
-          const SizedBox(height: 24),
-          
-          // Section 2: Alerts
-          _SectionTitle(title: l10n.alertsSettings),
-          RepaintBoundary(
-            child: _SettingsGroupCard(
-              children: [
-                _SettingsTile(
-                  iconData: Icons.notifications_none_outlined,
-                  title: l10n.notifications,
-                  subtitle: l10n.adhanAndReminders,
-                  isLast: true,
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (context) => const PrayerSettingsScreen()));
-                  },
-                ),
-              ],
-            ),
+                onTap: () => _showLivingThemeSheet(context, isAr),
+              ),
+              _SettingsTile(
+                iconData: Icons.language_outlined,
+                title: l10n.appLanguage,
+                subtitle: currentLangName,
+                onTap: () => LanguageBottomSheet.show(context),
+              ),
+              _SettingsTile(
+                iconData: Icons.folder_open_outlined,
+                title: l10n.storage,
+                subtitle: l10n.storageDesc,
+                onTap: () => open(const StorageScreen()),
+              ),
+            ],
           ),
 
-          const SizedBox(height: 24),
-
-          // Section 3: Data & Storage
-          _SectionTitle(title: l10n.dataAndStorage),
-          RepaintBoundary(
-            child: _SettingsGroupCard(
-              children: [
-                _SettingsTile(
-                  iconData: Icons.folder_open_outlined,
-                  title: l10n.storage,
-                  subtitle: l10n.storageDesc,
-                  isLast: true,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (context) => const StorageScreen()),
-                    );
-                  },
+          // ───────────────────────────────────────────────────────────────
+          // 2) Prayer & alerts: everything that makes the Adhan reach you
+          // ───────────────────────────────────────────────────────────────
+          _Section(
+            title: l10n.alertsSettings,
+            children: [
+              _SettingsTile(
+                iconData: Icons.notifications_none_outlined,
+                title: l10n.notifications,
+                subtitle: l10n.adhanAndReminders,
+                onTap: () => open(const PrayerSettingsScreen()),
+              ),
+              // Bushra's Post: receive letters from fellow Muslims (on/off)
+              const PostReceiveTile(),
+              _SettingsTile(
+                iconData: Icons.do_not_disturb_on_outlined,
+                title: t('وضع الصلاة والإقامة', 'Prayer mode & Iqama'),
+                subtitle: t(
+                  'كتم تلقائي بعد الأذان وتنبيه الإقامة',
+                  'Auto-silence after the Adhan and iqama alert',
                 ),
-              ],
-            ),
+                onTap: () => open(const PrayerModeScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.vibration_rounded,
+                title: t('تنبيه بالاهتزاز والضوء', 'Vibration & light alerts'),
+                subtitle: t(
+                  'اختياري — لمن يفضّل عدم الاعتماد على الصوت',
+                  'Optional — for those who prefer not to rely on sound',
+                ),
+                onTap: () => open(const AccessAlertScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.widgets_outlined,
+                title: WidgetStrings.of(currentLangCode)['title']!,
+                subtitle: WidgetStrings.of(currentLangCode)['subtitle'],
+                onTap: () => open(const WidgetSettingsScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.health_and_safety_outlined,
+                title: t('هل الأذان هيشتغل؟', 'Will the Adhan ring?'),
+                subtitle: t(
+                  'فحص الأذونات والبطارية والموقع والجدولة',
+                  'Check permissions, battery, location & scheduling',
+                ),
+                onTap: () => open(const AdhanDiagnosticsScreen()),
+              ),
+            ],
           ),
 
-          const SizedBox(height: 24),
-
-          // Section 4: Features & Services
-          _SectionTitle(
-            title: switch (currentLangCode) {
-              'ar' => 'خدمات ومميزات',
-              'ur' => 'خدمات اور خصوصیات',
-              'fa' => 'ویژگی‌ها و خدمات',
-              'fr' => 'Fonctionnalités et services',
-              'es' => 'Funciones y servicios',
-              'it' => 'Funzionalità e servizi',
-              'hi' => 'सुविधाएँ और सेवाएँ',
-              _ => 'Features & Services',
-            },
-          ),
-          RepaintBoundary(
-            child: _SettingsGroupCard(
-              children: [
-                _SettingsTile(
-                  iconData: Icons.calculate_outlined,
-                  title: Localizations.localeOf(context).languageCode == 'ar' ? 'حاسبة الزكاة' : 'Zakat calculator',
-                  subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 'بأسعار الذهب والفضة بعملتك + تذكير سنوي'
-                      : 'With live gold & silver prices in your currency + yearly reminder',
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const ZakatScreen()));
-                  },
+          // ───────────────────────────────────────────────────────────────
+          // 3) Worship tools: things you use
+          // ───────────────────────────────────────────────────────────────
+          _Section(
+            title: _pick(_worshipTools, currentLangCode),
+            children: [
+              _SettingsTile(
+                iconData: Icons.flight_takeoff_rounded,
+                title: TravelI18n.t(context, 'menu_title'),
+                subtitle: TravelI18n.t(context, 'menu_sub'),
+                onTap: () => open(const TravelPrayerScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.blur_circular_rounded,
+                title: t('المسبحة الذكية', 'Smart tasbih'),
+                subtitle: t(
+                  'خرز حقيقي بالاهتزاز • ورد ما بعد الصلاة • هدف يومي وإحصائيات',
+                  'Real beads with haptics • after-prayer set • daily goal & stats',
                 ),
-                _SettingsTile(
-                  iconData: Icons.insights_outlined,
-                  title: Localizations.localeOf(context).languageCode == 'ar' ? 'ملخّصك الأسبوعي' : 'Weekly summary',
-                  subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 'صلواتك هذا الأسبوع + شجرتك للمشاركة'
-                      : 'Your prayers this week + your tree to share',
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const WeeklySummaryScreen()));
-                  },
+                onTap: () => open(const TasbihScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.calculate_outlined,
+                title: t('حاسبة الزكاة', 'Zakat calculator'),
+                subtitle: t(
+                  'بأسعار الذهب والفضة بعملتك + تذكير سنوي',
+                  'With live gold & silver prices in your currency + yearly reminder',
                 ),
-                _SettingsTile(
-                  iconData: Icons.wb_twilight_outlined,
-                  title: Localizations.localeOf(context).languageCode == 'ar' ? 'المظهر الحي' : 'Living theme',
-                  subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 'خلفية تتغيّر مع الشمس الحقيقية في مدينتك والفصل'
-                      : 'A sky that follows the real sun in your city and the season',
-                  onTap: () {
-                    final ar = Localizations.localeOf(context).languageCode == 'ar';
-                    showModalBottomSheet<void>(
-                      context: context,
-                      showDragHandle: true,
-                      builder: (_) => ValueListenableBuilder<bool>(
-                        valueListenable: SkyTheme.enabled,
-                        builder: (ctx, on, __) => SafeArea(
-                          child: SwitchListTile(
-                            secondary: const Icon(Icons.wb_twilight_rounded),
-                            title: Text(ar ? 'المظهر الحي' : 'Living theme'),
-                            subtitle: Text(ar
-                                ? 'فجر، شروق، ظهر، غروب… الشمس والقمر في مكانهم الحقيقي بمدينتك، ولمسة تتغيّر مع الفصل.'
-                                : 'Dawn, sunrise, noon, sunset… the sun and moon at their real place in your city, with a seasonal touch.'),
-                            value: on,
-                            onChanged: (v) => SkyTheme.setEnabled(v),
-                          ),
-                        ),
-                      ),
-                    );
-                  },
-                ),
-                _SettingsTile(
-                  iconData: Icons.yard_outlined,
-                  title: Localizations.localeOf(context).languageCode == 'ar' ? 'حديقتي' : 'My garden',
-                  subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 'حديقة شهرية بالهجري — شجرة لكل صلاة في كل يوم'
-                      : 'A monthly Hijri garden — a tree for every prayer, every day',
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const PrayerGardenScreen()));
-                  },
-                ),
-                _SettingsTile(
-                  iconData: Icons.park_outlined,
-                  title: Localizations.localeOf(context).languageCode == 'ar' ? 'متتبّع الصلوات' : 'Prayer tracker',
-                  subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 'سجّل صلواتك وكبّر شجرتك'
-                      : 'Log your prayers and grow your trees',
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const PrayerTrackerScreen()));
-                  },
-                ),
-                _SettingsTile(
-                  iconData: Icons.do_not_disturb_on_outlined,
-                  title: Localizations.localeOf(context).languageCode == 'ar' ? 'وضع الصلاة والإقامة' : 'Prayer mode & Iqama',
-                  subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 'كتم تلقائي بعد الأذان وتنبيه الإقامة'
-                      : 'Auto-silence after the Adhan and iqama alert',
-                  onTap: () {
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => const PrayerModeScreen()));
-                  },
-                ),
-                _SettingsTile(
-                  iconData: Icons.volunteer_activism_outlined,
-                  title: Localizations.localeOf(context).languageCode == 'ar' ? 'صدقة جارية' : 'Ongoing charity',
-                  subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 'شارك التطبيق بكود الدعوة الخاص بك'
-                      : 'Share the app with your invite code',
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const SadaqaJariyaScreen()),
-                    );
-                  },
-                ),
-                _SettingsTile(
-                  iconData: Icons.health_and_safety_outlined,
-                  title: Localizations.localeOf(context).languageCode == 'ar' ? 'هل الأذان هيشتغل؟' : 'Will the Adhan ring?',
-                  subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                      ? 'فحص الأذونات والبطارية والموقع والجدولة'
-                      : 'Check permissions, battery, location & scheduling',
-                  isLast: true,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const AdhanDiagnosticsScreen()),
-                    );
-                  },
-                ),
-              ],
-            ),
+                onTap: () => open(const ZakatScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.balance_rounded,
+                title: MawarithI18n.t(context, 'menu_title'),
+                subtitle: MawarithI18n.t(context, 'menu_sub'),
+                onTap: () => open(const MawarithScreen()),
+              ),
+            ],
           ),
 
-          const SizedBox(height: 24),
-
-          // Section 5: Info & Support
-          _SectionTitle(title: l10n.infoAndSupport),
-          RepaintBoundary(
-            child: _SettingsGroupCard(
-              children: [
-                _SettingsTile(
-                  iconData: Icons.description_outlined,
-                  title: l10n.termsAndConditions,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const TermsScreen()),
-                    );
-                  },
+          // ───────────────────────────────────────────────────────────────
+          // 4) My progress: personal tracking & reflection
+          // ───────────────────────────────────────────────────────────────
+          _Section(
+            title: _pick(_myProgress, currentLangCode),
+            children: [
+              _SettingsTile(
+                iconData: Icons.park_outlined,
+                title: t('متتبّع الصلوات', 'Prayer tracker'),
+                subtitle: t('سجّل صلواتك وكبّر شجرتك', 'Log your prayers and grow your trees'),
+                onTap: () => open(const PrayerTrackerScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.yard_outlined,
+                title: t('حديقتي', 'My garden'),
+                subtitle: t(
+                  'حديقة شهرية بالهجري — شجرة لكل صلاة في كل يوم',
+                  'A monthly Hijri garden — a tree for every prayer, every day',
                 ),
-                _SettingsTile(
-                  iconData: Icons.shield_outlined,
-                  title: l10n.privacyAndPermissions,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const PrivacyScreen()),
-                    );
-                  },
+                onTap: () => open(const PrayerGardenScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.insights_outlined,
+                title: t('ملخّصك الأسبوعي', 'Weekly summary'),
+                subtitle: t(
+                  'صلواتك هذا الأسبوع + شجرتك للمشاركة',
+                  'Your prayers this week + your tree to share',
                 ),
-                _SettingsTile(
-                  iconData: Icons.star_rate_outlined,
-                  title: l10n.rateBoshra,
-                  subtitle: l10n.rateBoshraDesc,
-                  onTap: () {
-                    launchUrl(
-                      Uri.parse('https://play.google.com/store/apps/details?id=com.app.boshra'),
-                      mode: LaunchMode.externalApplication,
-                    );
-                  },
+                onTap: () => open(const WeeklySummaryScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.favorite_border_rounded,
+                title: t('شكرًا لله', 'Shukran lillah'),
+                subtitle: t(
+                  'سؤال كل ليلة: إيه النعمة اللي لاحظتها؟',
+                  'A nightly question: what blessing did you notice?',
                 ),
-                _SettingsTile(
-                  iconData: Icons.share_outlined,
-                  title: l10n.shareBoshra,
-                  subtitle: l10n.shareBoshraDesc,
-                  onTap: () async {
-                    final ar = Localizations.localeOf(context).languageCode == 'ar';
-                    final code = await SadaqaJariyaScreen.inviteCode();
-                    await Share.share(SadaqaJariyaScreen.message(code, ar));
-                  },
+                onTap: () => open(const GratitudeScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.mail_outline_rounded,
+                title: t('رسالة لنفسي', 'A letter to myself'),
+                subtitle: t(
+                  'تُفتح في تاريخ هجري تختاره',
+                  'Sealed until a Hijri date you choose',
                 ),
-                _SettingsTile(
-                  iconData: Icons.chat_outlined,
-                  title: l10n.contactUs,
-                  subtitle: l10n.contactUsDesc,
-                  onTap: () {
-                    launchUrl(
-                      Uri.parse('https://wa.me/201150125129'),
-                      mode: LaunchMode.externalApplication,
-                    );
-                  },
-                ),
-                _SettingsTile(
-                  iconData: Icons.info_outline,
-                  title: l10n.aboutBoshra,
-                  isLast: true,
-                  onTap: () {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(builder: (_) => const AboutScreen()),
-                    );
-                  },
-                ),
-              ],
-            ),
+                onTap: () => open(const LettersScreen()),
+              ),
+            ],
           ),
-          
-          const SizedBox(height: 48), // Bottom padding
+
+          // ───────────────────────────────────────────────────────────────
+          // 5) Explore & learn: history, stories, astronomy
+          // ───────────────────────────────────────────────────────────────
+          _Section(
+            title: _pick(_exploreLearn, currentLangCode),
+            children: [
+              _SettingsTile(
+                iconData: Icons.auto_stories_outlined,
+                title: t('قصة اليوم الهجري', 'Story of the Hijri day'),
+                subtitle: t(
+                  'حدث تاريخي أو فائدة لكل يوم',
+                  'A historical event or benefit for every day',
+                ),
+                onTap: () => open(const HijriStoryScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.timeline_rounded,
+                title: JourneyI18n.t(context, 'menu_title'),
+                subtitle: JourneyI18n.t(context, 'menu_sub'),
+                onTap: () => open(const MuslimsJourneyScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.mosque_rounded,
+                title: KaabaI18n.t(context, 'menu_title'),
+                subtitle: KaabaI18n.t(context, 'menu_sub'),
+                onTap: () => open(const KaabaHistoryScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.military_tech_outlined,
+                title: t('غزوات رسول الله ﷺ (تجريبي)', 'Campaigns of the Prophet ﷺ (beta)'),
+                subtitle: t(
+                  'مشاهد متحركة على الخريطة — تبدأ بغزوة بدر',
+                  'Animated map scenes — starting with Badr',
+                ),
+                onTap: () => open(const GhazawatScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.menu_book_rounded,
+                title: PL.ui(context, 'menu_title'),
+                subtitle: PL.ui(context, 'menu_sub'),
+                onTap: () => open(const ProphetsScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.terrain_rounded,
+                title: t('على درب الهجرة (تجريبي)', 'On the road of the Hijrah (beta)'),
+                subtitle: t(
+                  'محاكاة تخيّلية: امشِ نحو غار ثور',
+                  'Imaginary simulation: walk to the cave of Thawr',
+                ),
+                onTap: () => _HijraComingSoonSheet.show(context),
+              ),
+              _SettingsTile(
+                iconData: Icons.dark_mode_outlined,
+                title: t('هلال الشهر', 'The Moon'),
+                subtitle: t(
+                  'طور القمر وليلة تحري الهلال',
+                  'Moon phase and the crescent-watching night',
+                ),
+                onTap: () => open(const MoonScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.wb_sunny_outlined,
+                title: t('ظل القبلة', 'Qibla shadow'),
+                subtitle: t(
+                  'يوم تكون الشمس فوق الكعبة',
+                  'The day the Sun is above the Kaaba',
+                ),
+                onTap: () => open(const QiblaShadowScreen()),
+              ),
+            ],
+          ),
+
+          // ───────────────────────────────────────────────────────────────
+          // 6) Support Boshra: spread, rate, share
+          // ───────────────────────────────────────────────────────────────
+          _Section(
+            title: _pick(_supportBoshra, currentLangCode),
+            children: [
+              _SettingsTile(
+                iconData: Icons.volunteer_activism_outlined,
+                title: t('صدقة جارية', 'Ongoing charity'),
+                subtitle: t(
+                  'شارك التطبيق بكود الدعوة الخاص بك',
+                  'Share the app with your invite code',
+                ),
+                onTap: () => open(const SadaqaJariyaScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.share_outlined,
+                title: l10n.shareBoshra,
+                subtitle: l10n.shareBoshraDesc,
+                onTap: () async {
+                  final code = await SadaqaJariyaScreen.inviteCode();
+                  await Share.share(SadaqaJariyaScreen.message(code, isAr));
+                },
+              ),
+              _SettingsTile(
+                iconData: Icons.star_rate_outlined,
+                title: l10n.rateBoshra,
+                subtitle: l10n.rateBoshraDesc,
+                onTap: () => launchUrl(
+                  Uri.parse('https://play.google.com/store/apps/details?id=com.app.boshra'),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+            ],
+          ),
+
+          // ───────────────────────────────────────────────────────────────
+          // 7) Info & support: contact, legal, about
+          // ───────────────────────────────────────────────────────────────
+          _Section(
+            title: l10n.infoAndSupport,
+            isLastSection: true,
+            children: [
+              _SettingsTile(
+                iconData: Icons.chat_outlined,
+                title: l10n.contactUs,
+                subtitle: l10n.contactUsDesc,
+                onTap: () => launchUrl(
+                  Uri.parse('https://wa.me/201150125129'),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+              _SettingsTile(
+                iconData: Icons.language_rounded,
+                title: l10n.visitWebsite,
+                subtitle: l10n.visitWebsiteDesc,
+                onTap: () => launchUrl(
+                  Uri.parse('https://boshra.web.app/ar'),
+                  mode: LaunchMode.externalApplication,
+                ),
+              ),
+              _SettingsTile(
+                iconData: Icons.description_outlined,
+                title: l10n.termsAndConditions,
+                onTap: () => open(const TermsScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.shield_outlined,
+                title: l10n.privacyAndPermissions,
+                onTap: () => open(const PrivacyScreen()),
+              ),
+              _SettingsTile(
+                iconData: Icons.info_outline,
+                title: l10n.aboutBoshra,
+                onTap: () => open(const AboutScreen()),
+              ),
+            ],
+          ),
+
+          const SizedBox(height: 24), // Bottom padding
         ],
+      ),
+    );
+  }
+
+  static void _showLivingThemeSheet(BuildContext context, bool ar) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (_) => ValueListenableBuilder<bool>(
+        valueListenable: SkyTheme.enabled,
+        builder: (ctx, on, __) => SafeArea(
+          child: SwitchListTile(
+            secondary: const Icon(Icons.wb_twilight_rounded),
+            title: Text(ar ? 'المظهر الحي' : 'Living theme'),
+            subtitle: Text(ar
+                ? 'فجر، شروق، ظهر، غروب… الشمس والقمر في مكانهم الحقيقي بمدينتك، ولمسة تتغيّر مع الفصل.'
+                : 'Dawn, sunrise, noon, sunset… the sun and moon at their real place in your city, with a seasonal touch.'),
+            value: on,
+            onChanged: (v) => SkyTheme.setEnabled(v),
+          ),
+        ),
       ),
     );
   }
@@ -350,23 +502,54 @@ class MoreScreen extends StatelessWidget {
   }
 }
 
+/// Title + rounded group card + spacing below. Dividers between tiles are
+/// added automatically, so no more manual `isLast` flags.
+class _Section extends StatelessWidget {
+  final String title;
+  final List<Widget> children;
+  final bool isLastSection;
+
+  const _Section({
+    required this.title,
+    required this.children,
+    this.isLastSection = false,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.stretch,
+      children: [
+        _SectionTitle(title: title),
+        RepaintBoundary(child: _SettingsGroupCard(children: children)),
+        if (!isLastSection) const SizedBox(height: 24),
+      ],
+    );
+  }
+}
+
 class _SectionTitle extends StatelessWidget {
   final String title;
-  
+
   const _SectionTitle({required this.title});
+
+  // Scripts where letter-spacing would break the connected letters.
+  static const _noSpacing = {'ar', 'ur', 'fa', 'hi'};
 
   @override
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
+    final lang = Localizations.localeOf(context).languageCode;
+    final latin = !_noSpacing.contains(lang);
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16, bottom: 8),
       child: Text(
-        title.toUpperCase(),
+        latin ? title.toUpperCase() : title,
         style: TextStyle(
           fontSize: 13,
           fontWeight: FontWeight.bold,
           color: colorScheme.onSurfaceVariant,
-          letterSpacing: 1.2,
+          letterSpacing: latin ? 1.2 : 0,
         ),
       ),
     );
@@ -383,9 +566,10 @@ class _SettingsGroupCard extends StatelessWidget {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final isDark = theme.brightness == Brightness.dark;
-    
+
     // Card background color should stand out slightly from scaffold
     final cardColor = isDark ? colorScheme.surfaceContainerHighest.withValues(alpha: 0.5) : Colors.white;
+    final dividerColor = isDark ? colorScheme.outlineVariant : Colors.black.withValues(alpha: 0.05);
 
     return Material(
       color: cardColor,
@@ -397,7 +581,17 @@ class _SettingsGroupCard extends StatelessWidget {
         ),
       ),
       child: Column(
-        children: children,
+        children: [
+          for (var i = 0; i < children.length; i++) ...[
+            children[i],
+            if (i != children.length - 1)
+              Divider(
+                height: 1,
+                indent: 72, // Aligns with text
+                color: dividerColor,
+              ),
+          ],
+        ],
       ),
     );
   }
@@ -408,14 +602,12 @@ class _SettingsTile extends StatelessWidget {
   final String title;
   final String? subtitle;
   final VoidCallback onTap;
-  final bool isLast;
 
   const _SettingsTile({
     required this.iconData,
     required this.title,
     this.subtitle,
     required this.onTap,
-    this.isLast = false,
   });
 
   @override
@@ -426,73 +618,252 @@ class _SettingsTile extends StatelessWidget {
 
     return InkWell(
       onTap: onTap,
-      borderRadius: BorderRadius.vertical(
-        top: isLast && subtitle == null ? const Radius.circular(0) : const Radius.circular(0), // Simplified, handled by parent clip or material
-      ), // Actually, we should just let InkWell clip or wrap the whole group in a Material. 
-      // For now, this works fine.
-      child: Column(
-        children: [
-          Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 16.0),
-            child: Row(
-              children: [
-                // Icon with subtle background
-                Container(
-                  width: 40,
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: isDark ? colorScheme.primaryContainer : colorScheme.primary.withValues(alpha: 0.1),
-                    shape: BoxShape.circle,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 14.0),
+        child: Row(
+          children: [
+            // Icon with subtle background
+            Container(
+              width: 40,
+              height: 40,
+              decoration: BoxDecoration(
+                color: isDark ? colorScheme.primaryContainer : colorScheme.primary.withValues(alpha: 0.1),
+                shape: BoxShape.circle,
+              ),
+              child: Icon(
+                iconData,
+                color: isDark ? colorScheme.onPrimaryContainer : colorScheme.primary,
+                size: 20,
+              ),
+            ),
+            const SizedBox(width: 16),
+            // Title and Subtitle
+            Expanded(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    title,
+                    style: TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.w600,
+                      color: colorScheme.onSurface,
+                    ),
                   ),
-                  child: Icon(
-                    iconData,
-                    color: isDark ? colorScheme.onPrimaryContainer : colorScheme.primary,
-                    size: 20,
-                  ),
-                ),
-                const SizedBox(width: 16),
-                // Title and Subtitle
-                Expanded(
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        title,
-                        style: TextStyle(
-                          fontSize: 16,
-                          fontWeight: FontWeight.w600,
-                          color: colorScheme.onSurface,
-                        ),
+                  if (subtitle != null) ...[
+                    const SizedBox(height: 2),
+                    Text(
+                      subtitle!,
+                      style: TextStyle(
+                        fontSize: 13,
+                        color: colorScheme.onSurfaceVariant,
                       ),
-                      if (subtitle != null) ...[
-                        const SizedBox(height: 2),
-                        Text(
-                          subtitle!,
-                          style: TextStyle(
-                            fontSize: 13,
-                            color: colorScheme.onSurfaceVariant,
-                          ),
-                        ),
-                      ],
-                    ],
+                    ),
+                  ],
+                ],
+              ),
+            ),
+            // Trailing Chevron
+            Icon(
+              Directionality.of(context) == TextDirection.rtl
+                  ? Icons.arrow_forward_ios_rounded
+                  : Icons.arrow_back_ios_new_rounded,
+              size: 16,
+              color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+class _HijraComingSoonSheet extends StatelessWidget {
+  const _HijraComingSoonSheet();
+
+  static void show(BuildContext context) {
+    HapticFeedback.lightImpact();
+    showModalBottomSheet(
+      context: context,
+      isScrollControlled: true,
+      backgroundColor: Colors.transparent,
+      builder: (_) => const _HijraComingSoonSheet(),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final lang = Localizations.localeOf(context).languageCode;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+
+    final data = switch (lang) {
+      'ar' => const (
+          title: 'على درب الهجرة',
+          headline: 'انتظرونا في التحديث القادم إن شاء الله',
+          desc: 'نعمل حالياً على تجهيز هذه التجربة التاريخية التفاعلية لتقديمها لكم بأعلى جودة وتأثير واقعي.',
+          button: 'حسناً، بانتظاركم',
+        ),
+      'ur' => const (
+          title: 'راہِ ہجرت پر',
+          headline: 'اگلی اپ ڈیٹ میں انتظار فرمائیں، ان شاء اللہ',
+          desc: 'ہم اس تاریخی تجربے کو بہترین انداز میں پیش کرنے کے لیے تیار کر رہے ہیں، جلد دستیاب ہوگا۔',
+          button: 'ٹھیک ہے',
+        ),
+      'fa' => const (
+          title: 'در مسیر هجرت',
+          headline: 'در به‌روزرسانی بعدی منتظر باشید، ان‌شاءالله',
+          desc: 'در حال آماده‌سازی این تجربه تعاملی و تاریخی با بالاترین کیفیت هستیم و به زودی منتشر خواهد شد.',
+          button: 'متوجه شدم',
+        ),
+      'fr' => const (
+          title: 'Sur le chemin de l’Hégire',
+          headline: 'Bientôt dans la prochaine mise à jour, Incha Allah',
+          desc: 'Nous préparons cette expérience historique et interactive avec la plus grande qualité.',
+          button: 'Compris',
+        ),
+      'es' => const (
+          title: 'En el camino de la Hégira',
+          headline: 'Espéralo en la próxima actualización, Insha\'Allah',
+          desc: 'Estamos preparando esta experiencia histórica interactiva para brindarte la mejor calidad.',
+          button: 'Entendido',
+        ),
+      'it' => const (
+          title: 'Sulla via dell’Egira',
+          headline: 'In arrivo nel prossimo aggiornamento, Insha\'Allah',
+          desc: 'Stiamo preparando questa esperienza storica interattiva per offrirvela con la massima cura.',
+          button: 'Ho capito',
+        ),
+      'hi' => const (
+          title: 'हिजरत की राह पर',
+          headline: 'अगले अपडेट में इंतज़ार करें, इंशाअल्लाह',
+          desc: 'हम इस ऐतिहासिक इंटरैक्टिव अनुभव को बेहतरीन गुणवत्ता के साथ तैयार कर रहे हैं।',
+          button: 'ठीक है',
+        ),
+      _ => const (
+          title: 'On the Road of the Hijrah',
+          headline: 'Stay tuned in the next update, Insha\'Allah',
+          desc: 'We are currently preparing this interactive historical experience to bring it to you with the highest quality.',
+          button: 'Got it',
+        ),
+    };
+
+    return Container(
+      decoration: BoxDecoration(
+        color: isDark ? cs.surface : Colors.white,
+        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
+        boxShadow: [
+          BoxShadow(
+            color: Colors.black.withValues(alpha: 0.12),
+            blurRadius: 20,
+            offset: const Offset(0, -6),
+          ),
+        ],
+      ),
+      child: SafeArea(
+        top: false,
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              // Handle indicator
+              Container(
+                width: 44,
+                height: 5,
+                decoration: BoxDecoration(
+                  color: cs.onSurfaceVariant.withValues(alpha: 0.25),
+                  borderRadius: BorderRadius.circular(10),
+                ),
+              ),
+              const SizedBox(height: 24),
+
+              // Animated icon container
+              Container(
+                width: 72,
+                height: 72,
+                decoration: BoxDecoration(
+                  shape: BoxShape.circle,
+                  color: isDark
+                      ? cs.primaryContainer.withValues(alpha: 0.35)
+                      : cs.primary.withValues(alpha: 0.1),
+                ),
+                child: Icon(
+                  Icons.terrain_rounded,
+                  size: 36,
+                  color: cs.primary,
+                ),
+              ),
+              const SizedBox(height: 18),
+
+              // Feature title badge
+              Container(
+                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
+                decoration: BoxDecoration(
+                  color: cs.surfaceContainerHighest.withValues(alpha: isDark ? 0.4 : 0.6),
+                  borderRadius: BorderRadius.circular(20),
+                ),
+                child: Text(
+                  data.title,
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontWeight: FontWeight.w600,
+                    color: cs.onSurfaceVariant,
                   ),
                 ),
-                // Trailing Chevron
-                Icon(
-                  Icons.arrow_forward_ios_rounded,
-                  size: 16,
-                  color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
+              ),
+              const SizedBox(height: 14),
+
+              // Headline: "انتظرونا في التحديث القادم إن شاء الله"
+              Text(
+                data.headline,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 20,
+                  fontWeight: FontWeight.bold,
+                  height: 1.35,
+                  color: cs.onSurface,
                 ),
-              ],
-            ),
+              ),
+              const SizedBox(height: 10),
+
+              // Description
+              Text(
+                data.desc,
+                textAlign: TextAlign.center,
+                style: TextStyle(
+                  fontSize: 14,
+                  height: 1.5,
+                  color: cs.onSurfaceVariant,
+                ),
+              ),
+              const SizedBox(height: 28),
+
+              // Confirm button
+              SizedBox(
+                width: double.infinity,
+                height: 50,
+                child: FilledButton(
+                  onPressed: () => Navigator.pop(context),
+                  style: FilledButton.styleFrom(
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
+                  child: Text(
+                    data.button,
+                    style: const TextStyle(
+                      fontSize: 16,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 8),
+            ],
           ),
-          if (!isLast)
-            Divider(
-              height: 1,
-              indent: 72, // Aligns with text
-              color: isDark ? colorScheme.outlineVariant : Colors.black.withValues(alpha: 0.05),
-            ),
-        ],
+        ),
       ),
     );
   }

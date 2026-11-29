@@ -10,8 +10,8 @@
   <!-- Primary Meta Tags -->
   <title id="web-title">بُشرى | رفيقك في طريق الخير</title>
   <meta name="title" id="meta-title" content="بُشرى | رفيقك في طريق الخير">
-  <meta name="description" id="meta-desc" content="تطبيق إسلامي شامل يضم القرآن الكريم بتلاوات خاشعة، 165+ إذاعة قرآنية، مواقيت الصلاة وأصوات الأذان، اتجاه القبلة، والأذكار.">
-  <meta name="keywords" content="بشرى, قرآن, إذاعات القرآن, مواقيت الصلاة, أذان, أذكار, قبلة, تلاوات, المنشاوي, Boshra, Quran, Prayer Times, Adhan, Azkar">
+  <meta name="description" id="meta-desc" content="تطبيق إسلامي شامل ومجاني بلا إعلانات: القرآن الكريم بتلاوات خاشعة، 165+ إذاعة قرآنية، مواقيت الصلاة والأذان، قصص الأنبياء، غزوات الرسول ﷺ، وبريد بُشرى.">
+  <meta name="keywords" content="بشرى, بريد بشرى, قرآن, إذاعات القرآن, مواقيت الصلاة, أذان, أذكار, قبلة, قصص الأنبياء, غزوات الرسول, Boshra, Quran, Prayer Times, Adhan, Azkar">
   <meta name="author" content="Boshra Team">
   <meta name="theme-color" content="#12180F">
 
@@ -254,8 +254,9 @@
       <div class="features-list" id="features-list">
         <span class="feature-badge">القرآن الكريم</span>
         <span class="feature-badge">مواقيت الصلاة والأذان</span>
+        <span class="feature-badge">قصص الأنبياء والغزوات</span>
+        <span class="feature-badge">بريد بُشرى</span>
         <span class="feature-badge">165+ إذاعة إسلامية</span>
-        <span class="feature-badge">الأذكار والقبلة</span>
       </div>
 
       <div class="loader-box">
@@ -263,6 +264,7 @@
           <div class="progress-bar"></div>
         </div>
         <span class="loading-text" id="loading-text">جاري فتح التطبيق...</span>
+        <a href="privacy.html" id="privacy-link" style="margin-top:8px;font-size:12px;color:#DDA15E;text-decoration:none;opacity:0.85;">الخصوصية والشروط</a>
       </div>
     </div>
   </div>
@@ -272,75 +274,83 @@
     (function () {
       const LOCALES = {
         ar: {
-          title: "بُشرى | رفيقك في طريق الخير - القرآن الكريم ومواقيت الصلاة والأذكار",
+          title: "بُشرى | رفيقك في طريق الخير - القرآن الكريم ومواقيت الصلاة وبريد بُشرى",
           appName: "بُشرى",
           tagline: "رفيقك في طريق الخير",
-          description: "تطبيق إسلامي شامل يضم القرآن الكريم بتلاوات خاشعة، 165+ إذاعة قرآنية، مواقيت الصلاة وأصوات الأذان، اتجاه القبلة، والأذكار.",
-          features: ["القرآن الكريم", "مواقيت الصلاة والأذان", "165+ إذاعة إسلامية", "الأذكار والقبلة"],
+          description: "تطبيق إسلامي شامل ومجاني بلا إعلانات: القرآن الكريم، 165+ إذاعة قرآنية، مواقيت الصلاة والأذان، قصص الأنبياء، غزوات الرسول ﷺ، وبريد بُشرى.",
+          features: ["القرآن الكريم", "مواقيت الصلاة والأذان", "قصص الأنبياء والغزوات", "بريد بُشرى", "165+ إذاعة إسلامية"],
           loading: "جاري فتح التطبيق...",
+          privacy: "الخصوصية والشروط",
           dir: "rtl"
         },
         en: {
-          title: "Boshra | Your Islamic Companion - Quran, Prayer Times & Azkar",
+          title: "Boshra | Your Islamic Companion - Quran, Prayer Times & Boshra's Post",
           appName: "Boshra",
           tagline: "Your Islamic Companion",
-          description: "Comprehensive Islamic app featuring the Holy Quran with multiple recitations, 165+ Quran radios, accurate prayer times & Adhan, Qibla and Azkar.",
-          features: ["Holy Quran", "Prayer Times & Adhan", "165+ Islamic Radios", "Azkar & Qibla"],
+          description: "Ad-free Islamic app featuring the Holy Quran, 165+ Quran radios, accurate prayer times & Adhan, Stories of the Prophets, Campaigns of the Prophet ﷺ, and Boshra's Post.",
+          features: ["Holy Quran", "Prayer Times & Adhan", "Prophets & Campaigns", "Boshra's Post", "165+ Islamic Radios"],
           loading: "Opening Boshra...",
+          privacy: "Privacy & Terms",
           dir: "ltr"
         },
         es: {
           title: "Boshra | Tu Compañero Islámico - Sagrado Corán y Horarios de Oración",
           appName: "Boshra",
           tagline: "Tu Compañero Islámico",
-          description: "Aplicación islámica integral: Sagrado Corán con diversas recitaciones, 165+ radios coránicas, horarios de oración, Adhan, Qibla y Azkar.",
-          features: ["Sagrado Corán", "Horarios de Oración", "165+ Radios Islámicas", "Azkar y Qibla"],
+          description: "Aplicación islámica sin anuncios: Sagrado Corán, 165+ radios coránicas, horarios de oración, Adhan, Historias de los Profetas y Correo de Boshra.",
+          features: ["Sagrado Corán", "Horarios de Oración", "Profetas y Campañas", "Correo de Boshra", "165+ Radios"],
           loading: "Abriendo Boshra...",
+          privacy: "Privacidad y Términos",
           dir: "ltr"
         },
         fa: {
-          title: "بشری | همراه معنوی شما - قرآن کریم، اوقات شرعی و اذکار",
+          title: "بُشری | همراه معنوی شما - قرآن کریم، اوقات شرعی و نامه بُشری",
           appName: "بُشری",
           tagline: "همراه معنوی شما",
-          description: "نرم‌افزار جامع اسلامی شامل قرآن کریم با قرائت‌های گوناگون، بیش از ۱۶۵ رادیوی قرآنی، اوقات شرعی و اذان، قبله‌نما و اذکار.",
-          features: ["قرآن کریم", "اوقات شرعی و اذان", "۱۶۵+ رادیوی اسلامی", "اذکار و قبله"],
+          description: "نرم‌افزار جامع اسلامی بدون تبلیغات: قرآن کریم، ۱۶۵+ رادیوی قرآنی، اوقات شرعی و اذان، داستان پیامبران و نامه بُشری.",
+          features: ["قرآن کریم", "اوقات شرعی و اذان", "داستان پیامبران", "نامه بُشری", "۱۶۵+ رادیو"],
           loading: "در حال بارگذاری...",
+          privacy: "حریم خصوصی و شرایط",
           dir: "rtl"
         },
         fr: {
           title: "Boshra | Votre Compagnon Islamique - Saint Coran et Horaires de Prière",
           appName: "Boshra",
           tagline: "Votre Compagnon Islamique",
-          description: "Application islamique complète : Saint Coran, 165+ radios coraniques, horaires de prière précis, Adhan, Qibla et Azkar.",
-          features: ["Saint Coran", "Horaires de Prière & Adhan", "165+ Radios", "Azkar & Qibla"],
+          description: "Application islamique sans publicité : Saint Coran, 165+ radios, horaires de prière & Adhan, Récits des Prophètes et Courrier de Boshra.",
+          features: ["Saint Coran", "Prières & Adhan", "Prophètes & Batailles", "Courrier de Boshra", "165+ Radios"],
           loading: "Ouverture de l'application...",
+          privacy: "Confidentialité et Conditions",
           dir: "ltr"
         },
         hi: {
           title: "बुशरा | आपका इस्लामी साथी - पवित्र क़ुरआन और नमाज़ का समय",
           appName: "बुशरा",
           tagline: "आपका इस्लामी साथी",
-          description: "पवित्र क़ुरआन, 165+ इस्लामी रेडियो, नमाज़ का सही समय, अज़ान, क़िबला और अज़कार के साथ मुकम्मल इस्लाمی ऐप।",
-          features: ["पवित्र क़ुरआन", "नमाज़ का समय व अज़ान", "165+ इस्लामी रेडियो", "अज़कार व क़िबला"],
+          description: "बिना विज्ञापनों वाला इस्लामी ऐप: पवित्र क़ुरआन, 165+ इस्लामी रेडियो, नमाज़ का समय, पैगंबरों की कहानियाँ और बुशरा पोस्ट।",
+          features: ["पवित्र क़ुरआन", "नमाज़ व अज़ान", "पैगंबरों की कहानियाँ", "बुशरा पोस्ट", "165+ रेडियो"],
           loading: "ऐप लोड हो रहा है...",
+          privacy: "गोपनीयता और शर्तें",
           dir: "ltr"
         },
         it: {
           title: "Boshra | Il Tuo Compagno Islamico - Sacro Corano e Orari di Preghiera",
           appName: "Boshra",
           tagline: "Il Tuo Compagno Islamico",
-          description: "Applicazione islamica completa con il Sacro Corano, oltre 165 radio coraniche in diretta, orari di preghiera, Adhan, Qibla e Azkar.",
-          features: ["Sacro Corano", "Orari di Preghiera & Adhan", "165+ Radio Islamiche", "Azkar e Qibla"],
+          description: "App islamica senza pubblicità: Sacro Corano, 165+ radio coraniche, orari di preghiera e Adhan, Storie dei Profeti e Posta di Boshra.",
+          features: ["Sacro Corano", "Preghiere & Adhan", "Profeti e Campagne", "Posta di Boshra", "165+ Radio"],
           loading: "Caricamento in corso...",
+          privacy: "Privacy e Termini",
           dir: "ltr"
         },
         ur: {
-          title: "بشریٰ | آپ کا اسلامی رفیق - قرآن کریم، اوقاتِ نماز اور اذکار",
+          title: "بشریٰ | آپ کا اسلامی رفیق - قرآن کریم، اوقاتِ نماز اور خطِ بشریٰ",
           appName: "بشریٰ",
           tagline: "آپ کا اسلامی رفیق",
-          description: "قرآن کریم، 165+ اسلامی ریڈیو، نماز کے درست اوقات، اذان، قبلہ اور اذکار کے ساتھ جامع اسلامی ایپ۔",
-          features: ["قرآن کریم", "اوقاتِ نماز و اذان", "165+ اسلامی ریڈیو", "اذکار اور قبلہ"],
+          description: "بغیر اشتہارات کے جامع اسلامی ایپ: قرآن کریم، 165+ اسلامی ریڈیو، اوقاتِ نماز و اذان، انبیاء کے قصے اور خطِ بشریٰ۔",
+          features: ["قرآن کریم", "اوقاتِ نماز و اذان", "انبیاء کے قصے", "خطِ بشریٰ", "165+ ریڈیو"],
           loading: "ایپ لوڈ ہو رہی ہے...",
+          privacy: "پرائیویسی اور شرائط",
           dir: "rtl"
         }
       };
@@ -396,10 +406,15 @@
       const tagEl = document.getElementById('app-tagline');
       const loadEl = document.getElementById('loading-text');
       const featList = document.getElementById('features-list');
+      const privEl = document.getElementById('privacy-link');
 
       if (nameEl) nameEl.textContent = strings.appName;
       if (tagEl) tagEl.textContent = strings.tagline;
       if (loadEl) loadEl.textContent = strings.loading;
+      if (privEl && strings.privacy) {
+        privEl.textContent = strings.privacy;
+        privEl.href = 'privacy.html' + (currentLang === 'ar' ? '?lang=ar' : '');
+      }
 
       if (featList && strings.features) {
         featList.innerHTML = '';

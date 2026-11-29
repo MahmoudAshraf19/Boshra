@@ -90,6 +90,13 @@ For questions regarding these Terms & Conditions:
 
 ### 15. Governing Law
 These Terms shall be governed by and interpreted in accordance with the laws applicable to the developer and the jurisdiction in which the service is legally operated, unless otherwise required by applicable law.
+
+### Boshra's Post (optional letters)
+Boshra's Post is optional. If you turn it on, you may send one short letter per day to an anonymous Muslim and may receive at most one letter per day from another user.
+- You alone are responsible for what you write. Do not include names, phone numbers, accounts, links, addresses or any other personal data, and do not write offensive, misleading or unlawful content.
+- Letters are screened automatically and letters containing such content are rejected. A recipient can report a letter, which removes it; users whose letters are repeatedly reported may be blocked from sending.
+- We store the text of your letter, an anonymous identifier, your language, time zone and notification token on our servers (Firebase) for up to 30 days, then delete them automatically. You can stop receiving letters or delete your data at any time from the Post settings.
+- Letters are delivered anonymously; we do not guarantee delivery, timing, or that a letter will be read.
 ''',
 
     'ar': '''## الشروط والأحكام
@@ -176,6 +183,13 @@ These Terms shall be governed by and interpreted in accordance with the laws app
 
 ### 15. القانون الواجب التطبيق
 تخضع هذه الشروط وتفسر وفقًا للقوانين المطبقة على المطور والاختصاص القضائي الذي يعمل فيه التطبيق بصورة قانونية، ما لم يقتضِ القانون المعمول به خلاف ذلك.
+
+### بريد بُشرى (رسائل اختيارية)
+بريد بُشرى ميزة اختيارية؛ فإذا فعّلتها يمكنك إرسال رسالة قصيرة واحدة يوميًا إلى مسلم مجهول، وقد تصلك رسالة واحدة على الأكثر يوميًا من مستخدم آخر.
+- أنت المسؤول وحدك عمّا تكتبه. يُمنع إدراج الأسماء أو أرقام الهواتف أو الحسابات أو الروابط أو العناوين أو أي بيانات شخصية، ويُمنع أي محتوى مسيء أو مضلِّل أو مخالف للقانون.
+- تُفحص الرسائل آليًا وتُرفض التي تتضمن شيئًا مما سبق. يمكن للمستلم الإبلاغ عن الرسالة فتُزال، وقد يُمنع من الإرسال من تتكرر البلاغات ضد رسائله.
+- نخزّن نص رسالتك ومعرّفًا مجهولًا ولغتك ومنطقتك الزمنية ورمز الإشعارات على خوادمنا (Firebase) مدة تصل إلى 30 يومًا ثم تُحذف تلقائيًا. يمكنك إيقاف الاستقبال أو حذف بياناتك في أي وقت من إعدادات البريد.
+- تُسلَّم الرسائل بصورة مجهولة، ولا نضمن التسليم ولا توقيته ولا قراءة الرسالة.
 ''',
 
     'es': '''## Términos y condiciones
@@ -238,6 +252,13 @@ Podemos actualizar estos Términos periódicamente. La versión actualizada y su
 
 ### 15. Legislación aplicable
 Estos Términos se regirán por las leyes aplicables al desarrollador y a la jurisdicción donde el servicio opere legalmente, salvo que la legislación aplicable establezca lo contrario.
+
+### El correo de Bushra (cartas opcionales)
+El correo de Bushra es opcional. Si lo activas, puedes enviar una carta corta al día a un musulmán anónimo y recibir como máximo una carta al día de otro usuario.
+- Eres el único responsable de lo que escribes. No incluyas nombres, números de teléfono, cuentas, enlaces, direcciones ni otros datos personales, ni contenido ofensivo, engañoso o ilegal.
+- Las cartas se revisan automáticamente y se rechazan las que contienen ese contenido. El destinatario puede denunciar una carta, que se elimina; a quienes reciban denuncias repetidas se les puede bloquear el envío.
+- Guardamos el texto de tu carta, un identificador anónimo, tu idioma, tu zona horaria y el token de notificaciones en nuestros servidores (Firebase) hasta 30 días y luego se eliminan automáticamente. Puedes dejar de recibir cartas o borrar tus datos en cualquier momento desde los ajustes del correo.
+- Las cartas se entregan de forma anónima; no garantizamos la entrega, el momento ni que se lea.
 ''',
     
     'fr': '''## Conditions générales
@@ -298,6 +319,13 @@ Ces Conditions peuvent être mises à jour périodiquement. La version mise à j
 
 ### 15. Droit applicable
 Ces Conditions sont régies par les lois applicables au développeur et à la juridiction dans laquelle le service est légalement exploité, sauf disposition contraire de la loi applicable.
+
+### Le courrier de Bushra (lettres facultatives)
+Le courrier de Bushra est facultatif. Si vous l’activez, vous pouvez envoyer une courte lettre par jour à un musulman anonyme et recevoir au maximum une lettre par jour d’un autre utilisateur.
+- Vous êtes seul responsable de ce que vous écrivez. N’indiquez ni noms, ni numéros de téléphone, ni comptes, ni liens, ni adresses, ni aucune autre donnée personnelle, et n’écrivez aucun contenu offensant, trompeur ou illicite.
+- Les lettres sont filtrées automatiquement et celles contenant de tels éléments sont refusées. Le destinataire peut signaler une lettre, qui est alors supprimée ; les utilisateurs dont les lettres sont signalées à répétition peuvent être bloqués.
+- Nous conservons le texte de votre lettre, un identifiant anonyme, votre langue, votre fuseau horaire et le jeton de notification sur nos serveurs (Firebase) jusqu’à 30 jours, puis les supprimons automatiquement. Vous pouvez cesser de recevoir des lettres ou supprimer vos données à tout moment depuis les réglages du courrier.
+- Les lettres sont livrées de façon anonyme ; nous ne garantissons ni la livraison, ni le délai, ni la lecture.
 ''',
     
     'it': '''## Termini e condizioni
@@ -356,6 +384,13 @@ I presenti Termini possono essere aggiornati periodicamente. La versione aggiorn
 
 ### 15. Legge applicabile
 I presenti Termini sono regolati dalle leggi applicabili allo sviluppatore e alla giurisdizione in cui il servizio opera legalmente, salvo quanto diversamente previsto dalla legge applicabile.
+
+### La posta di Bushra (lettere facoltative)
+La posta di Bushra è facoltativa. Se la attivi, puoi inviare una breve lettera al giorno a un musulmano anonimo e ricevere al massimo una lettera al giorno da un altro utente.
+- Sei l’unico responsabile di ciò che scrivi. Non inserire nomi, numeri di telefono, account, link, indirizzi o altri dati personali e non scrivere contenuti offensivi, ingannevoli o illeciti.
+- Le lettere sono controllate automaticamente e quelle con tali contenuti vengono rifiutate. Il destinatario può segnalare una lettera, che viene rimossa; chi riceve segnalazioni ripetute può essere bloccato dall’invio.
+- Conserviamo il testo della lettera, un identificativo anonimo, la lingua, il fuso orario e il token delle notifiche sui nostri server (Firebase) fino a 30 giorni, poi li eliminiamo automaticamente. Puoi smettere di ricevere lettere o eliminare i tuoi dati in qualsiasi momento dalle impostazioni della posta.
+- Le lettere sono consegnate in forma anonima; non garantiamo consegna, tempi o lettura.
 ''',
     
     'fa': '''## شرایط و ضوابط
@@ -412,6 +447,13 @@ I presenti Termini sono regolati dalle leggi applicabili allo sviluppatore e all
 
 ### ۱۵. قانون حاکم
 این شرایط مطابق با قوانین قابل اعمال بر توسعهدهنده و حوزه قضایی محل فعالیت قانونی سرویس تفسیر و اجرا خواهد شد، مگر اینکه قانون لازمالاجرا ترتیب دیگری مقرر کند.
+
+### پست بشری (نامه‌های اختیاری)
+پست بشری اختیاری است. اگر آن را فعال کنید، می‌توانید روزی یک نامهٔ کوتاه برای یک مسلمان ناشناس بفرستید و حداکثر روزی یک نامه از کاربری دیگر دریافت کنید.
+- مسئولیت آنچه می‌نویسید فقط با خود شماست. نام، شمارهٔ تلفن، حساب‌ها، لینک‌ها، نشانی یا هر داده شخصی دیگر ننویسید و محتوای توهین‌آمیز، گمراه‌کننده یا غیرقانونی نگذارید.
+- نامه‌ها به‌صورت خودکار بررسی می‌شوند و نامه‌های دارای چنین محتوایی رد می‌شوند. گیرنده می‌تواند نامه را گزارش کند و نامه حذف می‌شود؛ کاربرانی که نامه‌هایشان مکرر گزارش شود ممکن است از ارسال محروم شوند.
+- متن نامه، یک شناسهٔ ناشناس، زبان، منطقهٔ زمانی و توکن اعلان شما تا ۳۰ روز روی سرورهای ما (Firebase) نگهداری و سپس خودکار حذف می‌شود. هر زمان می‌توانید دریافت را متوقف کنید یا داده‌هایتان را از تنظیمات پست حذف کنید.
+- نامه‌ها به‌صورت ناشناس تحویل می‌شوند؛ تحویل، زمان آن یا خوانده‌شدن نامه را تضمین نمی‌کنیم.
 ''',
     
     'ur': '''## شرائط و ضوابط
@@ -468,6 +510,13 @@ Boshra کو کسی بھی وقت اپ ڈیٹ، تبدیل، معطل یا بند
 
 ### 15. قابل اطلاق قانون
 یہ شرائط ڈویلپر اور سروس کے قانونی طور پر کام کرنے والے دائرۂ اختیار پر لاگو قوانین کے مطابق ہوں گی، جب تک قابل اطلاق قانون کچھ اور تقاضا نہ کرے۔
+
+### بشریٰ کی ڈاک (اختیاری خطوط)
+بشریٰ کی ڈاک اختیاری ہے۔ اسے فعال کرنے پر آپ روزانہ ایک مختصر خط کسی گمنام مسلمان کو بھیج سکتے ہیں اور کسی دوسرے صارف سے روزانہ زیادہ سے زیادہ ایک خط وصول کر سکتے ہیں۔
+- آپ جو کچھ لکھتے ہیں اس کی ذمہ داری صرف آپ کی ہے۔ نام، فون نمبر، اکاؤنٹس، لنکس، پتے یا کوئی بھی ذاتی معلومات نہ لکھیں، اور نہ ہی توہین آمیز، گمراہ کن یا غیر قانونی مواد۔
+- خطوط خودکار طور پر جانچے جاتے ہیں اور ایسے مواد والے خطوط مسترد کر دیے جاتے ہیں۔ وصول کنندہ خط کی رپورٹ کر سکتا ہے جس پر وہ ہٹا دیا جاتا ہے؛ جن صارفین کے خطوط کی بار بار رپورٹ ہو انہیں بھیجنے سے روکا جا سکتا ہے۔
+- آپ کے خط کا متن، ایک گمنام آئی ڈی، زبان، ٹائم زون اور نوٹیفکیشن ٹوکن ہمارے سرورز (Firebase) پر 30 دن تک رکھے جاتے ہیں، پھر خودکار طور پر مٹا دیے جاتے ہیں۔ آپ کسی بھی وقت ڈاک کی سیٹنگز سے وصولی بند کر سکتے یا اپنا ڈیٹا مٹا سکتے ہیں۔
+- خطوط گمنام طور پر پہنچائے جاتے ہیں؛ ہم ترسیل، وقت یا خط کے پڑھے جانے کی ضمانت نہیں دیتے۔
 ''',
     
     'hi': '''## नियम और शर्तें
@@ -524,6 +573,13 @@ Boshra को किसी भी समय अपडेट, संशोधि�
 
 ### 15. लागू कानून
 ये नियम डेवलपर पर लागू कानूनों और उस क्षेत्राधिकार के कानूनों के अनुसार नियंत्रित होंगे जहाँ सेवा कानूनी रूप से संचालित होती है, जब तक कि लागू कानून अन्यथा आवश्यक न करे।
+
+### बुशरा की डाक (वैकल्पिक ख़त)
+बुशरा की डाक वैकल्पिक है। इसे चालू करने पर आप रोज़ एक छोटा ख़त किसी अनाम मुसलमान को भेज सकते हैं और किसी दूसरे यूज़र से रोज़ अधिकतम एक ख़त पा सकते हैं।
+- आप जो लिखते हैं उसकी पूरी ज़िम्मेदारी आपकी है। नाम, फ़ोन नंबर, अकाउंट, लिंक, पते या कोई भी निजी जानकारी न लिखें, और न ही अपमानजनक, भ्रामक या ग़ैरक़ानूनी सामग्री।
+- ख़त अपने-आप जाँचे जाते हैं और ऐसी सामग्री वाले ख़त अस्वीकार कर दिए जाते हैं। पाने वाला ख़त की रिपोर्ट कर सकता है, जिस पर वह हटा दिया जाता है; जिनके ख़त बार-बार रिपोर्ट हों उन्हें भेजने से रोका जा सकता है।
+- आपके ख़त का टेक्स्ट, एक अनाम आईडी, भाषा, समय-क्षेत्र और नोटिफ़िकेशन टोकन हमारे सर्वर (Firebase) पर 30 दिन तक रखे जाते हैं, फिर अपने-आप मिटा दिए जाते हैं। आप कभी भी डाक की सेटिंग से ख़त पाना बंद कर सकते हैं या अपना डेटा मिटा सकते हैं।
+- ख़त अनाम रूप से पहुँचाए जाते हैं; हम पहुँचने, समय या पढ़े जाने की गारंटी नहीं देते।
 '''
   };
 }

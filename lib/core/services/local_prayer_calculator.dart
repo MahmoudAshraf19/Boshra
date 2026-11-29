@@ -26,6 +26,10 @@ class LocalPrayerCalculator {
     18: [18, 18, 0], // Tunisia
   };
 
+  /// `[fajrAngle, ishaAngle, ishaMinutesAfterMaghrib]` of an Aladhan method id (MWL when unknown).
+  /// Shared with the travel-prayer engine so both always use the very same convention.
+  static List<double> configFor(int method) => _methods[method] ?? _methods[3]!;
+
   static double _rad(double d) => d * math.pi / 180;
   static double _deg(double r) => r * 180 / math.pi;
   static double _sin(double d) => math.sin(_rad(d));

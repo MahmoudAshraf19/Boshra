@@ -1,4 +1,5 @@
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import '../navigation/app_navigator.dart';
 import '../services/adhan_native_service.dart';
 
 /// ID of the "Stop Adhan" button shown on the Adhan notification
@@ -9,7 +10,14 @@ const String kAdhanStopActionId = 'adhan_stop';
 /// ALIVE. Stopping the Adhan = dismissing its notification: Android stops the
 /// notification's sound the moment the notification is cancelled.
 Future<void> handleAdhanNotificationResponse(NotificationResponse response) async {
-  if (response.actionId != kAdhanStopActionId) return;
+  // A plain tap on a notification that carries a route (iOS) → open that screen.
+  if (response.actionId != kAdhanStopActionId) {
+    final route = response.payload;
+    if ((response.actionId ?? '').isEmpty && route != null && route.isNotEmpty) {
+      await AppRoutes.handle(route);
+    }
+    return;
+  }
   try {
     await AdhanNativeService.instance.stopAdhan();
   } catch (_) {}

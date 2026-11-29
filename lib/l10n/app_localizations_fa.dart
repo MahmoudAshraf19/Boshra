@@ -1677,4 +1677,58 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get pmLabel => 'ب.ظ';
+
+  @override
+  String get exactAlarmPermissionTitle => 'هشدارهای دقیق';
+
+  @override
+  String get exactAlarmPermissionDesc =>
+      'تضمین پخش اذان در ثانیه دقیق حتی هنگام قفل بودن صفحه یا حالت خواب گوشی';
+
+  @override
+  String get storagePermissionTitle => 'حافظه دستگاه';
+
+  @override
+  String get storagePermissionDesc =>
+      'برای ذخیره تلاوت‌های دانلود شده قرآن جهت پخش و گوش دادن آفلاین';
+
+  @override
+  String get notificationsPermissionFullDesc =>
+      'برای ارسال به موقع هشدارهای اذان، یادآوری‌های پیش از نماز و اذکار روزانه';
+
+  @override
+  String get noCommercialTrackingDesc =>
+      'بشری کاملاً بدون تبلیغات و بدون هرگونه ردیاب تجاری یا درآمدزایی است؛ وقف به عنوان صدقه جاریه.';
+
+  @override
+  String get quranRecitationsFeatureDesc =>
+      'تلاوت‌های دلنشین قاریان برجسته همراه با تفسیر و دانلود آفلاین';
+
+  @override
+  String get islamicRadiosFeatureTitle => 'رادیوهای اسلامی';
+
+  @override
+  String get islamicRadiosFeatureDesc =>
+      'پخش زنده بیش از ۱۶۵ ایستگاه رادیویی قرآن و برنامه‌های اسلامی به صورت ۲۴ ساعته';
+
+  @override
+  String get prayerTimesFeatureDesc =>
+      'اوقات دقیق شرعی با ۹ مؤذن، هشدارهای قبل از نماز و اعلان توقف اذان';
+
+  @override
+  String get smartTasbeehFeatureTitle => 'تسبیح هوشمند';
+
+  @override
+  String get smartTasbeehFeatureDesc =>
+      'صلوات‌شمار دیجیتال تعاملی با ویبره و ثبت و ذخیره خودکار ذکرها';
+
+  @override
+  String get visitWebsite => 'از وب‌سایت ما دیدن کنید';
+
+  @override
+  String get visitWebsiteDesc =>
+      'امکانات بیشتر، تلاوت‌ها و اطلاعات در سایت رسمی';
+
+  @override
+  String get viewMoreOnWebsite => 'برای مشاهده بیشتر در وب‌سایت';
 }

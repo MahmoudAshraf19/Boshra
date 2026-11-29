@@ -19,3 +19,9 @@
 -keep class io.flutter.** { *; }
 -dontwarn io.flutter.embedding.**
 -dontwarn com.google.android.play.core.**
+
+# ---- Home-screen widgets (home_widget resolves the providers by class name)
+-keep class es.antonborri.home_widget.** { *; }
+-keep class com.example.boshra.NextPrayerWidgetProvider { *; }
+-keep class com.example.boshra.GardenWidgetProvider { *; }
+-keep class com.example.boshra.WidgetToggle { *; }

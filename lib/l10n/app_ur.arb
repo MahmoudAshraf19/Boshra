@@ -578,5 +578,20 @@
   "weeklySentenceStrongest": "آپ کی بہترین نماز: {prayer}",
   "weeklySentenceWeakest": "اور سب سے کمزور: {prayer}",
   "amLabel": "صبح",
-  "pmLabel": "شام"
+  "pmLabel": "شام",
+  "exactAlarmPermissionTitle": "درست اور بروقت الارم",
+  "exactAlarmPermissionDesc": "یقینی بناتا ہے کہ اذان عین سیکنڈ پر شروع ہو چاہے فون سلیپ موڈ یا اسکرین بند ہو",
+  "storagePermissionTitle": "ڈیوائس اسٹوریج",
+  "storagePermissionDesc": "آف لائن تلاوت سننے کے لیے ڈاؤن لوڈ کردہ سورتوں کو محفوظ کرنے کے لیے",
+  "notificationsPermissionFullDesc": "بروقت اذان، نماز سے پہلے کی یاددہانیوں اور روزانہ کے اذکار کے الرٹ بھیجنے کے لیے",
+  "noCommercialTrackingDesc": "بشریٰ ایپ اشتہارات اور تجارتی ٹریکرز سے مکمل پاک ہے؛ خالصتاً صدقہ جاریہ کے طور پر پیش کی گئی ہے۔",
+  "quranRecitationsFeatureDesc": "معروف قراء کی دلکش تلاوتیں، تفسیر اور آف لائن ڈاؤن لوڈ کی سہولت کے ساتھ",
+  "islamicRadiosFeatureTitle": "اسلامی ریڈیوز",
+  "islamicRadiosFeatureDesc": "165 سے زائد قرآنی اور اسلامی ریڈیو اسٹیشنز کی 24 گھنٹے براہ راست نشریات",
+  "prayerTimesFeatureDesc": "9 مؤذنین، نماز سے پہلے کے الرٹس اور اذان روکنے کے بینر کے ساتھ نماز کے درست اوقات",
+  "smartTasbeehFeatureTitle": "اسمارٹ تسبیح",
+  "smartTasbeehFeatureDesc": "ہپٹک وائبریشن اور گنتی محفوظ کرنے کے ساتھ انٹرایکٹو تسبیح کاؤنٹر",
+  "visitWebsite": "ہماری ویب سائٹ دیکھیں",
+  "visitWebsiteDesc": "خصوصیات، تلاوتیں اور مزید تفصیلات کے لیے",
+  "viewMoreOnWebsite": "ویب سائٹ پر مزید دیکھیں"
 }

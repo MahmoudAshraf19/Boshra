@@ -578,5 +578,20 @@
   "weeklySentenceStrongest": "أفضل صلاة عندك: {prayer}",
   "weeklySentenceWeakest": "وأضعفها: {prayer}",
   "amLabel": "ص",
-  "pmLabel": "م"
+  "pmLabel": "م",
+  "exactAlarmPermissionTitle": "المنبهات الدقيقة",
+  "exactAlarmPermissionDesc": "لضمان انطلاق صوت الأذان في التوقيت الفعلي الدقيق بالثانية حتى عند قفل الشاشة أو سكون الهاتف",
+  "storagePermissionTitle": "ذاكرة التخزين",
+  "storagePermissionDesc": "لحفظ تلاوات السور القرآنية المحملة على هاتفك لتشغيلها والاستماع إليها دون اتصال بالإنترنت",
+  "notificationsPermissionFullDesc": "لإرسال تنبيهات الأذان، تنبيهات ما قبل الصلاة، والأذكار اليومية في أوقاتها المحددة بدقة",
+  "noCommercialTrackingDesc": "تطبيق بشرى خالٍ تماماً من الإعلانات ومن أي أدوات تتبع تجارية أو تحليلات ربحية؛ التطبيق صدقة جارية ولوجه الله تعالى.",
+  "quranRecitationsFeatureDesc": "تلاوات خاشعة لكبار القراء (المنشاوي، عبد الباسط، الحصري...) مع التفسير والتحميل بلا إنترنت",
+  "islamicRadiosFeatureTitle": "الإذاعات الإسلامية",
+  "islamicRadiosFeatureDesc": "بث مباشر لأكثر من 165 محطة إذاعية قرآنية وإسلامية على مدار 24 ساعة",
+  "prayerTimesFeatureDesc": "مواقيت دقيقة مع 9 مؤذنين، وتنبيهات قبل الصلاة، وبانر تفاعلي لإيقاف الأذان",
+  "smartTasbeehFeatureTitle": "السبحة الإلكترونية",
+  "smartTasbeehFeatureDesc": "عداد تسبيح ذكي مع تفاعل اهتزازي، أذكار مسبقة، وحفظ عدد التسبيحات تلقائياً",
+  "visitWebsite": "قم بزيارة موقعنا",
+  "visitWebsiteDesc": "استكشف المميزات، التلاوات، والمزيد عبر موقعنا الرسمي",
+  "viewMoreOnWebsite": "للاطلاع على المزيد عبر الموقع"
 }

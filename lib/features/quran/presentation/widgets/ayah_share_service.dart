@@ -6,6 +6,7 @@ import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/error/error_handler.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../../../core/theme/sky_theme.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/quran_models.dart';
 import '../../data/quran_text_utils.dart';
@@ -29,6 +30,8 @@ class AyahShareService {
     BuildContext context, {
     required AyahModel ayah,
     required SurahModel surah,
+    ShareTemplate template = ShareTemplate.classic,
+    SkyState? sky,
   }) async {
     final l10n = AppLocalizations.of(context)!;
     final navigator = Navigator.of(context, rootNavigator: true);
@@ -49,7 +52,9 @@ class AyahShareService {
     ).whenComplete(() => dialogOpen = false);
 
     try {
-      await precacheImage(const AssetImage('assets/images/share.png'), context);
+      if (template == ShareTemplate.classic) {
+        await precacheImage(const AssetImage('assets/images/share.png'), context);
+      }
       if (!context.mounted) return;
 
       final plainText = QuranText.stripBismillah(ayah.text,
@@ -69,6 +74,8 @@ class AyahShareService {
                     surah: surah,
                     displayText: plainText,
                     ayahLabel: l10n.ayahNumber(ayah.numberInSurah.toString()),
+                    template: template,
+                    sky: sky,
                   ),
                 ),
               ),
@@ -81,7 +88,7 @@ class AyahShareService {
           .timeout(const Duration(seconds: 15));
 
       final dir = await getTemporaryDirectory();
-      final file = File('${dir.path}/ayah_${surah.number}_${ayah.numberInSurah}.png');
+      final file = File('${dir.path}/ayah_${surah.number}_${ayah.numberInSurah}_${template.name}.png');
       await file.writeAsBytes(bytes, flush: true);
 
       if (dialogOpen && navigator.canPop()) navigator.pop();

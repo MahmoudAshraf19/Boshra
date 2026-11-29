@@ -1,0 +1,370 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boshra — Privacy Policy &amp; Permissions</title>
+  <meta name="description" content="Official Privacy Policy and Permissions disclosure for Boshra, including the optional Boshra's Post feature.">
+  <meta name="theme-color" content="#2A5D34">
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      --bg: #f6f4ec;
+      --card: #ffffff;
+      --soft: #f2ede0;
+      --text: #1f2620;
+      --muted: #566057;
+      --primary: #2A5D34;
+      --primary-soft: rgba(42, 93, 52, 0.10);
+      --gold: #B8863B;
+      --border: #e4decb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", Helvetica, Arial, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .hero {
+      background: linear-gradient(135deg, rgba(42,93,52,0.12), rgba(184,134,59,0.12));
+      border: 1.5px solid rgba(42,93,52,0.22);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .hero-logo {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.12));
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 26px; color: var(--primary); }
+    .hero .updated { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 12px; }
+    .hero p { margin: 0 auto 18px; max-width: 660px; color: var(--muted); font-size: 15px; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .badge {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 18.5px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .section h3 { margin: 16px 0 6px; font-size: 15.5px; color: var(--text); }
+    .section p { margin: 0 0 10px; color: var(--text); font-size: 14.5px; }
+    .section ul { margin: 6px 0 10px; padding-inline-start: 22px; }
+    .section li { margin-bottom: 6px; font-size: 14.5px; }
+    .highlight {
+      background: var(--soft);
+      border-inline-start: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .item {
+      background: #faf9f4;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+    }
+    .item strong { display: block; color: var(--primary); margin-bottom: 4px; font-size: 14.5px; }
+    .item span { font-size: 13.5px; color: var(--muted); }
+    a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer .credit { font-weight: 800; color: var(--primary); font-size: 15px; margin-bottom: 6px; }
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"],
+    html[lang="ar"] [data-lang="ar"] { display: block; }
+    html[lang="en"] .inline-en,
+    html[lang="ar"] .inline-ar { display: inline-flex; }
+    @media (max-width: 600px) {
+      .hero { padding: 24px 16px; }
+      .section { padding: 18px 16px; }
+      .hero h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="privacy.html">
+        <img src="logo.png" alt="Boshra Logo">
+        <span data-lang="en">Boshra — Privacy Policy</span>
+        <span data-lang="ar">بُشرى — سياسة الخصوصية</span>
+      </a>
+      <div class="nav">
+        <a class="pill active" href="privacy.html" id="nav-privacy">Privacy Policy</a>
+        <a class="pill" href="terms.html" id="nav-terms">Terms &amp; Conditions</a>
+        <button class="pill" id="btn-lang" onclick="toggleLang()">العربية</button>
+      </div>
+    </div>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <div data-lang="en">
+      <div class="hero">
+        <img class="hero-logo" src="logo.png" alt="Boshra Logo">
+        <h1>Your Privacy Is Our Sacred Trust</h1>
+        <div class="updated">Last Updated: November 27, 2026</div>
+        <p>Boshra is 100% free for the sake of Allah, built with zero ads, zero tracking, and no collection of personal data. Everything you do stays strictly on your device, except the optional <strong>Boshra's Post</strong> feature if you explicitly turn it on.</p>
+        <div class="badges">
+          <span class="badge">No Account Required</span>
+          <span class="badge">Local-First by Default</span>
+          <span class="badge">Zero Ads Ever</span>
+          <span class="badge">Optional Boshra's Post</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>1. Permissions &amp; Why They Are Needed</h2>
+        <div class="grid">
+          <div class="item">
+            <strong>Location (Optional · Local Only)</strong>
+            <span>Used locally to compute accurate prayer times, Qibla direction, and nearby mosques. Your coordinates are never sent to our servers or used for tracking.</span>
+          </div>
+          <div class="item">
+            <strong>Notifications &amp; Exact Alarms</strong>
+            <span>Used to sound the Adhan at the exact second, pre-prayer reminders, morning/evening Azkar, and a notification when a Boshra's Post letter arrives (if enabled).</span>
+          </div>
+          <div class="item">
+            <strong>Storage (Offline Audio)</strong>
+            <span>Used to save downloaded Quran recitations locally on your device for offline listening without an internet connection.</span>
+          </div>
+          <div class="item">
+            <strong>Battery Saver Exclusion (Optional)</strong>
+            <span>Prevents Android power management from delaying or stopping scheduled Adhan alarms in the background.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>2. Local-First Data Guarantees</h2>
+        <ul>
+          <li><strong>Your Data Stays on Your Device:</strong> Your prayer tracker, prayer garden, Quran bookmarks/highlights/notes, Khatma plans, Azkar &amp; Tasbih counts, daily Sahaba Quiz progress, and settings are stored strictly in local device storage and never uploaded to any cloud database.</li>
+          <li><strong>100% Non-Commercial &amp; Ad-Free:</strong> Zero ad networks, zero commercial analytics/tracking SDKs, and zero monetization.</li>
+          <li><strong>Public Islamic Relays:</strong> Quran audio recitations and 165+ live Islamic radio stations stream directly from trusted public Islamic sources (such as mp3quran, islamic.network, and everyayah).</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>3. Boshra's Post (Optional Anonymous Letters)</h2>
+        <div class="highlight">
+          <strong>Zero Server Contact Before Consent:</strong> Firebase Messaging auto-initialization and Firebase Analytics collection are disabled by default. Boshra never initializes Firebase, signs in anonymously, or requests a push token unless you explicitly agree inside the Boshra's Post onboarding screen.
+        </div>
+        <h3>What Is Stored (Only If You Opt In)</h3>
+        <ul>
+          <li><strong>Text of your letter:</strong> Up to 280 characters, automatically screened before storage.</li>
+          <li><strong>Anonymous Identifier (Firebase Anonymous Auth UID):</strong> Not linked to any name, phone number, email, or personal account.</li>
+          <li><strong>Language code &amp; time-zone offset:</strong> Used solely to match letters with recipients of the same language and enforce the 1-letter-per-day limit.</li>
+          <li><strong>Push Notification Token (FCM):</strong> Stored only if you enable receiving letters.</li>
+        </ul>
+        <h3>What Is Never Collected</h3>
+        <p>No name, phone number, email address, contacts, photos, location, or advertising ID.</p>
+        <h3>Automated Moderation, Reporting &amp; Safety</h3>
+        <p>Letters are automatically screened on-device and on-server to reject profanity, hate speech, personal names, phone numbers, email addresses, links, and social handles. Recipients can report any letter in one tap for immediate removal; repeat offenders (3 strikes) are automatically blocked.</p>
+        <h3>30-Day Auto-Deletion &amp; One-Tap Data Erasure</h3>
+        <p>Letters are automatically deleted from Firebase after <strong>30 days</strong>. You can turn off receiving letters or tap <strong>"Delete my data"</strong> in Boshra's Post Settings at any time to immediately erase all your letters, user record, and anonymous identifier from both Firebase and your device.</p>
+      </div>
+
+      <div class="section">
+        <h2>4. Third-Party Services</h2>
+        <ul>
+          <li><strong>Firebase (Google LLC):</strong> Used exclusively for the optional Boshra's Post feature (Anonymous Authentication, Cloud Firestore, Cloud Functions, Firebase Cloud Messaging, and App Check).</li>
+          <li><strong>Google Maps SDK (Optional):</strong> Used only when you open the map picker or nearest mosque view.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>5. Children's Privacy &amp; Your Rights</h2>
+        <p>Boshra does not require user accounts and does not knowingly collect personal information from children. You may revoke device permissions anytime in your system settings, uninstall Boshra to erase all local data, or erase all Boshra's Post server data in one tap from Post Settings.</p>
+        <p>For any privacy inquiry or manual deletion request, contact us at: <a href="mailto:mahmoudashraf.eng19@gmail.com">mahmoudashraf.eng19@gmail.com</a></p>
+      </div>
+
+      <footer>
+        <div class="credit">Eng. Mahmoud Ashraf — Boshra</div>
+        <div><a href="terms.html">Read Terms &amp; Conditions</a> · <a href="mailto:mahmoudashraf.eng19@gmail.com">mahmoudashraf.eng19@gmail.com</a></div>
+      </footer>
+    </div>
+
+    <!-- ==================== ARABIC ==================== -->
+    <div data-lang="ar">
+      <div class="hero">
+        <img class="hero-logo" src="logo.png" alt="شعار بُشرى">
+        <h1>أمانك وخصوصيتك أمانة ومسؤولية</h1>
+        <div class="updated">آخر تحديث: 27 نوفمبر 2026</div>
+        <p><strong>بُشرى</strong> مجاني بالكامل لوجه الله تعالى، صُمّم بلا إعلانات، وبلا تتبع، وبلا جمع لبياناتك الشخصية. كل ما تقوم به يبقى على جهازك فقط، باستثناء ميزة <strong>«بريد بُشرى»</strong> الاختيارية إن فعّلتها بنفسك.</p>
+        <div class="badges">
+          <span class="badge">بدون حسابات</span>
+          <span class="badge">محلي افتراضيًا</span>
+          <span class="badge">بدون إعلانات نهائيًا</span>
+          <span class="badge">بريد بُشرى اختياري</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>1. الصلاحيات المطلوبة وسبب استخدامها</h2>
+        <div class="grid">
+          <div class="item">
+            <strong>الموقع الجغرافي (اختياري · محلي فقط)</strong>
+            <span>لحساب مواقيت الصلاة الدقيقة واتجاه القبلة وأقرب مسجد محليًا. لا يتم إرسال إحداثياتك لأي خادم إطلاقًا.</span>
+          </div>
+          <div class="item">
+            <strong>الإشعارات والمنبهات الدقيقة</strong>
+            <span>لتشغيل الأذان في وقته بالثانية، وتنبيهات ما قبل الصلاة، وأذكار الصباح والمساء، وتنبيه وصول رسالة من بريد بُشرى إن فعّلته.</span>
+          </div>
+          <div class="item">
+            <strong>التخزين (تلاوات أوفلاين)</strong>
+            <span>لحفظ تلاوات القرآن الكريم وسور المصحف على جهازك للاستماع دون اتصال بالإنترنت.</span>
+          </div>
+          <div class="item">
+            <strong>استثناء تحسين البطارية (اختياري)</strong>
+            <span>لمنع نظام أندرويد من إيقاف أو تأخير الأذان والتنبيهات في الخلفية.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>2. ضمانات بياناتك وخصوصيتك</h2>
+        <ul>
+          <li><strong>بياناتك ملكك ومخزّنة على هاتفك فقط:</strong> سجل صلواتك، حديقة الصلاة، علاماتك وملاحظاتك في القرآن، خطط الختمة، أذكارك وتسبيحك، وتقدمك في تحدّي الصحابة مخزّنة محليًا على جهازك فقط ولا تُرفع لأي قاعدة بيانات سحابية.</li>
+          <li><strong>خالٍ تمامًا من الإعلانات والتتبع:</strong> لا توجد أي شبكات إعلانية ولا حزم لتحليل السلوك التجاري؛ وقف خالص لوجه الله تعالى.</li>
+          <li><strong>إذاعات وتلاوات مفتوحة ومصرّح بها:</strong> التلاوات وأكثر من 165 إذاعة إسلامية تُبث مباشرة من مصادر إسلامية عامة وموثوقة دون وسائط إعلانية.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>3. بريد بُشرى (الرسائل المجهولة الاختيارية)</h2>
+        <div class="highlight">
+          <strong>لا يتصل بالسيرفر قبل موافقتك:</strong> تم تعطيل التهيئة التلقائية لـ Firebase Messaging وAnalytics افتراضيًا؛ ولا يتم تهيئة Firebase أو إنشاء معرّف مجهول أو طلب رمز إشعارات إلا بعد موافقتك الصريحة داخل شاشة بريد بُشرى.
+        </div>
+        <h3>البيانات التي تُخزّن (فقط عند التفعيل)</h3>
+        <ul>
+          <li><strong>نص الرسالة:</strong> بحد أقصى 280 حرفًا، وتُفحص تلقائيًا قبل الحفظ.</li>
+          <li><strong>معرّف مجهول (Firebase Anonymous UID):</strong> غير مرتبط بأي اسم أو رقم هاتف أو بريد إلكتروني أو حساب شخصي.</li>
+          <li><strong>اللغة وفارق التوقيت:</strong> لمطابقة الرسائل مع مستخدمين بنفس اللغة وتطبيق حد رسالة واحدة يوميًا.</li>
+          <li><strong>رمز الإشعارات (FCM Token):</strong> يُحفظ فقط إذا فعّلت استقبال الرسائل.</li>
+        </ul>
+        <h3>ما لا يُجمع أبدًا</h3>
+        <p>لا اسم، ولا رقم هاتف، ولا بريد إلكتروني، ولا جهات اتصال، ولا صور، ولا موقع جغرافي.</p>
+        <h3>الفلترة الذكية والإبلاغ والأمان</h3>
+        <p>تُفحص الرسائل تلقائيًا على الجهاز وعلى السيرفر لمنع الألفاظ غير اللائقة، والأسماء الشخصية، وأرقام الهواتف، والروابط، وحسابات التواصل. ويحق للمستلم الإبلاغ عن أي رسالة بضغطة واحدة لإزالتها فورًا، ويُحظر المسيء تلقائيًا عند تكرار المخالفات (3 بلاغات).</p>
+        <h3>الحذف التلقائي بعد 30 يومًا وحذف بياناتك بضغطة واحدة</h3>
+        <p>تُحذف الرسائل تلقائيًا من السيرفر بعد <strong>30 يومًا</strong>. ويمكنك في أي وقت إيقاف الاستقبال أو الضغط على <strong>«حذف بياناتي»</strong> داخل إعدادات بريد بُشرى لمسح كل رسائلك وسجلك ومعرّفك المجهول فورًا من السيرفر ومن جهازك.</p>
+      </div>
+
+      <div class="section">
+        <h2>4. خدمات الطرف الثالث</h2>
+        <ul>
+          <li><strong>Firebase (Google LLC):</strong> يُستخدم حصريًا لميزة بريد بُشرى الاختيارية (المصادقة المجهولة، Cloud Firestore، Cloud Functions، FCM، وApp Check).</li>
+          <li><strong>خرائط جوجل (اختياري):</strong> فقط عند فتح محدد الخريطة أو أقرب مسجد.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>5. خصوصية الأطفال وحقوقك والتواصل</h2>
+        <p>لا يتطلب بُشرى إنشاء حسابات ولا يجمع بيانات شخصية من الأطفال. يمكنك التحكم في الصلاحيات في أي وقت من إعدادات الهاتف أو حذف بيانات بريد بُشرى بضغطة واحدة من إعدادات البريد.</p>
+        <p>لأي استفسار حول الخصوصية أو طلب حذف بيانات: <a href="mailto:mahmoudashraf.eng19@gmail.com">mahmoudashraf.eng19@gmail.com</a></p>
+      </div>
+
+      <footer>
+        <div class="credit">المهندس / محمود أشرف — بُشرى</div>
+        <div><a href="terms.html?lang=ar">قراءة الشروط والأحكام</a> · <a href="mailto:mahmoudashraf.eng19@gmail.com">mahmoudashraf.eng19@gmail.com</a></div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let lang = params.get('lang') === 'ar' ? 'ar' : 'en';
+
+    function applyLang() {
+      const ar = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      document.title = ar ? 'بُشرى — سياسة الخصوصية والصلاحيات' : 'Boshra — Privacy Policy & Permissions';
+      document.getElementById('nav-privacy').textContent = ar ? 'سياسة الخصوصية' : 'Privacy Policy';
+      document.getElementById('nav-terms').textContent = ar ? 'الشروط والأحكام' : 'Terms & Conditions';
+      document.getElementById('nav-terms').href = ar ? 'terms.html?lang=ar' : 'terms.html';
+      document.getElementById('btn-lang').textContent = ar ? 'English' : 'العربية';
+    }
+    function toggleLang() { lang = lang === 'en' ? 'ar' : 'en'; applyLang(); }
+    applyLang();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
+    }
+  </script>
+</body>
+</html>

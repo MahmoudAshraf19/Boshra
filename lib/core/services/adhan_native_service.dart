@@ -27,6 +27,8 @@ class AdhanAlarm {
   final String act;
   /// In-app route opened when the notification is tapped, e.g. 'azkar:morning'.
   final String route;
+  /// 0..4 when this is a prayer notification (-1 otherwise).
+  final int prayerIndex;
   const AdhanAlarm({
     required this.id,
     required this.when,
@@ -42,6 +44,7 @@ class AdhanAlarm {
     this.largeIcon = false,
     this.act = '',
     this.route = '',
+    this.prayerIndex = -1,
   });
 
   Map<String, dynamic> toJson() => {
@@ -59,6 +62,7 @@ class AdhanAlarm {
         'large': largeIcon,
         'act': act,
         'route': route,
+        'pi': prayerIndex,
       };
 }
 
@@ -90,6 +94,21 @@ class AdhanNativeService {
       // Notification tapped while the app is open.
       AppRoutes.handle(call.arguments?.toString() ?? '');
     }
+  }
+
+  /// Plays the optional visual/vibration alert for prayer [index] (0 = Fajr … 4 = Isha) as a preview.
+  Future<void> previewAccess(int index) async {
+    if (kIsWeb || !Platform.isAndroid) return;
+    try {
+      await _channel.invokeMethod('previewAccess', {'index': index});
+    } catch (_) {}
+  }
+
+  Future<void> stopAccess() async {
+    if (kIsWeb || !Platform.isAndroid) return;
+    try {
+      await _channel.invokeMethod('stopAccess');
+    } catch (_) {}
   }
 
   /// Route of the notification that launched the app (cold start), or null. Read once.

@@ -578,5 +578,20 @@
   "weeklySentenceStrongest": "tu más constante: {prayer}",
   "weeklySentenceWeakest": "y la menos constante: {prayer}",
   "amLabel": "AM",
-  "pmLabel": "PM"
+  "pmLabel": "PM",
+  "exactAlarmPermissionTitle": "Alarmas exactas",
+  "exactAlarmPermissionDesc": "Garantiza que el Adhan suene en el segundo exacto incluso con la pantalla apagada o en reposo",
+  "storagePermissionTitle": "Almacenamiento del dispositivo",
+  "storagePermissionDesc": "Para guardar recitaciones del Corán descargadas para su reproducción sin conexión",
+  "notificationsPermissionFullDesc": "Para enviar alertas oportunas del Adhan, recordatorios previos y súplicas diarias",
+  "noCommercialTrackingDesc": "Boshra está 100% libre de anuncios, rastreadores comerciales o monetización; proporcionada como caridad continua (Sadaqah Jariyah).",
+  "quranRecitationsFeatureDesc": "Recitaciones emotivas por recitadores destacados con Tafsir y descargas sin conexión",
+  "islamicRadiosFeatureTitle": "Radios islámicas",
+  "islamicRadiosFeatureDesc": "Transmisión en vivo de más de 165 estaciones de radio coránicas e islámicas las 24 horas",
+  "prayerTimesFeatureDesc": "Horarios precisos con 9 opciones de Muecín, alertas previas y banner para detener el Adhan",
+  "smartTasbeehFeatureTitle": "Tasbih inteligente",
+  "smartTasbeehFeatureDesc": "Contador interactivo de Tasbih con respuesta háptica y guardado de conteos",
+  "visitWebsite": "Visite nuestro sitio web",
+  "visitWebsiteDesc": "Explore funciones, descargue recitaciones y más",
+  "viewMoreOnWebsite": "Ver más en nuestro sitio web"
 }

@@ -29,6 +29,8 @@ object PrayerTrackerNative {
             sp.edit().putString(KEY, j.toString()).putString(TIMES, t.toString())
                 .putLong("flutter.tracker_native_ms", System.currentTimeMillis()).commit()
             NativeDiag.event(ctx, "prayer_marked", "$date#$idx")
+            // Garden widget updates immediately, even while the app is closed.
+            try { WidgetCommon.onPrayerMarked(ctx, date, idx) } catch (_: Exception) {}
         } catch (_: Exception) {
         }
     }

@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_label">Prochaine prière</string>
+    <string name="widget_garden_label">Jardin de prière</string>
+    <string name="widget_next_desc">Prochaine prière avec compte à rebours</string>
+    <string name="widget_garden_desc">Prières du jour et votre série</string>
+</resources>

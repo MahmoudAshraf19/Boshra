@@ -599,5 +599,20 @@
   "weeklySentenceStrongest": "strongest: {prayer}",
   "weeklySentenceWeakest": "weakest: {prayer}",
   "amLabel": "AM",
-  "pmLabel": "PM"
+  "pmLabel": "PM",
+  "exactAlarmPermissionTitle": "Exact Alarms",
+  "exactAlarmPermissionDesc": "Ensures Adhan triggers at the exact second even when the device is idle or screen is locked",
+  "storagePermissionTitle": "Device Storage",
+  "storagePermissionDesc": "To store downloaded Quran recitations locally for offline playback",
+  "notificationsPermissionFullDesc": "To deliver timely Adhan prayer alerts, pre-prayer alerts, and daily Azkar reminders",
+  "noCommercialTrackingDesc": "Boshra is 100% ad-free with zero commercial trackers, profit analytics, or data monetization; provided purely as a continuous charity (Sadaqah Jariyah).",
+  "quranRecitationsFeatureDesc": "Soulful recitations by renowned reciters with Tafsir, verse repetitions, and offline downloads",
+  "islamicRadiosFeatureTitle": "Islamic Radios",
+  "islamicRadiosFeatureDesc": "Live streaming of 165+ Quran and Islamic radio stations available 24/7",
+  "prayerTimesFeatureDesc": "Accurate prayer times with 9 renowned Muadhin voices, pre-prayer alerts, and dismissible banners",
+  "smartTasbeehFeatureTitle": "Smart Tasbeeh",
+  "smartTasbeehFeatureDesc": "Interactive digital Tasbeeh counter with haptic feedback, presets, and history tracking",
+  "visitWebsite": "Visit Our Website",
+  "visitWebsiteDesc": "Explore features, download recitations, and more",
+  "viewMoreOnWebsite": "View more on our website"
 }

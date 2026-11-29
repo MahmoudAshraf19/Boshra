@@ -1692,4 +1692,58 @@ class AppLocalizationsEs extends AppLocalizations {
 
   @override
   String get pmLabel => 'PM';
+
+  @override
+  String get exactAlarmPermissionTitle => 'Alarmas exactas';
+
+  @override
+  String get exactAlarmPermissionDesc =>
+      'Garantiza que el Adhan suene en el segundo exacto incluso con la pantalla apagada o en reposo';
+
+  @override
+  String get storagePermissionTitle => 'Almacenamiento del dispositivo';
+
+  @override
+  String get storagePermissionDesc =>
+      'Para guardar recitaciones del Corán descargadas para su reproducción sin conexión';
+
+  @override
+  String get notificationsPermissionFullDesc =>
+      'Para enviar alertas oportunas del Adhan, recordatorios previos y súplicas diarias';
+
+  @override
+  String get noCommercialTrackingDesc =>
+      'Boshra está 100% libre de anuncios, rastreadores comerciales o monetización; proporcionada como caridad continua (Sadaqah Jariyah).';
+
+  @override
+  String get quranRecitationsFeatureDesc =>
+      'Recitaciones emotivas por recitadores destacados con Tafsir y descargas sin conexión';
+
+  @override
+  String get islamicRadiosFeatureTitle => 'Radios islámicas';
+
+  @override
+  String get islamicRadiosFeatureDesc =>
+      'Transmisión en vivo de más de 165 estaciones de radio coránicas e islámicas las 24 horas';
+
+  @override
+  String get prayerTimesFeatureDesc =>
+      'Horarios precisos con 9 opciones de Muecín, alertas previas y banner para detener el Adhan';
+
+  @override
+  String get smartTasbeehFeatureTitle => 'Tasbih inteligente';
+
+  @override
+  String get smartTasbeehFeatureDesc =>
+      'Contador interactivo de Tasbih con respuesta háptica y guardado de conteos';
+
+  @override
+  String get visitWebsite => 'Visite nuestro sitio web';
+
+  @override
+  String get visitWebsiteDesc =>
+      'Explore funciones, descargue recitaciones y más';
+
+  @override
+  String get viewMoreOnWebsite => 'Ver más en nuestro sitio web';
 }

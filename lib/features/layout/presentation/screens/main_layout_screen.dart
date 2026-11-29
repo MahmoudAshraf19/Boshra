@@ -15,6 +15,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/services/location_service.dart';
 import 'package:flutter/services.dart';
 import 'package:boshra/features/home/presentation/controllers/home_controller.dart';
+import '../../../quran/data/reader_settings.dart';
 
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
@@ -137,6 +138,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> with WidgetsBinding
       onPopInvokedWithResult: (didPop, result) {
         if (didPop) return;
 
+        // 0) Quran focus mode: the first back press just brings the bars back
+        if (ReaderSettings.focus.value) {
+          ReaderSettings.focus.value = false;
+          return;
+        }
+
         // 1) If on another tab, return to home tab first
         if (_currentIndex != 0) {
           setState(() {
@@ -182,7 +189,11 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> with WidgetsBinding
           index: _currentIndex,
           children: _screens,
         ),
-        bottomNavigationBar: Container(
+        bottomNavigationBar: ValueListenableBuilder<bool>(
+          valueListenable: ReaderSettings.focus,
+          builder: (context, focus, child) =>
+              (focus && _currentIndex == 1) ? const SizedBox.shrink() : child!,
+          child: Container(
           decoration: const BoxDecoration(
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(24),
@@ -237,7 +248,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> with WidgetsBinding
               ),
             ],
           ),
-        ),
+        )),
       ),
     );
   }

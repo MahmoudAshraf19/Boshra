@@ -390,6 +390,7 @@ class NotificationService {
     String? stopLabel,
     String? verse,
     bool islamicStyle = false,
+    String? route, // iOS: opened when the notification is tapped (Android routes natively)
   }) async {
     if (kIsWeb || !_initialized) return false;
     final scheduled = tz.TZDateTime.from(when, tz.local);
@@ -419,6 +420,7 @@ class NotificationService {
           notificationDetails: details,
           androidScheduleMode: mode,
           matchDateTimeComponents: repeat,
+          payload: (route == null || route.isEmpty) ? null : route,
         );
     try {
       await go(await _scheduleMode());
@@ -591,6 +593,13 @@ class NotificationService {
               NotificationIds.isZakat(id) ||
               NotificationIds.isSleep(id) ||
               NotificationIds.isWeekly(id) ||
+              NotificationIds.isGratitude(id) ||
+              NotificationIds.isLetter(id) ||
+              NotificationIds.isShadow(id) ||
+              NotificationIds.isKhatma(id) ||
+              NotificationIds.isRamadanNight(id) ||
+              NotificationIds.isHifz(id) ||
+              NotificationIds.isMoon(id) ||
               NotificationIds.legacy.contains(id);
         }
 
@@ -624,6 +633,7 @@ class NotificationService {
                 rawSound: AdhanReciters.byId(p.adhanId).rawName,
                 stopLabel: p.stopLabel ?? 'Stop',
                 route: p.route ?? '',
+                prayerIndex: p.prayerIndex ?? -1,
               ));
             } else {
               final silent = p.sound == NotificationSound.silent;
@@ -643,6 +653,7 @@ class NotificationService {
                 stopLabel: p.actionLabel ?? '',
                 act: p.actionPayload ?? '',
                 route: p.route ?? '',
+                prayerIndex: p.prayerIndex ?? -1,
               ));
             }
           }
@@ -686,6 +697,7 @@ class NotificationService {
               id: p.id, title: p.title, body: p.body, when: p.when,
               sound: p.sound, channelId: p.channelId, adhanId: p.adhanId, repeat: p.repeat,
               stopLabel: p.stopLabel, verse: p.verse, islamicStyle: p.islamicStyle,
+              route: p.route,
             );
             if (ok) {
               result['${p.id}'] = h;
@@ -744,6 +756,8 @@ class NotificationPlan {
   final String? actionPayload;
   /// In-app route opened when the notification is tapped (Android), e.g. 'azkar:morning'.
   final String? route;
+  /// 0..4 for a real prayer notification (used by the optional visual/vibration alert).
+  final int? prayerIndex;
   const NotificationPlan({
     required this.id,
     required this.title,
@@ -761,6 +775,7 @@ class NotificationPlan {
     this.actionLabel,
     this.actionPayload,
     this.route,
+    this.prayerIndex,
   });
 
   /// Repeating items are identified by clock time (their next date moves every day).
@@ -768,7 +783,7 @@ class NotificationPlan {
     final t = repeat != null
         ? 'r${when.hour}:${when.minute}'
         : '${when.millisecondsSinceEpoch}';
-    return '$t|$title|$body|${sound.index}|${channelId ?? ''}|${sound == NotificationSound.adhan ? (adhanId ?? '') : ''}|${stopLabel ?? ''}|${verse ?? ''}|$islamicStyle|$kind|${actionLabel ?? ''}|${actionPayload ?? ''}|${route ?? ''}';
+    return '$t|$title|$body|${sound.index}|${channelId ?? ''}|${sound == NotificationSound.adhan ? (adhanId ?? '') : ''}|${stopLabel ?? ''}|${verse ?? ''}|$islamicStyle|$kind|${actionLabel ?? ''}|${actionPayload ?? ''}|${route ?? ''}|${prayerIndex ?? -1}';
   }
 
   bool get isPastOneShot => repeat == null && !when.isAfter(DateTime.now());

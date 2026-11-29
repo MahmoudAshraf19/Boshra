@@ -2,10 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/error/error_handler.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/marks/marks_store.dart';
 import '../../data/models/quran_models.dart';
+import '../../data/playback/reader_playback.dart';
+import '../../data/quran_i18n.dart';
 import '../../data/quran_text_utils.dart';
-import '../../data/repositories/quran_repository.dart';
-import 'ayah_share_service.dart';
+import 'ayah_share_picker.dart';
+import 'mark_editor_sheet.dart';
 import 'recitation_bottom_sheet.dart';
 import 'tafsir_bottom_sheet.dart';
 
@@ -44,14 +47,42 @@ Future<void> showAyahActionsSheet(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         Text('${surah.name} - ${l10n.ayahNumber(ayah.numberInSurah.toString())}',
             style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: cs.primary)),
-        const SizedBox(height: 16),
-        tile(sheetCtx, Icons.bookmark_add, l10n.saveBookmark, () async {
-          // A bookmark is NOT the "last read" position (they used to overwrite each other).
-          await QuranRepository().saveBookmark(surah.number, ayah.numberInSurah);
-          if (hostContext.mounted) {
-            AppFeedback.message(hostContext,
-                l10n.bookmarkSavedSuccessfully(surah.name, ayah.numberInSurah.toString()));
+        if (ayah.sajda == true || ayah.sajda is Map) ...[
+          const SizedBox(height: 10),
+          Container(
+            width: double.infinity,
+            padding: const EdgeInsets.all(12),
+            decoration: BoxDecoration(
+              color: const Color(0xFFDDA15E).withValues(alpha: 0.15),
+              borderRadius: BorderRadius.circular(14),
+            ),
+            child: Row(children: [
+              const Text('۩', style: TextStyle(fontSize: 24, color: Color(0xFFDDA15E))),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(
+                    hostContext.qt('هذه الآية موضع سجدة تلاوة.', 'This ayah is a place of prostration (sajdat al-tilawah).'),
+                    style: const TextStyle(fontWeight: FontWeight.w600)),
+              ),
+            ]),
+          ),
+        ],
+        const SizedBox(height: 12),
+        tile(sheetCtx, Icons.play_circle_fill_rounded,
+            hostContext.qt('تشغيل من هنا (تابع التلاوة)', 'Play from here (follow along)'), () async {
+          try {
+            await ReaderPlayback.instance
+                .playFrom(surah.number, ayah.numberInSurah, arabic: hostContext.isAr);
+          } catch (_) {
+            if (hostContext.mounted) AppFeedback.message(hostContext, l10n.audioLoadFailed, isError: true);
           }
+        }),
+        tile(sheetCtx,
+            MarksStore.instance.markFor(surah.number, ayah.numberInSurah) != null
+                ? Icons.bookmark_added_rounded
+                : Icons.bookmark_add,
+            hostContext.qt('علامة · تظليل · ملاحظة', 'Bookmark · highlight · note'), () async {
+          await showMarkEditor(hostContext, surah: surah.number, ayah: ayah.numberInSurah);
         }),
         tile(sheetCtx, Icons.menu_book, l10n.tafsirOption, () async {
           await showModalBottomSheet<void>(
@@ -72,7 +103,7 @@ Future<void> showAyahActionsSheet(
           );
         }),
         tile(sheetCtx, Icons.share, l10n.shareOption,
-            () => AyahShareService.share(hostContext, ayah: ayah, surah: surah)),
+            () => showAyahSharePicker(hostContext, ayah: ayah, surah: surah)),
         tile(sheetCtx, Icons.copy, l10n.copyOption, () async {
           final text = QuranText.stripBismillah(ayah.text,
               surahNumber: surah.number, ayahNumber: ayah.numberInSurah);

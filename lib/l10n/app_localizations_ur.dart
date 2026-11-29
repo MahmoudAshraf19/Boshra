@@ -1675,4 +1675,57 @@ class AppLocalizationsUr extends AppLocalizations {
 
   @override
   String get pmLabel => 'شام';
+
+  @override
+  String get exactAlarmPermissionTitle => 'درست اور بروقت الارم';
+
+  @override
+  String get exactAlarmPermissionDesc =>
+      'یقینی بناتا ہے کہ اذان عین سیکنڈ پر شروع ہو چاہے فون سلیپ موڈ یا اسکرین بند ہو';
+
+  @override
+  String get storagePermissionTitle => 'ڈیوائس اسٹوریج';
+
+  @override
+  String get storagePermissionDesc =>
+      'آف لائن تلاوت سننے کے لیے ڈاؤن لوڈ کردہ سورتوں کو محفوظ کرنے کے لیے';
+
+  @override
+  String get notificationsPermissionFullDesc =>
+      'بروقت اذان، نماز سے پہلے کی یاددہانیوں اور روزانہ کے اذکار کے الرٹ بھیجنے کے لیے';
+
+  @override
+  String get noCommercialTrackingDesc =>
+      'بشریٰ ایپ اشتہارات اور تجارتی ٹریکرز سے مکمل پاک ہے؛ خالصتاً صدقہ جاریہ کے طور پر پیش کی گئی ہے۔';
+
+  @override
+  String get quranRecitationsFeatureDesc =>
+      'معروف قراء کی دلکش تلاوتیں، تفسیر اور آف لائن ڈاؤن لوڈ کی سہولت کے ساتھ';
+
+  @override
+  String get islamicRadiosFeatureTitle => 'اسلامی ریڈیوز';
+
+  @override
+  String get islamicRadiosFeatureDesc =>
+      '165 سے زائد قرآنی اور اسلامی ریڈیو اسٹیشنز کی 24 گھنٹے براہ راست نشریات';
+
+  @override
+  String get prayerTimesFeatureDesc =>
+      '9 مؤذنین، نماز سے پہلے کے الرٹس اور اذان روکنے کے بینر کے ساتھ نماز کے درست اوقات';
+
+  @override
+  String get smartTasbeehFeatureTitle => 'اسمارٹ تسبیح';
+
+  @override
+  String get smartTasbeehFeatureDesc =>
+      'ہپٹک وائبریشن اور گنتی محفوظ کرنے کے ساتھ انٹرایکٹو تسبیح کاؤنٹر';
+
+  @override
+  String get visitWebsite => 'ہماری ویب سائٹ دیکھیں';
+
+  @override
+  String get visitWebsiteDesc => 'خصوصیات، تلاوتیں اور مزید تفصیلات کے لیے';
+
+  @override
+  String get viewMoreOnWebsite => 'ویب سائٹ پر مزید دیکھیں';
 }

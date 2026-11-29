@@ -1,0 +1,703 @@
+import 'dart:io';
+import 'dart:math' as math;
+import 'dart:typed_data';
+
+import 'package:flutter/foundation.dart';
+import 'package:flutter/services.dart';
+import 'package:just_audio/just_audio.dart';
+import 'package:just_audio_background/just_audio_background.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:vibration/vibration.dart';
+
+import '../engine/station.dart';
+
+// =============================================================================
+//  Procedural sound design — NO audio assets. Everything is synthesised in code
+//  (in a background isolate the first time) and cached as small WAV files in
+//  the temp folder. Mono 22.05 kHz 16-bit: a few MB in total, zero app size.
+//
+//  Layers: gusty wind with a thin rocky "howl", crickets / cicadas / flies,
+//  distant goat bleats, dripping water in a stone room (Schroeder reverb),
+//  and three kinds of footsteps (dry earth, gravel, hard stone).
+// =============================================================================
+
+const int _sr = 22050;
+
+/// Bump whenever any sound changes: it is part of the cache folder name, so old installs regenerate.
+const int kHijraAudioVersion = 7;
+const double _twoPi = math.pi * 2;
+
+Uint8List _wav(Float64List s) {
+  final n = s.length;
+  final data = ByteData(44 + n * 2);
+  void str(int o, String t) {
+    for (var i = 0; i < t.length; i++) {
+      data.setUint8(o + i, t.codeUnitAt(i));
+    }
+  }
+
+  str(0, 'RIFF');
+  data.setUint32(4, 36 + n * 2, Endian.little);
+  str(8, 'WAVE');
+  str(12, 'fmt ');
+  data.setUint32(16, 16, Endian.little);
+  data.setUint16(20, 1, Endian.little);
+  data.setUint16(22, 1, Endian.little);
+  data.setUint32(24, _sr, Endian.little);
+  data.setUint32(28, _sr * 2, Endian.little);
+  data.setUint16(32, 2, Endian.little);
+  data.setUint16(34, 16, Endian.little);
+  str(36, 'data');
+  data.setUint32(40, n * 2, Endian.little);
+  for (var i = 0; i < n; i++) {
+    var v = (s[i] * 32767).round();
+    if (v > 32767) v = 32767;
+    if (v < -32767) v = -32767;
+    data.setInt16(44 + i * 2, v, Endian.little);
+  }
+  return data.buffer.asUint8List();
+}
+
+void _normalize(Float64List s, double peak) {
+  var m = 1e-9;
+  for (final v in s) {
+    final a = v < 0 ? -v : v;
+    if (a > m) m = a;
+  }
+  final k = peak / m;
+  for (var i = 0; i < s.length; i++) {
+    s[i] *= k;
+  }
+}
+
+/// Makes [raw] (length n + fade) a seamless loop of length n (equal-power cross-fade).
+Float64List _loopify(Float64List raw, int n, int fade) {
+  final out = Float64List(n);
+  for (var i = 0; i < n; i++) {
+    if (i < fade) {
+      final t = i / fade;
+      out[i] = raw[i] * math.sin(t * math.pi / 2) + raw[n + i] * math.cos(t * math.pi / 2);
+    } else {
+      out[i] = raw[i];
+    }
+  }
+  return out;
+}
+
+/// Schroeder reverb (6 damped combs + 2 all-passes). The signal is processed twice back to back
+/// and the second pass is kept, so the tail wraps around and the result still loops seamlessly.
+Float64List _reverb(Float64List x, {double decay = 0.82, double damp = 0.35, double wet = 0.6}) {
+  final n = x.length;
+  final big = Float64List(n * 2);
+  for (var i = 0; i < n; i++) {
+    big[i] = x[i];
+    big[n + i] = x[i];
+  }
+  const combs = <int>[1557, 1617, 1491, 1422, 1277, 1356];
+  final acc = Float64List(n * 2);
+  for (var c = 0; c < combs.length; c++) {
+    final d = combs[c];
+    final buf = Float64List(d);
+    var idx = 0;
+    var prev = 0.0;
+    final g = decay - c * 0.006;
+    for (var i = 0; i < n * 2; i++) {
+      final fb = buf[idx] * (1 - damp) + prev * damp;
+      prev = fb;
+      final y = big[i] + g * fb;
+      buf[idx] = y;
+      acc[i] += y;
+      idx++;
+      if (idx == d) idx = 0;
+    }
+  }
+  // two all-pass stages
+  const aps = <int>[225, 556];
+  for (final d in aps) {
+    final buf = Float64List(d);
+    var idx = 0;
+    for (var i = 0; i < n * 2; i++) {
+      final bo = buf[idx];
+      final y = -0.5 * acc[i] + bo;
+      buf[idx] = acc[i] + 0.5 * bo;
+      acc[i] = y;
+      idx++;
+      if (idx == d) idx = 0;
+    }
+  }
+  final out = Float64List(n);
+  final k = wet / combs.length;
+  for (var i = 0; i < n; i++) {
+    out[i] = x[i] + acc[n + i] * k;
+  }
+  return out;
+}
+
+/// Wind: a wandering gust envelope drives a roaring band, a hiss, buffeting and two thin "howls"
+/// that only sing in the strong gusts (air through rocks). Returns a seamless loop.
+Float64List _wind(math.Random rng, int seconds, {double howl = 0.12, double roar = 1.0, double hiss = 0.012, double buffet = 0.35}) {
+  final n = _sr * seconds;
+  const fade = _sr * 2;
+  final raw = Float64List(n + fade);
+  var low = 0.0, band = 0.0, lp = 0.0, hp = 0.0;
+  var lowA = 0.0, bandA = 0.0, lowB = 0.0, bandB = 0.0;
+  var gs = 0.5, bs = 0.0;
+  for (var i = 0; i < n + fade; i++) {
+    final t = i / _sr;
+    gs += (rng.nextDouble() * 2 - 1) * 0.0009 + (0.5 - gs) * 0.00003;
+    if (gs < 0.0) gs = 0.0;
+    if (gs > 1.0) gs = 1.0;
+    final g = 0.15 + 0.85 * gs * gs * (3 - 2 * gs);
+    bs += 0.0017 * ((rng.nextDouble() * 2 - 1) - bs);
+    final buf = 1.0 + buffet * bs * 30 * g;
+    final nz = rng.nextDouble() * 2 - 1;
+    final f = 2 * math.sin(math.pi * (150 + 560 * g) / _sr);
+    low += f * band;
+    final high = nz - low - 0.35 * band;
+    band += f * high;
+    lp += 0.0253 * (nz - lp);
+    hp += 0.35 * (nz - hp);
+    final fa = 2 * math.sin(math.pi * (560 + 160 * math.sin(_twoPi * 0.05 * t + 1.0)) / _sr);
+    lowA += fa * bandA;
+    final highA = nz - lowA - 0.06 * bandA;
+    bandA += fa * highA;
+    final fb = 2 * math.sin(math.pi * (980 + 190 * math.sin(_twoPi * 0.037 * t + 3.0)) / _sr);
+    lowB += fb * bandB;
+    final highB = nz - lowB - 0.07 * bandB;
+    bandB += fb * highB;
+    final gh = g * g * g;
+    raw[i] = ((band * g * 0.9 + lp * g * 0.8) * roar + (nz - hp) * hiss * g) * buf + (bandA * 0.22 + bandB * 0.12) * howl * gh;
+  }
+  final out = _loopify(raw, n, fade);
+  _normalize(out, 0.5);
+  return out;
+}
+
+/// A single cricket voice (periods divide the loop length so the loop stays seamless).
+void _cricket(Float64List out, int loopSeconds, double carrier, double period, double offset, double amp) {
+  final n = out.length;
+  for (var start = offset; start + 0.4 < loopSeconds; start += period) {
+    final s0 = (start * _sr).round();
+    final len = (0.35 * _sr).round();
+    for (var k = 0; k < len; k++) {
+      final t = k / _sr;
+      final pulse = 0.5 + 0.5 * math.sin(_twoPi * 24 * t);
+      final win = math.sin(math.pi * k / len);
+      out[(s0 + k) % n] += math.sin(_twoPi * carrier * t) * pulse * pulse * win * amp;
+    }
+  }
+}
+
+/// Night, open ground: wind + howl + a small chorus of crickets. 10 s loop.
+Float64List _synthNight() {
+  final rng = math.Random(101);
+  final out = _wind(rng, 10, howl: 0.14);
+  _cricket(out, 10, 4300, 2.0, 0.4, 0.05);
+  _cricket(out, 10, 4650, 2.5, 1.1, 0.04);
+  _cricket(out, 10, 3950, 3.3333333, 0.7, 0.025);
+  return out;
+}
+
+/// A goat's "meh": a sawtooth through two formants with a fast tremolo and a pitch glide.
+void _bleat(Float64List out, double startSec, double f0, double amp) {
+  final n = out.length;
+  final len = (0.9 * _sr).round();
+  final s0 = (startSec * _sr).round();
+  var ph = 0.0;
+  var lo1 = 0.0, bd1 = 0.0, lo2 = 0.0, bd2 = 0.0;
+  final ff1 = 2 * math.sin(math.pi * 720 / _sr);
+  final ff2 = 2 * math.sin(math.pi * 1350 / _sr);
+  for (var k = 0; k < len; k++) {
+    final t = k / _sr;
+    final env = math.pow(math.sin(math.pi * k / len), 0.7).toDouble();
+    final f = f0 * (1 + 0.14 * math.sin(math.pi * t / 0.9) - 0.05 * t);
+    ph += _twoPi * f / _sr;
+    final saw = ((ph / _twoPi) % 1.0) * 2 - 1;
+    lo1 += ff1 * bd1;
+    final h1 = saw - lo1 - 0.18 * bd1;
+    bd1 += ff1 * h1;
+    lo2 += ff2 * bd2;
+    final h2 = saw - lo2 - 0.22 * bd2;
+    bd2 += ff2 * h2;
+    final trem = 0.65 + 0.35 * math.sin(_twoPi * 27 * t);
+    out[(s0 + k) % n] += (bd1 * 0.8 + bd2 * 0.55) * env * trem * amp;
+  }
+}
+
+/// Day, open ground: dry wind + cicadas + a few flies + faraway goats. 16 s loop.
+Float64List _synthDay() {
+  final rng = math.Random(505);
+  const secs = 16;
+  final out = _wind(rng, secs, howl: 0.05, roar: 0.55, hiss: 0.03);
+  final n = out.length;
+  // cicada drone: bright carrier, 38 Hz buzz, slow swells (all integer cycles over the loop)
+  for (var i = 0; i < n; i++) {
+    final t = i / _sr;
+    final swell = 0.55 + 0.45 * math.sin(_twoPi * 0.125 * t + 0.6);
+    final buzz = 0.5 + 0.5 * math.sin(_twoPi * 38 * t);
+    out[i] += math.sin(_twoPi * 5600 * t + 1.4 * math.sin(_twoPi * 38 * t)) * buzz * swell * 0.035;
+    out[i] += math.sin(_twoPi * 4900 * t) * (0.5 + 0.5 * math.sin(_twoPi * 31 * t)) * swell * swell * 0.02;
+  }
+  // a few flies passing by
+  for (final st in <double>[2.0, 7.4, 11.6]) {
+    final s0 = (st * _sr).round();
+    final len = (1.3 * _sr).round();
+    var ph = 0.0;
+    for (var k = 0; k < len; k++) {
+      final t = k / _sr;
+      final win = math.sin(math.pi * k / len);
+      ph += _twoPi * (210 + 26 * math.sin(_twoPi * 7 * t) + 40 * math.sin(math.pi * t / 1.3)) / _sr;
+      out[(s0 + k) % n] += math.sin(ph) * win * win * (0.6 + 0.4 * math.sin(_twoPi * 90 * t)) * 0.03;
+    }
+  }
+  _bleat(out, 3.2, 390, 0.045);
+  _bleat(out, 9.0, 455, 0.04);
+  _bleat(out, 13.4, 345, 0.05);
+  _normalize(out, 0.6);
+  return out;
+}
+
+/// Inside the stone room: very low room tone, a faint breath of air and dripping water with echo. 12 s loop.
+Float64List _synthCave() {
+  final rng = math.Random(202);
+  const n = _sr * 12;
+  const fade = _sr * 2;
+  final raw = Float64List(n + fade);
+  var lp = 0.0, low = 0.0, band = 0.0;
+  for (var i = 0; i < n + fade; i++) {
+    final t = i / _sr;
+    final g = 0.6 + 0.4 * math.sin(_twoPi * 0.07 * t + 0.8);
+    final nz = rng.nextDouble() * 2 - 1;
+    lp += 0.0447 * (nz - lp); // rumble ~160 Hz
+    final f = 2 * math.sin(math.pi * 300 / _sr);
+    low += f * band;
+    final high = nz - low - 0.5 * band;
+    band += f * high;
+    raw[i] = lp * 0.9 + band * g * 0.18 + nz * 0.004;
+  }
+  final bed = _loopify(raw, n, fade);
+  _normalize(bed, 0.30);
+  // a slow, very low "pressure" tone: the closeness of the rock
+  for (var i = 0; i < n; i++) {
+    final t = i / _sr;
+    bed[i] += math.sin(_twoPi * 48 * t) * (0.04 + 0.02 * math.sin(_twoPi * (1 / 6) * t));
+  }
+  // water drops, then reverb on the drops only
+  final drips = Float64List(n);
+  for (var d = 0; d < 6; d++) {
+    final start = (rng.nextDouble() * (n - _sr * 3)).round();
+    final f0 = 900 + rng.nextDouble() * 900;
+    final amp = 0.35 + rng.nextDouble() * 0.25;
+    var ph = 0.0;
+    final len = (0.12 * _sr).round();
+    for (var k = 0; k < len; k++) {
+      final t = k / _sr;
+      final env = math.exp(-t / 0.03);
+      final fr = f0 * (1 + 0.5 * (1 - math.exp(-t / 0.02)));
+      ph += _twoPi * fr / _sr;
+      drips[(start + k) % n] += math.sin(ph) * env * amp;
+    }
+  }
+  final wet = _reverb(drips, decay: 0.86, damp: 0.30, wet: 1.6);
+  final out = Float64List(n);
+  for (var i = 0; i < n; i++) {
+    out[i] = bed[i] + wet[i];
+  }
+  _normalize(out, 0.6);
+  return out;
+}
+
+/// Builds a looping walk of [steps] footsteps (0.625 s apart, with human jitter and variation).
+Float64List _stepLoop(int seed, void Function(Float64List out, math.Random rng, int s0, double amp, double pitch) one, {int steps = 8}) {
+  final rng = math.Random(seed);
+  final n = (_sr * 0.625 * steps).round();
+  final out = Float64List(n);
+  for (var i = 0; i < steps; i++) {
+    final jitter = ((rng.nextDouble() - 0.5) * 0.03 * _sr).round();
+    final s0 = ((i * 0.625 * _sr).round() + jitter + n) % n;
+    one(out, rng, s0, 0.82 + 0.18 * rng.nextDouble(), 0.9 + 0.2 * rng.nextDouble());
+  }
+  return out;
+}
+
+/// Heel thump + soft scuff + many tiny grains (sand / stones).
+void _footstep(Float64List out, math.Random rng, int s0,
+    {required double amp, required double pitch, required int grains, required double thump, required double bright, required double tail}) {
+  final n = out.length;
+  for (var k = 0; k < (0.25 * _sr).round(); k++) {
+    final t = k / _sr;
+    out[(s0 + k) % n] += math.sin(_twoPi * (62 + 34 * math.exp(-t / 0.02)) * pitch * t) * math.exp(-t / 0.055) * thump * amp;
+  }
+  var lp2 = 0.0;
+  for (var k = 0; k < (tail * _sr).round(); k++) {
+    final t = k / _sr;
+    final nz = rng.nextDouble() * 2 - 1;
+    lp2 += 0.45 * (nz - lp2);
+    out[(s0 + k) % n] += lp2 * math.exp(-t / (tail * 0.4)) * 0.22 * amp;
+  }
+  for (var gI = 0; gI < grains; gI++) {
+    final tg = (rng.nextDouble() * 0.16 * _sr).round();
+    final len = (0.006 * _sr + rng.nextDouble() * 0.014 * _sr).round();
+    final a = 0.15 + rng.nextDouble() * 0.5;
+    var lpg = 0.0;
+    final ga = (0.4 + rng.nextDouble() * 0.9) * bright * amp;
+    for (var k = 0; k < len; k++) {
+      final nz = rng.nextDouble() * 2 - 1;
+      lpg += a * (nz - lpg);
+      out[(s0 + tg + k) % n] += (nz - lpg) * math.exp(-(k / _sr) / 0.005) * ga * 0.35;
+    }
+  }
+}
+
+/// A hard shoe on bare rock: a dull thump, a sharp "clack", a short ring and a few skittering chips.
+void _rockStep(Float64List out, math.Random rng, int s0, double amp, double pitch) {
+  final n = out.length;
+  for (var k = 0; k < (0.12 * _sr).round(); k++) {
+    final t = k / _sr;
+    out[(s0 + k) % n] += math.sin(_twoPi * (95 + 40 * math.exp(-t / 0.012)) * pitch * t) * math.exp(-t / 0.032) * 0.55 * amp;
+  }
+  var lpc = 0.0;
+  for (var k = 0; k < (0.012 * _sr).round(); k++) {
+    final t = k / _sr;
+    final nz = rng.nextDouble() * 2 - 1;
+    lpc += 0.55 * (nz - lpc);
+    out[(s0 + k) % n] += (nz - lpc) * math.exp(-t / 0.004) * 0.9 * amp;
+  }
+  final fr = (1500 + rng.nextDouble() * 1200) * pitch;
+  for (var k = 0; k < (0.05 * _sr).round(); k++) {
+    final t = k / _sr;
+    out[(s0 + k) % n] += math.sin(_twoPi * fr * t) * math.exp(-t / 0.011) * 0.30 * amp;
+  }
+  final chips = 4 + rng.nextInt(5);
+  for (var c = 0; c < chips; c++) {
+    final tc = (0.02 * _sr + rng.nextDouble() * 0.13 * _sr).round();
+    final f2 = 1800 + rng.nextDouble() * 3200;
+    final ca = (0.25 + rng.nextDouble() * 0.5) * amp;
+    for (var k = 0; k < (0.006 * _sr).round(); k++) {
+      final t = k / _sr;
+      out[(s0 + tc + k) % n] += math.sin(_twoPi * f2 * t) * math.exp(-t / 0.002) * ca * 0.4;
+    }
+  }
+  // dust/grit scuff under the sole
+  var lp2 = 0.0;
+  for (var k = 0; k < (0.1 * _sr).round(); k++) {
+    final t = k / _sr;
+    final nz = rng.nextDouble() * 2 - 1;
+    lp2 += 0.5 * (nz - lp2);
+    out[(s0 + k) % n] += (nz - lp2) * math.exp(-t / 0.03) * 0.12 * amp;
+  }
+}
+
+Float64List _synthStepDirt() {
+  final out = _stepLoop(303, (o, r, s0, a, p) => _footstep(o, r, s0, amp: a, pitch: p, grains: 7, thump: 0.9, bright: 0.55, tail: 0.16));
+  _normalize(out, 0.8);
+  return out;
+}
+
+Float64List _synthStepGravel() {
+  final out = _stepLoop(606, (o, r, s0, a, p) => _footstep(o, r, s0, amp: a, pitch: p * 1.05, grains: 24, thump: 0.5, bright: 1.0, tail: 0.20));
+  _normalize(out, 0.8);
+  return out;
+}
+
+/// Rocky trail (the climb to Thawr, the lava fields): hard clacks with a little grit.
+Float64List _synthStepRock() {
+  final out = _stepLoop(808, (o, r, s0, a, p) {
+    _rockStep(o, r, s0, a, p);
+    _footstep(o, r, s0, amp: a * 0.5, pitch: p, grains: 8, thump: 0.3, bright: 0.6, tail: 0.14);
+  });
+  _normalize(out, 0.8);
+  return out;
+}
+
+/// Inside the cave: bare stone with a short echo.
+Float64List _synthStepStone() {
+  final dry = _stepLoop(404, (o, r, s0, a, p) => _rockStep(o, r, s0, a * 0.9, p * 0.85));
+  final out = _reverb(dry, decay: 0.80, damp: 0.4, wet: 1.2);
+  _normalize(out, 0.8);
+  return out;
+}
+
+/// An owl's two-note hoot.
+void _hoot(Float64List out, double startSec, double amp) {
+  final n = out.length;
+  const notes = <List<double>>[
+    <double>[0.0, 0.30, 400.0],
+    <double>[0.45, 0.50, 340.0],
+  ];
+  for (final nt in notes) {
+    final s0 = ((startSec + nt[0]) * _sr).round();
+    final len = (nt[1] * _sr).round();
+    var ph = 0.0;
+    for (var k = 0; k < len; k++) {
+      final u = k / len;
+      final env = math.pow(math.sin(math.pi * u), 1.6).toDouble();
+      ph += _twoPi * nt[2] * (1 - 0.06 * u) / _sr;
+      out[(s0 + k) % n] += (math.sin(ph) + 0.25 * math.sin(2 * ph)) * env * amp;
+    }
+  }
+}
+
+/// Dusk in the oasis: breeze, early crickets, an owl far away. 16 s loop.
+Float64List _synthDusk() {
+  final rng = math.Random(909);
+  final out = _wind(rng, 16, howl: 0.03, roar: 0.40, hiss: 0.02);
+  _cricket(out, 16, 4400, 2.0, 0.3, 0.035);
+  _cricket(out, 16, 4700, 2.5, 1.0, 0.03);
+  _cricket(out, 16, 4150, 3.2, 0.6, 0.025);
+  _cricket(out, 16, 5000, 4.0, 2.2, 0.02);
+  _hoot(out, 5.5, 0.05);
+  _hoot(out, 12.8, 0.04);
+  _normalize(out, 0.6);
+  return out;
+}
+
+/// Runs in a background isolate.
+Map<String, Uint8List> _synthAll(int version) {
+  return <String, Uint8List>{
+    'night': _wav(_synthNight()),
+    'day': _wav(_synthDay()),
+    'oasis': _wav(_synthOasis()),
+    'dusk': _wav(_synthDusk()),
+    'cave': _wav(_synthCave()),
+    'step_dirt': _wav(_synthStepDirt()),
+    'step_gravel': _wav(_synthStepGravel()),
+    'step_rock': _wav(_synthStepRock()),
+    'step_stone': _wav(_synthStepStone()),
+  };
+}
+
+// =============================================================================
+//  Playback + haptics
+// =============================================================================
+
+class HijraAudio {
+  AudioPlayer? _bed;
+  AudioPlayer? _steps;
+  final Map<String, String> _paths = <String, String>{};
+  bool _ready = false;
+  bool _disposed = false;
+  bool _switching = false;
+  bool _walking = false;
+  AudioZone _zone = AudioZone.nightOpen;
+  AudioZone _wantZone = AudioZone.nightOpen;
+  bool? _hasVib;
+
+  bool muted = false;
+  bool hapticsOn = true;
+
+  bool get ready => _ready;
+
+  static const double _stepVol = 0.8;
+
+  static String _bedName(AudioZone z) {
+    switch (z) {
+      case AudioZone.cave:
+        return 'cave';
+      case AudioZone.dayOpen:
+        return 'day';
+      case AudioZone.oasis:
+        return 'oasis';
+      case AudioZone.dusk:
+        return 'dusk';
+      case AudioZone.nightOpen:
+        return 'night';
+    }
+  }
+
+  static String _stepName(AudioZone z) {
+    switch (z) {
+      case AudioZone.cave:
+        return 'step_stone';
+      case AudioZone.dayOpen:
+        return 'step_gravel';
+      case AudioZone.oasis:
+        return 'step_dirt';
+      case AudioZone.dusk:
+        return 'step_dirt';
+      case AudioZone.nightOpen:
+        return 'step_rock';
+    }
+  }
+
+  static double _bedVol(AudioZone z) => z == AudioZone.nightOpen ? 0.55 : 0.5;
+
+  // ambience is lowered while a narration card is on screen
+  double _duck = 1.0;
+  double get _bedNow => _bedVol(_zone) * _duck;
+
+  Future<void> setDuck(bool on) async {
+    _duck = on ? 0.55 : 1.0;
+    if (!_ready || _disposed || _switching) return;
+    try {
+      await _bed!.setVolume(muted ? 0.0 : _bedNow);
+    } catch (_) {}
+  }
+
+  Future<void> init(AudioZone initial) async {
+    _zone = initial;
+    _wantZone = initial;
+    try {
+      final dir = await getTemporaryDirectory();
+      final folder = Directory('${dir.path}/hijra_audio_v$kHijraAudioVersion');
+      if (!await folder.exists()) await folder.create(recursive: true);
+      const names = <String>['night', 'day', 'oasis', 'dusk', 'cave', 'step_dirt', 'step_gravel', 'step_rock', 'step_stone'];
+      var missing = false;
+      for (final nme in names) {
+        final f = File('${folder.path}/$nme.wav');
+        if (!f.existsSync() || f.lengthSync() < 1000) missing = true;
+      }
+      if (missing) {
+        final data = await compute<int, Map<String, Uint8List>>(_synthAll, kHijraAudioVersion);
+        for (final e in data.entries) {
+          await File('${folder.path}/${e.key}.wav').writeAsBytes(e.value, flush: true);
+        }
+      }
+      for (final nme in names) {
+        _paths[nme] = '${folder.path}/$nme.wav';
+      }
+      _bed = AudioPlayer();
+      _steps = AudioPlayer();
+      await _bed!.setLoopMode(LoopMode.one);
+      await _steps!.setLoopMode(LoopMode.one);
+      await _bed!.setAudioSource(_src(_bedName(initial)));
+      await _steps!.setAudioSource(_src(_stepName(initial)));
+      await _bed!.setVolume(muted ? 0.0 : _bedVol(initial));
+      await _steps!.setVolume(muted ? 0.0 : _stepVol);
+      _ready = true;
+    } catch (e) {
+      _ready = false;
+      debugPrint('HijraAudio init failed: $e');
+    }
+    try {
+      _hasVib = await Vibration.hasVibrator();
+    } catch (_) {
+      _hasVib = false;
+    }
+  }
+
+  AudioSource _src(String name) {
+    return AudioSource.uri(
+      Uri.file(_paths[name]!),
+      tag: MediaItem(id: 'hijra_$name', title: 'رحلة الهجرة — محاكاة تخيلية'),
+    );
+  }
+
+  /// Start the ambience (call after a user gesture).
+  Future<void> startAmbient() async {
+    if (!_ready || _disposed) return;
+    try {
+      _bed!.play();
+    } catch (e) {
+      debugPrint('HijraAudio start: $e');
+    }
+  }
+
+  /// Switch the bed + footstep timbre (open ground / cave) with a short cross-fade.
+  /// Requests that arrive during a switch are not lost: the latest one wins.
+  Future<void> setZone(AudioZone zone) async {
+    if (!_ready || _disposed) return;
+    _wantZone = zone;
+    if (_switching) return;
+    _switching = true;
+    try {
+      while (_zone != _wantZone && !_disposed) {
+        final target = _wantZone;
+        final bed = _bed!, steps = _steps!;
+        final vol = _bedVol(target) * _duck;
+        final from = _bedVol(_zone) * _duck;
+        for (var i = 4; i >= 0; i--) {
+          await bed.setVolume(muted ? 0.0 : from * i / 4);
+          await Future<void>.delayed(const Duration(milliseconds: 40));
+        }
+        await bed.setAudioSource(_src(_bedName(target)));
+        await steps.setAudioSource(_src(_stepName(target)));
+        _zone = target;
+        bed.play();
+        if (_walking) steps.play();
+        for (var i = 0; i <= 4; i++) {
+          await bed.setVolume(muted ? 0.0 : vol * i / 4);
+          await Future<void>.delayed(const Duration(milliseconds: 60));
+        }
+      }
+    } catch (e) {
+      debugPrint('HijraAudio setZone: $e');
+      _zone = _wantZone;
+    }
+    _switching = false;
+  }
+
+  Future<void> setWalking(bool walking) async {
+    if (!_ready || _disposed) return;
+    _walking = walking;
+    try {
+      final steps = _steps!;
+      if (walking) {
+        await steps.setVolume(muted ? 0.0 : _stepVol);
+        await steps.seek(Duration.zero);
+        steps.play();
+      } else {
+        await steps.pause();
+      }
+    } catch (e) {
+      debugPrint('HijraAudio walking: $e');
+    }
+  }
+
+  Future<void> setMuted(bool m) async {
+    muted = m;
+    if (!_ready || _disposed) return;
+    try {
+      await _bed!.setVolume(m ? 0.0 : _bedNow);
+      await _steps!.setVolume(m ? 0.0 : _stepVol);
+    } catch (_) {}
+  }
+
+  Future<void> pauseAll() async {
+    if (!_ready || _disposed) return;
+    try {
+      await _bed!.pause();
+      await _steps!.pause();
+    } catch (_) {}
+  }
+
+  Future<void> resumeAll() async {
+    if (!_ready || _disposed) return;
+    try {
+      _bed!.play();
+      if (_walking) _steps!.play();
+    } catch (_) {}
+  }
+
+  // ------------------------------------------------------------- haptics
+
+  void footstep() {
+    if (!hapticsOn) return;
+    if (_hasVib == true) {
+      Vibration.vibrate(duration: 16, amplitude: 40);
+    } else {
+      HapticFeedback.selectionClick();
+    }
+  }
+
+  /// One "heart-beat": lub-dub.
+  void heartbeat() {
+    if (!hapticsOn) return;
+    if (_hasVib == true) {
+      Vibration.vibrate(duration: 40, amplitude: 90);
+      Future<void>.delayed(const Duration(milliseconds: 150), () {
+        if (!_disposed) Vibration.vibrate(duration: 28, amplitude: 55);
+      });
+    } else {
+      HapticFeedback.mediumImpact();
+    }
+  }
+
+  Future<void> dispose() async {
+    _disposed = true;
+    try {
+      await _bed?.dispose();
+      await _steps?.dispose();
+    } catch (_) {}
+  }
+}

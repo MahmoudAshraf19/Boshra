@@ -7,9 +7,11 @@ import '../../../../core/theme/app_colors.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/ayah_of_the_day_card.dart';
 import '../widgets/daily_wird_card.dart';
+import '../widgets/quran_hub_card.dart';
 import '../widgets/quick_access_card.dart';
-import '../widgets/continue_reading_card.dart';
-import '../widgets/selected_recitation_card.dart';
+import '../widgets/daily_fun_card.dart';
+import '../widgets/discover_section.dart';
+import '../widgets/quran_marks_card.dart';
 import '../../../../core/notifications/notification_coordinator.dart';
 import '../../../quran/data/repositories/quran_repository.dart';
 import '../../../azkar/presentation/screens/azkar_details_screen.dart';
@@ -30,10 +32,15 @@ class HomeScreen extends StatefulWidget {
 class _HomeScreenState extends State<HomeScreen> {
   late final HomeController _controller;
 
+  // Smart ordering (recomputed cheaply on every controller tick, setState only when it flips).
+  bool _azkarFirst = false; // within 2h after Fajr / Asr -> Azkar goes above the Quran card
+  bool _isFriday = DateTime.now().weekday == DateTime.friday; // Friday -> today's challenges (Friday chest) right after Quick access
+
   @override
   void initState() {
     super.initState();
     _controller = HomeController();
+    _controller.addListener(_refreshOrder);
     
     WidgetsBinding.instance.addPostFrameCallback((_) {
       NotificationCoordinator.instance.rescheduleAll();
@@ -42,8 +49,65 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void dispose() {
+    _controller.removeListener(_refreshOrder);
     _controller.dispose();
     super.dispose();
+  }
+
+  void _refreshOrder() {
+    final now = DateTime.now();
+    final friday = now.weekday == DateTime.friday;
+
+    var azkarFirst = false;
+    final t = _controller.prayerTimes?.timings;
+    if (t != null) {
+      final nowMin = now.hour * 60 + now.minute;
+      bool within2hAfter(String raw) {
+        final m = RegExp(r'(\d{1,2}):(\d{2})').firstMatch(raw);
+        if (m == null) return false;
+        final start = int.parse(m.group(1)!) * 60 + int.parse(m.group(2)!);
+        final diff = nowMin - start;
+        return diff >= 0 && diff < 120;
+      }
+      azkarFirst = within2hAfter(t.fajr) || within2hAfter(t.asr);
+    }
+
+    if (friday != _isFriday || azkarFirst != _azkarFirst) {
+      if (!mounted) return;
+      setState(() {
+        _isFriday = friday;
+        _azkarFirst = azkarFirst;
+      });
+    }
+  }
+
+  void _openAzkar() {
+    final hour = DateTime.now().hour;
+    final isMorning = hour < 15;
+    final arKey = isMorning ? 'أذكار الصباح' : 'أذكار المساء';
+    final enKeyword = isMorning ? 'Morning' : 'Evening';
+
+    final provider = context.read<AzkarProvider>();
+    String targetKey = arKey;
+
+    if (!provider.groupedAzkar.containsKey(arKey)) {
+      try {
+        targetKey = provider.groupedAzkar.keys.firstWhere(
+          (k) => k.toLowerCase().contains(enKeyword.toLowerCase()) || k.contains(arKey),
+        );
+      } catch (_) {
+        if (provider.groupedAzkar.isNotEmpty) {
+          targetKey = provider.groupedAzkar.keys.first;
+        }
+      }
+    }
+
+    Navigator.push(
+      context,
+      MaterialPageRoute(
+        builder: (_) => AzkarDetailsScreen(categoryName: targetKey),
+      ),
+    );
   }
 
   @override
@@ -296,6 +360,10 @@ class _HomeScreenState extends State<HomeScreen> {
           ),
           
           // The rest of the Home Screen Content
+          //
+          // Order:  permission banner -> prayer garden -> quick access (2x4 grid)
+          //         -> [Friday: today's challenges] -> Quran + Azkar (Azkar first for 2h after Fajr/Asr)
+          //         -> ayah of the day -> discover -> my Quran marks
           SliverList(
             delegate: SliverChildListDelegate([
               const NotificationPermissionBanner(),
@@ -310,8 +378,24 @@ class _HomeScreenState extends State<HomeScreen> {
                   return PrayerGardenCard(times: [x.fajr, x.dhuhr, x.asr, x.maghrib, x.isha]);
                 },
               ),
-              const SizedBox(height: 4),
-              
+
+              // Everyday tools
+              QuickAccessCard(
+                onTabChange: widget.onTabChange,
+              ),
+
+              // Friday: surface today's challenges (Friday chest) right under the tools
+              if (_isFriday) const DailyFunCard(key: ValueKey('fun_friday')),
+
+              // Quran + Azkar: swap order right after Fajr / Asr
+              if (_azkarFirst) ...[
+                DailyWirdCard(key: const ValueKey('azkar'), onContinue: _openAzkar),
+                const QuranHubCard(key: ValueKey('quran_hub')),
+              ] else ...[
+                const QuranHubCard(key: ValueKey('quran_hub')),
+                DailyWirdCard(key: const ValueKey('azkar'), onContinue: _openAzkar),
+              ],
+
               AnimatedBuilder(
                 animation: _controller,
                 builder: (context, _) {
@@ -367,46 +451,12 @@ class _HomeScreenState extends State<HomeScreen> {
                   return const SizedBox.shrink();
                 },
               ),
-              
-              DailyWirdCard(
-                onContinue: () {
-                  final hour = DateTime.now().hour;
-                  final isMorning = hour < 15;
-                  final arKey = isMorning ? 'أذكار الصباح' : 'أذكار المساء';
-                  final enKeyword = isMorning ? 'Morning' : 'Evening';
-                  
-                  final provider = context.read<AzkarProvider>();
-                  String targetKey = arKey;
-                  
-                  if (!provider.groupedAzkar.containsKey(arKey)) {
-                    try {
-                      targetKey = provider.groupedAzkar.keys.firstWhere(
-                        (k) => k.toLowerCase().contains(enKeyword.toLowerCase()) || k.contains(arKey)
-                      );
-                    } catch (_) {
-                      if (provider.groupedAzkar.isNotEmpty) {
-                         targetKey = provider.groupedAzkar.keys.first;
-                      }
-                    }
-                  }
 
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => AzkarDetailsScreen(categoryName: targetKey),
-                    ),
-                  );
-                },
-              ),
-              
-              QuickAccessCard(
-                onTabChange: widget.onTabChange,
-              ),
-              
+              // Story of the Hijri day, today's challenges, Journey / Campaigns / Ibtada
+              DiscoverSection(showDailyFun: !_isFriday),
+
               const SizedBox(height: 16),
-              const ContinueReadingCard(),
-              const SizedBox(height: 16),
-              const SelectedRecitationCard(),
+              QuranMarksCard(onTabChange: widget.onTabChange),
               const SizedBox(height: 32), // padding at the bottom
             ]),
           ),

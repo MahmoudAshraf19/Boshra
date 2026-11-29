@@ -1,10 +1,9 @@
 import 'dart:async';
 import 'dart:math' as math;
-import 'dart:ui' show PathOperation;
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/prayer/data/models/prayer_times_model.dart';
+import '../../features/tracker/data/hijri_calendar.dart';
 
 enum Season { none, winter, spring, summer, autumn }
 
@@ -152,7 +151,7 @@ class SkyBackdrop extends StatefulWidget {
   State<SkyBackdrop> createState() => _SkyBackdropState();
 }
 
-class _SkyBackdropState extends State<SkyBackdrop> {
+class _SkyBackdropState extends State<SkyBackdrop> with WidgetsBindingObserver {
   Timer? _timer;
   double _lat = 30;
 
@@ -160,19 +159,60 @@ class _SkyBackdropState extends State<SkyBackdrop> {
   void initState() {
     super.initState();
     SkyTheme.load();
+    WidgetsBinding.instance.addObserver(this);
     SharedPreferences.getInstance().then((p) {
       final l = p.getDouble('home_loc_lat') ?? p.getDouble('last_latitude');
       if (l != null && mounted) setState(() => _lat = l);
     });
-    _timer = Timer.periodic(const Duration(seconds: 30), (_) {
-      if (mounted) setState(() {});
+    _scheduleTimer();
+  }
+
+  void _scheduleTimer() {
+    _timer?.cancel();
+    // During last 5 min before/after prayer → repaint every 30 s for smooth color change.
+    // Otherwise repaint every 5 min — the sky barely changes in 5 min.
+    final s = SkyTheme.compute(DateTime.now(), widget.timings, _lat);
+    final nearPrayer = s.sunT != null &&
+        ((s.sunT! > 0.95) || (s.sunT! < 0.05)) ||
+        s.stars > 0.8; // near sunrise/sunset/night
+    final interval = nearPrayer
+        ? const Duration(seconds: 30)
+        : const Duration(minutes: 5);
+    _timer = Timer.periodic(interval, (_) {
+      if (mounted) {
+        setState(() {});
+        _scheduleTimer(); // recalculate interval each cycle
+      }
     });
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.detached) {
+      _timer?.cancel();
+      _timer = null;
+    } else if (state == AppLifecycleState.resumed) {
+      if (_timer == null && mounted) _scheduleTimer();
+    }
+  }
+
+  @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     _timer?.cancel();
     super.dispose();
+  }
+
+  /// The White Days (Hijri 13–15): the moon is full and bigger.
+  bool _whiteDays() {
+    try {
+      final d = HijriCalendar.fromGregorian(DateTime.now()).day;
+      return d >= 13 && d <= 15;
+    } catch (_) {
+      return false;
+    }
   }
 
   @override
@@ -183,7 +223,7 @@ class _SkyBackdropState extends State<SkyBackdrop> {
         if (!on) return const SizedBox.shrink();
         final s = SkyTheme.compute(DateTime.now(), widget.timings, _lat);
         return IgnorePointer(
-          child: SizedBox.expand(child: CustomPaint(painter: _SkyPainter(s, widget.dark))),
+          child: SizedBox.expand(child: CustomPaint(painter: _SkyPainter(s, widget.dark, _whiteDays()))),
         );
       },
     );
@@ -193,7 +233,8 @@ class _SkyBackdropState extends State<SkyBackdrop> {
 class _SkyPainter extends CustomPainter {
   final SkyState s;
   final bool dark;
-  _SkyPainter(this.s, this.dark);
+  final bool whiteDays;
+  _SkyPainter(this.s, this.dark, this.whiteDays);
 
   @override
   void paint(Canvas canvas, Size size) {
@@ -238,20 +279,29 @@ class _SkyPainter extends CustomPainter {
       canvas.drawCircle(c, w * 0.035, Paint()..color = core);
     } else if (s.moonT != null) {
       final c = arc(s.moonT!);
-      final r = w * 0.034;
+      final r = w * (whiteDays ? 0.052 : 0.034);
       canvas.drawCircle(
         c,
-        r * 3.2,
+        r * (whiteDays ? 4.2 : 3.2),
         Paint()
-          ..shader = RadialGradient(colors: [const Color(0x33F5F1E3), const Color(0x00F5F1E3)])
-              .createShader(Rect.fromCircle(center: c, radius: r * 3.2)),
+          ..shader = RadialGradient(colors: [Color(whiteDays ? 0x55F5F1E3 : 0x33F5F1E3), const Color(0x00F5F1E3)])
+              .createShader(Rect.fromCircle(center: c, radius: r * (whiteDays ? 4.2 : 3.2))),
       );
-      final moon = Path.combine(
-        PathOperation.difference,
-        Path()..addOval(Rect.fromCircle(center: c, radius: r)),
-        Path()..addOval(Rect.fromCircle(center: c.translate(r * 0.55, -r * 0.2), radius: r * 0.9)),
-      );
-      canvas.drawPath(moon, Paint()..color = const Color(0xFFF5F1E3));
+      if (whiteDays) {
+        // full moon with soft maria
+        canvas.drawCircle(c, r, Paint()..color = const Color(0xFFF8F4E6));
+        final spot = Paint()..color = const Color(0x1A8D8570);
+        canvas.drawCircle(c.translate(-r * 0.30, -r * 0.20), r * 0.22, spot);
+        canvas.drawCircle(c.translate(r * 0.28, r * 0.10), r * 0.28, spot);
+        canvas.drawCircle(c.translate(-r * 0.05, r * 0.42), r * 0.16, spot);
+      } else {
+        final moon = Path.combine(
+          PathOperation.difference,
+          Path()..addOval(Rect.fromCircle(center: c, radius: r)),
+          Path()..addOval(Rect.fromCircle(center: c.translate(r * 0.55, -r * 0.2), radius: r * 0.9)),
+        );
+        canvas.drawPath(moon, Paint()..color = const Color(0xFFF5F1E3));
+      }
     }
 
     // season mark (top-right)
@@ -273,5 +323,5 @@ class _SkyPainter extends CustomPainter {
 
   @override
   bool shouldRepaint(_SkyPainter o) =>
-      o.s.top != s.top || o.s.sunT != s.sunT || o.s.moonT != s.moonT || o.s.stars != s.stars || o.dark != dark;
+      o.s.top != s.top || o.s.sunT != s.sunT || o.s.moonT != s.moonT || o.s.stars != s.stars || o.dark != dark || o.whiteDays != whiteDays;
 }

@@ -47,6 +47,7 @@ class AdhanReceiver : BroadcastReceiver() {
                 putExtra("extra_slot", e.slot)
                 putExtra("extra_act", e.act)
                 putExtra("extra_route", e.route)
+                putExtra("extra_pi", e.pi)
             }
 
         private fun entryFromIntent(i: Intent) = AdhanEntry(
@@ -61,7 +62,8 @@ class AdhanReceiver : BroadcastReceiver() {
             i.getBooleanExtra("extra_silent", false),
             i.getBooleanExtra("extra_large", false),
             i.getStringExtra("extra_act") ?: "",
-            i.getStringExtra("extra_route") ?: ""
+            i.getStringExtra("extra_route") ?: "",
+            i.getIntExtra("extra_pi", -1)
         )
 
         /**
@@ -189,6 +191,8 @@ class AdhanReceiver : BroadcastReceiver() {
                     NativeDiag.event(context, "fired_${e.kind}", "id=${e.id} ${e.title}")
                     NativeDiag.snapshot(context)
                     PrayerMode.restoreIfExpired(context)
+                    // Optional: vibration / flash pattern, ONLY if the user enabled it in the app.
+                    if (e.pi in 0..4) AccessAlert.run(context, e.pi)
                     if (e.kind == "mode") {
                         PrayerMode.handle(context, e)
                     } else if (e.kind == "alert") {

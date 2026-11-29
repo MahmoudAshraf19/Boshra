@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_label">अगली नमाज़</string>
+    <string name="widget_garden_label">नमाज़ बाग़</string>
+    <string name="widget_next_desc">उलटी गिनती के साथ अगली नमाज़</string>
+    <string name="widget_garden_desc">आज की नमाज़ें और आपकी लगातार स्ट्रीक</string>
+</resources>

@@ -1676,4 +1676,57 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get pmLabel => 'PM';
+
+  @override
+  String get exactAlarmPermissionTitle => 'सटीक अलार्म';
+
+  @override
+  String get exactAlarmPermissionDesc =>
+      'यह सुनिश्चित करता है कि स्क्रीन लॉक होने पर भी अज़ान बिल्कुल सटीक सेकंड पर शुरू हो';
+
+  @override
+  String get storagePermissionTitle => 'डिवाइस स्टोरेज';
+
+  @override
+  String get storagePermissionDesc =>
+      'ऑफ़लाइन सुनने के लिए डाउनलोड की गई सूरह की तिलावतों को सुरक्षित रखने के लिए';
+
+  @override
+  String get notificationsPermissionFullDesc =>
+      'समय पर अज़ान, नमाज़ से पहले के अलर्ट और दैनिक अज़कार भेजने के लिए';
+
+  @override
+  String get noCommercialTrackingDesc =>
+      'बुशरा पूरी तरह विज्ञापनों और व्यावसायिक ट्रैकर्स से मुक्त है; इसे सदक़ा-ए-जारिया के रूप में पेश किया गया है।';
+
+  @override
+  String get quranRecitationsFeatureDesc =>
+      'प्रमुख क़ारियों की भावपूर्ण तिलावतें, तफ़सीर और ऑफ़लाइन डाउनलोड के साथ';
+
+  @override
+  String get islamicRadiosFeatureTitle => 'इस्लामिक रेडियो';
+
+  @override
+  String get islamicRadiosFeatureDesc =>
+      '165+ क़ुरआनी और इस्लामिक रेडियो स्टेशनों का 24/7 लाइव प्रसारण';
+
+  @override
+  String get prayerTimesFeatureDesc =>
+      '9 मुअज़्ज़िन, नमाज़ पूर्व अलर्ट और अज़ान रोकने के बैनر के साथ सटीक नमाज़ समय';
+
+  @override
+  String get smartTasbeehFeatureTitle => 'स्मार्ट तस्बीह';
+
+  @override
+  String get smartTasbeehFeatureDesc =>
+      'हैप्टिक फीडबैक और गिनती सहेजने के साथ इंटरैक्टिव डिजिटल तस्बीह';
+
+  @override
+  String get visitWebsite => 'हमारी वेबसाइट पर जाएं';
+
+  @override
+  String get visitWebsiteDesc => 'सुविधाएं देखें, तिलावत डाउनलोड करें और अधिक';
+
+  @override
+  String get viewMoreOnWebsite => 'वेबसाइट पर अधिक देखें';
 }

@@ -1,0 +1,175 @@
+{
+  "project_info": {
+    "project_number": "574849261990",
+    "firebase_url": "https://naslookapp-ecf15-default-rtdb.firebaseio.com",
+    "project_id": "naslookapp-ecf15",
+    "storage_bucket": "naslookapp-ecf15.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:574849261990:android:d2db9f06787b8da8c4af67",
+        "android_client_info": {
+          "package_name": "com.app.boshra"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "574849261990-3lnho8g3vfkq97tm36v91ohbcqg3eur2.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.boshra",
+            "certificate_hash": "1cc26ef9ebb7b64ef0728ed74e42f10a51229365"
+          }
+        },
+        {
+          "client_id": "574849261990-crmpt3mscv2i7fj15life0jetcaqb08q.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.boshra",
+            "certificate_hash": "da16dddae84de948149f2c081b7adfa992dcdb46"
+          }
+        },
+        {
+          "client_id": "574849261990-odn77oujnad38sehf93dhueg9glf10pm.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.boshra",
+            "certificate_hash": "f554646c336fad9d10e24be371e5c9ae8b9ca829"
+          }
+        },
+        {
+          "client_id": "574849261990-qqils0iibh30fjp3h44evf6hjtdjuh5u.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.app.boshra",
+            "certificate_hash": "6b9caaf3052f682599862dc2ab042346f06133a1"
+          }
+        },
+        {
+          "client_id": "574849261990-15d8ucia5pjn1eere7s9tpc88f9udih3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2slKpjtRNhbCHDWEO9G5s-z7J9ZG-I4M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "574849261990-15d8ucia5pjn1eere7s9tpc88f9udih3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "574849261990-b61m6u78n06su4p7jtubtc9joj74lbva.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.platform.algohary"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:574849261990:android:4a19d5338872cdc0c4af67",
+        "android_client_info": {
+          "package_name": "com.example.wedo_flutter"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "574849261990-15d8ucia5pjn1eere7s9tpc88f9udih3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2slKpjtRNhbCHDWEO9G5s-z7J9ZG-I4M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "574849261990-15d8ucia5pjn1eere7s9tpc88f9udih3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "574849261990-b61m6u78n06su4p7jtubtc9joj74lbva.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.platform.algohary"
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:574849261990:android:967702676dfb7a42c4af67",
+        "android_client_info": {
+          "package_name": "com.platform.algohary"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "574849261990-cqoggsjjes8gnvh1aogd7ehq07n2tfcg.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.platform.algohary",
+            "certificate_hash": "da16dddae84de948149f2c081b7adfa992dcdb46"
+          }
+        },
+        {
+          "client_id": "574849261990-f5avkhh6c5t4gc7fcgp51mn71epebjb5.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.platform.algohary",
+            "certificate_hash": "af51408b50fdc66936d67d2da23ed0e5732661d6"
+          }
+        },
+        {
+          "client_id": "574849261990-vpp8v2ikt1616uk9i630s3hr7pul3mp7.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.platform.algohary",
+            "certificate_hash": "8224142ee6236f745420e949190e73087be8dcb0"
+          }
+        },
+        {
+          "client_id": "574849261990-15d8ucia5pjn1eere7s9tpc88f9udih3.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC2slKpjtRNhbCHDWEO9G5s-z7J9ZG-I4M"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "574849261990-15d8ucia5pjn1eere7s9tpc88f9udih3.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "574849261990-b61m6u78n06su4p7jtubtc9joj74lbva.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.platform.algohary"
+              }
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

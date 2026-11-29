@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_label">اگلی نماز</string>
+    <string name="widget_garden_label">نماز باغ</string>
+    <string name="widget_next_desc">الٹی گنتی کے ساتھ اگلی نماز</string>
+    <string name="widget_garden_desc">آج کی نمازیں اور آپ کا تسلسل</string>
+</resources>

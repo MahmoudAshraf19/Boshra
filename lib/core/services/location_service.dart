@@ -398,8 +398,8 @@ class LocationService {
           sawMock = true;
           return;
         }
-        final DateTime? ts = p.timestamp;
-        if (ts != null && DateTime.now().difference(ts).abs() > const Duration(minutes: 2)) return; // stale
+        final DateTime ts = p.timestamp;
+        if (DateTime.now().difference(ts).abs() > const Duration(minutes: 2)) return; // stale
         if (best == null || p.accuracy < best!.accuracy) best = p;
         if (best!.accuracy <= goodAccuracy) finish();
       }, onError: (_) => finish());
@@ -463,8 +463,8 @@ class LocationService {
       try {
         final p = await Geolocator.getLastKnownPosition(forceAndroidLocationManager: legacy);
         if (p == null || !_validPosition(p)) continue;
-        final DateTime? ts = p.timestamp;
-        if (ts == null || DateTime.now().difference(ts).abs() <= maxAge) return p;
+        final DateTime ts = p.timestamp;
+        if (DateTime.now().difference(ts).abs() <= maxAge) return p;
       } catch (_) {}
     }
     return null;
@@ -489,7 +489,7 @@ class LocationService {
     try {
       final last = prefs.getInt(_kIpTry) ?? 0;
       final now = DateTime.now().millisecondsSinceEpoch;
-      if (!force && now - last < const Duration(minutes: 30).inMilliseconds) return null;
+      if (!force && now - last < const Duration(hours: 2).inMilliseconds) return null;
       await prefs.setInt(_kIpTry, now);
 
       final dio = Dio(BaseOptions(

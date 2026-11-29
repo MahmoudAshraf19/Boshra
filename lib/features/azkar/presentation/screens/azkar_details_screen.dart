@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import '../providers/azkar_provider.dart';
+import '../widgets/azkar_completion_celebration.dart';
+import '../../data/models/azkar_model.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -19,6 +21,7 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
   
   // Track counts for each zekr index
   final Map<int, int> _counts = {};
+  bool _celebrated = false; // the finish animation plays once per visit
 
   @override
   void initState() {
@@ -32,25 +35,48 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
     super.dispose();
   }
 
+  static int _targetOf(AzkarModel z) => z.count.isNotEmpty ? (int.tryParse(z.count) ?? 1) : 1;
+
+  bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
+
   void _incrementCount(int index, int targetCount) {
+    bool justFinished = false;
     setState(() {
       final current = _counts[index] ?? 0;
       if (current < targetCount) {
         _counts[index] = current + 1;
-        
-        // Auto-swipe if reached target
-        if (_counts[index] == targetCount) {
-          Future.delayed(const Duration(milliseconds: 300), () {
-            if (mounted && _currentPage < context.read<AzkarProvider>().groupedAzkar[widget.categoryName]!.length - 1) {
-              _pageController.nextPage(
-                duration: const Duration(milliseconds: 400),
-                curve: Curves.easeInOut,
-              );
-            }
-          });
-        }
+        justFinished = _counts[index] == targetCount;
       }
     });
+    if (!justFinished) return;
+
+    final list = context.read<AzkarProvider>().groupedAzkar[widget.categoryName] ?? const <AzkarModel>[];
+    final remaining = [for (var i = 0; i < list.length; i++) if ((_counts[i] ?? 0) < _targetOf(list[i])) i];
+
+    if (remaining.isEmpty) {
+      // the last dhikr is done → celebrate
+      if (_celebrated) return;
+      _celebrated = true;
+      Future.delayed(const Duration(milliseconds: 450), () {
+        if (mounted) AzkarCompletionCelebration.show(context, categoryName: widget.categoryName, ar: _ar);
+      });
+      return;
+    }
+
+    if (_currentPage < list.length - 1) {
+      // auto-swipe to the next dhikr
+      Future.delayed(const Duration(milliseconds: 300), () {
+        if (mounted) {
+          _pageController.nextPage(duration: const Duration(milliseconds: 400), curve: Curves.easeInOut);
+        }
+      });
+    } else {
+      // finished the last page but skipped some earlier ones → say so, gently
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text(_ar ? 'فاضل ${remaining.length} ذكر ما اتممتهمش — ارجع لهم عشان تكمّل 🤍' : '${remaining.length} adhkar left unfinished — swipe back to complete them 🤍'),
+        duration: const Duration(seconds: 3),
+      ));
+    }
   }
 
   @override
@@ -134,10 +160,7 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
             itemCount: azkarList.length,
             itemBuilder: (context, index) {
               final zekr = azkarList[index];
-              int targetCount = 1; // Default
-              if (zekr.count.isNotEmpty) {
-                targetCount = int.tryParse(zekr.count) ?? 1;
-              }
+              final targetCount = _targetOf(zekr);
               final currentCount = _counts[index] ?? 0;
               final isCompleted = currentCount >= targetCount;
 

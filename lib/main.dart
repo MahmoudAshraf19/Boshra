@@ -1,3 +1,4 @@
+import 'features/post/data/post_store.dart';
 import 'dart:async';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
@@ -16,6 +17,8 @@ import 'core/theme/app_theme.dart';
 import 'core/utils/app_logger.dart';
 import 'core/navigation/app_navigator.dart';
 import 'core/services/telemetry.dart';
+import 'features/widgets/data/widget_sync_service.dart';
+import 'features/bushra/data/bushra_life.dart';
 import 'core/widgets/adhan_banner_host.dart';
 import 'features/azkar/presentation/providers/azkar_provider.dart';
 import 'features/radio/presentation/providers/radio_provider.dart';
@@ -39,6 +42,9 @@ Future<void> main() async {
         ));
     await _safe('NotificationService', () => NotificationService().init());
     await _safe('BackgroundRefresh', () => BackgroundRefresh.init());
+    await _safe('WidgetSync', () => WidgetSyncService.init());
+    unawaited(_safe('BushraLife', () => BushraLifeStore.instance.init())); // never delays the first frame
+    unawaited(_safe('BushraPost', () => PostStore.instance.init())); // offline-first; contacts the server only after the user agreed
 
     WidgetsBinding.instance.addObserver(NotificationLifecycleObserver());
 

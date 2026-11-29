@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_label">Prossima preghiera</string>
+    <string name="widget_garden_label">Giardino delle preghiere</string>
+    <string name="widget_next_desc">Prossima preghiera con conto alla rovescia</string>
+    <string name="widget_garden_desc">Preghiere di oggi e la tua serie</string>
+</resources>

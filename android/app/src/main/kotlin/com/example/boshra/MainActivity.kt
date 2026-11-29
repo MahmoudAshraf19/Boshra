@@ -53,10 +53,20 @@ class MainActivity : AudioServiceActivity() {
 
     override fun configureFlutterEngine(flutterEngine: FlutterEngine) {
         super.configureFlutterEngine(flutterEngine)
+        // Home-screen widgets: lets the settings switch really remove / restore them.
+        WidgetToggle.register(flutterEngine, applicationContext)
         methodChannel = MethodChannel(flutterEngine.dartExecutor.binaryMessenger, CHANNEL).apply {
             setMethodCallHandler { call, result ->
                 when (call.method) {
                     "isAdhanPlaying" -> result.success(AdhanService.isPlaying)
+                    "previewAccess" -> {
+                        AccessAlert.run(applicationContext, (call.argument<Int>("index") ?: 0), force = true)
+                        result.success(true)
+                    }
+                    "stopAccess" -> {
+                        AccessAlert.stop(applicationContext)
+                        result.success(true)
+                    }
                     "getLaunchRoute" -> {
                         result.success(pendingRoute)
                         pendingRoute = null

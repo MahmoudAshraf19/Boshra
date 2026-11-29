@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_label">Next prayer</string>
+    <string name="widget_garden_label">Prayer garden</string>
+    <string name="widget_next_desc">Next prayer with a live countdown</string>
+    <string name="widget_garden_desc">Today’s prayers and your streak</string>
+</resources>

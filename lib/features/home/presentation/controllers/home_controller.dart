@@ -1,20 +1,21 @@
-import '../../../../core/utils/app_logger.dart';
-import '../../../../core/notifications/notification_coordinator.dart';
 import 'dart:async';
 import 'dart:convert';
 import 'package:flutter/foundation.dart';
+import 'package:flutter/widgets.dart';
 import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/data/known_cities.dart';
+import '../../../../core/notifications/notification_coordinator.dart';
+import '../../../../core/services/hijri_api_service.dart';
 import '../../../../core/services/location_service.dart';
+import '../../../../core/services/quran_api_service.dart';
+import '../../../../core/utils/app_logger.dart';
 import '../../../prayer/data/models/prayer_times_model.dart';
 import '../../../prayer/data/repositories/prayer_repository.dart';
-import '../../../../core/services/hijri_api_service.dart';
-import '../../../tracker/data/hijri_calendar.dart';
-import '../../../../core/services/quran_api_service.dart';
 import '../../../quran/data/models/quran_models.dart';
+import '../../../tracker/data/hijri_calendar.dart';
 
-class HomeController extends ChangeNotifier {
+class HomeController extends ChangeNotifier with WidgetsBindingObserver {
   static HomeController? instance;
 
   final PrayerRepository _prayerRepo = PrayerRepository();
@@ -37,7 +38,28 @@ class HomeController extends ChangeNotifier {
 
   HomeController() {
     instance = this;
+    WidgetsBinding.instance.addObserver(this);
     _init();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused ||
+        state == AppLifecycleState.inactive ||
+        state == AppLifecycleState.detached) {
+      // Screen locked or app in background: CANCEL timer completely to allow CPU Doze mode.
+      _stopTimer();
+    } else if (state == AppLifecycleState.resumed) {
+      // App brought back to foreground: recalculate and resume countdown.
+      _calculateNextPrayer();
+      _startCountdownTimer();
+      onAppResumed();
+    }
+  }
+
+  void _stopTimer() {
+    _timer?.cancel();
+    _timer = null;
   }
 
   Future<void> refreshData() async {
@@ -69,9 +91,7 @@ class HomeController extends ChangeNotifier {
     // 3. Start Timer for next prayer countdown
     if (prayerTimes != null) {
       _calculateNextPrayer();
-      _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-        _calculateNextPrayer();
-      });
+      _startCountdownTimer();
     }
 
     // 4. Fetch fresh data in background
@@ -132,8 +152,9 @@ class HomeController extends ChangeNotifier {
     // Keep the garden's Hijri calendar in step with the date shown on Home (Umm al-Qura).
     final apiHijri = prayerTimes?.dateInfo.hijri.date ?? '';
     if (apiHijri.isNotEmpty) HijriCalendar.calibrate(DateTime.now(), apiHijri);
-    // Location may have changed → (re)schedule notifications once, serialized.
-    NotificationCoordinator.instance.rescheduleAll(force: true);
+    // Location may have changed → (re)schedule notifications; throttled to max once/5 min.
+    // force=true only when the location actually moved significantly.
+    NotificationCoordinator.instance.rescheduleAll();
 
     // 3. Fetch Hijri Date
     final todayStr = DateFormat('dd-MM-yyyy').format(DateTime.now());
@@ -150,10 +171,25 @@ class HomeController extends ChangeNotifier {
     
     if (_timer == null && prayerTimes != null) {
       _calculateNextPrayer();
-      _timer = Timer.periodic(const Duration(seconds: 1), (timer) {
-        _calculateNextPrayer();
-      });
+      _startCountdownTimer();
     }
+  }
+
+  /// Uses a 1-second tick when < 60 s remain, otherwise a 1-minute tick.
+  /// Switching avoids ~59 wasted CPU wakes per minute during the long countdown.
+  void _startCountdownTimer() {
+    _timer?.cancel();
+    final remaining = timeUntilNextPrayer.inSeconds;
+    final interval = remaining <= 60
+        ? const Duration(seconds: 1)
+        : const Duration(minutes: 1);
+    _timer = Timer.periodic(interval, (_) {
+      _calculateNextPrayer();
+      // If we just entered the last-60-seconds window, switch to 1-s ticks.
+      if (timeUntilNextPrayer.inSeconds <= 60 && interval != const Duration(seconds: 1)) {
+        _startCountdownTimer();
+      }
+    });
   }
 
   void _calculateNextPrayer() {
@@ -206,9 +242,15 @@ class HomeController extends ChangeNotifier {
     }
 
     if (nextPrayerTime != null) {
+      final prevSecs = timeUntilNextPrayer.inSeconds;
       nextPrayerName = nextName;
       timeUntilNextPrayer = nextPrayerTime.difference(now);
       notifyListeners();
+      // Crossed the 60-second threshold → switch tick rate
+      final nowSecs = timeUntilNextPrayer.inSeconds;
+      if ((prevSecs > 60 && nowSecs <= 60) || (prevSecs < 0 && nowSecs > 60)) {
+        _startCountdownTimer();
+      }
     }
   }
 
@@ -265,8 +307,9 @@ class HomeController extends ChangeNotifier {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     if (instance == this) instance = null;
-    _timer?.cancel();
+    _stopTimer();
     super.dispose();
   }
 }

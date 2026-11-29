@@ -1,0 +1,15 @@
+# أضف في pubspec.yaml (V11 - الصوت)
+dependencies:
+  flutter_soloud: ^5.3.1        # يحتاج Flutter 3.41+ و Dart 3.11+ (نسختك 3.44 / 3.12 تكفي)
+
+flutter:
+  assets:
+    - assets/hijra_audio/
+  shaders:
+    - lib/features/hijra/shaders/hijra_sky.frag
+    - lib/features/hijra/shaders/hijra_grain.frag
+    - lib/features/hijra/shaders/hijra_post.frag
+
+# Android: minSdk 21 على الأقل (المكتبة تضبطه). iOS 13+.
+# just_audio و just_audio_background و path_provider لم تعد مستخدمة في "على درب الهجرة"
+# (ابقِها لو بقية التطبيق، مثل الأذان، تستخدمها).

@@ -3049,6 +3049,96 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'PM'**
   String get pmLabel;
+
+  /// No description provided for @exactAlarmPermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Exact Alarms'**
+  String get exactAlarmPermissionTitle;
+
+  /// No description provided for @exactAlarmPermissionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Ensures Adhan triggers at the exact second even when the device is idle or screen is locked'**
+  String get exactAlarmPermissionDesc;
+
+  /// No description provided for @storagePermissionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Device Storage'**
+  String get storagePermissionTitle;
+
+  /// No description provided for @storagePermissionDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'To store downloaded Quran recitations locally for offline playback'**
+  String get storagePermissionDesc;
+
+  /// No description provided for @notificationsPermissionFullDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'To deliver timely Adhan prayer alerts, pre-prayer alerts, and daily Azkar reminders'**
+  String get notificationsPermissionFullDesc;
+
+  /// No description provided for @noCommercialTrackingDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Boshra is 100% ad-free with zero commercial trackers, profit analytics, or data monetization; provided purely as a continuous charity (Sadaqah Jariyah).'**
+  String get noCommercialTrackingDesc;
+
+  /// No description provided for @quranRecitationsFeatureDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Soulful recitations by renowned reciters with Tafsir, verse repetitions, and offline downloads'**
+  String get quranRecitationsFeatureDesc;
+
+  /// No description provided for @islamicRadiosFeatureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Islamic Radios'**
+  String get islamicRadiosFeatureTitle;
+
+  /// No description provided for @islamicRadiosFeatureDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Live streaming of 165+ Quran and Islamic radio stations available 24/7'**
+  String get islamicRadiosFeatureDesc;
+
+  /// No description provided for @prayerTimesFeatureDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Accurate prayer times with 9 renowned Muadhin voices, pre-prayer alerts, and dismissible banners'**
+  String get prayerTimesFeatureDesc;
+
+  /// No description provided for @smartTasbeehFeatureTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Tasbeeh'**
+  String get smartTasbeehFeatureTitle;
+
+  /// No description provided for @smartTasbeehFeatureDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Interactive digital Tasbeeh counter with haptic feedback, presets, and history tracking'**
+  String get smartTasbeehFeatureDesc;
+
+  /// No description provided for @visitWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'Visit Our Website'**
+  String get visitWebsite;
+
+  /// No description provided for @visitWebsiteDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Explore features, download recitations, and more'**
+  String get visitWebsiteDesc;
+
+  /// No description provided for @viewMoreOnWebsite.
+  ///
+  /// In en, this message translates to:
+  /// **'View more on our website'**
+  String get viewMoreOnWebsite;
 }
 
 class _AppLocalizationsDelegate

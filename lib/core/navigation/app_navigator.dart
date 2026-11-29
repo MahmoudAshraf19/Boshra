@@ -1,7 +1,20 @@
+import 'dart:io' show Platform;
+import 'package:flutter/foundation.dart' show kIsWeb;
 import 'package:flutter/material.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:provider/provider.dart';
 import '../../features/azkar/presentation/providers/azkar_provider.dart';
 import '../../features/azkar/presentation/screens/azkar_details_screen.dart';
+import '../../features/astro/presentation/screens/moon_screen.dart';
+import '../../features/astro/presentation/screens/qibla_shadow_screen.dart';
+import '../../features/gratitude/presentation/screens/gratitude_screen.dart';
+import '../../features/letters/presentation/screens/letters_screen.dart';
+import '../../features/hifz/presentation/screens/hifz_home_screen.dart';
+import '../../features/post/presentation/post_screen.dart';
+import '../../features/hifz/presentation/screens/hifz_learn_screen.dart';
+import '../../features/hifz/presentation/screens/hifz_review_screen.dart';
+import '../../features/quran/presentation/screens/khatma_screen.dart';
+import '../../features/story/presentation/screens/hijri_story_screen.dart';
 import '../../features/tracker/presentation/screens/prayer_garden_screen.dart';
 import '../../features/tracker/presentation/screens/prayer_tracker_screen.dart';
 import '../../features/tracker/presentation/screens/weekly_summary_screen.dart';
@@ -28,7 +41,14 @@ class AppRoutes {
   /// Called by the main layout once it is on screen: flushes a cold-start route.
   static Future<void> markReady() async {
     _ready = true;
-    final cold = await AdhanNativeService.instance.launchRoute();
+    var cold = await AdhanNativeService.instance.launchRoute();
+    if (cold == null && !kIsWeb && Platform.isIOS) {
+      // iOS cold start: the app was launched by tapping a notification that carries a route.
+      try {
+        final d = await FlutterLocalNotificationsPlugin().getNotificationAppLaunchDetails();
+        if (d?.didNotificationLaunchApp ?? false) cold = d?.notificationResponse?.payload;
+      } catch (_) {}
+    }
     final r = _pending ?? cold;
     _pending = null;
     if (r != null && r.isNotEmpty) await handle(r);
@@ -54,6 +74,30 @@ class AppRoutes {
         nav.push(MaterialPageRoute(builder: (_) => const WeeklySummaryScreen()));
       } else if (route == 'zakat') {
         nav.push(MaterialPageRoute(builder: (_) => const ZakatScreen()));
+      } else if (route == 'gratitude') {
+        nav.push(MaterialPageRoute(builder: (_) => const GratitudeScreen()));
+      } else if (route == 'khatma') {
+        nav.push(MaterialPageRoute(builder: (_) => const KhatmaScreen()));
+      } else if (route == 'hifz') {
+        nav.push(MaterialPageRoute(builder: (_) => const HifzHomeScreen()));
+      } else if (route == 'hifz:review') {
+        nav.push(MaterialPageRoute(builder: (_) => const HifzHomeScreen()));
+        nav.push(MaterialPageRoute(builder: (_) => const HifzReviewScreen()));
+      } else if (route == 'hifz:learn') {
+        nav.push(MaterialPageRoute(builder: (_) => const HifzHomeScreen()));
+        nav.push(MaterialPageRoute(builder: (_) => const HifzLearnScreen()));
+      } else if (route == 'letters' || route.startsWith('letters:')) {
+        final id = route.startsWith('letters:') ? int.tryParse(route.substring(8)) : null;
+        nav.push(MaterialPageRoute(builder: (_) => LettersScreen(openLetterId: id)));
+      } else if (route == 'post' || route.startsWith('post:')) {
+        // a letter from a stranger arrived (push) → Bushra's Post, straight to the letter
+        nav.push(MaterialPageRoute(builder: (_) => const PostScreen(openInbox: true)));
+      } else if (route == 'qiblashadow') {
+        nav.push(MaterialPageRoute(builder: (_) => const QiblaShadowScreen()));
+      } else if (route == 'moon') {
+        nav.push(MaterialPageRoute(builder: (_) => const MoonScreen()));
+      } else if (route == 'story') {
+        nav.push(MaterialPageRoute(builder: (_) => const HijriStoryScreen()));
       } else if (route == 'garden') {
         nav.push(MaterialPageRoute(builder: (_) => const PrayerGardenScreen()));
       } else if (route == 'tracker') {

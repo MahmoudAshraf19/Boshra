@@ -1694,4 +1694,58 @@ class AppLocalizationsFr extends AppLocalizations {
 
   @override
   String get pmLabel => 'PM';
+
+  @override
+  String get exactAlarmPermissionTitle => 'Alarmes exactes';
+
+  @override
+  String get exactAlarmPermissionDesc =>
+      'Garantit le déclenchement de l\'Adhan à la seconde exacte même lorsque l\'appareil est en veille';
+
+  @override
+  String get storagePermissionTitle => 'Stockage de l\'appareil';
+
+  @override
+  String get storagePermissionDesc =>
+      'Pour enregistrer les récitations du Coran téléchargées et les écouter hors ligne';
+
+  @override
+  String get notificationsPermissionFullDesc =>
+      'Pour envoyer les alertes de l\'Adhan, les rappels avant la prière et les Azkar quotidiens';
+
+  @override
+  String get noCommercialTrackingDesc =>
+      'Boshra est 100% sans publicité, sans traqueurs commerciaux ni monétisation ; offerte comme aumône continue (Sadaqah Jariyah).';
+
+  @override
+  String get quranRecitationsFeatureDesc =>
+      'Récitations émouvantes par de grands récitateurs avec Tafsir et téléchargements hors ligne';
+
+  @override
+  String get islamicRadiosFeatureTitle => 'Radios islamiques';
+
+  @override
+  String get islamicRadiosFeatureDesc =>
+      'Diffusion en direct de plus de 165 stations de radio coraniques et islamiques 24h/24';
+
+  @override
+  String get prayerTimesFeatureDesc =>
+      'Horaires de prière précis avec 9 voix de Muezzin, alertes avant prière et bannière d\'arrêt';
+
+  @override
+  String get smartTasbeehFeatureTitle => 'Tasbih intelligent';
+
+  @override
+  String get smartTasbeehFeatureDesc =>
+      'Compteur numérique interactif avec retour haptique et sauvegarde des invocations';
+
+  @override
+  String get visitWebsite => 'Visitez notre site web';
+
+  @override
+  String get visitWebsiteDesc =>
+      'Découvrez les fonctionnalités, récitations et plus';
+
+  @override
+  String get viewMoreOnWebsite => 'En savoir plus sur notre site web';
 }

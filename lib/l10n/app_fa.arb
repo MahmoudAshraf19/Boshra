@@ -578,5 +578,20 @@
   "weeklySentenceStrongest": "بهترین نماز شما: {prayer}",
   "weeklySentenceWeakest": "و کمترین: {prayer}",
   "amLabel": "ق.ظ",
-  "pmLabel": "ب.ظ"
+  "pmLabel": "ب.ظ",
+  "exactAlarmPermissionTitle": "هشدارهای دقیق",
+  "exactAlarmPermissionDesc": "تضمین پخش اذان در ثانیه دقیق حتی هنگام قفل بودن صفحه یا حالت خواب گوشی",
+  "storagePermissionTitle": "حافظه دستگاه",
+  "storagePermissionDesc": "برای ذخیره تلاوت‌های دانلود شده قرآن جهت پخش و گوش دادن آفلاین",
+  "notificationsPermissionFullDesc": "برای ارسال به موقع هشدارهای اذان، یادآوری‌های پیش از نماز و اذکار روزانه",
+  "noCommercialTrackingDesc": "بشری کاملاً بدون تبلیغات و بدون هرگونه ردیاب تجاری یا درآمدزایی است؛ وقف به عنوان صدقه جاریه.",
+  "quranRecitationsFeatureDesc": "تلاوت‌های دلنشین قاریان برجسته همراه با تفسیر و دانلود آفلاین",
+  "islamicRadiosFeatureTitle": "رادیوهای اسلامی",
+  "islamicRadiosFeatureDesc": "پخش زنده بیش از ۱۶۵ ایستگاه رادیویی قرآن و برنامه‌های اسلامی به صورت ۲۴ ساعته",
+  "prayerTimesFeatureDesc": "اوقات دقیق شرعی با ۹ مؤذن، هشدارهای قبل از نماز و اعلان توقف اذان",
+  "smartTasbeehFeatureTitle": "تسبیح هوشمند",
+  "smartTasbeehFeatureDesc": "صلوات‌شمار دیجیتال تعاملی با ویبره و ثبت و ذخیره خودکار ذکرها",
+  "visitWebsite": "از وب‌سایت ما دیدن کنید",
+  "visitWebsiteDesc": "امکانات بیشتر، تلاوت‌ها و اطلاعات در سایت رسمی",
+  "viewMoreOnWebsite": "برای مشاهده بیشتر در وب‌سایت"
 }

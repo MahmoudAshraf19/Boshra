@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_label">Próxima oración</string>
+    <string name="widget_garden_label">Jardín de oraciones</string>
+    <string name="widget_next_desc">Próxima oración con cuenta atrás</string>
+    <string name="widget_garden_desc">Oraciones de hoy y tu racha</string>
+</resources>

@@ -323,6 +323,7 @@ class AdhanService : Service() {
         } catch (_: Exception) {
         }
         NativeDiag.event(this, "adhan_stopped")
+        try { AccessAlert.stop(this) } catch (_: Exception) {}
         MainActivity.notifyAdhanStopped(this)
         stopSelf()
     }

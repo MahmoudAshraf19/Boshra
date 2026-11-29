@@ -3,6 +3,8 @@ import 'package:flutter/services.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/prayer_tracker.dart';
 import '../screens/prayer_garden_screen.dart';
+import 'bushra_bird.dart';
+import 'garden_plants.dart';
 import 'prayer_tree.dart';
 
 /// Home card: today's five trees with a one-tap "I prayed" under each.
@@ -112,6 +114,8 @@ class _PrayerGardenCardState extends State<PrayerGardenCard> with WidgetsBinding
             ]),
           ),
         ),
+        const SizedBox(height: 4),
+        BushraCompanion(prayerNames: names, size: 58),
         const SizedBox(height: 6),
         Row(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -124,11 +128,16 @@ class _PrayerGardenCardState extends State<PrayerGardenCard> with WidgetsBinding
                   child: Column(children: [
                     TreeBounce(
                       trigger: _bounce[i],
-                      child: PrayerTree(
+                      child: GardenPlant(
+                        species: i,
                         level: PrayerTracker.treeLevel(PrayerTracker.streakFor(_m, i)),
+                        state: PrayerTracker.isDone(_m, today, i)
+                            ? PlantState.grown
+                            : _started(i)
+                                ? PlantState.pending
+                                : PlantState.upcoming,
                         size: 54,
-                        doneToday: PrayerTracker.isDone(_m, today, i),
-                        thirsty: _started(i) && !PrayerTracker.isDone(_m, today, i),
+                        glow: PrayerTracker.isDone(_m, today, i),
                       ),
                     ),
                     Text(names[i], style: const TextStyle(fontSize: 11.5, fontWeight: FontWeight.w600)),

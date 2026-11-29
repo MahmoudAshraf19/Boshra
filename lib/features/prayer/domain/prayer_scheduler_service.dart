@@ -11,6 +11,12 @@ import 'prayer_settings.dart';
 import 'reminder_settings.dart';
 import 'iqama_settings.dart';
 import 'prayer_mode_settings.dart';
+import '../../../core/astro/qibla_shadow.dart';
+import '../../gratitude/data/gratitude_store.dart';
+import '../../letters/data/letters_store.dart';
+import '../../tracker/data/hijri_calendar.dart';
+import '../../hifz/data/hifz_store.dart';
+import '../../quran/data/khatma/khatma_plan.dart';
 import '../../tracker/data/pattern_analyzer.dart';
 import '../../tracker/data/prayer_tracker.dart';
 import '../../tracker/data/weekly_stats.dart';
@@ -63,6 +69,14 @@ class PrayerSchedulerService {
       final zakat = await ZakatSettings.load();
       final fajrByDay = <DateTime, DateTime>{};
       final fridayIsha = <DateTime, DateTime>{};
+      final ishaByDay = <DateTime, DateTime>{};
+      final maghribByDay = <DateTime, DateTime>{};
+      await HijriCalendar.load();
+      final khatma = KhatmaStore.instance;
+      await khatma.load(fresh: true);
+      final ramadanOn = await KhatmaStore.ramadanNotify();
+      final hifz = HifzStore.instance;
+      await hifz.load(fresh: true);
       final today = DateTime.now();
       for (int i = 0; i < _days; i++) {
         final date = DateTime(today.year, today.month, today.day + i);
@@ -78,11 +92,17 @@ class PrayerSchedulerService {
         if (model == null) {
           complete = false;
           out.addAll(NotificationPlanBuilders.azkarForDay(date, l10n, rem));
+          if (khatma.plan != null) {
+            out.addAll(NotificationPlanBuilders.khatmaForDay(date, arabic, khatma.plan!, khatma.remind));
+          }
+          out.addAll(NotificationPlanBuilders.hifzForDay(date, arabic, hifz));
           continue;
         }
         final times = _times(date, model, st);
         out.addAll(_planDay(date, times, st, l10n, dhikr: dhikr));
         if (times[0] != null) fajrByDay[date] = times[0]!;
+        if (times[4] != null) ishaByDay[date] = times[4]!;
+        if (times[3] != null) maghribByDay[date] = times[3]!;
         if (date.weekday == DateTime.friday && times[4] != null) fridayIsha[date] = times[4]!;
         out.addAll(_extraPlans(
           date: date,
@@ -111,11 +131,23 @@ class PrayerSchedulerService {
         }
         out.addAll(NotificationPlanBuilders.azkarForDay(date, l10n, rem,
             fajr: times[0], asr: times[2], maghrib: times[3]));
+        if (khatma.plan != null) {
+          out.addAll(NotificationPlanBuilders.khatmaForDay(date, arabic, khatma.plan!, khatma.remind, fajr: times[0]));
+        }
+        out.addAll(NotificationPlanBuilders.hifzForDay(date, arabic, hifz));
+        if (ramadanOn) {
+          out.addAll(NotificationPlanBuilders.ramadanNightForDay(date, arabic, isha: times[4]));
+        }
       }
       // After the per-day loop: plans that need several days / settings.
       out.addAll(_sleepPlans(pset, fajrByDay, l10n));
       if (weeklyOn && trackerUsed) out.addAll(_weeklyPlans(fridayIsha, trk, l10n));
       out.addAll(_zakatPlans(zakat, l10n));
+      await HijriCalendar.load();
+      out.addAll(await _gratitudePlans(prefs, ishaByDay, l10n));
+      out.addAll(await _letterPlans(l10n));
+      out.addAll(_shadowPlans(prefs, l10n));
+      out.addAll(_moonPlans(prefs, maghribByDay, l10n));
     } catch (e, s) {
       AppLogger.e(_tag, e, s, 'buildPlan');
       complete = false;
@@ -270,6 +302,135 @@ class PrayerSchedulerService {
     return ar ? ar4[k] : en4[k];
   }
 
+  // ---- nightly gratitude question (and the month card on the last Hijri day)
+  // On by default (the switch in the screen turns it off). Time: an hour after Isha, or 21:30 when
+  // the prayer times of that day are unknown (offline / no location) so the question never goes missing.
+  Future<List<NotificationPlan>> _gratitudePlans(
+      SharedPreferences prefs, Map<DateTime, DateTime> ishaByDay, AppLocalizations l10n) async {
+    if (!(prefs.getBool('gratitude_on') ?? true)) return const [];
+    final ar = l10n.localeName.startsWith('ar');
+    final entries = await GratitudeStore.load();
+    final now = DateTime.now();
+    final out = <NotificationPlan>[];
+    for (int i = 0; i < _days; i++) {
+      final d = DateTime(now.year, now.month, now.day + i);
+      final isha = ishaByDay[d];
+      var at = isha != null ? isha.add(const Duration(minutes: 60)) : DateTime(d.year, d.month, d.day, 21, 30);
+      final cap = DateTime(d.year, d.month, d.day, 23, 30);
+      if (at.isAfter(cap)) at = DateTime(d.year, d.month, d.day, 23);
+      if (!at.isAfter(now)) continue;
+      final h = HijriCalendar.fromGregorian(d);
+      final last = h.day == HijriCalendar.monthLength(h.year, h.month);
+      if (!last && (entries[PrayerTracker.dayKey(d)] ?? '').isNotEmpty) continue; // already wrote today
+      final month = HijriCalendar.monthName(h.month, ar);
+      out.add(NotificationPlan(
+        id: NotificationIds.gratitude(d),
+        title: last
+            ? (ar ? 'بطاقة نِعَم شهر $month جاهزة 🤍' : 'Your $month gratitude card is ready 🤍')
+            : (ar ? 'شكرًا لله 🤍' : 'Shukran lillah 🤍'),
+        body: last
+            ? (ar ? 'اكتب نعمة الليلة، وشوف نِعَم الشهر كله في بطاقة واحدة.' : 'Write tonight’s blessing and see the whole month in one card.')
+            : (ar ? 'إيه النعمة اللي لاحظتها النهارده؟ سطر واحد يكفي.' : 'What blessing did you notice today? One line is enough.'),
+        when: at,
+        sound: NotificationSound.silent, // calm, no sound
+        islamicStyle: false,
+        route: 'gratitude',
+      ));
+    }
+    return out;
+  }
+
+  // ---- letters to myself: each one arrives as a notification on the day + hour the user chose,
+  // and the notification shows the letter itself. Tapping it opens that letter.
+  Future<List<NotificationPlan>> _letterPlans(AppLocalizations l10n) async {
+    final ar = l10n.localeName.startsWith('ar');
+    final now = DateTime.now();
+    final cap = defaultTargetPlatform == TargetPlatform.iOS ? 10 : 40; // iOS keeps at most 64 pending
+    final out = <NotificationPlan>[];
+    for (final l in await LettersStore.load()) {
+      if (l.opened) continue;
+      final at = l.opensAt;
+      if (!at.isAfter(now)) continue;
+      final text = l.text.trim();
+      out.add(NotificationPlan(
+        id: NotificationIds.letter(l.id),
+        title: ar ? '✉️ رسالة من نفسك' : '✉️ A letter from yourself',
+        body: text.length > 300 ? '${text.substring(0, 300)}…' : text,
+        when: at,
+        sound: NotificationSound.short,
+        islamicStyle: true,
+        route: 'letters:${l.id}',
+      ));
+      if (out.length >= cap) break;
+    }
+    return out;
+  }
+
+  // ---- "the Sun is above the Kaaba" (twice a year), only if visible at the user's place
+  List<NotificationPlan> _shadowPlans(SharedPreferences prefs, AppLocalizations l10n) {
+    if (!(prefs.getBool('shadow_notify') ?? true)) return const [];
+    final lat = prefs.getDouble('home_loc_lat') ?? prefs.getDouble('last_latitude');
+    final lng = prefs.getDouble('home_loc_lng') ?? prefs.getDouble('last_longitude');
+    if (lat == null || lng == null) return const [];
+    final ar = l10n.localeName.startsWith('ar');
+    final now = DateTime.now();
+    final out = <NotificationPlan>[];
+    for (final y in [now.year, now.year + 1]) {
+      var idx = 0;
+      for (final e in QiblaShadow.eventsOf(y)) {
+        final local = e.utc.toLocal();
+        final at = local.subtract(const Duration(minutes: 15));
+        idx++;
+        if (!at.isAfter(now) || at.isAfter(now.add(Duration(days: _days + 1)))) continue;
+        final v = QiblaShadow.at(e, lat, lng);
+        if (!v.visible) continue;
+        final hh = local.hour.toString().padLeft(2, '0');
+        final mm = local.minute.toString().padLeft(2, '0');
+        out.add(NotificationPlan(
+          id: NotificationIds.shadow(idx + (y % 2) * 2),
+          title: ar ? '☀️🕋 الشمس فوق الكعبة بعد 15 دقيقة' : '☀️🕋 The Sun is above the Kaaba in 15 minutes',
+          body: ar
+              ? 'الساعة $hh:$mm يشير ظل أي عمود عكس القبلة. جرّبها بعود رأسي!'
+              : 'At $hh:$mm any vertical shadow points away from the Qibla. Try it with a stick!',
+          when: at,
+          sound: NotificationSound.short,
+          islamicStyle: true,
+          route: 'qiblashadow',
+        ));
+      }
+    }
+    return out;
+  }
+
+  // ---- crescent-watching night: the evening of the 29th of each Hijri month
+  List<NotificationPlan> _moonPlans(SharedPreferences prefs, Map<DateTime, DateTime> maghribByDay, AppLocalizations l10n) {
+    if (!(prefs.getBool('moon_notify') ?? true)) return const [];
+    final ar = l10n.localeName.startsWith('ar');
+    final now = DateTime.now();
+    final out = <NotificationPlan>[];
+    for (final e in maghribByDay.entries) {
+      final h = HijriCalendar.fromGregorian(e.key);
+      if (h.day != 29) continue;
+      final at = e.value.subtract(const Duration(minutes: 15));
+      if (!at.isAfter(now)) continue;
+      final next = HijriCalendar.monthName(HijriCalendar.shift(h.year, h.month, 1).$2, ar);
+      final hh = e.value.hour.toString().padLeft(2, '0');
+      final mm = e.value.minute.toString().padLeft(2, '0');
+      out.add(NotificationPlan(
+        id: NotificationIds.moon(e.key),
+        title: ar ? 'الليلة ليلة تحري هلال $next 🌙' : 'Tonight: watching for the $next crescent 🌙',
+        body: ar
+            ? 'غروب الشمس $hh:$mm. اعتمد على إعلان دار الإفتاء. اضغط لمعرفة حالة القمر.'
+            : 'Sunset is at $hh:$mm. Rely on the official announcement. Tap to see the Moon.',
+        when: at,
+        sound: NotificationSound.short,
+        islamicStyle: true,
+        route: 'moon',
+      ));
+    }
+    return out;
+  }
+
   // ---- dhikr suggestion merged into the Adhan notification
   static String _dhikrRoute(int i) => switch (i) {
         0 => 'azkar:morning',
@@ -416,6 +577,7 @@ class PrayerSchedulerService {
           // One notification with the Adhan AND the right dhikr for this time (tap → opens it).
           body: dhikr ? '${l10n.prayerNotifBody}\n${_dhikrHint(i, arabic)}' : l10n.prayerNotifBody,
           route: dhikr ? _dhikrRoute(i) : null,
+          prayerIndex: i,
           when: time,
           sound: sound,
           adhanId: st.adhanReciter,

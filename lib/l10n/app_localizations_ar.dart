@@ -1666,4 +1666,58 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get pmLabel => 'م';
+
+  @override
+  String get exactAlarmPermissionTitle => 'المنبهات الدقيقة';
+
+  @override
+  String get exactAlarmPermissionDesc =>
+      'لضمان انطلاق صوت الأذان في التوقيت الفعلي الدقيق بالثانية حتى عند قفل الشاشة أو سكون الهاتف';
+
+  @override
+  String get storagePermissionTitle => 'ذاكرة التخزين';
+
+  @override
+  String get storagePermissionDesc =>
+      'لحفظ تلاوات السور القرآنية المحملة على هاتفك لتشغيلها والاستماع إليها دون اتصال بالإنترنت';
+
+  @override
+  String get notificationsPermissionFullDesc =>
+      'لإرسال تنبيهات الأذان، تنبيهات ما قبل الصلاة، والأذكار اليومية في أوقاتها المحددة بدقة';
+
+  @override
+  String get noCommercialTrackingDesc =>
+      'تطبيق بشرى خالٍ تماماً من الإعلانات ومن أي أدوات تتبع تجارية أو تحليلات ربحية؛ التطبيق صدقة جارية ولوجه الله تعالى.';
+
+  @override
+  String get quranRecitationsFeatureDesc =>
+      'تلاوات خاشعة لكبار القراء (المنشاوي، عبد الباسط، الحصري...) مع التفسير والتحميل بلا إنترنت';
+
+  @override
+  String get islamicRadiosFeatureTitle => 'الإذاعات الإسلامية';
+
+  @override
+  String get islamicRadiosFeatureDesc =>
+      'بث مباشر لأكثر من 165 محطة إذاعية قرآنية وإسلامية على مدار 24 ساعة';
+
+  @override
+  String get prayerTimesFeatureDesc =>
+      'مواقيت دقيقة مع 9 مؤذنين، وتنبيهات قبل الصلاة، وبانر تفاعلي لإيقاف الأذان';
+
+  @override
+  String get smartTasbeehFeatureTitle => 'السبحة الإلكترونية';
+
+  @override
+  String get smartTasbeehFeatureDesc =>
+      'عداد تسبيح ذكي مع تفاعل اهتزازي، أذكار مسبقة، وحفظ عدد التسبيحات تلقائياً';
+
+  @override
+  String get visitWebsite => 'قم بزيارة موقعنا';
+
+  @override
+  String get visitWebsiteDesc =>
+      'استكشف المميزات، التلاوات، والمزيد عبر موقعنا الرسمي';
+
+  @override
+  String get viewMoreOnWebsite => 'للاطلاع على المزيد عبر الموقع';
 }

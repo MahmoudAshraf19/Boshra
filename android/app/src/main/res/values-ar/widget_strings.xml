@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="widget_next_label">الصلاة القادمة</string>
+    <string name="widget_garden_label">حديقة الصلوات</string>
+    <string name="widget_next_desc">الصلاة القادمة مع عدّاد تنازلي</string>
+    <string name="widget_garden_desc">صلوات اليوم وسلسلتك</string>
+</resources>

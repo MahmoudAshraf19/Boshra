@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Boshra — Terms &amp; Conditions</title>
+  <meta name="description" content="Official Terms &amp; Conditions and Community Guidelines for Boshra, including Boshra's Post.">
+  <meta name="theme-color" content="#2A5D34">
+  <link rel="icon" type="image/png" href="logo.png">
+  <style>
+    :root {
+      --bg: #f6f4ec;
+      --card: #ffffff;
+      --soft: #f2ede0;
+      --text: #1f2620;
+      --muted: #566057;
+      --primary: #2A5D34;
+      --gold: #B8863B;
+      --border: #e4decb;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px 16px 64px;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Cairo", "Tajawal", Helvetica, Arial, sans-serif;
+      line-height: 1.75;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap { max-width: 860px; margin: 0 auto; }
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--primary);
+      text-decoration: none;
+    }
+    .brand img { width: 34px; height: 34px; object-fit: contain; }
+    .nav { display: flex; flex-wrap: wrap; gap: 8px; }
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--card);
+      color: var(--text);
+      padding: 8px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .pill.active { background: var(--primary); color: #fff; border-color: var(--primary); }
+    .hero {
+      background: linear-gradient(135deg, rgba(42,93,52,0.12), rgba(184,134,59,0.12));
+      border: 1.5px solid rgba(42,93,52,0.22);
+      border-radius: 24px;
+      padding: 32px 24px;
+      text-align: center;
+      margin-bottom: 22px;
+    }
+    .hero-logo {
+      width: 88px;
+      height: 88px;
+      object-fit: contain;
+      margin-bottom: 12px;
+      filter: drop-shadow(0 6px 14px rgba(0,0,0,0.12));
+    }
+    .hero h1 { margin: 0 0 6px; font-size: 26px; color: var(--primary); }
+    .hero .updated { font-size: 13px; color: var(--muted); font-weight: 600; margin-bottom: 14px; }
+    .badges { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; }
+    .badge {
+      background: rgba(255,255,255,0.85);
+      border: 1px solid var(--border);
+      color: var(--primary);
+      padding: 6px 12px;
+      border-radius: 12px;
+      font-size: 12.5px;
+      font-weight: 700;
+    }
+    .section {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 24px;
+      margin-bottom: 16px;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.03);
+    }
+    .section h2 {
+      margin: 0 0 12px;
+      font-size: 18.5px;
+      color: var(--primary);
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+    .section p { margin: 0 0 10px; color: var(--text); font-size: 14.5px; }
+    .section ul { margin: 6px 0 10px; padding-inline-start: 22px; }
+    .section li { margin-bottom: 6px; font-size: 14.5px; }
+    .highlight {
+      background: var(--soft);
+      border-inline-start: 4px solid var(--gold);
+      border-radius: 10px;
+      padding: 12px 16px;
+      margin: 12px 0;
+      font-size: 14px;
+      color: var(--text);
+    }
+    a { color: var(--primary); font-weight: 700; text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    footer {
+      text-align: center;
+      margin-top: 28px;
+      padding-top: 18px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13.5px;
+    }
+    footer .credit { font-weight: 800; color: var(--primary); font-size: 15px; margin-bottom: 6px; }
+    [data-lang] { display: none; }
+    html[lang="en"] [data-lang="en"],
+    html[lang="ar"] [data-lang="ar"] { display: block; }
+    @media (max-width: 600px) {
+      .hero { padding: 24px 16px; }
+      .section { padding: 18px 16px; }
+      .hero h1 { font-size: 22px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="terms.html">
+        <img src="logo.png" alt="Boshra Logo">
+        <span data-lang="en">Boshra — Terms &amp; Conditions</span>
+        <span data-lang="ar">بُشرى — الشروط والأحكام</span>
+      </a>
+      <div class="nav">
+        <a class="pill" href="privacy.html" id="nav-privacy">Privacy Policy</a>
+        <a class="pill active" href="terms.html" id="nav-terms">Terms &amp; Conditions</a>
+        <button class="pill" id="btn-lang" onclick="toggleLang()">العربية</button>
+      </div>
+    </div>
+
+    <!-- ==================== ENGLISH ==================== -->
+    <div data-lang="en">
+      <div class="hero">
+        <img class="hero-logo" src="logo.png" alt="Boshra Logo">
+        <h1>Official Terms of Use</h1>
+        <div class="updated">Boshra • Last Updated: November 27, 2026</div>
+        <div class="badges">
+          <span class="badge">100% Free Waqf</span>
+          <span class="badge">Zero Ads Ever</span>
+          <span class="badge">Complete Privacy</span>
+          <span class="badge">Verified Content</span>
+          <span class="badge">Optional Boshra's Post</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>1. Acceptance &amp; About Boshra</h2>
+        <p>By downloading, accessing, or using <strong>Boshra</strong>, you agree to these Terms &amp; Conditions. Boshra is a 100% free, ad-free Islamic companion offering the Holy Quran (Ottoman script, Tafsir, bookmarks/highlights/notes, Khatma plans, and offline audio recitations), Fortress of the Muslim (Azkar) &amp; Smart Tasbih, accurate prayer times with 9 renowned Muadhins and Prayer Garden, Qibla compass, 165+ live Islamic radio stations, interactive Stories of the Prophets &amp; Campaigns of the Prophet ﷺ, daily Sahaba Quiz, Names of Allah, and the optional <strong>Boshra's Post</strong> feature.</p>
+      </div>
+
+      <div class="section">
+        <h2>2. Boshra's Post — User-Generated Content (UGC) Rules</h2>
+        <div class="highlight">
+          <strong>Boshra's Post</strong> is completely optional. If you opt in, you may send at most <strong>one short letter per day</strong> to an anonymous fellow Muslim and receive at most <strong>one letter per day</strong>.
+        </div>
+        <ul>
+          <li><strong>Your Responsibility:</strong> You alone are responsible for the content of every letter you write.</li>
+          <li><strong>Prohibited Content:</strong> You must never include personal names, phone numbers, email addresses, social media handles, links, addresses, profanity, hate speech, harassment, spam, or unlawful/inappropriate content.</li>
+          <li><strong>Automated Screening &amp; Enforcement:</strong> Letters are screened automatically and violating letters are rejected. Recipients may report any letter for immediate removal; users whose letters are repeatedly reported (3 strikes) are automatically blocked.</li>
+          <li><strong>Retention &amp; Control:</strong> Letters and anonymous metadata are stored on Firebase for up to <strong>30 days</strong> and deleted automatically. You can stop receiving letters or delete all your data at any time from Boshra's Post Settings.</li>
+          <li><strong>No Delivery Guarantee:</strong> Letters are delivered anonymously; we do not guarantee delivery timing or that a letter will be read.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>3. Prayer Times, Qibla &amp; Religious Content</h2>
+        <p>Prayer times and Qibla direction depend on your device location, calculation settings, magnetic sensors, and alarm permissions. All religious, historical, and educational content is provided with care for personal use and does not replace local mosques or qualified scholars.</p>
+      </div>
+
+      <div class="section">
+        <h2>4. Third-Party Audio, Downloads &amp; Acceptable Use</h2>
+        <ul>
+          <li>Quran recitations and live Islamic radio streams are sourced from public Islamic relays (including mp3quran, islamic.network, and everyayah) for personal, non-commercial use.</li>
+          <li>Downloaded recitations are for offline personal listening only and must not be redistributed or exploited commercially.</li>
+          <li>You must not disrupt, reverse engineer, abuse, or attempt unauthorized access to Boshra or its services.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>5. Disclaimer, Changes &amp; Contact</h2>
+        <p>Boshra is provided on an "as available" basis without warranties of uninterrupted operation. To the maximum extent permitted by law, Boshra shall not be liable for indirect or consequential damages. We may update these Terms as features evolve.</p>
+        <p>Questions? Contact us at: <a href="mailto:mahmoudashraf.eng19@gmail.com">mahmoudashraf.eng19@gmail.com</a></p>
+      </div>
+
+      <footer>
+        <div class="credit">Eng. Mahmoud Ashraf — Boshra</div>
+        <div><a href="privacy.html">Read Privacy Policy</a> · <a href="mailto:mahmoudashraf.eng19@gmail.com">mahmoudashraf.eng19@gmail.com</a></div>
+      </footer>
+    </div>
+
+    <!-- ==================== ARABIC ==================== -->
+    <div data-lang="ar">
+      <div class="hero">
+        <img class="hero-logo" src="logo.png" alt="شعار بُشرى">
+        <h1>وثيقة الاستخدام الرسمية — الشروط والأحكام</h1>
+        <div class="updated">بُشرى • آخر تحديث: 27 نوفمبر 2026</div>
+        <div class="badges">
+          <span class="badge">مجاني 100% لوجه الله</span>
+          <span class="badge">خالٍ تمامًا من الإعلانات</span>
+          <span class="badge">حماية كاملة للخصوصية</span>
+          <span class="badge">محتوى شرعي مراجع</span>
+          <span class="badge">بريد بُشرى اختياري</span>
+        </div>
+      </div>
+
+      <div class="section">
+        <h2>1. الموافقة والتعريف ببُشرى</h2>
+        <p>بتنزيل أو استخدام <strong>بُشرى</strong>، فإنك تقر بموافقتك على هذه الشروط والأحكام. بُشرى رفيق إسلامي مجاني بالكامل وخالٍ من الإعلانات لوجه الله تعالى، يضم القرآن الكريم بالرسم العثماني وتفسيره وعلاماته وخطط الختمة والتلاوات، وحصن المسلم والتسبيح الذكي، ومواقيت الصلاة والأذان بـ 9 مؤذنين وحديقة الصلاة، واتجاه القبلة، وأكثر من 165 إذاعة إسلامية، وقصص الأنبياء وغزوات الرسول ﷺ، وتحدّي الصحابة اليومي وأسماء الله الحسنى، وميزة <strong>بريد بُشرى</strong> الاختيارية.</p>
+      </div>
+
+      <div class="section">
+        <h2>2. قواعد استخدام «بريد بُشرى» والمحتوى الآمن (UGC)</h2>
+        <div class="highlight">
+          ميزة <strong>بريد بُشرى</strong> اختيارية بالكامل. عند تفعيلها يمكنك إرسال <strong>رسالة واحدة قصيرة يوميًا</strong> لمسلم مجهول، واستقبال <strong>رسالة واحدة يوميًا</strong> بحد أقصى.
+        </div>
+        <ul>
+          <li><strong>مسؤوليتك الكاملة:</strong> أنت وحدك مسؤول عن محتوى كل رسالة تكتبها.</li>
+          <li><strong>المحتوى الممنوع:</strong> يُمنع تمامًا تضمين الأسماء الشخصية، أرقام الهواتف، البريد الإلكتروني، حسابات التواصل، الروابط، العناوين، أو أي ألفاظ غير لائقة أو مسيئة أو مزعجة أو مخالفة للقانون.</li>
+          <li><strong>الفحص التلقائي والإبلاغ والحظر:</strong> تُفحص الرسائل تلقائيًا وتُرفض الرسائل المخالفة، ويحق للمستلم الإبلاغ عن أي رسالة لإزالتها فورًا، ويُحظر المستخدم تلقائيًا عند تكرار المخالفات (3 بلاغات).</li>
+          <li><strong>الحفظ والتحكم:</strong> تُحفظ الرسائل والبيانات المجهولة على خوادم Firebase بحد أقصى <strong>30 يومًا</strong> ثم تُحذف تلقائيًا، ويمكنك إيقاف الاستقبال أو حذف بياناتك بالكامل في أي وقت من إعدادات بريد بُشرى.</li>
+          <li><strong>عدم ضمان التوقيت:</strong> تُسلَّم الرسائل بشكل مجهول ولا نضمن وقت التسليم أو قراءة الرسالة.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>3. مواقيت الصلاة والقبلة والمحتوى الشرعي</h2>
+        <p>تعتمد مواقيت الصلاة واتجاه القبلة على موقع الجهاز وإعدادات الحساب وحساسات البوصلة وأذونات المنبهات. يُقدَّم كل المحتوى الشرعي والتاريخي بعناية للاستخدام الشخصي ولا يُغني عن المسجد المحلي أو أهل العلم الموثوقين.</p>
+      </div>
+
+      <div class="section">
+        <h2>4. البثوث والتنزيلات والاستخدام المقبول</h2>
+        <ul>
+          <li>التلاوات وأكثر من 165 إذاعة إسلامية تُبث مباشرة من مصادر إسلامية عامة ومصرّح بها (مثل mp3quran وislamic.network وeveryayah) للاستخدام الشخصي غير التجاري.</li>
+          <li>التلاوات المحمّلة للاستماع الشخصي دون إنترنت فقط ويُحظر إعادة توزيعها أو استغلالها تجاريًا.</li>
+          <li>يُحظر تعطيل الخدمة أو محاولة الوصول غير المصرح به أو إساءة استخدام أي ميزة.</li>
+        </ul>
+      </div>
+
+      <div class="section">
+        <h2>5. إخلاء المسؤولية والتحديثات والتواصل</h2>
+        <p>يُقدَّم بُشرى «كما هو متاح» دون ضمانات لعدم الانقطاع، وقد نحدّث هذه الشروط مع إضافة ميزات جديدة.</p>
+        <p>لأي استفسار حول الشروط والأحكام: <a href="mailto:mahmoudashraf.eng19@gmail.com">mahmoudashraf.eng19@gmail.com</a></p>
+      </div>
+
+      <footer>
+        <div class="credit">المهندس / محمود أشرف — بُشرى</div>
+        <div><a href="privacy.html?lang=ar">قراءة سياسة الخصوصية</a> · <a href="mailto:mahmoudashraf.eng19@gmail.com">mahmoudashraf.eng19@gmail.com</a></div>
+      </footer>
+    </div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    let lang = params.get('lang') === 'ar' ? 'ar' : 'en';
+
+    function applyLang() {
+      const ar = lang === 'ar';
+      document.documentElement.lang = lang;
+      document.documentElement.dir = ar ? 'rtl' : 'ltr';
+      document.title = ar ? 'بُشرى — الشروط والأحكام' : 'Boshra — Terms & Conditions';
+      document.getElementById('nav-privacy').textContent = ar ? 'سياسة الخصوصية' : 'Privacy Policy';
+      document.getElementById('nav-privacy').href = ar ? 'privacy.html?lang=ar' : 'privacy.html';
+      document.getElementById('nav-terms').textContent = ar ? 'الشروط والأحكام' : 'Terms & Conditions';
+      document.getElementById('btn-lang').textContent = ar ? 'English' : 'العربية';
+    }
+    function toggleLang() { lang = lang === 'en' ? 'ar' : 'en'; applyLang(); }
+    applyLang();
+
+    if ('serviceWorker' in navigator) {
+      navigator.serviceWorker.getRegistrations().then((rs) => rs.forEach((r) => r.unregister()));
+    }
+  </script>
+</body>
+</html>
