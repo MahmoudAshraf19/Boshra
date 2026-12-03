@@ -1,4 +1,5 @@
 import '../notifications/notification_coordinator.dart';
+import '../../features/post/data/post_store.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -27,5 +28,7 @@ class LocaleProvider extends ChangeNotifier {
     notifyListeners();
     // Notification texts are localized → re-create them in the new language.
     NotificationCoordinator.instance.rescheduleAll(force: true);
+    // Bushra's Post: letters, queue and push notifications follow the app language.
+    PostStore.instance.onLanguageChanged(languageCode);
   }
 }

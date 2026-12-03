@@ -1,5 +1,4 @@
 import 'dart:math' as math;
-import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
 
@@ -17,7 +16,6 @@ class PostBirdPose {
     this.quillTo,
     this.holdScroll = false,
     this.sparkle = false,
-    this.hug = 0,
   });
 
   /// 0 = wings down … 1 = wings up.
@@ -41,20 +39,13 @@ class PostBirdPose {
 
   /// Little star next to the winking eye.
   final bool sparkle;
-
-  /// 0..1 – both wings fold forward and hug the scroll she is holding.
-  final double hug;
 }
-
-/// [front] paints only the hugging wings, to be drawn on top of the scroll layer.
-enum PostBirdLayer { all, front }
 
 /// Bushra drawn with the same palette and proportions as the rest of the app, with the extra poses
 /// the post needs. Pure painting – animate by passing a new [pose] every frame.
 class PostBirdPainter extends CustomPainter {
-  const PostBirdPainter(this.pose, {this.layer = PostBirdLayer.all});
+  const PostBirdPainter(this.pose);
   final PostBirdPose pose;
-  final PostBirdLayer layer;
 
   static const _body = Color(0xFFFFD54F);
   static const _belly = Color(0xFFFFF3C4);
@@ -71,12 +62,6 @@ class PostBirdPainter extends CustomPainter {
     canvas.translate(w / 2, w * 0.92);
     canvas.rotate(p.tilt);
     canvas.translate(-w / 2, -w * 0.92);
-
-    if (layer == PostBirdLayer.front) {
-      if (p.hug > 0.01 && p.quillTo == null) _hugWings(canvas, w);
-      canvas.restore();
-      return;
-    }
 
     if (p.perched) {
       canvas.drawOval(
@@ -129,15 +114,11 @@ class PostBirdPainter extends CustomPainter {
       Paint()..color = _belly,
     );
 
-    if (p.holdScroll) _scroll(canvas, w, carried: !p.perched);
+    if (p.holdScroll) _scroll(canvas, w, flying: !p.perched);
 
     // wings (hinged at the shoulders). With a quill, the wing on the pen's side reaches out and holds it.
     final flapAngle = -0.85 + 1.9 * p.flap.clamp(0.0, 1.0);
-    final hug = p.hug.clamp(0.0, 1.0).toDouble();
-    final hugAngle = _hugAngle;
-    final wingAngle = lerpDouble(flapAngle, hugAngle, hug)!;
-    final len = lerpDouble(p.perched ? 0.27 : 0.34, 0.26, hug)!;
-    final wid = lerpDouble(p.perched ? 0.15 : 0.19, 0.15, hug)!;
+    final len = p.perched ? 0.27 : 0.34, wid = p.perched ? 0.15 : 0.19;
     // quillTo is given in the (unrotated) box; convert it into the body's tilted frame so the nib lands exactly there
     final qt = p.quillTo == null ? null : _toBodyFrame(p.quillTo!, w);
     final quillRight = qt == null || qt.dx >= w * 0.5;
@@ -146,19 +127,82 @@ class PostBirdPainter extends CustomPainter {
     if (qt != null) {
       final shoulder = Offset(w * (quillRight ? 0.69 : 0.31), w * 0.60);
       quillAngle = math.atan2(qt.dy - shoulder.dy, qt.dx - shoulder.dx);
-      quillStart = shoulder + Offset(math.cos(quillAngle), math.sin(quillAngle)) * (w * 0.33);
+      quillStart =
+          shoulder +
+          Offset(math.cos(quillAngle), math.sin(quillAngle)) * (w * 0.33);
     }
-    if (qt != null && !quillRight) {
-      _wingShape(canvas, w, Offset(w * 0.31, w * 0.60), quillAngle + math.pi, mirror: false, len: 0.36, wid: 0.15);
+    final hug = p.holdScroll && p.perched && qt == null && p.pointAngle.isNaN;
+    if (hug) {
+      _wingShape(
+        canvas,
+        w,
+        Offset(w * 0.30, w * 0.60),
+        -1.20,
+        mirror: false,
+        len: 0.25,
+        wid: 0.14,
+      );
+    } else if (qt != null && !quillRight) {
+      _wingShape(
+        canvas,
+        w,
+        Offset(w * 0.31, w * 0.60),
+        quillAngle + math.pi,
+        mirror: false,
+        len: 0.36,
+        wid: 0.15,
+      );
     } else {
-      _wingShape(canvas, w, Offset(w * 0.31, w * 0.60), wingAngle, mirror: false, len: len, wid: wid);
+      _wingShape(
+        canvas,
+        w,
+        Offset(w * 0.31, w * 0.60),
+        flapAngle,
+        mirror: false,
+        len: len,
+        wid: wid,
+      );
     }
-    if (qt != null && quillRight) {
-      _wingShape(canvas, w, Offset(w * 0.69, w * 0.60), -quillAngle, mirror: true, len: 0.36, wid: 0.15);
+    if (hug) {
+      _wingShape(
+        canvas,
+        w,
+        Offset(w * 0.70, w * 0.60),
+        -1.02,
+        mirror: true,
+        len: 0.26,
+        wid: 0.14,
+      );
+    } else if (qt != null && quillRight) {
+      _wingShape(
+        canvas,
+        w,
+        Offset(w * 0.69, w * 0.60),
+        -quillAngle,
+        mirror: true,
+        len: 0.36,
+        wid: 0.15,
+      );
     } else if (!p.pointAngle.isNaN) {
-      _wingShape(canvas, w, Offset(w * 0.69, w * 0.60), -p.pointAngle, mirror: true, len: 0.36, wid: 0.15);
+      _wingShape(
+        canvas,
+        w,
+        Offset(w * 0.69, w * 0.60),
+        -p.pointAngle,
+        mirror: true,
+        len: 0.36,
+        wid: 0.15,
+      );
     } else {
-      _wingShape(canvas, w, Offset(w * 0.69, w * 0.60), wingAngle, mirror: true, len: len, wid: wid);
+      _wingShape(
+        canvas,
+        w,
+        Offset(w * 0.69, w * 0.60),
+        flapAngle,
+        mirror: true,
+        len: len,
+        wid: wid,
+      );
     }
 
     // head tuft + cheeks
@@ -348,126 +392,165 @@ class PostBirdPainter extends CustomPainter {
     c.drawCircle(to, w * 0.014, Paint()..color = _ink);
   }
 
-  double get _hugAngle => -1.32 + 0.35 * (pose.flap.clamp(0.0, 1.0) - 0.25);
-
-  /// The two wings folded over the ends of the scroll (drawn above the scroll layer).
-  void _hugWings(Canvas c, double w) {
-    final a = lerpDouble(
-      -0.85 + 1.9 * pose.flap.clamp(0.0, 1.0),
-      _hugAngle,
-      pose.hug.clamp(0.0, 1.0).toDouble(),
-    )!;
-    _wingShape(c, w, Offset(w * 0.31, w * 0.60), a, mirror: false, len: 0.26, wid: 0.15);
-    if (pose.pointAngle.isNaN) {
-      _wingShape(c, w, Offset(w * 0.69, w * 0.60), a, mirror: true, len: 0.26, wid: 0.15);
-    }
-  }
-
-  /// A rolled letter tied with a ribbon. Held against the belly when perched,
-  /// gripped in her claws when she flies.
-  void _scroll(Canvas c, double w, {required bool carried}) {
+  /// A parchment scroll with a red ribbon bow and a golden wax seal (held against the belly).
+  void _scroll(Canvas c, double w, {required bool flying}) {
     c.save();
-    if (carried) {
-      c.translate(w * 0.5, w * 0.93);
-      c.rotate(-0.10);
-      c.scale(0.82);
-    } else {
-      c.translate(w * 0.52, w * 0.80);
-      c.rotate(-0.12);
-    }
-    final sw = w * 0.58, sh = w * 0.16;
+    c.translate(w * 0.52, w * (flying ? 0.84 : 0.80));
+    c.rotate(-0.10);
+    final sw = w * 0.66, sh = w * 0.19;
     final rect = Rect.fromCenter(center: Offset.zero, width: sw, height: sh);
-    const edge = Color(0xFF8D6E63);
-
-    if (carried) {
-      // claws gripping the scroll
-      final leg = Paint()
-        ..color = _beak
-        ..strokeWidth = w * 0.03
-        ..strokeCap = StrokeCap.round;
-      for (final dx in [-w * 0.10, w * 0.10]) {
-        c.drawLine(Offset(dx, -sh / 2 - w * 0.06), Offset(dx, -sh / 2 + w * 0.005), leg);
-        c.drawLine(Offset(dx - w * 0.025, -sh / 2 + w * 0.012), Offset(dx + w * 0.025, -sh / 2 + w * 0.012), leg);
-      }
-    }
-
-    // soft contact shadow
-    c.drawOval(
-      Rect.fromCenter(center: Offset(0, sh * 0.62), width: sw * 0.92, height: sh * 0.34),
-      Paint()..color = Colors.black.withValues(alpha: 0.16),
-    );
-
     final rr = RRect.fromRectAndRadius(rect, Radius.circular(sh / 2));
+    // soft shadow on the belly
+    c.drawRRect(
+      rr.shift(Offset(0, w * 0.022)),
+      Paint()
+        ..color = const Color(0xFF3E2723).withValues(alpha: 0.22)
+        ..maskFilter = MaskFilter.blur(BlurStyle.normal, w * 0.015),
+    );
+    // body (cylinder shading)
     c.drawRRect(
       rr,
       Paint()
         ..shader = const LinearGradient(
           begin: Alignment.topCenter,
           end: Alignment.bottomCenter,
-          colors: [Color(0xFFD9BC7C), Color(0xFFFFF8E1), Color(0xFFF1DDA8), Color(0xFFCDAA66)],
-          stops: [0, 0.32, 0.64, 1],
+          colors: [
+            Color(0xFFFFFAEB),
+            Color(0xFFF4E2B0),
+            Color(0xFFE3C88C),
+            Color(0xFFC9A465),
+          ],
+          stops: [0, 0.35, 0.75, 1],
         ).createShader(rect),
     );
-    // a hint of the paper winding round the cylinder
-    final wind = Paint()
-      ..color = edge.withValues(alpha: 0.22)
+    final edge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.009
+      ..color = const Color(0xFF8D6E63);
+    c.drawRRect(rr, edge);
+    // faint lines of writing
+    final line = Paint()
+      ..style = PaintingStyle.stroke
       ..strokeWidth = w * 0.006
-      ..strokeCap = StrokeCap.round;
-    for (final k in [-0.22, 0.22]) {
-      c.drawLine(Offset(sw * k - sw * 0.05, -sh * 0.40), Offset(sw * k + sw * 0.05, sh * 0.40), wind);
+      ..strokeCap = StrokeCap.round
+      ..color = const Color(0xFF8D6E63).withValues(alpha: 0.25);
+    for (final k in [-0.18, 0.02, 0.20]) {
+      c.drawLine(Offset(-sw * 0.30, sh * k), Offset(sw * 0.30, sh * k), line);
     }
-    c.drawRRect(
-      rr,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w * 0.009
-        ..color = edge,
-    );
-
-    // end caps with the spiral of the roll
-    for (final dx in [-sw / 2 + w * 0.018, sw / 2 - w * 0.018]) {
-      final cap = Rect.fromCenter(center: Offset(dx, 0), width: w * 0.062, height: sh * 0.88);
-      c.drawOval(cap, Paint()..color = const Color(0xFFE9D39A));
-      final ring = Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w * 0.006
-        ..color = edge;
-      c.drawOval(cap, ring);
-      c.drawOval(Rect.fromCenter(center: cap.center, width: cap.width * 0.5, height: cap.height * 0.5), ring);
-      c.drawCircle(cap.center, w * 0.004, Paint()..color = edge);
+    // end caps with a spiral
+    final capEdge = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.008
+      ..color = const Color(0xFF8D6E63);
+    final ring = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.006
+      ..color = const Color(0xFF8D6E63).withValues(alpha: 0.7);
+    for (final sgn in [-1.0, 1.0]) {
+      final cx = sgn * (sw / 2 - sh * 0.30);
+      final cap = Rect.fromCenter(
+        center: Offset(cx, 0),
+        width: sh * 0.52,
+        height: sh * 0.94,
+      );
+      c.drawOval(
+        cap,
+        Paint()
+          ..shader =
+              const RadialGradient(
+                colors: [Color(0xFFF8EBC7), Color(0xFFD8BC80)],
+              ).createShader(
+                Rect.fromCircle(center: Offset(cx, 0), radius: sh * 0.5),
+              ),
+      );
+      c.drawOval(cap, capEdge);
+      c.drawOval(
+        Rect.fromCenter(
+          center: Offset(cx, 0),
+          width: sh * 0.30,
+          height: sh * 0.56,
+        ),
+        ring,
+      );
+      c.drawOval(
+        Rect.fromCenter(
+          center: Offset(cx, 0),
+          width: sh * 0.10,
+          height: sh * 0.20,
+        ),
+        ring,
+      );
     }
-
-    // ribbon + bow
-    final band = Rect.fromCenter(center: Offset.zero, width: w * 0.05, height: sh * 1.08);
-    c.drawRect(band, Paint()..color = const Color(0xFFC62828));
+    // ribbon band
+    final band = Rect.fromLTWH(-w * 0.034, -sh * 0.55, w * 0.068, sh * 1.10);
     c.drawRect(
       band,
       Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = w * 0.004
-        ..color = const Color(0xFF7F1D1D),
+        ..shader = const LinearGradient(
+          colors: [Color(0xFFE05A5A), Color(0xFFC62828), Color(0xFF9E1B1B)],
+        ).createShader(band),
     );
-    final loop = Paint()..color = const Color(0xFFD32F2F);
-    final loopEdge = Paint()
+    // bow
+    final red = Paint()..color = const Color(0xFFD32F2F);
+    final redDark = Paint()..color = const Color(0xFFC62828);
+    final outline = Paint()
       ..style = PaintingStyle.stroke
-      ..strokeWidth = w * 0.005
-      ..color = const Color(0xFF7F1D1D);
-    for (final side in [-1.0, 1.0]) {
-      c.save();
-      c.translate(side * w * 0.032, -sh * 0.02);
-      c.rotate(side * 0.35);
-      final r = Rect.fromCenter(center: Offset.zero, width: w * 0.06, height: w * 0.034);
-      c.drawOval(r, loop);
-      c.drawOval(r, loopEdge);
-      c.restore();
+      ..strokeWidth = w * 0.006
+      ..color = const Color(0xFF8E1B1B);
+    for (final sgn in [-1.0, 1.0]) {
+      final loop = Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(
+          sgn * w * 0.10,
+          -w * 0.085,
+          sgn * w * 0.115,
+          -w * 0.015,
+        )
+        ..quadraticBezierTo(sgn * w * 0.10, w * 0.05, 0, 0)
+        ..close();
+      c.drawPath(loop, red);
+      c.drawPath(loop, outline);
+      final tail = Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(
+          sgn * w * 0.035,
+          w * 0.07,
+          sgn * w * 0.07,
+          w * 0.105,
+        )
+        ..lineTo(sgn * w * 0.045, w * 0.115)
+        ..quadraticBezierTo(sgn * w * 0.02, w * 0.07, 0, 0)
+        ..close();
+      c.drawPath(tail, redDark);
+      c.drawPath(tail, outline);
     }
-    c.drawCircle(Offset(0, -sh * 0.02), w * 0.013, Paint()..color = const Color(0xFFB71C1C));
-    final tail = Paint()
-      ..color = const Color(0xFFC62828)
-      ..strokeWidth = w * 0.011
-      ..strokeCap = StrokeCap.round;
-    c.drawLine(Offset(-w * 0.004, 0), Offset(-w * 0.022, sh * 0.60), tail);
-    c.drawLine(Offset(w * 0.004, 0), Offset(w * 0.020, sh * 0.62), tail);
+    // golden wax seal
+    final sealRect = Rect.fromCircle(center: Offset.zero, radius: w * 0.034);
+    c.drawCircle(
+      Offset.zero,
+      w * 0.034,
+      Paint()
+        ..shader = const RadialGradient(
+          center: Alignment(-0.2, -0.25),
+          colors: [Color(0xFFFFE082), Color(0xFFE0A526), Color(0xFFB77A12)],
+        ).createShader(sealRect),
+    );
+    c.drawCircle(
+      Offset.zero,
+      w * 0.034,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.006
+        ..color = const Color(0xFF8D5A0B),
+    );
+    c.drawCircle(
+      Offset.zero,
+      w * 0.019,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.005
+        ..color = const Color(0xFF8D5A0B).withValues(alpha: 0.55),
+    );
     c.restore();
   }
 
@@ -504,17 +587,6 @@ class _PostBirdLiveState extends State<PostBirdLive>
   )..repeat();
 
   @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    // "reduce motion": the bird keeps a still pose instead of flapping / bobbing forever
-    if (MediaQuery.disableAnimationsOf(context)) {
-      _c.stop();
-    } else if (!_c.isAnimating) {
-      _c.repeat();
-    }
-  }
-
-  @override
   void dispose() {
     _c.dispose();
     super.dispose();
@@ -522,40 +594,34 @@ class _PostBirdLiveState extends State<PostBirdLive>
 
   @override
   Widget build(BuildContext context) {
-    // its own layer: the bird repaints 60×/s without dragging the form or the skyline with it
-    return RepaintBoundary(
-      child: Center(
-        child: SizedBox(
-          width: widget.size,
-          height: widget.size,
-          child: AnimatedBuilder(
-            animation: _c,
-            builder: (_, __) {
-              final t = _c.value * 4.0; // seconds
-              final flap = widget.flying
-                  ? 0.5 + 0.5 * math.sin(t * 2 * math.pi * 2.6)
-                  : 0.25 + 0.05 * math.sin(t * 2);
-              final blink = (t % 3.2) > 3.05;
-              final bob = widget.bob
-                  ? math.sin(t * (widget.flying ? 3.0 : 1.6)) *
-                        widget.size *
-                        (widget.flying ? 0.03 : 0.012)
-                  : 0.0;
-              final pose = PostBirdPose(
-                flap: flap,
-                perched: !widget.flying,
-                tilt: widget.flying ? -0.08 : 0,
-                holdScroll: widget.holdScroll,
-                hug: widget.holdScroll && !widget.flying ? 1.0 : 0.0,
-                eyes: widget.eyes ?? (blink ? PostEyes.closed : PostEyes.open),
-              );
-              return Transform.translate(
-                offset: Offset(0, bob),
-                child: CustomPaint(painter: PostBirdPainter(pose)),
-              );
-            },
-          ),
-        ),
+    return SizedBox(
+      width: widget.size,
+      height: widget.size,
+      child: AnimatedBuilder(
+        animation: _c,
+        builder: (_, __) {
+          final t = _c.value * 4.0; // seconds
+          final flap = widget.flying
+              ? 0.5 + 0.5 * math.sin(t * 2 * math.pi * 2.6)
+              : 0.25 + 0.05 * math.sin(t * 2);
+          final blink = (t % 3.2) > 3.05;
+          final bob = widget.bob
+              ? math.sin(t * (widget.flying ? 3.0 : 1.6)) *
+                    widget.size *
+                    (widget.flying ? 0.03 : 0.012)
+              : 0.0;
+          final pose = PostBirdPose(
+            flap: flap,
+            perched: !widget.flying,
+            tilt: widget.flying ? -0.08 : 0,
+            holdScroll: widget.holdScroll,
+            eyes: widget.eyes ?? (blink ? PostEyes.closed : PostEyes.open),
+          );
+          return Transform.translate(
+            offset: Offset(0, bob),
+            child: CustomPaint(painter: PostBirdPainter(pose)),
+          );
+        },
       ),
     );
   }

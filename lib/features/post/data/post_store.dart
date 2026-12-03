@@ -7,9 +7,9 @@ import 'package:shared_preferences/shared_preferences.dart';
 import '../../tracker/presentation/widgets/bushra_bird.dart' show BushraPrefs;
 import 'post_backend.dart';
 import 'post_check.dart';
+import 'post_lang.dart';
 import 'post_models.dart';
 import 'post_push.dart';
-import 'post_strings.dart';
 
 /// State of Bushra's Post. Works offline: everything the UI needs is mirrored in SharedPreferences,
 /// the server is only asked to sync (on start, on resume, after a push).
@@ -26,8 +26,6 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
   static const _kPendingRead = 'post_pending_read_v1';
   static const _kRegSig = 'post_reg_sig_v1';
   static const _kRegAt = 'post_reg_at_v1';
-  static const _kLang = 'post_lang_v1';
-  static const _kDraft = 'post_draft_v1';
 
   bool _inited = false;
   SharedPreferences? _p;
@@ -39,14 +37,6 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
   int sentCount = 0;
   String birdName = 'Boshra';
   bool busy = false;
-
-  /// Unsent text of the letter being written (kept on this device only, so leaving the screen never loses it).
-  String draft = '';
-  Timer? _draftTimer;
-
-  /// Language the person uses INSIDE the app (not the phone's). Notifications follow it.
-  String? _appLang;
-  String get lang => _lang();
 
   String? _sentDay;
   bool _serverCanSend = true;
@@ -76,29 +66,6 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
   bool get canSendToday =>
       !_blocked && _serverCanSend && _sentDay != _todayKey();
 
-  /// The server stopped this person from sending (so the screen can say so instead of "sent today").
-  bool get blocked => _blocked;
-
-  /// 0‥1 – how far the bird is on its way back, from the real departure time when we know it.
-  double get flightProgress {
-    final o = outbox;
-    final r = o?.returnAt;
-    if (o == null || r == null) return 0.06;
-    final sent = o.sentAt;
-    final totalS = sent != null && r.isAfter(sent)
-        ? r.difference(sent).inSeconds
-        : PostConfig.fallbackFlightMinutes * 60;
-    final leftS = r.difference(DateTime.now()).inSeconds.clamp(0, totalS);
-    return (1 - leftS / totalS).clamp(0.06, 0.96).toDouble();
-  }
-
-  /// Time until the next letter can be written (the local day changes at midnight).
-  Duration get timeUntilNextSend {
-    final n = DateTime.now();
-    final d = DateTime(n.year, n.month, n.day + 1).difference(n);
-    return d.isNegative ? Duration.zero : d;
-  }
-
   static String _todayKey() {
     final n = DateTime.now();
     return '${n.year}-${n.month.toString().padLeft(2, '0')}-${n.day.toString().padLeft(2, '0')}';
@@ -113,10 +80,9 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
     receive = p.getBool(_kReceive) ?? false;
     _sentDay = p.getString(_kSentDay);
     sentCount = p.getInt(_kSentCount) ?? 0;
-    _appLang = p.getString(_kLang);
-    draft = p.getString(_kDraft) ?? '';
     outbox = _decode(p.getString(_kOutbox), PostOutbox.fromJson);
     inbox = _decode(p.getString(_kInbox), PostInbox.fromJson);
+    await PostLang.load();
     birdName = await BushraPrefs.nameFor(_lang());
     WidgetsBinding.instance.addObserver(this);
     _scheduleFlightTimer();
@@ -124,21 +90,8 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
     if (consent) unawaited(_bootstrap());
   }
 
-  String _lang() => PostStrings.normalize(
-    _appLang ?? WidgetsBinding.instance.platformDispatcher.locale.languageCode,
-  );
-
-  /// Called from the screens with the app's current locale. Saves it and, when it changed,
-  /// tells the server so that push notifications come in the right language. Never notifies listeners
-  /// (safe to call from build).
-  Future<void> syncLang(String code) async {
-    final l = PostStrings.normalize(code);
-    if (_appLang == l) return;
-    _appLang = l;
-    final p = _p ??= await SharedPreferences.getInstance();
-    await p.setString(_kLang, l);
-    if (consent) unawaited(_bootstrap()); // signature contains the language → re-registers
-  }
+  /// The app's language (not the phone's) – see [PostLang].
+  String _lang() => PostLang.cached;
 
   @override
   void didChangeAppLifecycleState(AppLifecycleState state) {
@@ -154,30 +107,47 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
     }
   }
 
-  Future<void> _bootstrap() async {
-    debugPrint('[BushraPost] _bootstrap: consent=$consent receive=$receive');
-    if (!await PostBackend.ensureReady()) {
-      debugPrint('[BushraPost] _bootstrap: ensureReady=false');
-      return;
-    }
+  /// Registers (consent / receive / LANGUAGE / time zone / token) when something changed or once a week.
+  Future<bool> _registerIfNeeded() async {
     final p = _p ??= await SharedPreferences.getInstance();
     final lang = _lang();
     final sig = '$consent|$receive|$lang|${PostBackend.tzOffsetMinutes}';
     final lastAt = p.getInt(_kRegAt) ?? 0;
     final ageMs = DateTime.now().millisecondsSinceEpoch - lastAt;
-    if (p.getString(_kRegSig) != sig || ageMs > 7 * 24 * 3600 * 1000) {
-      try {
-        await PostBackend.register(
-          consent: consent,
-          receive: receive,
-          lang: lang,
-        );
-        await p.setString(_kRegSig, sig);
-        await p.setInt(_kRegAt, DateTime.now().millisecondsSinceEpoch);
-      } catch (e) {
-        debugPrint('[BushraPost] _bootstrap: register failed: $e');
-      }
+    if (p.getString(_kRegSig) == sig && ageMs <= 7 * 24 * 3600 * 1000)
+      return true;
+    try {
+      await PostBackend.register(
+        consent: consent,
+        receive: receive,
+        lang: lang,
+      );
+      await p.setString(_kRegSig, sig);
+      await p.setInt(_kRegAt, DateTime.now().millisecondsSinceEpoch);
+      return true;
+    } catch (e) {
+      debugPrint('[BushraPost] register failed: $e');
+      return false;
     }
+  }
+
+  /// Called by LocaleProvider when the person changes the app language: the letters, the queue and the
+  /// push notifications must follow it right away.
+  Future<void> onLanguageChanged(String code) async {
+    PostLang.set(code);
+    birdName = await BushraPrefs.nameFor(_lang());
+    notifyListeners();
+    if (consent && await PostBackend.ensureReady()) await _registerIfNeeded();
+  }
+
+  Future<void> _bootstrap() async {
+    await PostLang.load();
+    debugPrint('[BushraPost] _bootstrap: consent=$consent receive=$receive');
+    if (!await PostBackend.ensureReady()) {
+      debugPrint('[BushraPost] _bootstrap: ensureReady=false');
+      return;
+    }
+    await _registerIfNeeded();
     PostPush.start();
     await _flushPendingRead();
     await refresh();
@@ -198,14 +168,8 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
       return false;
     }
     if (receive) await PostPush.requestPermission();
-    try {
-      await PostBackend.register(
-        consent: true,
-        receive: receive,
-        lang: _lang(),
-      );
-    } catch (e) {
-      debugPrint('[BushraPost] acceptConsent: register failed: $e');
+    if (!await _registerIfNeeded()) {
+      debugPrint('[BushraPost] acceptConsent: register failed');
       return false;
     }
     PostPush.start();
@@ -221,10 +185,11 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
     if (!consent) return;
     if (v) await PostPush.requestPermission();
     if (await PostBackend.ensureReady()) {
-      try {
-        await PostBackend.register(consent: true, receive: v, lang: _lang());
-      } catch (_) {}
-      if (v) unawaited(refresh(force: true)); // available now → the oldest waiting letter may be handed over
+      await _registerIfNeeded();
+      if (v)
+        unawaited(
+          refresh(force: true),
+        ); // available now → the oldest waiting letter may be handed over
     }
   }
 
@@ -257,17 +222,9 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
       _kOutbox,
       _kInbox,
       _kPendingRead,
-      _kRegSig,
-      _kRegAt,
-      _kDraft,
     ]) {
       await p.remove(k);
     }
-    PostPush.stop();
-    _draftTimer?.cancel();
-    draft = '';
-    _blocked = false;
-    _lastRefresh = null;
     consent = false;
     receive = false;
     inbox = null;
@@ -278,34 +235,6 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
     _flightTimer?.cancel();
     notifyListeners();
     return true;
-  }
-
-  // ------------------------------------------------------------------ draft
-  /// Remembers what is being typed (debounced; [now] writes immediately, e.g. when the screen closes).
-  void saveDraft(String text, {bool now = false}) {
-    draft = text;
-    _draftTimer?.cancel();
-    Future<void> write() async {
-      final p = _p ??= await SharedPreferences.getInstance();
-      if (text.trim().isEmpty) {
-        await p.remove(_kDraft);
-      } else {
-        await p.setString(_kDraft, text);
-      }
-    }
-
-    if (now) {
-      unawaited(write());
-    } else {
-      _draftTimer = Timer(const Duration(milliseconds: 600), () => unawaited(write()));
-    }
-  }
-
-  Future<void> clearDraft() async {
-    _draftTimer?.cancel();
-    draft = '';
-    final p = _p ??= await SharedPreferences.getInstance();
-    await p.remove(_kDraft);
   }
 
   // ------------------------------------------------------------------ sync
@@ -328,11 +257,8 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
           ? p.remove(_kInbox)
           : p.setString(_kInbox, jsonEncode(i.toJson())));
 
-      var o = PostOutbox.fromJson(r['outbox']);
+      final o = PostOutbox.fromJson(r['outbox']);
       if (o != null) {
-        if (o.sentAt == null && outbox?.id == o.id) {
-          o = o.copyWith(sentAt: outbox?.sentAt);
-        }
         outbox = o;
         await p.setString(_kOutbox, jsonEncode(o.toJson()));
       }
@@ -396,13 +322,7 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
         return const PostSendOutcome.fail('unknown');
       }
       final returnAt = DateTime.fromMillisecondsSinceEpoch(retMs);
-      outbox = PostOutbox(
-        id: id,
-        status: 'flying',
-        returnAt: returnAt,
-        sentAt: DateTime.now(),
-      );
-      await clearDraft();
+      outbox = PostOutbox(id: id, status: 'flying', returnAt: returnAt);
       _sentDay = _todayKey();
       sentCount += 1;
       final p = _p ??= await SharedPreferences.getInstance();

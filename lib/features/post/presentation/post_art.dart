@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import 'dart:ui' as ui;
 import 'dart:ui' show lerpDouble;
 
 import 'package:flutter/material.dart';
@@ -29,8 +30,8 @@ class PostSky {
 
   static const _night = PostSky(
     Color(0xFF0B1030),
-    Color(0xFF1B2A5E),
-    Color(0xFF3B4A8C),
+    Color(0xFF1F2F6A),
+    Color(0xFF5566AE),
     1,
   );
   static const _dawn = PostSky(
@@ -52,19 +53,13 @@ class PostSky {
     0.5,
   );
 
-  /// Optional hook so the scenes use the app's own living sky (SkyTheme, driven by real prayer times).
-  /// Set it once where the prayer timings are available, e.g.
-  ///   PostSky.resolver = (now) { final s = SkyTheme.compute(now, timings, lat);
-  ///     return PostSky.fromColors(s.top, s.mid, s.bottom, stars: s.stars, moon: s.moonT != null); };
-  static PostSky Function(DateTime now)? resolver;
-
-  static PostSky fromColors(Color top, Color mid, Color bottom, {required double stars, required bool moon}) =>
-      PostSky(top, mid, bottom, moon ? (stars < 0.75 ? 0.75 : stars) : stars * 0.5);
-
-  /// App sky when available, otherwise the real clock; dimmed toward night in dark mode so it never glares.
-  static PostSky forTheme(DateTime now, {required bool dark}) {
-    final base = resolver?.call(now) ?? at(now);
-    return dark ? _lerp(base, _night, resolver == null ? 0.85 : 0.35) : base;
+  /// The clock's sky – but in dark mode it never gets brighter than a moonlit night, so the screen
+  /// does not flash a daylight sky at someone using the app in dark mode.
+  static PostSky forTheme(DateTime now, bool dark) {
+    final s = at(now);
+    if (!dark || s.night >= 0.75) return s;
+    final m = _lerp(s, _night, 0.62);
+    return PostSky(m.top, m.mid, m.bottom, 0.8);
   }
 
   /// The sky follows the real clock.
@@ -519,13 +514,14 @@ class PostPaperLayout {
   final Size size;
   final bool rtl;
 
-  static const ink = Color(0xFF3B2A1A);
+  static const lightInk = Color(0xFF3B2A1A);
 
   static PostPaperLayout compute({
     required String text,
     required bool rtl,
     required double width,
     required double maxHeight,
+    Color ink = lightInk,
   }) {
     const pad = 22.0;
     final inner = width - pad * 2;
@@ -606,17 +602,24 @@ class PostPaperPainter extends CustomPainter {
     required this.reveal,
     required this.roll,
     this.showText = true,
+    this.dark = false,
   });
   final PostPaperLayout layout;
   final double reveal;
   final double roll;
   final bool showText;
 
+  /// Aged, dim paper for dark mode.
+  final bool dark;
+
   @override
   void paint(Canvas canvas, Size s) {
     final r = ease(roll);
     final w = s.width, h = s.height;
-    final rolledH = math.min(h * 0.6, w * 0.27); // a fat little scroll, not a stick
+    final rolledH = math.min(
+      h * 0.6,
+      w * 0.27,
+    ); // a fat little scroll, not a stick
     final ph = lerpDouble(h, rolledH, r)!;
     final pw = lerpDouble(w, w * 0.94, r)!;
     final rect = Rect.fromCenter(
@@ -668,7 +671,10 @@ class PostPaperPainter extends CustomPainter {
           begin: Alignment.topLeft,
           end: Alignment.bottomRight,
           colors: [Color(0xFFFBEFD0), Color(0xFFF2DDAA), Color(0xFFEAD08F)],
-        ).createShader(rect),
+        ).createShader(rect)
+        ..colorFilter = dark
+            ? const ColorFilter.mode(Color(0x99231A10), BlendMode.srcATop)
+            : null,
     );
 
     // ageing stains
@@ -694,7 +700,8 @@ class PostPaperPainter extends CustomPainter {
       canvas.clipPath(body);
       canvas.translate(rect.left, rect.top);
       final rule = Paint()
-        ..color = const Color(0xFF8D6E63).withValues(alpha: 0.16 * fade)
+        ..color = (dark ? const Color(0xFFD7C3A0) : const Color(0xFF8D6E63))
+            .withValues(alpha: (dark ? 0.12 : 0.16) * fade)
         ..strokeWidth = 1;
       for (final l in layout.lines) {
         canvas.drawLine(
@@ -720,7 +727,8 @@ class PostPaperPainter extends CustomPainter {
       Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = 1.2
-        ..color = const Color(0xFF8D6E63).withValues(alpha: 0.55),
+        ..color = (dark ? const Color(0xFFBFA67E) : const Color(0xFF8D6E63))
+            .withValues(alpha: dark ? 0.4 : 0.55),
     );
 
     // cylinder shading + caps + ribbon while rolling
@@ -747,73 +755,133 @@ class PostPaperPainter extends CustomPainter {
     }
     if (r > 0.5) {
       final k = ((r - 0.5) * 2).clamp(0.0, 1.0).toDouble();
-      for (final dx in [rect.left, rect.right]) {
+      final capEdge = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1.2
+        ..color = const Color(0xFF8D6E63);
+      final ring = Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = 1
+        ..color = const Color(0xFF8D6E63).withValues(alpha: 0.7);
+      for (final sgn in [-1.0, 1.0]) {
+        final cx = rect.center.dx + sgn * (pw / 2 - ph * 0.30);
         final cap = Rect.fromCenter(
-          center: Offset(dx, rect.center.dy),
-          width: ph * 0.5 * k,
-          height: ph * 0.98,
+          center: Offset(cx, rect.center.dy),
+          width: ph * 0.52 * k,
+          height: ph * 0.94,
         );
-        canvas.drawOval(cap, Paint()..color = const Color(0xFFE6CF94));
         canvas.drawOval(
           cap,
           Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1.2
-            ..color = const Color(0xFF8D6E63),
+            ..shader =
+                const RadialGradient(
+                  colors: [Color(0xFFF8EBC7), Color(0xFFD8BC80)],
+                ).createShader(
+                  Rect.fromCircle(center: cap.center, radius: ph * 0.5),
+                )
+            ..colorFilter = dark
+                ? const ColorFilter.mode(Color(0x99231A10), BlendMode.srcATop)
+                : null,
+        );
+        canvas.drawOval(cap, capEdge);
+        canvas.drawOval(
+          Rect.fromCenter(
+            center: cap.center,
+            width: cap.width * 0.58,
+            height: cap.height * 0.60,
+          ),
+          ring,
         );
         canvas.drawOval(
           Rect.fromCenter(
             center: cap.center,
-            width: cap.width * 0.45,
-            height: cap.height * 0.45,
+            width: cap.width * 0.19,
+            height: cap.height * 0.21,
           ),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1
-            ..color = const Color(0xFF8D6E63).withValues(alpha: 0.7),
+          ring,
         );
       }
     }
     if (r > 0.82) {
       final k = ((r - 0.82) / 0.18).clamp(0.0, 1.0).toDouble();
-      final rb = Rect.fromCenter(
-        center: rect.center,
-        width: pw * 0.075,
-        height: ph * 1.12 * k,
-      );
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(rb, const Radius.circular(2)),
-        Paint()..color = const Color(0xFFC62828),
-      );
-      canvas.drawRRect(
-        RRect.fromRectAndRadius(rb.deflate(0.5), const Radius.circular(2)),
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1
-          ..color = const Color(0xFF7F1D1D),
-      );
+      canvas.save();
+      canvas.translate(rect.center.dx, rect.center.dy);
+      canvas.scale(k);
+      paintRibbonBow(canvas, ph / 0.19, ph);
+      canvas.restore();
     }
-    if (r > 0.9) {
-      final k = ((r - 0.9) / 0.1).clamp(0.0, 1.0).toDouble();
-      final bw = ph * 0.30 * k;
-      final cen = rect.center;
-      for (final side in [-1.0, 1.0]) {
-        canvas.save();
-        canvas.translate(cen.dx + side * bw * 0.55, cen.dy);
-        canvas.rotate(side * 0.35);
-        final lr = Rect.fromCenter(center: Offset.zero, width: bw, height: bw * 0.58);
-        canvas.drawOval(lr, Paint()..color = const Color(0xFFD32F2F));
-        canvas.drawOval(
-          lr,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 1
-            ..color = const Color(0xFF7F1D1D),
-        );
-        canvas.restore();
-      }
-      canvas.drawCircle(cen, bw * 0.2, Paint()..color = const Color(0xFFB71C1C));
+  }
+
+  /// The red ribbon band, its bow and the golden wax seal – identical to the scroll Bushra holds
+  /// ([w] = the bird's size equivalent, [sh] = the scroll's thickness). Drawn around (0, 0).
+  static void paintRibbonBow(Canvas c, double w, double sh) {
+    final band = Rect.fromLTWH(-w * 0.034, -sh * 0.55, w * 0.068, sh * 1.10);
+    c.drawRect(
+      band,
+      Paint()
+        ..shader = const LinearGradient(
+          colors: [Color(0xFFE05A5A), Color(0xFFC62828), Color(0xFF9E1B1B)],
+        ).createShader(band),
+    );
+    final red = Paint()..color = const Color(0xFFD32F2F);
+    final redDark = Paint()..color = const Color(0xFFC62828);
+    final outline = Paint()
+      ..style = PaintingStyle.stroke
+      ..strokeWidth = w * 0.006
+      ..color = const Color(0xFF8E1B1B);
+    for (final sgn in [-1.0, 1.0]) {
+      final loop = Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(
+          sgn * w * 0.10,
+          -w * 0.085,
+          sgn * w * 0.115,
+          -w * 0.015,
+        )
+        ..quadraticBezierTo(sgn * w * 0.10, w * 0.05, 0, 0)
+        ..close();
+      c.drawPath(loop, red);
+      c.drawPath(loop, outline);
+      final tail = Path()
+        ..moveTo(0, 0)
+        ..quadraticBezierTo(
+          sgn * w * 0.035,
+          w * 0.07,
+          sgn * w * 0.07,
+          w * 0.105,
+        )
+        ..lineTo(sgn * w * 0.045, w * 0.115)
+        ..quadraticBezierTo(sgn * w * 0.02, w * 0.07, 0, 0)
+        ..close();
+      c.drawPath(tail, redDark);
+      c.drawPath(tail, outline);
     }
+    final seal = Rect.fromCircle(center: Offset.zero, radius: w * 0.034);
+    c.drawCircle(
+      Offset.zero,
+      w * 0.034,
+      Paint()
+        ..shader = const RadialGradient(
+          center: Alignment(-0.2, -0.25),
+          colors: [Color(0xFFFFE082), Color(0xFFE0A526), Color(0xFFB77A12)],
+        ).createShader(seal),
+    );
+    c.drawCircle(
+      Offset.zero,
+      w * 0.034,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.006
+        ..color = const Color(0xFF8D5A0B),
+    );
+    c.drawCircle(
+      Offset.zero,
+      w * 0.019,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = w * 0.005
+        ..color = const Color(0xFF8D5A0B).withValues(alpha: 0.55),
+    );
   }
 
   @override
@@ -901,433 +969,581 @@ class PostInkwellPainter extends CustomPainter {
 }
 
 // ════════════════════════════════════════════════════════════════════ map
-/// An old explorer's map: stained parchment with burnt edges and fold creases, hand-inked coastlines with
-/// ripples, hatched land, mountains, a ship, an ornate compass rose, a double frame, wooden rollers, a dashed
-/// route and a red X that marks the spot. Pins are decorative (no real places are claimed).
-/// A brass magnifier hops between the towns and settles on the X ([found]).
+/// An old parchment map of imaginary islands: aged paper with folds and stains, coast water-lines, mountains and
+/// trees, ships, a compass rose, a dashed route and "X" marks. Nothing on it claims a real place – Bushra only
+/// "searches" for a heart to receive the letter: a brass looking-glass hops between the marks and settles on the big red X.
 class PostMapPainter extends CustomPainter {
   const PostMapPainter({
     required this.search,
     required this.found,
     required this.time,
+    this.dark = false,
   });
-  final double search; // 0‥1 magnifier travel
-  final double found; // 0‥1 final X mark
-  final double time;
 
+  /// 0‥1: the looking-glass travels through the marks.
+  final double search;
+
+  /// 0‥1: the final X appears and pulses.
+  final double found;
+  final double time;
+  final bool dark;
+
+  /// The marks the glass visits, then [target] (normalised to the map's size).
   static const pins = <Offset>[
-    Offset(0.22, 0.32),
-    Offset(0.66, 0.24),
-    Offset(0.78, 0.62),
-    Offset(0.36, 0.72),
-    Offset(0.28, 0.22),
+    Offset(0.24, 0.31),
+    Offset(0.70, 0.26),
+    Offset(0.76, 0.66),
+    Offset(0.30, 0.70),
   ];
 
-  /// The spot Bushra finally chooses.
+  /// The mark Bushra finally chooses.
   static const target = Offset(0.52, 0.48);
 
   static Offset pinAt(Size s, Offset n) =>
       Offset(s.width * n.dx, s.height * n.dy);
 
-  static const _sepia = Color(0xFF6D4C41);
-  static const _ink = Color(0xFF5A3A24);
+  // cx, cy, rx, ry (normalised), seed
+  static const _islands = <(double, double, double, double, int)>[
+    (0.27, 0.31, 0.20, 0.15, 1),
+    (0.73, 0.27, 0.17, 0.12, 2),
+    (0.30, 0.71, 0.17, 0.13, 3),
+    (0.74, 0.67, 0.19, 0.13, 4),
+    (0.52, 0.48, 0.075, 0.055, 5),
+  ];
 
-  Path _torn(Rect r) {
-    double j(double x, double k) =>
-        1.4 * math.sin(x * 0.45 + k) + 0.9 * math.sin(x * 1.7 + k * 2);
-    const step = 9.0;
-    final path = Path()..moveTo(r.left, r.top + j(0, 1));
-    for (var x = r.left; x <= r.right; x += step) {
-      path.lineTo(x, r.top + j(x, 1));
-    }
-    for (var y = r.top; y <= r.bottom; y += step) {
-      path.lineTo(r.right + j(y, 2), y);
-    }
-    for (var x = r.right; x >= r.left; x -= step) {
-      path.lineTo(x, r.bottom + j(x, 3));
-    }
-    for (var y = r.bottom; y >= r.top; y -= step) {
-      path.lineTo(r.left + j(y, 4), y);
-    }
-    return path..close();
+  static const _ink = Color(0xFF5A3E22);
+  static const _red = Color(0xFFB23A48);
+
+  /// Deterministic pseudo-random 0‥1 (the same map every time).
+  static double _h(double n) {
+    final x = math.sin(n * 12.9898) * 43758.5453;
+    return x - x.floorToDouble();
   }
 
-  Path _blob(double w, double h, List<double> p) => Path()
-    ..moveTo(w * p[0], h * p[1])
-    ..cubicTo(w * p[2], h * p[3], w * p[4], h * p[5], w * p[6], h * p[7])
-    ..cubicTo(w * p[8], h * p[9], w * p[10], h * p[11], w * p[12], h * p[13])
-    ..cubicTo(w * p[14], h * p[15], w * p[16], h * p[17], w * p[0], h * p[1]);
+  static Path _smooth(List<Offset> pts) {
+    final n = pts.length;
+    final p = Path()..moveTo(pts[0].dx, pts[0].dy);
+    for (var i = 0; i < n; i++) {
+      final p0 = pts[(i - 1 + n) % n],
+          p1 = pts[i],
+          p2 = pts[(i + 1) % n],
+          p3 = pts[(i + 2) % n];
+      final c1 = p1 + (p2 - p0) / 6, c2 = p2 - (p3 - p1) / 6;
+      p.cubicTo(c1.dx, c1.dy, c2.dx, c2.dy, p2.dx, p2.dy);
+    }
+    return p..close();
+  }
 
-  static const _lands = <List<double>>[
-    [.08, .30, .15, .18, .35, .16, .40, .30, .44, .42, .30, .52, .20, .50, .10, .48, .04, .40],
-    [.50, .22, .60, .12, .82, .15, .90, .30, .95, .42, .84, .55, .72, .52, .60, .50, .52, .40],
-    [.22, .60, .30, .55, .46, .60, .48, .72, .50, .84, .36, .90, .26, .84, .16, .78, .14, .66],
-    [.60, .66, .68, .60, .84, .66, .86, .76, .88, .86, .74, .90, .66, .84, .58, .80, .54, .72],
-  ];
+  static List<Offset> _islandPts(
+    (double, double, double, double, int) isl,
+    Size s, [
+    double scale = 1,
+  ]) {
+    final (cx, cy, rx, ry, seed) = isl;
+    const n = 34;
+    final a = _h(seed * 1.1) * 6.28,
+        b = _h(seed * 2.3) * 6.28,
+        c = _h(seed * 3.7) * 6.28;
+    final pts = <Offset>[];
+    for (var i = 0; i < n; i++) {
+      final t = 2 * math.pi * i / n;
+      final r =
+          1 +
+          0.20 * math.sin(3 * t + a) +
+          0.13 * math.sin(5 * t + b) +
+          0.07 * math.sin(9 * t + c) +
+          0.06 * (_h(i + seed * 17.0) - 0.5);
+      pts.add(
+        Offset(
+          (cx + rx * r * math.cos(t) * scale) * s.width,
+          (cy + ry * r * math.sin(t) * scale) * s.height,
+        ),
+      );
+    }
+    return pts;
+  }
+
+  static void _dash(Canvas c, Path path, Paint paint, double on, double off) {
+    for (final m in path.computeMetrics()) {
+      var d = 0.0;
+      while (d < m.length) {
+        c.drawPath(m.extractPath(d, math.min(d + on, m.length)), paint);
+        d += on + off;
+      }
+    }
+  }
+
+  static Paint _stroke(
+    Color color,
+    double w, {
+    StrokeCap cap = StrokeCap.butt,
+  }) => Paint()
+    ..style = PaintingStyle.stroke
+    ..strokeWidth = w
+    ..strokeCap = cap
+    ..color = color;
+
+  static ui.Picture? _under, _over;
+  static String _cacheKey = '';
+
+  static ui.Picture _record(
+    Size s,
+    bool dark,
+    void Function(Canvas, Size, bool) draw,
+  ) {
+    final rec = ui.PictureRecorder();
+    draw(Canvas(rec), s, dark);
+    return rec.endRecording();
+  }
 
   @override
   void paint(Canvas canvas, Size s) {
     final w = s.width, h = s.height;
-    final u = (math.min(w, h) / 300).clamp(0.6, 1.6).toDouble();
-    final sheet = Rect.fromLTWH(0, h * 0.04, w, h * 0.92);
-    final paper = _torn(sheet);
+    final card = RRect.fromRectAndRadius(
+      Rect.fromLTWH(0, h * 0.03, w, h * 0.94),
+      const Radius.circular(8),
+    );
 
-    canvas.drawPath(
-      paper.shift(const Offset(0, 6)),
+    // shadow + aged paper
+    canvas.drawRRect(
+      card.shift(const Offset(0, 6)),
       Paint()
-        ..color = Colors.black.withValues(alpha: 0.30)
+        ..color = Colors.black.withValues(alpha: 0.28)
         ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 10),
     );
-    canvas.drawPath(
-      paper,
+    canvas.drawRRect(
+      card,
       Paint()
-        ..shader = const RadialGradient(
-          radius: 0.9,
-          colors: [Color(0xFFF6E5B8), Color(0xFFEBD49A), Color(0xFFD2AC6C)],
-          stops: [0, 0.6, 1],
-        ).createShader(sheet),
+        ..shader = const LinearGradient(
+          begin: Alignment.topLeft,
+          end: Alignment.bottomRight,
+          colors: [Color(0xFFF3E3B8), Color(0xFFE8D09A), Color(0xFFDEC086)],
+          stops: [0, 0.5, 1],
+        ).createShader(Rect.fromLTWH(0, 0, w, h)),
     );
+
+    // the static layers are recorded once per size/theme and replayed (cheap per frame)
+    final key = '${w.round()}x${h.round()}|$dark';
+    if (_cacheKey != key) {
+      _under = _record(s, dark, _paintUnder);
+      _over = _record(s, dark, _paintOver);
+      _cacheKey = key;
+    }
 
     canvas.save();
-    canvas.clipPath(paper);
+    canvas.clipRRect(card);
+    canvas.drawPicture(_under!);
 
-    // age stains
-    void stain(Offset o, double r, double a) => canvas.drawCircle(
-      o,
-      r,
-      Paint()..color = const Color(0xFF9A6B2F).withValues(alpha: a),
+    // route + marks
+    final pts = [for (final p in pins) pinAt(s, p), pinAt(s, target)];
+    final travel = search.clamp(0.0, 1.0) * (pts.length - 1);
+    final idx = travel.floor().clamp(0, pts.length - 2).toInt();
+    final local = Curves.easeInOut.transform(
+      (travel - idx).clamp(0.0, 1.0).toDouble(),
     );
-    stain(Offset(w * 0.18, h * 0.20), h * 0.16, 0.06);
-    stain(Offset(w * 0.74, h * 0.80), h * 0.20, 0.07);
-    stain(Offset(w * 0.90, h * 0.18), h * 0.10, 0.05);
-    stain(Offset(w * 0.40, h * 0.55), h * 0.12, 0.04);
-
-    // graticule + rhumb lines
-    final grid = Paint()
-      ..color = _sepia.withValues(alpha: 0.12)
-      ..strokeWidth = 0.8 * u;
-    for (var i = 1; i < 7; i++) {
-      canvas.drawLine(Offset(w * i / 7, 0), Offset(w * i / 7, h), grid);
-      canvas.drawLine(Offset(0, h * i / 7), Offset(w, h * i / 7), grid);
+    final mag = Offset.lerp(pts[idx], pts[idx + 1], local)!;
+    final route = Path()..moveTo(pts[0].dx, pts[0].dy);
+    for (var i = 1; i <= idx; i++) {
+      route.lineTo(pts[i].dx, pts[i].dy);
     }
-    final rhumb = Paint()
-      ..color = _sepia.withValues(alpha: 0.10)
-      ..strokeWidth = 0.7 * u;
-    for (final c0 in [Offset(w * 0.86, h * 0.80), Offset(w * 0.16, h * 0.18)]) {
-      for (var i = 0; i < 16; i++) {
-        final a = i * math.pi / 8;
-        canvas.drawLine(c0, c0 + Offset(math.cos(a), math.sin(a)) * (w + h), rhumb);
-      }
-    }
-
-    // frame
-    final f1 = sheet.deflate(w * 0.025), f2 = sheet.deflate(w * 0.025 + 4 * u);
-    canvas.drawRect(
-      f1,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 2 * u
-        ..color = _sepia.withValues(alpha: 0.7),
+    route.lineTo(mag.dx, mag.dy);
+    _dash(
+      canvas,
+      route,
+      _stroke(_red.withValues(alpha: 0.85), 1.8, cap: StrokeCap.round),
+      6,
+      5,
     );
-    canvas.drawRect(
-      f2,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = 0.8 * u
-        ..color = _sepia.withValues(alpha: 0.5),
-    );
-    for (final c0 in [f1.topLeft, f1.topRight, f1.bottomLeft, f1.bottomRight]) {
-      canvas.drawCircle(c0, 3.2 * u, Paint()..color = _sepia.withValues(alpha: 0.8));
-    }
-
-    // land: sea ripples → tint → hatching → coast line
-    for (final raw in _lands) {
-      final land = _blob(w, h, raw);
-      for (final (wd, al) in [(14.0, 0.05), (8.0, 0.07)]) {
-        canvas.drawPath(
-          land,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = wd * u
-            ..strokeJoin = StrokeJoin.round
-            ..color = _sepia.withValues(alpha: al),
-        );
-      }
-      canvas.drawPath(land, Paint()..color = const Color(0xFFC9A25D).withValues(alpha: 0.42));
-      canvas.save();
-      canvas.clipPath(land);
-      final hatch = Paint()
-        ..color = _sepia.withValues(alpha: 0.14)
-        ..strokeWidth = 0.9 * u;
-      for (var x = -h; x < w; x += 7 * u) {
-        canvas.drawLine(Offset(x, h), Offset(x + h, 0), hatch);
-      }
-      canvas.restore();
-      canvas.drawPath(
-        land,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = 1.5 * u
-          ..strokeJoin = StrokeJoin.round
-          ..color = _ink.withValues(alpha: 0.8),
+    for (var i = 0; i < pts.length - 1; i++) {
+      final done = i <= idx || search >= 1;
+      final col = done ? _red : _ink.withValues(alpha: 0.45);
+      final p = pts[i];
+      canvas.drawLine(
+        Offset(p.dx - 4, p.dy - 4),
+        Offset(p.dx + 4, p.dy + 4),
+        _stroke(col, 2.2, cap: StrokeCap.round),
+      );
+      canvas.drawLine(
+        Offset(p.dx + 4, p.dy - 4),
+        Offset(p.dx - 4, p.dy + 4),
+        _stroke(col, 2.2, cap: StrokeCap.round),
       );
     }
-
-    // mountains, waves, ship
-    for (final m in const [
-      Offset(.20, .40), Offset(.25, .36), Offset(.31, .42),
-      Offset(.78, .24), Offset(.83, .30), Offset(.72, .44),
-      Offset(.28, .80), Offset(.78, .74),
-    ]) {
-      _mountain(canvas, pinAt(s, m), 9 * u);
-    }
-    for (final o in const [Offset(.47, .11), Offset(.06, .58), Offset(.58, .56), Offset(.94, .70), Offset(.10, .92)]) {
-      _wave(canvas, pinAt(s, o), 8 * u);
-    }
-    _ship(canvas, pinAt(s, const Offset(0.09, 0.74)), 11 * u);
-    _rose(canvas, Offset(w * 0.86, h * 0.80), math.min(w, h) * 0.085);
-
-    // route (dashed) + towns
-    final sequence = [...pins, target];
-    final seqPts = sequence.map((n) => pinAt(s, n)).toList();
-    final travel = search * (seqPts.length - 1);
-    final idx = travel.floor().clamp(0, seqPts.length - 2);
-    final local = Curves.easeInOut.transform((travel - idx).clamp(0.0, 1.0).toDouble());
-    final mag = Offset.lerp(seqPts[idx], seqPts[idx + 1], local)!;
-    final route = Paint()
-      ..color = const Color(0xFF8B2E22).withValues(alpha: 0.85)
-      ..strokeWidth = 1.9 * u
-      ..strokeCap = StrokeCap.round;
-    for (var i = 0; i <= idx; i++) {
-      _dashed(canvas, seqPts[i], i == idx ? mag : seqPts[i + 1], route, 6 * u, 5 * u);
-    }
-    for (var i = 0; i < pins.length; i++) {
-      _town(canvas, seqPts[i], 4.2 * u, i <= idx || search >= 1);
-    }
-
-    // the red X
-    final tp = seqPts.last;
+    final tp = pts.last;
     if (found > 0) {
-      final k = Curves.easeOut.transform(found);
+      final k = Curves.easeOut.transform(found.clamp(0.0, 1.0).toDouble());
       for (var i = 0; i < 2; i++) {
         final pk = (time * 0.9 + i * 0.5) % 1.0;
         canvas.drawCircle(
           tp,
-          (10 + pk * 26) * u * k,
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 2 * u
-            ..color = const Color(0xFFB3261E).withValues(alpha: (1 - pk) * 0.6 * k),
+          (6 + pk * 26) * k,
+          _stroke(
+            const Color(0xFFFFB300).withValues(alpha: (1 - pk) * 0.7 * k),
+            2,
+          ),
         );
       }
-      final r = 9 * u * k;
-      final x = Paint()
-        ..color = const Color(0xFFB3261E)
-        ..strokeWidth = 4.4 * u
-        ..strokeCap = StrokeCap.round;
-      canvas.drawLine(tp + Offset(-r, -r), tp + Offset(r, r), x);
-      canvas.drawLine(tp + Offset(r, -r), tp + Offset(-r, r), x);
-    }
-
-    // brass magnifier
-    if (found < 1) {
-      final mr = 13 * u;
+      final sz = 8 + 4 * k;
+      final x = _stroke(const Color(0xFFC62828), 3.6, cap: StrokeCap.round);
       canvas.drawLine(
-        mag + Offset(mr * 0.72, mr * 0.72),
-        mag + Offset(mr * 1.75, mr * 1.75),
-        Paint()
-          ..color = const Color(0xFF4E342E)
-          ..strokeWidth = mr * 0.36
-          ..strokeCap = StrokeCap.round,
+        Offset(tp.dx - sz, tp.dy - sz),
+        Offset(tp.dx + sz, tp.dy + sz),
+        x,
       );
-      canvas.drawCircle(mag, mr, Paint()..color = Colors.white.withValues(alpha: 0.22));
-      canvas.drawCircle(
-        mag,
-        mr,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = mr * 0.26
-          ..color = const Color(0xFFB8862B),
+      canvas.drawLine(
+        Offset(tp.dx + sz, tp.dy - sz),
+        Offset(tp.dx - sz, tp.dy + sz),
+        x,
       );
-      canvas.drawArc(
-        Rect.fromCircle(center: mag, radius: mr * 0.68),
-        math.pi * 1.05,
-        math.pi * 0.45,
-        false,
-        Paint()
-          ..style = PaintingStyle.stroke
-          ..strokeWidth = mr * 0.12
-          ..strokeCap = StrokeCap.round
-          ..color = Colors.white.withValues(alpha: 0.7),
-      );
+      canvas.drawCircle(tp, 3, Paint()..color = const Color(0xFFFFF176));
     }
+    if (found < 1) _glass(canvas, mag);
 
-    // fold creases
-    for (final dx in [w * 0.5]) {
-      canvas.drawLine(Offset(dx, 0), Offset(dx, h), Paint()..color = Colors.black.withValues(alpha: 0.08)..strokeWidth = 1.4);
-      canvas.drawLine(Offset(dx + 1.6, 0), Offset(dx + 1.6, h), Paint()..color = Colors.white.withValues(alpha: 0.18)..strokeWidth = 1.2);
-    }
-    canvas.drawLine(Offset(0, h * 0.5), Offset(w, h * 0.5), Paint()..color = Colors.black.withValues(alpha: 0.07)..strokeWidth = 1.4);
-    canvas.drawLine(Offset(0, h * 0.5 + 1.6), Offset(w, h * 0.5 + 1.6), Paint()..color = Colors.white.withValues(alpha: 0.16)..strokeWidth = 1.2);
-
-    // burnt edges
-    canvas.drawRect(
-      Offset.zero & s,
-      Paint()
-        ..shader = const RadialGradient(
-          radius: 1.0,
-          colors: [Color(0x00000000), Color(0x00000000), Color(0x665D3A1A)],
-          stops: [0, 0.68, 1],
-        ).createShader(Offset.zero & s),
-    );
+    canvas.drawPicture(_over!);
     canvas.restore();
 
-    // wooden rollers
-    for (final y in [h * 0.04, h * 0.96]) {
-      final r = Rect.fromLTWH(-6, y - 6, w + 12, 12);
+    // the rods the map is rolled on
+    for (final y in [h * 0.03, h * 0.97 - 12]) {
+      final r = Rect.fromLTWH(-5, y - 2, w + 10, 14);
+      final rr = RRect.fromRectAndRadius(r, const Radius.circular(7));
       canvas.drawRRect(
-        RRect.fromRectAndRadius(r, const Radius.circular(6)),
+        rr,
         Paint()
           ..shader = const LinearGradient(
             begin: Alignment.topCenter,
             end: Alignment.bottomCenter,
-            colors: [Color(0xFF9A6A3A), Color(0xFFD1A06A), Color(0xFF6F4524)],
+            colors: [Color(0xFFD9BC7C), Color(0xFFF7E8BF), Color(0xFFB8955A)],
           ).createShader(r),
       );
-      for (final x in [r.left, r.right]) {
-        canvas.drawCircle(Offset(x, y), 7.5, Paint()..color = const Color(0xFF5D3A1A));
-        canvas.drawCircle(Offset(x, y), 4, Paint()..color = const Color(0xFFB8862B));
-      }
+      canvas.drawRRect(rr, _stroke(const Color(0xFF8D6E63), 1));
     }
   }
 
-  void _dashed(Canvas c, Offset a, Offset b, Paint p, double dash, double gap) {
-    final d = b - a;
-    final len = d.distance;
-    if (len < 1) return;
-    final dir = d / len;
-    var t = 0.0;
-    while (t < len) {
-      final e = math.min(t + dash, len);
-      c.drawLine(a + dir * t, a + dir * e, p);
-      t += dash + gap;
+  static void _paintUnder(Canvas canvas, Size s, bool dark) {
+    final w = s.width, h = s.height;
+    // stains
+    for (var i = 0; i < 9; i++) {
+      final x = _h(i * 3.1) * w,
+          y = _h(i * 5.7) * h,
+          r = (0.05 + _h(i * 7.3) * 0.12) * math.min(w, h);
+      canvas.drawCircle(
+        Offset(x, y),
+        r,
+        Paint()
+          ..shader = RadialGradient(
+            colors: [
+              const Color(0xFF9A6B2F).withValues(alpha: 0.16),
+              const Color(0x009A6B2F),
+            ],
+          ).createShader(Rect.fromCircle(center: Offset(x, y), radius: r)),
+      );
     }
-  }
 
-  void _town(Canvas c, Offset p, double r, bool visited) {
-    c.drawCircle(
-      p,
-      r,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = r * 0.5
-        ..color = _ink.withValues(alpha: visited ? 0.9 : 0.5),
-    );
-    c.drawCircle(p, r * 0.38, Paint()..color = visited ? const Color(0xFF8B2E22) : _ink.withValues(alpha: 0.4));
-  }
-
-  void _mountain(Canvas c, Offset p, double s) {
-    final tri = Path()
-      ..moveTo(p.dx - s, p.dy)
-      ..lineTo(p.dx, p.dy - s * 1.2)
-      ..lineTo(p.dx + s, p.dy)
-      ..close();
-    c.drawPath(tri, Paint()..color = const Color(0xFFE8D3A0).withValues(alpha: 0.9));
-    c.drawPath(
-      Path()
-        ..moveTo(p.dx, p.dy - s * 1.2)
-        ..lineTo(p.dx + s, p.dy)
-        ..lineTo(p.dx + s * 0.1, p.dy)
-        ..close(),
-      Paint()..color = _sepia.withValues(alpha: 0.35),
-    );
-    c.drawPath(
-      tri,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.1
-        ..strokeJoin = StrokeJoin.round
-        ..color = _ink.withValues(alpha: 0.85),
-    );
-  }
-
-  void _wave(Canvas c, Offset p, double s) {
-    final path = Path()
-      ..moveTo(p.dx - s, p.dy)
-      ..quadraticBezierTo(p.dx - s * 0.5, p.dy - s * 0.6, p.dx, p.dy)
-      ..quadraticBezierTo(p.dx + s * 0.5, p.dy - s * 0.6, p.dx + s, p.dy);
-    c.drawPath(
-      path,
-      Paint()
-        ..style = PaintingStyle.stroke
-        ..strokeWidth = s * 0.14
-        ..strokeCap = StrokeCap.round
-        ..color = _sepia.withValues(alpha: 0.5),
-    );
-  }
-
-  void _ship(Canvas c, Offset p, double s) {
-    final stroke = Paint()
-      ..style = PaintingStyle.stroke
-      ..strokeWidth = s * 0.1
-      ..strokeJoin = StrokeJoin.round
-      ..strokeCap = StrokeCap.round
-      ..color = _ink;
-    final hull = Path()
-      ..moveTo(p.dx - s, p.dy)
-      ..lineTo(p.dx + s, p.dy)
-      ..lineTo(p.dx + s * 0.6, p.dy + s * 0.5)
-      ..lineTo(p.dx - s * 0.6, p.dy + s * 0.5)
-      ..close();
-    c.drawPath(hull, Paint()..color = const Color(0xFF8D6E63).withValues(alpha: 0.7));
-    c.drawPath(hull, stroke);
-    c.drawLine(Offset(p.dx, p.dy), Offset(p.dx, p.dy - s * 1.9), stroke);
-    for (final (dx, sz) in [(-0.0, 1.0), (0.0, 0.7)]) {
-      final top = p.dy - s * 1.8 + (sz == 1.0 ? 0 : s * 0.1);
-      final sail = Path()
-        ..moveTo(p.dx + s * 0.08, top)
-        ..quadraticBezierTo(p.dx + s * 0.9 * sz + dx, top + s * 0.7, p.dx + s * 0.08, top + s * (sz == 1.0 ? 1.5 : 1.1))
-        ..close();
-      c.drawPath(sail, Paint()..color = const Color(0xFFFFF3D6));
-      c.drawPath(sail, stroke);
+    // graticule + rhumb lines from the compass rose
+    final grid = _stroke(_ink.withValues(alpha: 0.13), 0.6);
+    for (var i = 1; i < 6; i++) {
+      final y = h * i / 6, x = w * i / 6;
+      canvas.drawPath(
+        Path()
+          ..moveTo(0, y)
+          ..quadraticBezierTo(w / 2, y + (i - 3) * 5, w, y),
+        grid,
+      );
+      canvas.drawPath(
+        Path()
+          ..moveTo(x, 0)
+          ..quadraticBezierTo(x + (i - 3) * 5, h / 2, x, h),
+        grid,
+      );
     }
-  }
+    final rose = Offset(w * 0.86, h * 0.84);
+    final rhumb = _stroke(_ink.withValues(alpha: 0.12), 0.6);
+    for (var k = 0; k < 16; k++) {
+      final a = k * math.pi / 8;
+      _dash(
+        canvas,
+        Path()
+          ..moveTo(rose.dx, rose.dy)
+          ..lineTo(
+            rose.dx + math.cos(a) * w * 1.4,
+            rose.dy + math.sin(a) * w * 1.4,
+          ),
+        rhumb,
+        6,
+        5,
+      );
+    }
 
-  void _rose(Canvas c, Offset o, double r) {
-    final ring = Paint()
-      ..style = PaintingStyle.stroke
-      ..color = _sepia.withValues(alpha: 0.7);
-    c.drawCircle(o, r * 1.18, ring..strokeWidth = 1.4);
-    c.drawCircle(o, r * 1.06, ring..strokeWidth = 0.7);
-    void points(int n, double len, double wid, double rot, double alpha) {
-      for (var i = 0; i < n; i++) {
-        final a = rot + i * 2 * math.pi / n;
-        final dir = Offset(math.cos(a), math.sin(a));
-        final nrm = Offset(-dir.dy, dir.dx);
-        final tip = o + dir * len;
-        final l = o + nrm * wid, rr = o - nrm * wid;
-        c.drawPath(Path()..moveTo(tip.dx, tip.dy)..lineTo(l.dx, l.dy)..lineTo(o.dx, o.dy)..close(), Paint()..color = _ink.withValues(alpha: alpha));
-        c.drawPath(Path()..moveTo(tip.dx, tip.dy)..lineTo(rr.dx, rr.dy)..lineTo(o.dx, o.dy)..close(), Paint()..color = const Color(0xFFF2DFB0).withValues(alpha: 0.95));
-        c.drawPath(
-          Path()..moveTo(tip.dx, tip.dy)..lineTo(l.dx, l.dy)..lineTo(rr.dx, rr.dy)..close(),
-          Paint()
-            ..style = PaintingStyle.stroke
-            ..strokeWidth = 0.7
-            ..color = _ink.withValues(alpha: 0.7),
+    // sea waves
+    for (var i = 0; i < 26; i++) {
+      final x = _h(i * 2.7 + 1) * w,
+          y = _h(i * 4.1 + 2) * h,
+          sz = 4 + _h(i.toDouble()) * 3;
+      canvas.drawPath(
+        Path()
+          ..moveTo(x - sz, y)
+          ..quadraticBezierTo(x - sz * 0.5, y - sz * 0.45, x, y)
+          ..quadraticBezierTo(x + sz * 0.5, y + sz * 0.45, x + sz, y),
+        _stroke(_ink.withValues(alpha: 0.35), 0.9, cap: StrokeCap.round),
+      );
+    }
+
+    // coast water-lines, then the islands
+    for (final isl in _islands) {
+      for (final e in const [(1.16, 0.11), (1.10, 0.19), (1.05, 0.32)]) {
+        canvas.drawPath(
+          _smooth(_islandPts(isl, s, e.$1)),
+          _stroke(_ink.withValues(alpha: e.$2), 0.9),
         );
       }
     }
+    for (final isl in _islands) {
+      final path = _smooth(_islandPts(isl, s));
+      final cx = isl.$1 * w,
+          cy = isl.$2 * h,
+          rad = math.max(isl.$3 * w, isl.$4 * h) * 1.2;
+      canvas.drawPath(
+        path,
+        Paint()
+          ..shader = const RadialGradient(
+            colors: [Color(0xFFE9D3A0), Color(0xFFCFAE72)],
+          ).createShader(Rect.fromCircle(center: Offset(cx, cy), radius: rad)),
+      );
+      canvas.save();
+      canvas.clipPath(path);
+      canvas.drawPath(
+        path,
+        _stroke(const Color(0xFF7A5226).withValues(alpha: 0.30), 9)
+          ..maskFilter = const MaskFilter.blur(BlurStyle.normal, 4),
+      );
+      canvas.restore();
+      canvas.drawPath(path, _stroke(_ink, 1.5));
+      // mountains and trees
+      final count = 2 + isl.$5 % 3 + (isl.$3 > 0.15 ? 1 : 0);
+      for (var j = 0; j < count; j++) {
+        final ang = _h(isl.$5 * 9.0 + j) * 6.28,
+            rr = 0.45 * _h(isl.$5 * 5.0 + j * 2) + 0.1;
+        final x = cx + math.cos(ang) * isl.$3 * w * rr,
+            y = cy + math.sin(ang) * isl.$4 * h * rr;
+        if (j.isEven) {
+          _mountain(canvas, x, y + 3, 5 + _h(j + isl.$5.toDouble()) * 3);
+        } else {
+          _tree(canvas, x, y, 4.2);
+        }
+      }
+    }
 
-    points(8, r * 0.78, r * 0.12, -math.pi / 4, 0.55);
-    points(4, r * 1.0, r * 0.16, -math.pi / 2, 0.95);
-    c.drawCircle(o, r * 0.1, Paint()..color = _ink);
-    // north mark
-    final n = Path()
-      ..moveTo(o.dx, o.dy - r * 1.55)
-      ..lineTo(o.dx - r * 0.14, o.dy - r * 1.22)
-      ..lineTo(o.dx + r * 0.14, o.dy - r * 1.22)
+    // ships, compass rose
+    _ship(canvas, w * 0.50, h * 0.86, 7);
+    _ship(canvas, w * 0.90, h * 0.46, 5.5);
+    _compass(canvas, rose, math.min(w, h) * 0.075);
+  }
+
+  static void _paintOver(Canvas canvas, Size s, bool dark) {
+    final w = s.width, h = s.height;
+    // aged edges + folds
+    canvas.drawRect(
+      Rect.fromLTWH(0, 0, w, h),
+      Paint()
+        ..shader = RadialGradient(
+          center: Alignment.center,
+          radius: 0.78,
+          colors: [
+            const Color(0x006B4A22),
+            const Color(0xFF6B4A22).withValues(alpha: 0.42),
+          ],
+          stops: const [0.55, 1],
+        ).createShader(Rect.fromLTWH(0, 0, w, h)),
+    );
+    final crease = _stroke(
+      const Color(0xFF4A2F12).withValues(alpha: 0.10),
+      1.2,
+    );
+    final lift = _stroke(Colors.white.withValues(alpha: 0.14), 1);
+    for (final x in [w / 3, 2 * w / 3]) {
+      canvas.drawLine(Offset(x, 0), Offset(x, h), crease);
+      canvas.drawLine(Offset(x + 1.3, 0), Offset(x + 1.3, h), lift);
+    }
+    canvas.drawLine(Offset(0, h / 2), Offset(w, h / 2), crease);
+    canvas.drawLine(Offset(0, h / 2 + 1.3), Offset(w, h / 2 + 1.3), lift);
+
+    // frame: double rule + chequered ticks + corner studs
+    const m = 7.0;
+    final top = h * 0.03 + m, bottom = h * 0.97 - m;
+    canvas.drawRect(Rect.fromLTRB(m, top, w - m, bottom), _stroke(_ink, 2));
+    canvas.drawRect(
+      Rect.fromLTRB(m + 4, top + 4, w - m - 4, bottom - 4),
+      _stroke(_ink, 0.8),
+    );
+    const seg = 10.0;
+    for (var x = m + 4, i = 0; x < w - m - 4 - seg; x += seg, i++) {
+      if (i.isEven) {
+        canvas.drawRect(
+          Rect.fromLTWH(x, top + 0.5, seg, 3),
+          Paint()..color = _ink,
+        );
+        canvas.drawRect(
+          Rect.fromLTWH(x, bottom - 3.5, seg, 3),
+          Paint()..color = _ink,
+        );
+      }
+    }
+    for (final c in [
+      Offset(m, top),
+      Offset(w - m, top),
+      Offset(m, bottom),
+      Offset(w - m, bottom),
+    ]) {
+      canvas.drawCircle(c, 4.2, Paint()..color = const Color(0xFFF3E3B8));
+      canvas.drawCircle(c, 4.2, _stroke(_ink, 1.2));
+      canvas.drawCircle(c, 1.6, Paint()..color = _red);
+    }
+    if (dark)
+      canvas.drawRect(
+        Rect.fromLTWH(0, 0, w, h),
+        Paint()..color = Colors.black.withValues(alpha: 0.30),
+      );
+  }
+
+  // ── symbols ─────────────────────────────────────────────────────────────
+  static void _mountain(Canvas c, double x, double y, double s) {
+    final p = Path()
+      ..moveTo(x - s, y)
+      ..lineTo(x, y - s * 1.25)
+      ..lineTo(x + s, y)
       ..close();
-    c.drawPath(n, Paint()..color = _ink);
+    c.drawPath(p, Paint()..color = const Color(0xFFE4CD9A));
+    c.drawPath(
+      Path()
+        ..moveTo(x, y - s * 1.25)
+        ..lineTo(x + s, y)
+        ..lineTo(x + s * 0.1, y)
+        ..close(),
+      Paint()..color = Colors.black.withValues(alpha: 0.18),
+    );
+    c.drawPath(p, _stroke(_ink, 1));
+  }
+
+  static void _tree(Canvas c, double x, double y, double s) {
+    c.drawLine(Offset(x, y), Offset(x, y + s * 0.9), _stroke(_ink, 1));
+    c.drawCircle(
+      Offset(x, y - s * 0.1),
+      s * 0.55,
+      Paint()..color = const Color(0xFF6F7A3A).withValues(alpha: 0.8),
+    );
+    c.drawCircle(Offset(x, y - s * 0.1), s * 0.55, _stroke(_ink, 0.8));
+  }
+
+  static void _ship(Canvas c, double x, double y, double s) {
+    final hull = Path()
+      ..moveTo(x - s, y)
+      ..quadraticBezierTo(x, y + s * 0.55, x + s, y)
+      ..lineTo(x + s * 0.7, y - s * 0.12)
+      ..lineTo(x - s * 0.7, y - s * 0.12)
+      ..close();
+    c.drawPath(hull, Paint()..color = const Color(0xFF6D4C41));
+    c.drawLine(
+      Offset(x, y - s * 0.1),
+      Offset(x, y - s * 1.7),
+      _stroke(_ink, 1.2),
+    );
+    final sail = Path()
+      ..moveTo(x + 2, y - s * 1.6)
+      ..quadraticBezierTo(x + s * 0.95, y - s * 0.9, x + 2, y - s * 0.3)
+      ..close();
+    c.drawPath(sail, Paint()..color = const Color(0xFFFFF6DD));
+    c.drawPath(sail, _stroke(_ink, 0.9));
+    final sail2 = Path()
+      ..moveTo(x - 2, y - s * 1.4)
+      ..quadraticBezierTo(x - s * 0.8, y - s * 0.9, x - 2, y - s * 0.3)
+      ..close();
+    c.drawPath(sail2, Paint()..color = const Color(0xFFF3E3BA));
+    c.drawPath(sail2, _stroke(_ink, 0.9));
+    c.drawLine(
+      Offset(x, y - s * 1.7),
+      Offset(x + s * 0.45, y - s * 1.55),
+      _stroke(_red, 1.4),
+    );
+  }
+
+  static void _compass(Canvas c, Offset o, double r) {
+    c.drawCircle(o, r * 1.18, _stroke(_ink, 0.9));
+    c.drawCircle(o, r * 0.92, _stroke(_ink, 0.6));
+    for (var i = 0; i < 16; i++) {
+      final a = -math.pi / 2 + i * math.pi / 8;
+      final long = i % 4 == 0, mid = i % 2 == 0;
+      final rr = r * (long ? 1.0 : (mid ? 0.72 : 0.5));
+      final wd = long ? 0.16 : 0.12;
+      final tip = Offset(o.dx + math.cos(a) * rr, o.dy + math.sin(a) * rr);
+      final l = Path()
+        ..moveTo(o.dx, o.dy)
+        ..lineTo(
+          o.dx + math.cos(a - wd) * rr * 0.42,
+          o.dy + math.sin(a - wd) * rr * 0.42,
+        )
+        ..lineTo(tip.dx, tip.dy)
+        ..close();
+      final rgt = Path()
+        ..moveTo(o.dx, o.dy)
+        ..lineTo(
+          o.dx + math.cos(a + wd) * rr * 0.42,
+          o.dy + math.sin(a + wd) * rr * 0.42,
+        )
+        ..lineTo(tip.dx, tip.dy)
+        ..close();
+      c.drawPath(l, Paint()..color = long ? _ink : const Color(0xFF8D6E63));
+      c.drawPath(rgt, Paint()..color = const Color(0xFFF7E8BF));
+      c.drawPath(l, _stroke(_ink, 0.5));
+      c.drawPath(rgt, _stroke(_ink, 0.5));
+    }
+    c.drawCircle(o, r * 0.09, Paint()..color = _red);
+    final fleur = Path()
+      ..moveTo(o.dx, o.dy - r * 1.32)
+      ..quadraticBezierTo(
+        o.dx - r * 0.16,
+        o.dy - r * 1.18,
+        o.dx,
+        o.dy - r * 1.05,
+      )
+      ..quadraticBezierTo(
+        o.dx + r * 0.16,
+        o.dy - r * 1.18,
+        o.dx,
+        o.dy - r * 1.32,
+      );
+    c.drawPath(fleur, Paint()..color = _red);
+  }
+
+  /// The brass looking-glass Bushra searches with.
+  static void _glass(Canvas c, Offset m) {
+    const r = 11.0;
+    c.drawLine(
+      Offset(m.dx + r * 0.7, m.dy + r * 0.7),
+      Offset(m.dx + r * 1.75, m.dy + r * 1.75),
+      _stroke(const Color(0xFF4E342E), r * 0.34, cap: StrokeCap.round),
+    );
+    c.drawCircle(m, r, Paint()..color = Colors.white.withValues(alpha: 0.2));
+    c.drawCircle(
+      m,
+      r,
+      Paint()
+        ..style = PaintingStyle.stroke
+        ..strokeWidth = r * 0.26
+        ..shader = const LinearGradient(
+          colors: [Color(0xFFF3D27A), Color(0xFFB8862B), Color(0xFFF3D27A)],
+        ).createShader(Rect.fromCircle(center: m, radius: r)),
+    );
+    c.drawArc(
+      Rect.fromCenter(
+        center: Offset(m.dx - r * 0.25, m.dy - r * 0.25),
+        width: r,
+        height: r,
+      ),
+      3.5,
+      1.2,
+      false,
+      _stroke(Colors.white.withValues(alpha: 0.8), 1.4, cap: StrokeCap.round),
+    );
   }
 
   @override

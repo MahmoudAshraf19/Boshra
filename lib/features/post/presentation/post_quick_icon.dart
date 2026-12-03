@@ -33,7 +33,7 @@ class PostQuickIcon extends StatelessWidget {
   }
 }
 
-/// Badge for the corner of the 60×60 tile (mirrors in RTL); only visible when a letter is waiting.
+/// Positioned badge for the corner of the 60×60 tile; only visible when a letter is waiting.
 class PostQuickBadge extends StatelessWidget {
   const PostQuickBadge({super.key});
 
@@ -42,7 +42,7 @@ class PostQuickBadge extends StatelessWidget {
     return ListenableBuilder(
       listenable: PostStore.instance,
       builder: (_, __) => PostStore.instance.hasInbox
-          ? const PositionedDirectional(top: -6, end: -6, child: PostBadge())
+          ? const Positioned(top: -6, right: -6, child: PostBadge())
           : const SizedBox.shrink(),
     );
   }

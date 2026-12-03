@@ -55,16 +55,15 @@ class PostCheck {
   );
   static final _date = RegExp(r'^\d{1,2}[/\-.]\d{1,2}[/\-.]\d{2,4}$');
 
-  /// → null when OK, else one of: empty · too_short · too_long · too_many_lines · phone · link · email · handle
+  /// → null when OK, else one of: empty · too_short · too_long · phone · link · email · handle
   static String? check(String input) {
     final t = clean(input);
     final len = t.runes.length;
     if (len == 0) return 'empty';
     if (len < PostConfig.minChars) return 'too_short';
-    if (len > PostConfig.maxChars) return 'too_long';
-    if ('\n'.allMatches(t).length + 1 > PostConfig.maxLines) {
-      return 'too_many_lines';
-    }
+    if (len > PostConfig.maxChars ||
+        '\n'.allMatches(t).length + 1 > PostConfig.maxLines)
+      return 'too_long';
 
     final p = _digits(t).toLowerCase();
     if (_email.hasMatch(p)) return 'email';

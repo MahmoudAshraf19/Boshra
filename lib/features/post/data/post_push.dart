@@ -1,5 +1,4 @@
 import 'dart:async';
-import 'dart:ui' show PlatformDispatcher;
 
 import 'package:firebase_messaging/firebase_messaging.dart';
 import 'package:flutter/foundation.dart';
@@ -7,6 +6,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 import '../../../core/navigation/app_navigator.dart';
 import '../../../core/services/notification_service.dart';
+import 'post_lang.dart';
 import 'post_store.dart';
 import 'post_strings.dart';
 
@@ -43,10 +43,9 @@ class PostPush {
     _onMsg = FirebaseMessaging.onMessage.listen((m) async {
       if (m.data['type'] != 'post') return;
       await PostStore.instance.refresh(force: true);
-      final s = PostStrings.forLang(PostStore.instance.lang);
-      final name = PostStore.instance.birdName;
+      final s = PostStrings.forLang(PostLang.cached);
       await _showLocal(
-        s.t('push_title', name: name),
+        s.t('push_title'),
         s.t('push_body'),
         m.data['letterId'] as String?,
       );
@@ -80,13 +79,11 @@ class PostPush {
           .resolvePlatformSpecificImplementation<
             AndroidFlutterLocalNotificationsPlugin
           >();
-      final s = PostStrings.forLang(PostStore.instance.lang);
-      final name = PostStore.instance.birdName;
       await android?.createNotificationChannel(
-        AndroidNotificationChannel(
+        const AndroidNotificationChannel(
           channelId,
-          s.t('notif_channel', name: name),
-          description: s.t('notif_channel_desc', name: name),
+          'Boshra letters',
+          description: 'Letters delivered by Boshra',
           importance: Importance.high,
         ),
       );
@@ -104,7 +101,7 @@ class PostPush {
         notificationDetails: const NotificationDetails(
           android: AndroidNotificationDetails(
             channelId,
-            'Boshra',
+            'Boshra letters',
             importance: Importance.high,
             priority: Priority.high,
           ),
@@ -116,9 +113,4 @@ class PostPush {
       debugPrint('PostPush._showLocal: $e');
     }
   }
-}
-
-/// Current device language code without needing a BuildContext.
-class WidgetsLang {
-  static String get code => PlatformDispatcher.instance.locale.languageCode;
 }

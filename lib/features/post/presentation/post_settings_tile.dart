@@ -15,7 +15,9 @@ class PostReceiveTile extends StatelessWidget {
   Future<void> _toggle(BuildContext context, bool want) async {
     final store = PostStore.instance;
     if (want && !store.consent) {
-      await showPostOnboarding(context); // its own switch decides; the tile follows the store
+      await showPostOnboarding(
+        context,
+      ); // its own switch decides; the tile follows the store
       return;
     }
     await store.setReceive(want);
@@ -41,17 +43,39 @@ class PostReceiveTile extends StatelessWidget {
                 Container(
                   width: 40,
                   height: 40,
-                  decoration: BoxDecoration(color: isDark ? cs.primaryContainer : cs.primary.withValues(alpha: 0.1), shape: BoxShape.circle),
-                  child: Icon(Icons.mail_outline_rounded, size: 20, color: isDark ? cs.onPrimaryContainer : cs.primary),
+                  decoration: BoxDecoration(
+                    color: isDark
+                        ? cs.primaryContainer
+                        : cs.primary.withValues(alpha: 0.1),
+                    shape: BoxShape.circle,
+                  ),
+                  child: Icon(
+                    Icons.mail_outline_rounded,
+                    size: 20,
+                    color: isDark ? cs.onPrimaryContainer : cs.primary,
+                  ),
                 ),
                 const SizedBox(width: 16),
                 Expanded(
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(s.t('set_tile_title', name: store.birdName), style: TextStyle(fontSize: 16, fontWeight: FontWeight.w600, color: cs.onSurface)),
+                      Text(
+                        s.t('set_tile_title', name: store.birdName),
+                        style: TextStyle(
+                          fontSize: 16,
+                          fontWeight: FontWeight.w600,
+                          color: cs.onSurface,
+                        ),
+                      ),
                       const SizedBox(height: 2),
-                      Text(s.t('set_receive_sub'), style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
+                      Text(
+                        s.t('set_receive_sub'),
+                        style: TextStyle(
+                          fontSize: 13,
+                          color: cs.onSurfaceVariant,
+                        ),
+                      ),
                     ],
                   ),
                 ),

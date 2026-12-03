@@ -24,8 +24,6 @@ class PostGardenLayer extends StatelessWidget {
       builder: (context, _) {
         final store = PostStore.instance;
         final s = PostStrings.of(context);
-        // keep notification language = the language the person uses in the app
-        PostStore.instance.syncLang(Localizations.localeOf(context).languageCode);
         if (store.hasInbox) return _GardenInbox(s: s, name: store.birdName);
         if (store.isFlying)
           return _GardenFlight(
@@ -47,9 +45,9 @@ class _GardenInbox extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Align(
-      alignment: AlignmentDirectional.bottomStart,
+      alignment: Alignment.bottomLeft,
       child: Padding(
-        padding: const EdgeInsetsDirectional.only(bottom: 2, start: 2),
+        padding: const EdgeInsets.only(bottom: 2, left: 2),
         child: GestureDetector(
           behavior: HitTestBehavior.opaque,
           onTap: () => Navigator.of(context).push(
@@ -144,8 +142,8 @@ class _GardenFlightState extends State<_GardenFlight>
                 );
               },
             ),
-            PositionedDirectional(
-              start: 8,
+            Positioned(
+              left: 8,
               top: 4,
               child: PostBubble(
                 maxWidth: math.min(260, box.maxWidth - 16),

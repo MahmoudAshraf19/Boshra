@@ -7,9 +7,6 @@ class PostConfig {
   static const minChars = 8;
   static const maxChars = 280;
   static const maxLines = 6;
-
-  /// Used for the flight progress bar when the server did not tell when the letter left.
-  static const fallbackFlightMinutes = 35;
 }
 
 /// A letter that reached me and is waiting to be read.
@@ -57,7 +54,6 @@ class PostOutbox {
     this.returnAt,
     this.deliveredAt,
     this.readAt,
-    this.sentAt,
   });
 
   final String id;
@@ -68,22 +64,9 @@ class PostOutbox {
   final DateTime? deliveredAt;
   final DateTime? readAt;
 
-  /// When the letter left (local clock or server). Used for the real flight progress.
-  final DateTime? sentAt;
-
-  PostOutbox copyWith({DateTime? sentAt}) => PostOutbox(
-    id: id,
-    status: status,
-    returnAt: returnAt,
-    deliveredAt: deliveredAt,
-    readAt: readAt,
-    sentAt: sentAt ?? this.sentAt,
-  );
-
   Map<String, dynamic> toJson() => {
     'id': id,
     'status': status,
-    'sent': sentAt?.millisecondsSinceEpoch,
     'ret': returnAt?.millisecondsSinceEpoch,
     'del': deliveredAt?.millisecondsSinceEpoch,
     'read': readAt?.millisecondsSinceEpoch,
@@ -102,7 +85,6 @@ class PostOutbox {
       returnAt: _d(j['ret'] ?? j['returnAtMs']),
       deliveredAt: _d(j['del'] ?? j['deliveredAtMs']),
       readAt: _d(j['read'] ?? j['readAtMs']),
-      sentAt: _d(j['sent'] ?? j['sentAtMs'] ?? j['createdAtMs']),
     );
   }
 }
@@ -114,7 +96,7 @@ class PostSendOutcome {
 
   final bool ok;
 
-  /// empty · too_short · too_long · too_many_lines · profanity · phone · link · email · handle · contact · name · spam ·
+  /// empty · too_short · too_long · profanity · phone · link · email · handle · contact · name · spam ·
   /// daily_limit · consent_required · blocked · network · unknown
   final String? code;
   final DateTime? returnAt;

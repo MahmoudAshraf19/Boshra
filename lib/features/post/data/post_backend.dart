@@ -28,7 +28,9 @@ class PostBackend {
   static Future<bool> _start() async {
     if (_ready && FirebaseAuth.instance.currentUser != null) return true;
     try {
-      debugPrint('[BushraPost] _start: initializing (region=${PostConfig.region}, debug=$kDebugMode)');
+      debugPrint(
+        '[BushraPost] _start: initializing (region=${PostConfig.region}, debug=$kDebugMode)',
+      );
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(
           options: DefaultFirebaseOptions.currentPlatform,
@@ -81,7 +83,9 @@ class PostBackend {
       );
       throw _map(e);
     } catch (e, s) {
-      debugPrint('[BushraPost] _call <- $name ERROR (${e.runtimeType}): $e\n$s');
+      debugPrint(
+        '[BushraPost] _call <- $name ERROR (${e.runtimeType}): $e\n$s',
+      );
       throw const PostException('network');
     }
   }
@@ -119,7 +123,9 @@ class PostBackend {
     if (consent && receive && t == null) {
       try {
         t = await FirebaseMessaging.instance.getToken();
-        debugPrint('[BushraPost] register: fcmToken=${t != null ? "OK(${t.length})" : "null"}');
+        debugPrint(
+          '[BushraPost] register: fcmToken=${t != null ? "OK(${t.length})" : "null"}',
+        );
       } catch (e) {
         debugPrint('[BushraPost] register: getToken failed: $e');
       }

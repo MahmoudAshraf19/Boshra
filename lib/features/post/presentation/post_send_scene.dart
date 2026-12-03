@@ -7,6 +7,7 @@ import 'package:flutter/services.dart';
 import '../data/post_strings.dart';
 import 'post_art.dart';
 import 'post_bird.dart';
+import 'post_theme.dart';
 
 /// The send ceremony (~17 s, skippable, shorter after the first uses):
 ///  1. Bushra flies in, dips the quill in the ink and writes the letter by hand on old paper
@@ -58,7 +59,10 @@ class _PostSendSceneState extends State<PostSendScene>
 
   late final AnimationController _c;
   late final PostStrings _s = PostStrings.forLang(widget.lang);
-  PostSky _sky = PostSky.at(DateTime.now());
+  late PostSky _sky;
+  bool _dark = false;
+  bool _textRtl = false;
+  bool? _layoutDark;
   PostPaperLayout? _layout;
   Size? _layoutFor;
   bool _closed = false;
@@ -77,15 +81,6 @@ class _PostSendSceneState extends State<PostSendScene>
               Future.delayed(const Duration(milliseconds: 1500), _finish);
           })
           ..forward();
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    _sky = PostSky.forTheme(
-      DateTime.now(),
-      dark: Theme.of(context).brightness == Brightness.dark,
-    );
   }
 
   @override
@@ -108,20 +103,33 @@ class _PostSendSceneState extends State<PostSendScene>
   double get _t => _c.value * (_total + 2.1);
 
   @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _dark = PostPalette.of(context).dark;
+    _sky = PostSky.forTheme(DateTime.now(), _dark);
+  }
+
+  @override
   Widget build(BuildContext context) {
+    // the TEXT keeps its own direction (an English letter in an Arabic app reads left-to-right and vice-versa)
+    _textRtl =
+        PostText.of(widget.text, Directionality.of(context)) ==
+        TextDirection.rtl;
     return Scaffold(
       backgroundColor: Colors.black,
       body: LayoutBuilder(
         builder: (context, box) {
           final size = box.biggest;
-          if (_layout == null || _layoutFor != size) {
+          if (_layout == null || _layoutFor != size || _layoutDark != _dark) {
             _layout = PostPaperLayout.compute(
               text: widget.text,
-              rtl: _s.isRtl,
+              rtl: _textRtl,
               width: size.width * 0.84,
               maxHeight: size.height * 0.34,
+              ink: PostPalette.of(context).ink,
             );
             _layoutFor = size;
+            _layoutDark = _dark;
           }
           return AnimatedBuilder(
             animation: _c,
@@ -137,8 +145,7 @@ class _PostSendSceneState extends State<PostSendScene>
     final W = size.width, H = size.height;
     final B = math.min(W * 0.30, H * 0.17);
     final layout = _layout!;
-    final rtl = _s.isRtl;
-    final dir = rtl ? 1.0 : -1.0;
+    final dir = _textRtl ? 1.0 : -1.0;
 
     // paper
     final paperW = layout.size.width, paperH = layout.size.height;
@@ -177,7 +184,8 @@ class _PostSendSceneState extends State<PostSendScene>
 
     Offset tipPos(double rev) => Offset(paperLeft, paperTop) + layout.tip(rev);
     // she hovers below-and-beside the pen tip (over still-blank paper) holding the quill in the wing on that side
-    Offset birdTopLeftForTip(Offset tip) => Offset(tip.dx - dir * 0.81 * B - 0.5 * B, tip.dy - 0.10 * B);
+    Offset birdTopLeftForTip(Offset tip) =>
+        Offset(tip.dx - dir * 0.81 * B - 0.5 * B, tip.dy - 0.10 * B);
 
     // bird position / pose over the timeline
     Offset topLeft;
@@ -198,7 +206,11 @@ class _PostSendSceneState extends State<PostSendScene>
       final from = birdTopLeftForTip(inkTip.translate(-W * 0.7, -H * 0.10));
       final to = birdTopLeftForTip(inkTip.translate(0, -B * 0.55));
       topLeft = Offset.lerp(from, to, k)!;
-      tipNow = Offset.lerp(inkTip.translate(-W * 0.7, -H * 0.10), inkTip.translate(0, -B * 0.55), k);
+      tipNow = Offset.lerp(
+        inkTip.translate(-W * 0.7, -H * 0.10),
+        inkTip.translate(0, -B * 0.55),
+        k,
+      );
       showQuill = true;
       tilt = dir * 0.08;
     } else if (T < _tDipEnd) {
@@ -342,10 +354,9 @@ class _PostSendSceneState extends State<PostSendScene>
       quillTo: showQuill ? quillLocal : null,
       holdScroll: holdScroll,
       sparkle: sparkle,
-      hug: (showQuill ? 0.0 : pick) * (1 - seg(T, _tFlyStart, _tFlyStart + 0.6)),
     );
 
-    Widget birdAt(PostBirdLayer layer) => Positioned(
+    final bird = Positioned(
       left: topLeft.dx,
       top: topLeft.dy,
       width: B,
@@ -355,12 +366,10 @@ class _PostSendSceneState extends State<PostSendScene>
         child: Transform.scale(
           scale: scale,
           alignment: Alignment.center,
-          child: CustomPaint(painter: PostBirdPainter(pose, layer: layer)),
+          child: CustomPaint(painter: PostBirdPainter(pose)),
         ),
       ),
     );
-    final bird = birdAt(PostBirdLayer.all);
-    final birdFront = birdAt(PostBirdLayer.front);
 
     final paperWidget = Positioned(
       left: scrollCenter.dx - paperW / 2,
@@ -380,6 +389,7 @@ class _PostSendSceneState extends State<PostSendScene>
                 layout: layout,
                 reveal: reveal,
                 roll: roll,
+                dark: _dark,
               ),
             ),
           ),
@@ -396,7 +406,12 @@ class _PostSendSceneState extends State<PostSendScene>
             child: Opacity(
               opacity: (1 - mapOut),
               child: CustomPaint(
-                painter: PostMapPainter(search: search, found: found, time: T),
+                painter: PostMapPainter(
+                  search: search,
+                  found: found,
+                  time: T,
+                  dark: _dark,
+                ),
               ),
             ),
           )
@@ -437,7 +452,7 @@ class _PostSendSceneState extends State<PostSendScene>
     );
 
     return Directionality(
-      textDirection: _s.isRtl ? TextDirection.rtl : TextDirection.ltr,
+      textDirection: Directionality.of(context),
       child: Stack(
         fit: StackFit.expand,
         children: [
@@ -456,7 +471,6 @@ class _PostSendSceneState extends State<PostSendScene>
           ] else ...[
             bird,
             paperWidget,
-            birdFront, // wings fold over the ends of the scroll
           ],
           mapWidget,
           if (trail.isNotEmpty)
@@ -564,9 +578,9 @@ class _PostSendSceneState extends State<PostSendScene>
             ),
           // skip
           if (T > 1.2 && T < 15.0)
-            PositionedDirectional(
+            Positioned(
               top: top + 8,
-              end: 12,
+              right: 12,
               child: TextButton(
                 onPressed: _skip,
                 style: TextButton.styleFrom(
@@ -574,7 +588,7 @@ class _PostSendSceneState extends State<PostSendScene>
                   backgroundColor: Colors.black26,
                   shape: const StadiumBorder(),
                 ),
-                child: Text('${_s.t('skip')}  ${_s.isRtl ? '‹' : '›'}'),
+                child: Text('${_s.t('skip')}  ›'),
               ),
             ),
         ],
