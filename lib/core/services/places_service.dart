@@ -58,10 +58,7 @@ class PlacesService {
   Map<String, String> get _headers => {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': MapsConfig.restKey,
-        if (MapsConfig.androidCertSha1.isNotEmpty) ...{
-          'X-Android-Package': MapsConfig.androidPackage,
-          'X-Android-Cert': MapsConfig.androidCertSha1,
-        },
+        ...MapsConfig.platformHeaders(),
       };
 
   // ---------------------------------------------------------------- autocomplete
@@ -108,7 +105,7 @@ class PlacesService {
           appLog('Places autocomplete ${r.statusCode}: ${_errMsg(r.data)}');
         }
       } catch (e) {
-        appLog('Places autocomplete failed: $e');
+        appLog('Places autocomplete failed: ${MapsConfig.sanitizeError(e)}');
       }
       // Places not enabled / quota → plain geocoding search
       final g = await _geocodeSearch(q, lang);
@@ -144,7 +141,7 @@ class PlacesService {
       }
       appLog('Place details ${r.statusCode}: ${_errMsg(r.data)}');
     } catch (e) {
-      appLog('Place details failed: $e');
+      appLog('Place details failed: ${MapsConfig.sanitizeError(e)}');
     }
     // fall back: geocode the text we have
     final g = await _geocodeSearch('${s.primary} ${s.secondary}', lang);
@@ -157,12 +154,7 @@ class PlacesService {
       final r = await _dio.get(
         'https://maps.googleapis.com/maps/api/geocode/json',
         queryParameters: {'address': q, 'language': lang, 'key': MapsConfig.restKey},
-        options: Options(headers: {
-          if (MapsConfig.androidCertSha1.isNotEmpty) ...{
-            'X-Android-Package': MapsConfig.androidPackage,
-            'X-Android-Cert': MapsConfig.androidCertSha1,
-          },
-        }),
+        options: Options(headers: MapsConfig.platformHeaders()),
       );
       if (r.statusCode == 200 && r.data is Map && r.data['status'] == 'OK') {
         final out = <PlaceSuggestion>[];
@@ -180,7 +172,7 @@ class PlacesService {
       }
       appLog('Geocode search: ${r.data is Map ? r.data['status'] : r.statusCode}');
     } catch (e) {
-      appLog('Geocode search failed: $e');
+      appLog('Geocode search failed: ${MapsConfig.sanitizeError(e)}');
     }
     return const [];
   }
@@ -197,12 +189,7 @@ class PlacesService {
           'result_type': 'locality|sublocality|administrative_area_level_2|administrative_area_level_1|country',
           'key': MapsConfig.restKey,
         },
-        options: Options(headers: {
-          if (MapsConfig.androidCertSha1.isNotEmpty) ...{
-            'X-Android-Package': MapsConfig.androidPackage,
-            'X-Android-Cert': MapsConfig.androidCertSha1,
-          },
-        }),
+        options: Options(headers: MapsConfig.platformHeaders()),
       );
       if (r.statusCode == 200 && r.data is Map && r.data['status'] == 'OK') {
         final res = (r.data['results'] as List).first as Map;
@@ -220,7 +207,7 @@ class PlacesService {
         return res['formatted_address']?.toString();
       }
     } catch (e) {
-      appLog('Reverse geocode failed: $e');
+      appLog('Reverse geocode failed: ${MapsConfig.sanitizeError(e)}');
     }
     return null;
   }

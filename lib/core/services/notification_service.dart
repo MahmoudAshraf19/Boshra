@@ -530,6 +530,20 @@ class NotificationService {
   static const _schemaKey = 'notif_schema';
   static const _schema = 5; // 5: all Android notifications are scheduled natively
 
+  /// Cancels every scheduled notification AND native Android Adhan alarm (used by Clear All Data).
+  Future<void> cancelAllScheduled() async {
+    try {
+      await plugin.cancelAll();
+    } catch (e, s) {
+      AppLogger.e(_tag, e, s, 'cancelAll plugin');
+    }
+    try {
+      await AdhanNativeService.instance.sync(const [], replace: true, keepSlots: const []);
+    } catch (e, s) {
+      AppLogger.e(_tag, e, s, 'cancelAll native adhan');
+    }
+  }
+
   /// One-time clean slate after an app update that changed ids/channels/architecture.
   /// Without it, notifications created by older versions (other ids) stay forever next to
   /// the new ones → duplicates and "mess" right after every update.
@@ -598,6 +612,7 @@ class NotificationService {
               NotificationIds.isShadow(id) ||
               NotificationIds.isKhatma(id) ||
               NotificationIds.isRamadanNight(id) ||
+              NotificationIds.isRajab(id) ||
               NotificationIds.isHifz(id) ||
               NotificationIds.isMoon(id) ||
               NotificationIds.legacy.contains(id);

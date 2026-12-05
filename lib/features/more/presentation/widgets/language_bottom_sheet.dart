@@ -3,6 +3,7 @@ import 'package:provider/provider.dart';
 import 'package:boshra/l10n/app_localizations.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../../core/widgets/blur_loading_overlay.dart';
+import '../../../azkar/presentation/providers/azkar_provider.dart';
 
 class LanguageBottomSheet extends StatelessWidget {
   final BuildContext parentContext;
@@ -29,30 +30,34 @@ class LanguageBottomSheet extends StatelessWidget {
     );
   }
 
+  static bool _switching = false;
+
   void _onLanguageSelected(BuildContext context, String langCode) async {
+    if (_switching) return;
     final currentCode = parentContext.read<LocaleProvider>().locale.languageCode;
     if (currentCode == langCode) {
       Navigator.pop(context);
       return;
     }
 
+    _switching = true;
     // Close BottomSheet
     Navigator.pop(context);
 
-    // Show Blur Loading Overlay using parent context
+    // Show brief transition overlay only while async language reload runs (zero artificial delay)
     BlurLoadingOverlay.show(parentContext);
-
-    // Give it a brief pause for the beautiful effect
-    await Future.delayed(const Duration(milliseconds: 1200));
-
-    // Change Language
-    if (parentContext.mounted) {
-      await parentContext.read<LocaleProvider>().changeLanguage(langCode);
-      // Wait for flutter to rebuild before hiding overlay
-      await Future.delayed(const Duration(milliseconds: 300));
+    try {
+      if (parentContext.mounted) {
+        await parentContext.read<LocaleProvider>().changeLanguage(langCode);
+        if (parentContext.mounted) {
+          await parentContext.read<AzkarProvider>().loadAzkarForLanguage(langCode, force: true);
+        }
+      }
+    } finally {
       if (parentContext.mounted) {
         BlurLoadingOverlay.hide(parentContext);
       }
+      _switching = false;
     }
   }
 
@@ -135,7 +140,7 @@ class LanguageBottomSheet extends StatelessWidget {
                           Icon(
                             Icons.language,
                             color: isSelected 
-                                ? const Color(0xFF2E4D43) // Elegant dark green based on UI
+                                ? colorScheme.primary
                                 : colorScheme.onSurfaceVariant.withValues(alpha: 0.6),
                             size: 20,
                           ),
@@ -147,7 +152,7 @@ class LanguageBottomSheet extends StatelessWidget {
                                 fontSize: 16,
                                 fontWeight: isSelected ? FontWeight.bold : FontWeight.w500,
                                 color: isSelected 
-                                    ? const Color(0xFF2E4D43)
+                                    ? colorScheme.primary
                                     : colorScheme.onSurface,
                               ),
                             ),
@@ -155,14 +160,14 @@ class LanguageBottomSheet extends StatelessWidget {
                           if (isSelected)
                             Container(
                               padding: const EdgeInsets.all(2),
-                              decoration: const BoxDecoration(
-                                color: Color(0xFF2E4D43),
+                              decoration: BoxDecoration(
+                                color: colorScheme.primary,
                                 shape: BoxShape.circle,
                               ),
-                              child: const Icon(
+                              child: Icon(
                                 Icons.check,
                                 size: 16,
-                                color: Colors.white,
+                                color: colorScheme.onPrimary,
                               ),
                             )
                           else

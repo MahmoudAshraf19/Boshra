@@ -1,26 +1,23 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+
+import '../../../../core/services/tafsir_api_service.dart';
+import '../../../../core/utils/app_locale_utils.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/quran_models.dart';
-import '../../data/repositories/quran_repository.dart';
-
-class TafsirEdition {
-  final String key;
-  final String name;
-  final bool isUmmahApi;
-
-  TafsirEdition({required this.key, required this.name, required this.isUmmahApi});
-}
 
 class TafsirBottomSheet extends StatefulWidget {
   final AyahModel ayah;
   final SurahModel surah;
   final String locale;
+  final TafsirApiService? tafsirService;
 
   const TafsirBottomSheet({
     super.key,
     required this.ayah,
     required this.surah,
     required this.locale,
+    this.tafsirService,
   });
 
   @override
@@ -28,93 +25,70 @@ class TafsirBottomSheet extends StatefulWidget {
 }
 
 class _TafsirBottomSheetState extends State<TafsirBottomSheet> {
-  final QuranRepository _repository = QuranRepository();
-  late List<TafsirEdition> _availableTafsirs;
+  late final TafsirApiService _service = widget.tafsirService ?? TafsirApiService();
+  late List<TafsirEditionInfo> _availableTafsirs;
   int _selectedTafsirIndex = 0;
-  String? _tafsirText;
+  TafsirResult? _result;
   bool _isLoading = true;
+  bool _hasError = false;
+
+  int _requestId = 0;
+  CancelToken? _cancelToken;
 
   @override
   void initState() {
     super.initState();
-    _availableTafsirs = _getTafsirsForLocale(widget.locale);
+    _availableTafsirs = TafsirApiService.editionsForLocale(
+      widget.locale,
+      includeUmmahExclusive: _service.hasUmmahApiKey,
+    );
     _loadTafsir();
   }
 
-  List<TafsirEdition> _getTafsirsForLocale(String locale) {
-    switch (locale) {
-      case 'ar':
-        return [
-          TafsirEdition(key: 'muyassar', name: 'تفسير الميسر', isUmmahApi: true),
-          TafsirEdition(key: 'ibn_kathir_ar', name: 'ابن كثير', isUmmahApi: true),
-          TafsirEdition(key: 'ar.jalalayn', name: 'الجلالين', isUmmahApi: false),
-        ];
-      case 'en':
-        return [
-          TafsirEdition(key: 'ibn_kathir', name: 'Ibn Kathir', isUmmahApi: true),
-          TafsirEdition(key: 'maarif', name: 'Maarif ul Quran', isUmmahApi: true),
-          TafsirEdition(key: 'en.sahih', name: 'Saheeh Intl', isUmmahApi: false),
-        ];
-      case 'ur':
-        return [
-          TafsirEdition(key: 'ur.maududi', name: 'Maududi', isUmmahApi: false),
-          TafsirEdition(key: 'ur.jalandhry', name: 'Jalandhry', isUmmahApi: false),
-        ];
-      case 'fr':
-        return [
-          TafsirEdition(key: 'fr.hamidullah', name: 'Hamidullah', isUmmahApi: false),
-        ];
-      case 'fa':
-        return [
-          TafsirEdition(key: 'fa.makarem', name: 'Makarem', isUmmahApi: false),
-          TafsirEdition(key: 'fa.ansarian', name: 'Ansarian', isUmmahApi: false),
-        ];
-      case 'hi':
-        return [
-          TafsirEdition(key: 'hi.farooq', name: 'Farooq Khan', isUmmahApi: false),
-        ];
-      case 'es':
-        return [
-          TafsirEdition(key: 'es.cortes', name: 'Julio Cortes', isUmmahApi: false),
-        ];
-      case 'it':
-        return [
-          TafsirEdition(key: 'it.piccardo', name: 'Piccardo', isUmmahApi: false),
-        ];
-      default:
-        return [
-          TafsirEdition(key: 'en.asad', name: 'Asad Translation', isUmmahApi: false),
-        ];
-    }
+  @override
+  void dispose() {
+    _cancelToken?.cancel('TafsirBottomSheet disposed');
+    super.dispose();
   }
 
-  Future<void> _loadTafsir() async {
+  Future<void> _loadTafsir({bool forceRefresh = false}) async {
+    final reqId = ++_requestId;
+    _cancelToken?.cancel('Superseded by request #$reqId');
+    final token = CancelToken();
+    _cancelToken = token;
+
     setState(() {
       _isLoading = true;
-      _tafsirText = null;
+      _hasError = false;
+      if (!forceRefresh) _result = null;
     });
 
     final selected = _availableTafsirs[_selectedTafsirIndex];
-    final text = await _repository.getAyahTafsir(
-      widget.surah.number,
-      widget.ayah.numberInSurah,
-      selected.key,
-      selected.isUmmahApi,
+    final res = await _service.fetchAyahTafsir(
+      surahNumber: widget.surah.number,
+      ayahNumberInSurah: widget.ayah.numberInSurah,
+      edition: selected,
+      locale: widget.locale,
+      forceRefresh: forceRefresh,
+      cancelToken: token,
     );
 
-    if (mounted) {
-      setState(() {
-        _tafsirText = text;
-        _isLoading = false;
-      });
-    }
+    if (!mounted || reqId != _requestId) return;
+
+    setState(() {
+      _result = res;
+      _hasError = res == null;
+      _isLoading = false;
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
+    final cs = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
-    
+    final selected = _availableTafsirs[_selectedTafsirIndex];
+
     return DraggableScrollableSheet(
       initialChildSize: 0.6,
       minChildSize: 0.4,
@@ -135,12 +109,12 @@ class _TafsirBottomSheetState extends State<TafsirBottomSheet> {
                   width: 40,
                   height: 5,
                   decoration: BoxDecoration(
-                    color: theme.colorScheme.onSurfaceVariant.withValues(alpha: 0.4),
+                    color: cs.onSurfaceVariant.withValues(alpha: 0.4),
                     borderRadius: BorderRadius.circular(10),
                   ),
                 ),
               ),
-              
+
               // Header title
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
@@ -152,19 +126,19 @@ class _TafsirBottomSheetState extends State<TafsirBottomSheet> {
                       style: TextStyle(
                         fontSize: 20,
                         fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.onSurface,
+                        color: cs.onSurface,
                       ),
                     ),
                     IconButton(
                       icon: const Icon(Icons.close),
                       onPressed: () => Navigator.pop(context),
-                      color: theme.colorScheme.onSurfaceVariant,
+                      color: cs.onSurfaceVariant,
                     ),
                   ],
                 ),
               ),
-              
-              // Tafsir Selection Chips
+
+              // Tafsir / Translation Selection Chips
               SizedBox(
                 height: 50,
                 child: ListView.builder(
@@ -174,23 +148,23 @@ class _TafsirBottomSheetState extends State<TafsirBottomSheet> {
                   itemBuilder: (context, index) {
                     final tafsir = _availableTafsirs[index];
                     final isSelected = index == _selectedTafsirIndex;
-                    
+
                     return Padding(
-                      padding: const EdgeInsets.only(right: 8),
+                      padding: const EdgeInsetsDirectional.only(end: 8),
                       child: ChoiceChip(
-                        label: Text(tafsir.name),
+                        label: Text(tafsir.displayName),
                         selected: isSelected,
-                        onSelected: (selected) {
-                          if (selected && !isSelected) {
+                        onSelected: (isNowSelected) {
+                          if (isNowSelected && !isSelected) {
                             setState(() {
                               _selectedTafsirIndex = index;
                             });
                             _loadTafsir();
                           }
                         },
-                        selectedColor: theme.colorScheme.primary,
+                        selectedColor: cs.primary,
                         labelStyle: TextStyle(
-                          color: isSelected ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
+                          color: isSelected ? cs.onPrimary : cs.onSurface,
                           fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                         ),
                       ),
@@ -198,9 +172,9 @@ class _TafsirBottomSheetState extends State<TafsirBottomSheet> {
                   },
                 ),
               ),
-              
+
               const Divider(),
-              
+
               // Scrollable Content
               Expanded(
                 child: ListView(
@@ -216,26 +190,55 @@ class _TafsirBottomSheetState extends State<TafsirBottomSheet> {
                         fontFamily: 'AmiriQuran',
                         fontSize: 26,
                         height: 1.8,
-                        color: theme.colorScheme.onSurface,
+                        color: cs.onSurface,
                       ),
                     ),
-                    
+
                     const SizedBox(height: 24),
-                    
-                    // Selected Tafsir Name
+
+                    // Selected Tafsir / Translation Header + Attribution
                     Text(
-                      _availableTafsirs[_selectedTafsirIndex].name,
+                      selected.displayName,
                       style: TextStyle(
                         fontSize: 18,
                         fontWeight: FontWeight.bold,
-                        color: theme.colorScheme.primary,
+                        color: cs.primary,
                       ),
                       textAlign: TextAlign.center,
                     ),
-                    
+                    const SizedBox(height: 6),
+                    Wrap(
+                      alignment: WrapAlignment.center,
+                      spacing: 8,
+                      runSpacing: 6,
+                      children: [
+                        _MetaPill(
+                          label: selected.isTranslation
+                              ? l10n.tafsirTypeTranslation
+                              : l10n.tafsirTypeExegesis,
+                          color: cs.primary,
+                        ),
+                        if (_result?.fromCache == true)
+                          _MetaPill(
+                            label: l10n.tafsirCachedOffline,
+                            icon: Icons.offline_pin_outlined,
+                            color: cs.secondary,
+                          ),
+                      ],
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.tafsirSourceLabel(selected.author),
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12.5,
+                        color: cs.onSurfaceVariant,
+                      ),
+                    ),
+
                     const SizedBox(height: 16),
-                    
-                    // Tafsir Content or Loader
+
+                    // Tafsir Content, Loader, or Error + Retry
                     if (_isLoading)
                       const Center(
                         child: Padding(
@@ -243,27 +246,42 @@ class _TafsirBottomSheetState extends State<TafsirBottomSheet> {
                           child: CircularProgressIndicator(),
                         ),
                       )
-                    else if (_tafsirText == null)
+                    else if (_hasError || _result == null)
                       Center(
-                        child: Text(
-                          'عذراً، التفسير غير متوفر حالياً.',
-                          style: TextStyle(color: theme.colorScheme.error),
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16),
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Icon(Icons.cloud_off_rounded, size: 36, color: cs.error),
+                              const SizedBox(height: 10),
+                              Text(
+                                l10n.tafsirLoadError,
+                                textAlign: TextAlign.center,
+                                style: TextStyle(color: cs.error, height: 1.5),
+                              ),
+                              const SizedBox(height: 14),
+                              FilledButton.tonalIcon(
+                                onPressed: () => _loadTafsir(forceRefresh: true),
+                                icon: const Icon(Icons.refresh_rounded, size: 18),
+                                label: Text(l10n.tafsirRetry),
+                              ),
+                            ],
+                          ),
                         ),
                       )
                     else
                       Text(
-                        _tafsirText!,
+                        _result!.text,
                         textAlign: TextAlign.justify,
-                        textDirection: widget.locale == 'ar' || widget.locale == 'ur' || widget.locale == 'fa'
-                            ? TextDirection.rtl
-                            : TextDirection.ltr,
+                        textDirection: AppLocaleUtils.textDirectionOf(widget.locale),
                         style: TextStyle(
                           fontSize: 18,
                           height: 1.6,
-                          color: theme.colorScheme.onSurface.withValues(alpha: 0.8),
+                          color: cs.onSurface.withValues(alpha: 0.85),
                         ),
                       ),
-                      
+
                     const SizedBox(height: 40),
                   ],
                 ),
@@ -272,6 +290,42 @@ class _TafsirBottomSheetState extends State<TafsirBottomSheet> {
           ),
         );
       },
+    );
+  }
+}
+
+class _MetaPill extends StatelessWidget {
+  final String label;
+  final IconData? icon;
+  final Color color;
+
+  const _MetaPill({required this.label, this.icon, required this.color});
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 3),
+      decoration: BoxDecoration(
+        color: color.withValues(alpha: 0.12),
+        borderRadius: BorderRadius.circular(12),
+      ),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          if (icon != null) ...[
+            Icon(icon, size: 13, color: color),
+            const SizedBox(width: 4),
+          ],
+          Text(
+            label,
+            style: TextStyle(
+              fontSize: 11.5,
+              fontWeight: FontWeight.w600,
+              color: color,
+            ),
+          ),
+        ],
+      ),
     );
   }
 }

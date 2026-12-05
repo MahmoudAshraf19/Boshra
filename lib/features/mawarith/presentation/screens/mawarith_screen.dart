@@ -335,6 +335,8 @@ class _MawarithScreenState extends State<MawarithScreen> {
       children.add(_note(t(context, 'issue_none'), cs.primary));
     } else if (r.issue == MawarithIssue.grandfatherWithSiblings) {
       children.add(_note(t(context, 'issue_gf'), Colors.red.shade700));
+    } else if (r.issue == MawarithIssue.mushtarakah) {
+      children.add(_note(t(context, 'issue_mushtarakah'), Colors.red.shade700));
     } else {
       if (r.issue == MawarithIssue.spouseOnlyRemainder) {
         children.add(_note(t(context, 'issue_spouse'), Colors.red.shade700));

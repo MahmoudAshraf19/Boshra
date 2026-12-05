@@ -1,3 +1,5 @@
+import '../../../../core/utils/app_locale_utils.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
@@ -54,7 +56,6 @@ class _AboutScreenState extends State<AboutScreen> {
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF141A14) : cs.surface;
     final ar = context.isAr;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -90,12 +91,15 @@ class _AboutScreenState extends State<AboutScreen> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  context.qt('بُشرى', 'Boshra'),
+                  AppLocalizations.of(context)!.appTitle,
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
                     color: cs.primary,
-                    letterSpacing: 1.1,
+                    letterSpacing: AppLocaleUtils.isConnectedScript(
+                            Localizations.localeOf(context).languageCode)
+                        ? null
+                        : 1.1,
                   ),
                 ),
                 const SizedBox(height: 6),
@@ -658,7 +662,6 @@ class _ActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
 
     return InkWell(
       onTap: onTap,
@@ -692,8 +695,8 @@ class _ActionTile extends StatelessWidget {
               ),
             ),
             Icon(
-              isRtl ? Icons.arrow_forward_ios_rounded : Icons.arrow_back_ios_new_rounded,
-              size: 15,
+              Icons.chevron_right_rounded,
+              size: 19,
               color: cs.onSurfaceVariant.withValues(alpha: 0.5),
             ),
           ],

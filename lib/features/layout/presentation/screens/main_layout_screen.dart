@@ -20,6 +20,14 @@ import '../../../quran/data/reader_settings.dart';
 class MainLayoutScreen extends StatefulWidget {
   const MainLayoutScreen({super.key});
 
+  /// Returns true if the user recently chose "Later" / "Not now" for location (7-day quiet period).
+  static bool isLocationPromptDeferred(SharedPreferences prefs, {DateTime? now}) {
+    final ts = prefs.getInt('location_prompt_deferred_at');
+    if (ts == null) return false;
+    final current = now ?? DateTime.now();
+    return current.difference(DateTime.fromMillisecondsSinceEpoch(ts)) < const Duration(days: 7);
+  }
+
   @override
   State<MainLayoutScreen> createState() => _MainLayoutScreenState();
 }
@@ -92,6 +100,12 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> with WidgetsBinding
       _hasShownLocationDialog = true;
       return;
     }
+    // Respect the user's "Later" choice from Onboarding or previous dialog (7-day quiet window).
+    final prefs = await SharedPreferences.getInstance();
+    if (MainLayoutScreen.isLocationPromptDeferred(prefs)) {
+      _hasShownLocationDialog = true;
+      return;
+    }
 
     bool serviceEnabled = await Geolocator.isLocationServiceEnabled();
     LocationPermission permission = await Geolocator.checkPermission();
@@ -102,7 +116,6 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> with WidgetsBinding
       // Fetch saved location if exists
       String? savedLocationName;
       try {
-        final prefs = await SharedPreferences.getInstance();
         final lat = prefs.getDouble('last_latitude');
         final lng = prefs.getDouble('last_longitude');
         if (lat != null && lng != null) {
@@ -115,7 +128,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> with WidgetsBinding
       if (mounted) {
         await showDialog(
           context: context,
-          barrierDismissible: false,
+          barrierDismissible: true,
           builder: (context) => StartupLocationDialog(
             savedLocationName: savedLocationName,
             onAllow: () {
@@ -157,10 +170,7 @@ class _MainLayoutScreenState extends State<MainLayoutScreen> with WidgetsBinding
         if (_lastBackPressTime == null ||
             now.difference(_lastBackPressTime!) > const Duration(seconds: 2)) {
           _lastBackPressTime = now;
-          final isArabic = Localizations.localeOf(context).languageCode == 'ar';
-          final message = isArabic
-              ? 'اضغط مرة أخرى للخروج من التطبيق'
-              : 'Press back again to exit';
+          final message = AppLocalizations.of(context)!.pressBackAgainToExit;
 
           ScaffoldMessenger.of(context).hideCurrentSnackBar();
           ScaffoldMessenger.of(context).showSnackBar(

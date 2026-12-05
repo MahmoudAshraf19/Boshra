@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../providers/radio_provider.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -65,7 +66,9 @@ class RadioPlayerBar extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    provider.isPlaying ? 'مباشر - Live' : 'متوقف - Paused',
+                    provider.isPlaying
+                        ? AppLocalizations.of(context)!.radioLiveBadge
+                        : AppLocalizations.of(context)!.closedStatus,
                     style: TextStyle(
                       fontSize: 12,
                       color: provider.isPlaying ? Colors.green : Colors.grey,

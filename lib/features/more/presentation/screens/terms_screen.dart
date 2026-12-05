@@ -3,6 +3,7 @@ import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:boshra/features/quran/data/quran_i18n.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../post/data/post_store.dart';
 import '../../../post/data/post_strings.dart';
@@ -18,6 +19,7 @@ class TermsScreen extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF141A14) : cs.surface;
+    final l10n = AppLocalizations.of(context)!;
     final currentLang = context.watch<LocaleProvider>().locale.languageCode;
     final termsMarkdown = TermsData.localizedTerms[currentLang] ?? TermsData.localizedTerms['en']!;
     final ps = PostStrings.of(context);
@@ -30,7 +32,7 @@ class TermsScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         title: Text(
-          context.qt('الشروط والأحكام', 'Terms & Conditions'),
+          l10n.termsAndConditions,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 19),
         ),
       ),
@@ -71,11 +73,11 @@ class TermsScreen extends StatelessWidget {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            context.qt('وثيقة الاستخدام الرسمية', 'Official Terms of Use'),
+                            l10n.termsOfficialDoc,
                             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                           ),
                           Text(
-                            context.qt('تطبيق بُشرى • آخر تحديث: نوفمبر 2026', 'Boshra App • Updated: November 2026'),
+                            l10n.termsUpdatedDec2026,
                             style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant),
                           ),
                         ],
@@ -85,10 +87,7 @@ class TermsScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  context.qt(
-                    'ملخص المبادئ الأساسية:',
-                    'Key Principles Summary:',
-                  ),
+                  l10n.termsKeyPrinciples,
                   style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 8),
@@ -96,11 +95,12 @@ class TermsScreen extends StatelessWidget {
                   spacing: 8,
                   runSpacing: 8,
                   children: [
-                    _Pill(text: context.qt('✨ مجاني 100% لوجه الله', '✨ 100% Free Waqf')),
-                    _Pill(text: context.qt('🚫 خلو تام من الإعلانات', '🚫 Zero Ads Ever')),
-                    _Pill(text: context.qt('🔒 حماية كاملة للخصوصية', '🔒 Complete Privacy')),
-                    _Pill(text: context.qt('📖 محتوى شرعي مراجع', '📖 Verified Content')),
-                    _Pill(text: context.qt('🕊️ بريد بُشرى اختياري', '🕊️ Optional Boshra\'s Post')),
+                    _Pill(text: '✨ ${l10n.termsPillFree}'),
+                    _Pill(text: '🚫 ${l10n.termsPillNoAds}'),
+                    _Pill(text: '🔒 ${l10n.termsPillPrivacy}'),
+                    _Pill(text: '📖 ${l10n.termsPillVerified}'),
+                    _Pill(text: '🕊️ ${l10n.termsPillPost}'),
+                    _Pill(text: '🎙️ ${l10n.termsPillVoice}'),
                   ],
                 ),
               ],
@@ -149,7 +149,7 @@ class TermsScreen extends StatelessWidget {
                             style: const TextStyle(fontSize: 15.5, fontWeight: FontWeight.bold),
                           ),
                           Text(
-                            context.qt('قواعد الاستخدام والمحتوى الآمن', 'Usage & Safe Content Guidelines'),
+                            l10n.termsPostRulesSub,
                             style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                           ),
                         ],
@@ -165,10 +165,7 @@ class TermsScreen extends StatelessWidget {
                 const SizedBox(height: 10),
                 _PostRuleItem(
                   icon: Icons.shield_outlined,
-                  text: context.qt(
-                    'تُفحص الرسائل تلقائيًا لمنع الألفاظ غير اللائقة وبيانات التواصل والروابط والأسماء، ويحق للمستلم الإبلاغ عن أي رسالة لإزالتها فورًا وحظر المسيء عند تكرار المخالفات.',
-                    'Letters are screened automatically to block offensive language, personal info, links, and names. Recipients can report any letter for immediate removal; repeat offenders are blocked.',
-                  ),
+                  text: l10n.termsPostAutoModeration,
                 ),
                 const SizedBox(height: 10),
                 _PostRuleItem(

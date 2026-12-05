@@ -11,7 +11,6 @@ import '../../../zakat/presentation/screens/zakat_screen.dart';
 import '../../../hifz/presentation/screens/hifz_home_screen.dart';
 import '../../../gratitude/presentation/screens/gratitude_screen.dart';
 import '../../../astro/presentation/screens/moon_screen.dart';
-import '../../../quran/data/quran_i18n.dart';
 import '../../../post/data/post_store.dart';
 import '../../../post/data/post_strings.dart';
 import '../../../post/presentation/post_quick_icon.dart';
@@ -55,7 +54,7 @@ class QuickAccessCard extends StatelessWidget {
         onTap: () => open(const TasbihScreen()),
       ),
       _QuickItem(
-        title: context.qt('حاسبة الزكاة', 'Zakat'),
+        title: l10n.quickZakat,
         icon: Icons.calculate_rounded,
         gradient: [
           AppColors.lightGoldenAccent,
@@ -64,7 +63,7 @@ class QuickAccessCard extends StatelessWidget {
         onTap: () => open(const ZakatScreen()),
       ),
       _QuickItem(
-        title: context.qt('حفظ القرآن', 'Memorise'),
+        title: l10n.quickMemorise,
         icon: Icons.psychology_rounded,
         gradient: [
           AppColors.lightPrimary,
@@ -73,7 +72,7 @@ class QuickAccessCard extends StatelessWidget {
         onTap: () => open(const HifzHomeScreen()),
       ),
       _QuickItem(
-        title: context.qt('شكرًا لله', 'Gratitude'),
+        title: l10n.quickGratitude,
         icon: Icons.favorite_rounded,
         gradient: const [Color(0xFF7A2E2E), Color(0xFFB5533C)],
         onTap: () => open(const GratitudeScreen()),
@@ -90,7 +89,7 @@ class QuickAccessCard extends StatelessWidget {
         onTap: () => open(const PostScreen()),
       ),
       _QuickItem(
-        title: context.qt('هلال الشهر', 'The Moon'),
+        title: l10n.quickTheMoon,
         icon: Icons.nightlight_round,
         gradient: const [Color(0xFF4A3F8F), Color(0xFF7B6FD0)],
         onTap: () => open(const MoonScreen()),

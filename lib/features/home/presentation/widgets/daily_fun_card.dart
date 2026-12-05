@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 
+import 'package:boshra/core/utils/app_locale_utils.dart';
 import 'package:boshra/features/names_of_allah/data/names_data.dart';
 import 'package:boshra/features/names_of_allah/presentation/screens/names_of_allah_screen.dart';
-import 'package:boshra/features/quran/data/quran_i18n.dart';
 import 'package:boshra/features/sahaba_quiz/data/sahaba_quiz_store.dart';
 import 'package:boshra/features/sahaba_quiz/presentation/screens/sahaba_quiz_screen.dart';
 import 'package:boshra/features/treasure/data/treasure_store.dart';
 import 'package:boshra/features/treasure/presentation/screens/treasure_screen.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 
 /// Home card with today's three small challenges: the quiz, the Name of the day and the Friday chest.
 class DailyFunCard extends StatefulWidget {
@@ -46,6 +47,8 @@ class _DailyFunCardState extends State<DailyFunCard> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     final quiz = _quiz;
     final tr = _treasure;
     final name = NamesData.today();
@@ -63,21 +66,21 @@ class _DailyFunCardState extends State<DailyFunCard> {
         children: [
           Padding(
             padding: const EdgeInsets.fromLTRB(6, 2, 6, 10),
-            child: Text(context.qt('✨ تحدّيات اليوم', '✨ Today’s fun'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+            child: Text('✨ ${l10n.todaysFunTitle}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ),
           Row(
             children: [
               _tile(
                 context,
                 emoji: '🎯',
-                title: context.qt('اعرف الصحابي', 'Guess the Companion'),
+                title: l10n.guessCompanionTitle,
                 sub: quiz == null
                     ? ' '
                     : quizOpen
-                        ? context.qt('سؤال اليوم جاهز', 'Today’s question')
+                        ? l10n.todaysQuestionReady
                         : (quiz.missed > 0
-                            ? context.qt('فاتتك ${qNum(quiz.missed, true)}', '${quiz.missed} missed')
-                            : context.qt('خلّصته ✓', 'Done ✓')),
+                            ? l10n.missedQuestionsCount(AppLocaleUtils.formatDigits(quiz.missed, lang))
+                            : l10n.doneCheck),
                 highlight: quizOpen || (quiz != null && quiz.missed > 0),
                 onTap: () => _go(const SahabaQuizScreen()),
               ),
@@ -85,7 +88,7 @@ class _DailyFunCardState extends State<DailyFunCard> {
               _tile(
                 context,
                 emoji: name.emoji,
-                title: context.qt('اسم اليوم', 'Name of the day'),
+                title: l10n.nameOfTheDayTitle,
                 sub: name.ar,
                 highlight: false,
                 onTap: () => _go(const NamesOfAllahScreen()),
@@ -94,12 +97,12 @@ class _DailyFunCardState extends State<DailyFunCard> {
               _tile(
                 context,
                 emoji: chestReady ? '🎁' : '📦',
-                title: context.qt('صندوق الجمعة', 'Friday chest'),
+                title: l10n.fridayChestTitle,
                 sub: tr == null
                     ? ' '
                     : chestReady
-                        ? context.qt('جاهز للفتح!', 'Ready to open!')
-                        : context.qt('لسه مقفول', 'Closed'),
+                        ? l10n.readyToOpen
+                        : l10n.closedStatus,
                 highlight: chestReady,
                 onTap: () => _go(const TreasureScreen()),
               ),

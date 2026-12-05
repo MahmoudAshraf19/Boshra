@@ -16,6 +16,8 @@
     <!-- Lets the user grant "Do Not Disturb access" for Prayer Mode (auto-silence) -->
     <uses-permission android:name="android.permission.ACCESS_NOTIFICATION_POLICY"/>
     <uses-permission android:name="android.permission.MODIFY_AUDIO_SETTINGS"/>
+    <!-- Optional microphone permission for Quran voice search -->
+    <uses-permission android:name="android.permission.RECORD_AUDIO"/>
     <application
         android:label="بُشرى"
         android:name="${applicationName}"
@@ -150,6 +152,9 @@
         <intent>
             <action android:name="android.intent.action.PROCESS_TEXT"/>
             <data android:mimeType="text/plain"/>
+        </intent>
+        <intent>
+            <action android:name="android.speech.RecognitionService"/>
         </intent>
     </queries>
 </manifest>

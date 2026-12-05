@@ -3,6 +3,10 @@ import 'dart:io';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
+import '../../features/post/data/post_push.dart';
+import '../../features/post/data/post_store.dart';
+import 'audio_service.dart';
+import 'notification_service.dart';
 
 class StorageInfo {
   final int systemBytes;
@@ -29,6 +33,12 @@ class StorageService {
   static DateTime? _cachedInfoTime;
 
   static StorageInfo? get cachedInfo => _cachedInfo;
+
+  /// Clears the 30-second in-memory storage cache so the next call re-reads disk sizes.
+  static void invalidateCache() {
+    _cachedInfo = null;
+    _cachedInfoTime = null;
+  }
 
   /// Returns total sizes of various app directories (cached for 30s)
   Future<StorageInfo> getStorageInfo({bool force = false}) async {
@@ -113,9 +123,12 @@ class StorageService {
     return (info.totalUsedBytes + estimatedBytesNeeded) <= maxStorageBytes;
   }
 
-  /// Deletes all downloaded Quran texts (and audios/azkar in the future)
-  Future<void> clearAllDownloads() async {
-    if (kIsWeb) return;
+  /// Deletes all downloaded Quran texts/audio and invalidates the storage cache.
+  /// Returns `true` when deletion succeeds without error.
+  Future<bool> clearAllDownloads() async {
+    invalidateCache();
+    if (kIsWeb) return true;
+    var ok = true;
     try {
       final docDir = await getApplicationDocumentsDirectory();
       
@@ -130,13 +143,17 @@ class StorageService {
         await quranTextDir.delete(recursive: true);
       }
     } catch (e) {
+      ok = false;
       appLog('Error clearing downloads: $e');
     }
+    return ok;
   }
 
-  /// Clears the temporary cache
-  Future<void> clearCache() async {
-    if (kIsWeb) return;
+  /// Clears the temporary cache and invalidates the cached storage info.
+  Future<bool> clearCache() async {
+    invalidateCache();
+    if (kIsWeb) return true;
+    var ok = true;
     try {
       final tempDir = await getTemporaryDirectory();
       if (await tempDir.exists()) {
@@ -149,30 +166,87 @@ class StorageService {
         }
       }
     } catch (e) {
+      ok = false;
       appLog('Error clearing cache: $e');
     }
+    return ok;
   }
   
-  /// Clears all app data (Cache, Downloads, Settings, Files)
-  Future<void> clearAllData() async {
+  /// Unified, idempotent cleanup of all local app data, scheduled notifications/alarms,
+  /// active audio, and Boshra's Post state (via [PostStore.deleteMyData] when opted-in).
+  Future<bool> clearAllData({
+    Future<void> Function()? cancelNotificationsOverride,
+    Future<void> Function()? cleanupPostOverride,
+  }) async {
+    var ok = true;
+
+    // 1. Stop any active audio playback cleanly
+    try {
+      await GlobalAudioPlayer.claim(AudioOwner.none);
+    } catch (e) {
+      appLog('Error stopping audio during clearAllData: $e');
+    }
+
+    // 2. Cancel all scheduled prayer, azkar, and astro notifications
+    try {
+      if (cancelNotificationsOverride != null) {
+        await cancelNotificationsOverride();
+      } else {
+        await NotificationService().cancelAllScheduled();
+      }
+    } catch (e) {
+      ok = false;
+      appLog('Error cancelling notifications during clearAllData: $e');
+    }
+
+    // 3. Clean up Boshra's Post via official path (never bypassing deleteMyData)
+    try {
+      if (cleanupPostOverride != null) {
+        await cleanupPostOverride();
+      } else {
+        final post = PostStore.instance;
+        await post.init();
+        if (post.consent) {
+          await post.deleteMyData();
+        } else {
+          PostPush.stop();
+        }
+      }
+    } catch (e) {
+      ok = false;
+      appLog('Error cleaning Boshra Post during clearAllData: $e');
+    }
+
+    // 4. Clear cache, downloads, app_data, support directory, and SharedPreferences
     await clearCache();
     await clearAllDownloads();
     try {
-      final docDir = await getApplicationDocumentsDirectory();
-      final appDataDir = Directory('${docDir.path}/app_data');
-      if (await appDataDir.exists()) {
-        await appDataDir.delete(recursive: true);
-      }
-      
-      final prefs = await SharedPreferences.getInstance();
-      await prefs.clear();
-      
-      final supportDir = await getApplicationSupportDirectory();
-      if (await supportDir.exists()) {
-        await supportDir.delete(recursive: true);
+      if (!kIsWeb) {
+        final docDir = await getApplicationDocumentsDirectory();
+        final appDataDir = Directory('${docDir.path}/app_data');
+        if (await appDataDir.exists()) {
+          await appDataDir.delete(recursive: true);
+        }
+
+        final supportDir = await getApplicationSupportDirectory();
+        if (await supportDir.exists()) {
+          await supportDir.delete(recursive: true);
+        }
       }
     } catch (e) {
+      ok = false;
+      appLog('Error clearing app directories: $e');
+    }
+
+    try {
+      final prefs = await SharedPreferences.getInstance();
+      await prefs.clear();
+    } catch (e) {
+      ok = false;
       appLog('Error clearing preferences: $e');
     }
+
+    invalidateCache();
+    return ok;
   }
 }

@@ -52,22 +52,6 @@ class QuranApiService {
     return null;
   }
 
-  /// Searches for a word in the Quran.
-  /// Language defaults to Arabic ('ar'). For English translations use 'en'.
-  Future<SearchResultModel?> search(String keyword, {String language = 'ar'}) async {
-    try {
-      // The API takes /search/{word}/all/{language}
-      // 'all' means all surahs. 
-      final response = await _dio.get('/v1/search/${Uri.encodeComponent(keyword)}/all/$language');
-      if (response.statusCode == 200 && response.data != null) {
-        return SearchResultModel.fromJson(response.data['data']);
-      }
-    } catch (e) {
-      appLog('Error searching Quran API: $e');
-    }
-    return null;
-  }
-
   /// Fetches general information about a Surah using Wikipedia API.
   Future<String?> getSurahInfo(String surahName, String englishName, String language) async {
     try {

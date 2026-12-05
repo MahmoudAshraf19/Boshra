@@ -1,9 +1,11 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
 import '../../../../core/constants/adhan_reciters.dart';
 import '../../../../core/notifications/notification_coordinator.dart';
+import '../../../../core/services/audio_service.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../domain/prayer_settings.dart';
 
@@ -16,28 +18,75 @@ class AdhanReciterScreen extends StatefulWidget {
   State<AdhanReciterScreen> createState() => _AdhanReciterScreenState();
 }
 
-class _AdhanReciterScreenState extends State<AdhanReciterScreen> {
+class _AdhanReciterScreenState extends State<AdhanReciterScreen> with WidgetsBindingObserver {
   final AudioPlayer _player = AudioPlayer();
+  StreamSubscription<PlayerState>? _stateSub;
+  AudioPlaybackSnapshot? _suspendedAudio;
   PrayerSettings? _settings;
   String? _playingId;
   bool _loadingPreview = false;
+  bool _busy = false;
 
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     PrayerSettings.load().then((s) {
       if (mounted) setState(() => _settings = s);
     });
-    _player.playerStateStream.listen((st) {
-      if (st.processingState == ProcessingState.completed && mounted) {
-        setState(() => _playingId = null);
+    _stateSub = _player.playerStateStream.listen((st) {
+      if (st.processingState == ProcessingState.completed) {
+        _finishPreview();
       }
     });
   }
 
   @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.paused || state == AppLifecycleState.inactive) {
+      if (_playingId != null) {
+        _stopAndRestore();
+      }
+    }
+  }
+
+  Future<void> _finishPreview() async {
+    final snap = _suspendedAudio;
+    _suspendedAudio = null;
+    if (mounted) {
+      setState(() {
+        _playingId = null;
+        _loadingPreview = false;
+      });
+    }
+    await GlobalAudioPlayer.restoreAfterPreview(snap);
+  }
+
+  Future<void> _stopAndRestore() async {
+    final snap = _suspendedAudio;
+    _suspendedAudio = null;
+    try {
+      await _player.stop();
+    } catch (_) {}
+    if (mounted) {
+      setState(() {
+        _playingId = null;
+        _loadingPreview = false;
+      });
+    }
+    await GlobalAudioPlayer.restoreAfterPreview(snap);
+  }
+
+  @override
   void dispose() {
-    _player.dispose();
+    WidgetsBinding.instance.removeObserver(this);
+    _stateSub?.cancel();
+    final snap = _suspendedAudio;
+    _suspendedAudio = null;
+    _player.stop().whenComplete(() {
+      _player.dispose();
+      GlobalAudioPlayer.restoreAfterPreview(snap);
+    });
     super.dispose();
   }
 
@@ -51,16 +100,20 @@ class _AdhanReciterScreenState extends State<AdhanReciterScreen> {
   }
 
   Future<void> _togglePreview(AdhanReciter r) async {
+    if (_busy) return;
+    _busy = true;
     try {
       if (_playingId == r.id) {
-        await _player.stop();
-        if (mounted) setState(() => _playingId = null);
+        await _stopAndRestore();
         return;
       }
-      setState(() {
-        _playingId = r.id;
-        _loadingPreview = true;
-      });
+      _suspendedAudio ??= await GlobalAudioPlayer.suspendForPreview();
+      if (mounted) {
+        setState(() {
+          _playingId = r.id;
+          _loadingPreview = true;
+        });
+      }
       await _player.stop();
       await _player.setAudioSource(AudioSource.asset(
         r.assetPath,
@@ -70,12 +123,9 @@ class _AdhanReciterScreenState extends State<AdhanReciterScreen> {
       await _player.play();
     } catch (e, s) {
       AppLogger.e('AdhanPreview', e, s);
-      if (mounted) {
-        setState(() {
-          _playingId = null;
-          _loadingPreview = false;
-        });
-      }
+      await _finishPreview();
+    } finally {
+      _busy = false;
     }
   }
 

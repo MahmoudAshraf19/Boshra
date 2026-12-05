@@ -28,10 +28,7 @@ class MosqueService {
         'Content-Type': 'application/json',
         'X-Goog-Api-Key': MapsConfig.restKey,
         'X-Goog-FieldMask': fieldMask,
-        if (MapsConfig.androidCertSha1.isNotEmpty) ...{
-          'X-Android-Package': MapsConfig.androidPackage,
-          'X-Android-Cert': MapsConfig.androidCertSha1,
-        },
+        ...MapsConfig.platformHeaders(),
       };
 
   // ------------------------------------------------------------------ mosques
@@ -97,7 +94,7 @@ class MosqueService {
       }
       return out;
     } catch (e) {
-      appLog('Mosques nearby failed: $e');
+      appLog('Mosques nearby failed: ${MapsConfig.sanitizeError(e)}');
       return null;
     }
   }
@@ -181,7 +178,7 @@ class MosqueService {
       final secs = double.tryParse((m['duration'] ?? '0').toString().replaceAll('s', '')) ?? 0;
       return WalkRoute(points: pts, distanceM: (m['distanceMeters'] as num?)?.toDouble() ?? 0, durationSec: secs.round());
     } catch (e) {
-      appLog('Routes API failed: $e');
+      appLog('Routes API failed: ${MapsConfig.sanitizeError(e)}');
       return null;
     }
   }

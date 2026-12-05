@@ -17,6 +17,7 @@ import 'marks_screen.dart';
 import 'mood_ayah_screen.dart';
 import 'reading_stats_screen.dart';
 import 'quran_downloads_screen.dart';
+import 'quran_search_screen.dart';
 import '../widgets/quran_drawer.dart';
 import 'quran_reading_screen.dart';
 import '../widgets/surah_tafsir_bottom_sheet.dart';
@@ -210,6 +211,11 @@ class _QuranScreenState extends State<QuranScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            icon: Icon(Icons.search_rounded, color: fg),
+            tooltip: context.qt('بحث في القرآن', 'Search the Quran'),
+            onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const QuranSearchScreen())),
+          ),
           if (reading) ...[
             Builder(
               builder: (context) => IconButton(
@@ -458,6 +464,25 @@ class _QuranScreenState extends State<QuranScreen> {
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 24),
       child: Column(children: [
+        InkWell(
+          borderRadius: BorderRadius.circular(18),
+          onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const QuranSearchScreen())),
+          child: Container(
+            width: double.infinity,
+            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
+            decoration: BoxDecoration(color: cs.primary.withValues(alpha: 0.08), borderRadius: BorderRadius.circular(18)),
+            child: Row(children: [
+              Icon(Icons.search_rounded, color: cs.primary),
+              const SizedBox(width: 10),
+              Expanded(
+                child: Text(context.qt('ابحث بكلمة، أو آية، أو موضوع، أو بصوتك…', 'Search by word, ayah, topic, or voice…'),
+                    style: TextStyle(color: cs.onSurfaceVariant)),
+              ),
+              Icon(Icons.mic_rounded, color: cs.primary),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 12),
         Row(children: [
           card(Icons.auto_stories_rounded, context.qt('خطة الختمة', 'Khatma plan'),
               context.qt('ورد يومي يناسبك', 'A daily wird that fits you'), () => const KhatmaScreen()),

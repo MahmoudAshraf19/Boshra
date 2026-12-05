@@ -101,7 +101,7 @@ const Set<Heir> kSingleHeirs = {
 enum ShareKind { fixed, residuary, fixedAndResiduary }
 
 /// Why the engine refused to give numbers.
-enum MawarithIssue { noHeirs, grandfatherWithSiblings, spouseOnlyRemainder }
+enum MawarithIssue { noHeirs, grandfatherWithSiblings, mushtarakah, spouseOnlyRemainder }
 
 class HeirShare {
   final Heir heir;
@@ -204,6 +204,14 @@ class MawarithEngine {
     final mgmA = g(Heir.maternalGrandmother) > 0 && m == 0;
     final pgmA = g(Heir.paternalGrandmother) > 0 && m == 0 && f == 0;
 
+    // Al-Mushtarakah / Al-Himariyyah (المسألة المشتركة):
+    // Husband (1/2) + mother/grandmother (1/6) + 2+ maternal siblings (1/3) + 1+ full brothers
+    // (with no descendants, father, or grandfather). Hanafi/Hanbali exclude full brothers while
+    // Shafi'i/Maliki & Egyptian Law 77/1943 Art. 10 share the 1/3 equally → disputed, not computed.
+    if (!hasDesc && f == 0 && gf == 0 && hus > 0 && (m > 0 || mgmA || pgmA) && (ub + us) >= 2 && fb > 0) {
+      return const MawarithResult(issue: MawarithIssue.mushtarakah);
+    }
+
     final base = hasMale || f > 0 || gf > 0;
     final sibM = fb > 0 || pb > 0;
     final sisA = fsMG || psMG;
@@ -223,12 +231,13 @@ class MawarithEngine {
     if (gfA && hasDesc) fard[Heir.grandfather] = Frac(1, 6);
     final spouse = (fard[Heir.husband] ?? Frac.zero) + (fard[Heir.wife] ?? Frac.zero);
 
-    var othersPresent = false;
-    for (final h in Heir.values) {
-      if (h == Heir.father || h == Heir.mother || h == Heir.husband || h == Heir.wife) continue;
-      if (g(h) > 0) othersPresent = true;
-    }
-    final umar = m > 0 && f > 0 && (hus + wif) > 0 && !othersPresent;
+    // The two 'Umariyyatan (العُمريتان / الغرّاوان) — Egyptian Law 77/1943 Art. 11 & Jamhur:
+    // Applies when spouse + mother + father are present with no descendants (!hasDesc) and
+    // fewer than 2 siblings (sibsAll < 2). Blocked heirs (e.g. a single sibling, grandfather,
+    // grandmother, nephew, uncle, cousin) are excluded by father/mother and do NOT negate
+    // 'Umariyyatan. Conversely, 2+ siblings of any kind (even though blocked by the father)
+    // reduce the mother to 1/6 of the entire estate (hajb nuqsan), so 'Umariyyatan does not apply.
+    final umar = m > 0 && f > 0 && (hus + wif) > 0 && !hasDesc && sibsAll < 2;
     if (m > 0) {
       if (umar) {
         fard[Heir.mother] = (Frac.one - spouse) / Frac(3);

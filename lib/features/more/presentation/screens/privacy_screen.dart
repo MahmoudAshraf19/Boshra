@@ -4,6 +4,7 @@ import '../../../post/presentation/post_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:app_settings/app_settings.dart';
 import 'package:boshra/features/quran/data/quran_i18n.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import 'terms_screen.dart';
 
 /// Professional, localizable Privacy & Permissions screen for Boshra.
@@ -15,6 +16,7 @@ class PrivacyScreen extends StatelessWidget {
     final cs = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF141A14) : cs.surface;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -23,7 +25,7 @@ class PrivacyScreen extends StatelessWidget {
         elevation: 0,
         centerTitle: true,
         title: Text(
-          context.qt('الخصوصية والصلاحيات', 'Privacy & Permissions'),
+          l10n.privacyAndPermissions,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 19),
         ),
       ),
@@ -57,7 +59,7 @@ class PrivacyScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 14),
                 Text(
-                  context.qt('أمانك وخصوصيتك أمانة ومسؤولية', 'Your Privacy Is Our Sacred Trust'),
+                  l10n.privacyHeroTitle,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 20,
@@ -67,10 +69,7 @@ class PrivacyScreen extends StatelessWidget {
                 ),
                 const SizedBox(height: 8),
                 Text(
-                  context.qt(
-                    'تطبيق بُشرى مجاني بالكامل لوجه الله تعالى، صُمّم بلا إعلانات، وبلا تتبع، وبلا جمع لبياناتك الشخصية. كل ما تقوم به يبقى على جهازك فقط، باستثناء ميزة «بريد بُشرى» الاختيارية إن فعّلتها.',
-                    'Boshra is 100% free for the sake of Allah, designed with zero ads, zero tracking, and no collection of personal data. Everything you do stays solely on your device, except the optional Boshra\'s Post if you turn it on.',
-                  ),
+                  l10n.privacyHeroBody,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14,
@@ -84,9 +83,9 @@ class PrivacyScreen extends StatelessWidget {
                   runSpacing: 8,
                   alignment: WrapAlignment.center,
                   children: [
-                    _TrustBadge(icon: Icons.no_accounts_rounded, text: context.qt('بدون حسابات', 'No Account')),
-                    _TrustBadge(icon: Icons.phonelink_lock_rounded, text: context.qt('محلي افتراضيًا', 'Local by Default')),
-                    _TrustBadge(icon: Icons.block_rounded, text: context.qt('بدون إعلانات', 'Zero Ads')),
+                    _TrustBadge(icon: Icons.no_accounts_rounded, text: l10n.privacyBadgeNoAccount),
+                    _TrustBadge(icon: Icons.phonelink_lock_rounded, text: l10n.privacyBadgeLocalDefault),
+                    _TrustBadge(icon: Icons.block_rounded, text: l10n.privacyBadgeZeroAds),
                   ],
                 ),
               ],
@@ -110,12 +109,12 @@ class PrivacyScreen extends StatelessWidget {
               _PermissionItem(
                 icon: Icons.location_on_rounded,
                 iconColor: const Color(0xFF2E7D32),
-                title: context.qt('الموقع الجغرافي (Location)', 'Location Access'),
+                title: context.qt('الموقع الجغرافي (Location)', 'Location Access (Optional)'),
                 reason: context.qt(
-                  'لحساب مواقيت الصلاة الدقيقة وتحديد اتجاه القبلة محلياً. لا يتم إرسال إحداثياتك لأي خادم إطلاقاً.',
-                  'To compute precise prayer times and Qibla direction locally. Your coordinates are never sent to any server.',
+                  'اختياري لحساب مواقيت الصلاة بدقة واتجاه القبلة (محليًا) وأقرب مسجد. عند الاتصال بالإنترنت، تُرسل الإحداثيات فقط لمزود الخدمة المطلوب (مثل AlAdhan لمواقيت الصلاة، وOpen-Meteo لحالة الطقس، وGoogle Maps/Places أو OpenStreetMap فقط عند فتح الخريطة أو أقرب مسجد). يمكنك رفض الإذن واختيار مدينتك يدويًا في أي وقت.',
+                  'Optional — used to compute accurate prayer times, Qibla direction (locally), and nearby mosques. When online, coordinates are sent only to the specific external service needed (AlAdhan for prayer calendars, Open-Meteo for weather/timezone, and Google Maps/Places or OpenStreetMap only when you open the map picker or nearest mosque). You can deny permission and pick any city manually.',
                 ),
-                statusText: context.qt('يُحسب محلياً', 'Local Only'),
+                statusText: context.qt('اختياري • يدعم الاختيار اليدوي', 'Optional • Manual City Supported'),
               ),
               const Divider(height: 1),
               _PermissionItem(
@@ -149,6 +148,17 @@ class PrivacyScreen extends StatelessWidget {
                   'To save downloaded Quran recitations for offline spiritual listening without internet.',
                 ),
                 statusText: context.qt('تلاوات أوفلاين', 'Offline Audio'),
+              ),
+              const Divider(height: 1),
+              _PermissionItem(
+                icon: Icons.mic_rounded,
+                iconColor: const Color(0xFFD81B60),
+                title: context.qt('الميكروفون والبحث الصوتي (Microphone)', 'Microphone & Voice Search'),
+                reason: context.qt(
+                  'يُستخدم اختياريًا عند الضغط على زر البحث الصوتي للبحث داخل آيات القرآن الكريم فقط. لا يتم تسجيل صوتك أو حفظه أو إرساله لأي خادم خاص بنا.',
+                  'Used optionally only when you tap voice search to search within Quran verses. Your voice is never recorded, stored, or sent to our servers.',
+                ),
+                statusText: context.qt('اختياري • للبحث فقط', 'Optional • Search Only'),
               ),
               const Divider(height: 1),
               _PermissionItem(
@@ -202,6 +212,15 @@ class PrivacyScreen extends StatelessWidget {
                   'Live Islamic radios and Quran audio are streamed directly from trusted, publicly available Islamic relays.',
                 ),
               ),
+              const SizedBox(height: 16),
+              _GuaranteeRow(
+                icon: Icons.hub_outlined,
+                title: context.qt('الخدمات الخارجية وفرق GPS عن IP', 'External Services & GPS vs. IP'),
+                desc: context.qt(
+                  'لا يملك بُشرى خادمًا لتخزين موقعك. عند الحاجة للميزة تُرسل الإحداثيات مباشرة إلى: AlAdhan (مواقيت الصلاة والتاريخ الهجري)، Open-Meteo (طقس حديقة الصلاة وتوقيت السفر بدقة مقربة)، وGoogle Maps/Places/Routes أو OpenStreetMap (فقط عند فتح محدد الخريطة أو أقرب مسجد). إذا رفضت إذن GPS ولم تختر مدينة يدويًا، قد يُستعلم عن المدينة التقريبية عبر عنوان IP فقط (ipwho.is / ipapi.co) دون إرسال إحداثيات GPS. كما تُجلب أسعار الذهب والعملات في حاسبة الزكاة من مزودين عامين عند فتحها فقط.',
+                  'Boshra does not run a server that stores your location. When needed for a feature, coordinates are sent directly to: AlAdhan (prayer calendar & Hijri date), Open-Meteo (Prayer Garden weather & travel timezone, rounded), and Google Maps/Places/Routes or OpenStreetMap (only when you open the map picker or nearest mosque). If you deny GPS and have not picked a manual city, an approximate city lookup may use your IP address only (ipwho.is / ipapi.co) without sending GPS coordinates. Zakat metal & currency rates are fetched from public APIs only when you open the Zakat calculator.',
+                ),
+              ),
             ],
           ),
 
@@ -235,9 +254,7 @@ class PrivacyScreen extends StatelessWidget {
                           borderRadius: BorderRadius.circular(12),
                         ),
                         child: Text(
-                          active
-                              ? context.qt('مفعّل', 'Active')
-                              : context.qt('غير مفعّل', 'Off'),
+                          active ? l10n.privacyStatusActive : l10n.privacyStatusOff,
                           style: TextStyle(
                             fontSize: 11.5,
                             fontWeight: FontWeight.bold,
@@ -296,7 +313,7 @@ class PrivacyScreen extends StatelessWidget {
               _ActionTile(
                 icon: Icons.settings_applications_rounded,
                 title: context.qt('فتح إعدادات صلاحيات التطبيق', 'Open App Permission Settings'),
-                subtitle: context.qt('تعديل إذن الموقع، التخزين، والإشعارات من النظام', 'Modify location, storage, and notification permissions in system settings'),
+                subtitle: context.qt('تعديل إذن الموقع، الميكروفون، التخزين، والإشعارات من النظام', 'Modify location, microphone, storage, and notification permissions in system settings'),
                 onTap: () => AppSettings.openAppSettings(),
               ),
               const Divider(height: 1),
@@ -574,7 +591,6 @@ class _ActionTile extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final isRtl = Directionality.of(context) == TextDirection.rtl;
     return InkWell(
       onTap: onTap,
       borderRadius: BorderRadius.circular(16),
@@ -595,8 +611,8 @@ class _ActionTile extends StatelessWidget {
               ),
             ),
             Icon(
-              isRtl ? Icons.arrow_forward_ios_rounded : Icons.arrow_back_ios_new_rounded,
-              size: 15,
+              Icons.chevron_right_rounded,
+              size: 19,
               color: cs.onSurfaceVariant.withValues(alpha: 0.5),
             ),
           ],

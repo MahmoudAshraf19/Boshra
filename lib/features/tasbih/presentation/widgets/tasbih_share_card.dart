@@ -107,8 +107,8 @@ class TasbihShareCard extends StatelessWidget {
                 ),
                 const SizedBox(height: 40),
                 Text(
-                  'بشرى | Boshra',
-                  style: TextStyle(color: theme.ink.withValues(alpha: 0.6), fontSize: 30, letterSpacing: 1.2, decoration: TextDecoration.none, fontFamily: 'IBMPlexSansArabic'),
+                  'بُشرى | Boshra',
+                  style: TextStyle(color: theme.ink.withValues(alpha: 0.6), fontSize: 30, decoration: TextDecoration.none, fontFamily: 'IBMPlexSansArabic'),
                 ),
               ],
             ),

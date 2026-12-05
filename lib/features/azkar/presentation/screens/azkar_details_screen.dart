@@ -1,7 +1,10 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import '../providers/azkar_provider.dart';
 import '../widgets/azkar_completion_celebration.dart';
+import '../../data/azkar_progress_store.dart';
 import '../../data/models/azkar_model.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
@@ -19,18 +22,58 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
   late PageController _pageController;
   int _currentPage = 0;
   
-  // Track counts for each zekr index
+  // Track counts for each zekr index (persisted daily via AzkarProgressStore)
   final Map<int, int> _counts = {};
+  Timer? _saveDebounce;
   bool _celebrated = false; // the finish animation plays once per visit
 
   @override
   void initState() {
     super.initState();
     _pageController = PageController();
+    _restoreProgress();
+  }
+
+  Future<void> _restoreProgress() async {
+    final saved = await AzkarProgressStore.instance.loadCategory(widget.categoryName);
+    if (!mounted || saved.isEmpty) return;
+    setState(() {
+      _counts.addAll(saved);
+    });
+  }
+
+  void _scheduleSave() {
+    _saveDebounce?.cancel();
+    _saveDebounce = Timer(const Duration(milliseconds: 350), () {
+      unawaited(
+        AzkarProgressStore.instance.saveCategory(
+          widget.categoryName,
+          Map<int, int>.from(_counts),
+        ),
+      );
+    });
+  }
+
+  Future<void> _resetProgress() async {
+    _saveDebounce?.cancel();
+    setState(() {
+      _counts.clear();
+      _celebrated = false;
+    });
+    await AzkarProgressStore.instance.resetCategory(widget.categoryName);
   }
 
   @override
   void dispose() {
+    _saveDebounce?.cancel();
+    if (_counts.isNotEmpty) {
+      unawaited(
+        AzkarProgressStore.instance.saveCategory(
+          widget.categoryName,
+          Map<int, int>.from(_counts),
+        ),
+      );
+    }
     _pageController.dispose();
     super.dispose();
   }
@@ -40,14 +83,19 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
   bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
 
   void _incrementCount(int index, int targetCount) {
+    bool changed = false;
     bool justFinished = false;
     setState(() {
       final current = _counts[index] ?? 0;
       if (current < targetCount) {
         _counts[index] = current + 1;
+        changed = true;
         justFinished = _counts[index] == targetCount;
       }
     });
+    if (!changed) return;
+    HapticFeedback.lightImpact();
+    _scheduleSave();
     if (!justFinished) return;
 
     final list = context.read<AzkarProvider>().groupedAzkar[widget.categoryName] ?? const <AzkarModel>[];
@@ -103,6 +151,14 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
           ),
         ),
         centerTitle: true,
+        actions: [
+          if (_counts.isNotEmpty)
+            IconButton(
+              icon: Icon(Icons.refresh_rounded, color: textColor),
+              tooltip: AppLocalizations.of(context)!.tafsirRetry,
+              onPressed: _resetProgress,
+            ),
+        ],
       ),
       body: _buildBody(context, provider, isDark),
     );
@@ -131,7 +187,7 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
     final azkarList = provider.groupedAzkar[widget.categoryName] ?? [];
 
     if (azkarList.isEmpty) {
-      return const Center(child: Text('No Azkar found for this category.'));
+      return Center(child: Text(AppLocalizations.of(context)!.azkarEmptyCategory));
     }
 
     return Column(
@@ -183,7 +239,7 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
                                 height: 1.8,
                                 fontWeight: FontWeight.bold,
                                 color: textColor,
-                                fontFamily: 'Amiri', // Or default font for Arabic
+                                fontFamily: 'AmiriQuran',
                               ),
                               textAlign: TextAlign.center,
                             ),
@@ -196,6 +252,25 @@ class _AzkarDetailsScreenState extends State<AzkarDetailsScreen> {
                                   color: textColor.withValues(alpha: 0.7),
                                 ),
                                 textAlign: TextAlign.center,
+                              ),
+                            ],
+                            if (zekr.reference.trim().isNotEmpty) ...[
+                              const SizedBox(height: 16),
+                              Container(
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                                decoration: BoxDecoration(
+                                  color: Theme.of(context).colorScheme.primary.withValues(alpha: 0.10),
+                                  borderRadius: BorderRadius.circular(12),
+                                ),
+                                child: Text(
+                                  AppLocalizations.of(context)!.tafsirSourceLabel(zekr.reference.trim()),
+                                  style: TextStyle(
+                                    fontSize: 12.5,
+                                    fontWeight: FontWeight.w600,
+                                    color: Theme.of(context).colorScheme.primary,
+                                  ),
+                                  textAlign: TextAlign.center,
+                                ),
                               ),
                             ],
                             const SizedBox(height: 40),

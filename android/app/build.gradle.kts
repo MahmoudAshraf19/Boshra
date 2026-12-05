@@ -40,10 +40,11 @@ android {
         versionCode = flutter.versionCode
         versionName = flutter.versionName
         // Google Maps SDK key: android/local.properties (MAPS_API_KEY=...) or the MAPS_API_KEY env var.
-        // Keep the real key out of git and restrict it to this app (package + SHA-1) in Google Cloud.
+        // Never hardcode a fallback key in source control; restrict the key in Google Cloud Console
+        // to Android app com.app.boshra + Debug/Release/Play App Signing SHA-1 and Maps SDK for Android.
         manifestPlaceholders["MAPS_API_KEY"] = localProperties.getProperty("MAPS_API_KEY")
             ?: System.getenv("MAPS_API_KEY")
-            ?: "AIzaSyCGQw2-PW8mSiS-3lBxoS9nyWlR3jgIMlg"
+            ?: ""
     }
 
     // Release signing is created ONLY when key.properties exists, so debug builds /

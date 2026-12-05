@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'package:shared_preferences/shared_preferences.dart';
+import 'sahaba_questions.dart';
 
 import 'package:boshra/core/utils/day_utils.dart';
 
@@ -124,8 +125,8 @@ class SahabaQuizStore {
     await p.setInt(_corr, total + 1);
     await p.setInt(_pts, newPts);
 
-    final oldLvl = (oldPts / 500).floor();
-    final newLvl = (newPts / 500).floor();
-    return QuizResult(gained, total + 1, streak, newLevelUnlocked: newLvl > oldLvl);
+    final oldLvl = SahabaQuestions.levelFor(oldPts);
+    final newLvl = SahabaQuestions.levelFor(newPts);
+    return QuizResult(gained, total + 1, streak, newLevelUnlocked: newLvl.minPoints > oldLvl.minPoints);
   }
 }

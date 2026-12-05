@@ -14,6 +14,7 @@ import '../../features/post/presentation/post_screen.dart';
 import '../../features/hifz/presentation/screens/hifz_learn_screen.dart';
 import '../../features/hifz/presentation/screens/hifz_review_screen.dart';
 import '../../features/quran/presentation/screens/khatma_screen.dart';
+import '../../features/rajab/presentation/rajab_screen.dart';
 import '../../features/story/presentation/screens/hijri_story_screen.dart';
 import '../../features/tracker/presentation/screens/prayer_garden_screen.dart';
 import '../../features/tracker/presentation/screens/prayer_tracker_screen.dart';
@@ -102,6 +103,8 @@ class AppRoutes {
         nav.push(MaterialPageRoute(builder: (_) => const PrayerGardenScreen()));
       } else if (route == 'tracker') {
         nav.push(MaterialPageRoute(builder: (_) => const PrayerTrackerScreen()));
+      } else if (route == 'rajab') {
+        nav.push(MaterialPageRoute(builder: (_) => const RajabScreen()));
       }
     } catch (_) {}
   }

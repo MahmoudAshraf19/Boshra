@@ -1,19 +1,26 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+
 import '../../../../core/services/tafsir_api_service.dart';
-import '../../data/repositories/quran_repository.dart';
-import '../../data/models/quran_models.dart';
+import '../../../../core/utils/app_locale_utils.dart';
 import '../../../../l10n/app_localizations.dart';
+import '../../data/models/quran_models.dart';
+import '../../data/repositories/quran_repository.dart';
 
 class SurahTafsirBottomSheet extends StatefulWidget {
   final int surahNumber;
   final String surahName;
   final String locale;
+  final TafsirApiService? tafsirService;
+  final QuranRepository? quranRepository;
 
   const SurahTafsirBottomSheet({
     super.key,
     required this.surahNumber,
     required this.surahName,
     required this.locale,
+    this.tafsirService,
+    this.quranRepository,
   });
 
   @override
@@ -21,92 +28,80 @@ class SurahTafsirBottomSheet extends StatefulWidget {
 }
 
 class _SurahTafsirBottomSheetState extends State<SurahTafsirBottomSheet> {
-  final TafsirApiService _tafsirApiService = TafsirApiService();
-  final QuranRepository _quranRepository = QuranRepository();
-  
+  late final TafsirApiService _tafsirApiService =
+      widget.tafsirService ?? TafsirApiService();
+  late final QuranRepository _quranRepository =
+      widget.quranRepository ?? QuranRepository();
+
   bool _isLoading = true;
   SurahModel? _surahModel;
-  List<String>? _tafsirs;
-  String _errorMessage = '';
-  
-  late List<Map<String, String>> _availableTafsirs;
+  SurahTafsirResult? _result;
+  bool _hasError = false;
+
+  late List<TafsirEditionInfo> _availableTafsirs;
   int _selectedTafsirIndex = 0;
+
+  int _requestId = 0;
+  CancelToken? _cancelToken;
 
   @override
   void initState() {
     super.initState();
-    _availableTafsirs = _getTafsirsForLocale(widget.locale);
+    _availableTafsirs = TafsirApiService.editionsForLocale(
+      widget.locale,
+      surahOnly: true,
+    );
     _loadSurahAndTafsir();
   }
 
-  List<Map<String, String>> _getTafsirsForLocale(String locale) {
-    switch (locale) {
-      case 'ar':
-        return [
-          {'key': 'ar.muyassar', 'name': 'التفسير الميسر'},
-          {'key': 'ar.jalalayn', 'name': 'تفسير الجلالين'},
-          {'key': 'ar.qurtubi', 'name': 'تفسير القرطبي'},
-        ];
-      case 'en':
-        return [
-          {'key': 'en.sahih', 'name': 'Saheeh Intl'},
-          {'key': 'en.maududi', 'name': 'Maududi'},
-          {'key': 'en.yusufali', 'name': 'Yusuf Ali'},
-        ];
-      case 'ur':
-        return [
-          {'key': 'ur.maududi', 'name': 'Maududi'},
-          {'key': 'ur.jalandhry', 'name': 'Jalandhry'},
-        ];
-      case 'fr':
-        return [
-          {'key': 'fr.hamidullah', 'name': 'Hamidullah'},
-        ];
-      case 'fa':
-        return [
-          {'key': 'fa.makarem', 'name': 'Makarem'},
-          {'key': 'fa.ansarian', 'name': 'Ansarian'},
-        ];
-      default:
-        return [
-          {'key': 'en.sahih', 'name': 'Saheeh Intl'},
-        ];
-    }
+  @override
+  void dispose() {
+    _cancelToken?.cancel('SurahTafsirBottomSheet disposed');
+    super.dispose();
   }
 
-  Future<void> _loadSurahAndTafsir() async {
+  Future<void> _loadSurahAndTafsir({bool forceRefresh = false}) async {
+    final reqId = ++_requestId;
+    _cancelToken?.cancel('Superseded by request #$reqId');
+    final token = CancelToken();
+    _cancelToken = token;
+
     setState(() {
       _isLoading = true;
-      _errorMessage = '';
+      _hasError = false;
+      if (!forceRefresh) _result = null;
     });
-    
-    try {
-      final selectedTafsirKey = _availableTafsirs[_selectedTafsirIndex]['key']!;
-      final surah = await _quranRepository.getSurah(widget.surahNumber, useUthmani: true);
-      final tafsirs = await _tafsirApiService.getSurahTafsir(widget.surahNumber, selectedTafsirKey);
-      
-      if (mounted) {
-        if (surah != null && tafsirs != null && surah.ayahs.length == tafsirs.length) {
-          setState(() {
-            _surahModel = surah;
-            _tafsirs = tafsirs;
-            _isLoading = false;
-          });
-        } else {
-          setState(() {
-            _errorMessage = 'Failed to load Tafsir correctly.';
-            _isLoading = false;
-          });
-        }
-      }
-    } catch (e) {
-      if (mounted) {
-        setState(() {
-          _errorMessage = 'An error occurred: $e';
-          _isLoading = false;
-        });
-      }
+
+    final selected = _availableTafsirs[_selectedTafsirIndex];
+    final surah = _surahModel ??
+        await _quranRepository.getSurah(widget.surahNumber, useUthmani: true);
+    if (!mounted || reqId != _requestId) return;
+
+    if (surah == null) {
+      setState(() {
+        _hasError = true;
+        _isLoading = false;
+      });
+      return;
     }
+
+    final res = await _tafsirApiService.fetchSurahTafsir(
+      surahNumber: widget.surahNumber,
+      edition: selected,
+      locale: widget.locale,
+      expectedAyahCount: surah.ayahs.length,
+      forceRefresh: forceRefresh,
+      cancelToken: token,
+    );
+
+    if (!mounted || reqId != _requestId) return;
+
+    setState(() {
+      _surahModel = surah;
+      _result = res;
+      _hasError = res == null || res.ayahs.length != surah.ayahs.length;
+      _isLoading = false;
+    });
   }
 
   @override
@@ -114,6 +109,7 @@ class _SurahTafsirBottomSheetState extends State<SurahTafsirBottomSheet> {
     final theme = Theme.of(context);
     final colorScheme = theme.colorScheme;
     final l10n = AppLocalizations.of(context)!;
+    final selected = _availableTafsirs[_selectedTafsirIndex];
 
     return DraggableScrollableSheet(
       initialChildSize: 0.95,
@@ -162,8 +158,17 @@ class _SurahTafsirBottomSheetState extends State<SurahTafsirBottomSheet> {
                         fontFamily: 'AmiriQuran',
                       ),
                     ),
-                    const SizedBox(height: 16),
-                    
+                    const SizedBox(height: 6),
+                    Text(
+                      '${selected.isTranslation ? l10n.tafsirTypeTranslation : l10n.tafsirTypeExegesis} • ${selected.author}${_result?.fromCache == true ? ' • ${l10n.tafsirCachedOffline}' : ''}',
+                      textAlign: TextAlign.center,
+                      style: TextStyle(
+                        fontSize: 12,
+                        color: colorScheme.onSurfaceVariant,
+                      ),
+                    ),
+                    const SizedBox(height: 12),
+
                     // Tafsir Selection Chips
                     SizedBox(
                       height: 40,
@@ -174,23 +179,23 @@ class _SurahTafsirBottomSheetState extends State<SurahTafsirBottomSheet> {
                         itemBuilder: (context, index) {
                           final tafsir = _availableTafsirs[index];
                           final isSelected = index == _selectedTafsirIndex;
-                          
+
                           return Padding(
-                            padding: const EdgeInsets.only(right: 8),
+                            padding: const EdgeInsetsDirectional.only(end: 8),
                             child: ChoiceChip(
-                              label: Text(tafsir['name']!),
+                              label: Text(tafsir.displayName),
                               selected: isSelected,
-                              onSelected: (selected) {
-                                if (selected && !isSelected) {
+                              onSelected: (isNowSelected) {
+                                if (isNowSelected && !isSelected) {
                                   setState(() {
                                     _selectedTafsirIndex = index;
                                   });
                                   _loadSurahAndTafsir();
                                 }
                               },
-                              selectedColor: theme.colorScheme.primary,
+                              selectedColor: colorScheme.primary,
                               labelStyle: TextStyle(
-                                color: isSelected ? theme.colorScheme.onPrimary : theme.colorScheme.onSurface,
+                                color: isSelected ? colorScheme.onPrimary : colorScheme.onSurface,
                                 fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
                               ),
                             ),
@@ -206,8 +211,30 @@ class _SurahTafsirBottomSheetState extends State<SurahTafsirBottomSheet> {
               Expanded(
                 child: _isLoading
                     ? const Center(child: CircularProgressIndicator())
-                    : _errorMessage.isNotEmpty
-                        ? Center(child: Text(_errorMessage, style: TextStyle(color: colorScheme.error)))
+                    : (_hasError || _surahModel == null || _result == null)
+                        ? Center(
+                            child: Padding(
+                              padding: const EdgeInsets.all(24),
+                              child: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Icon(Icons.cloud_off_rounded, size: 42, color: colorScheme.error),
+                                  const SizedBox(height: 12),
+                                  Text(
+                                    l10n.tafsirLoadError,
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(color: colorScheme.error, height: 1.5),
+                                  ),
+                                  const SizedBox(height: 16),
+                                  FilledButton.tonalIcon(
+                                    onPressed: () => _loadSurahAndTafsir(forceRefresh: true),
+                                    icon: const Icon(Icons.refresh_rounded, size: 18),
+                                    label: Text(l10n.tafsirRetry),
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
                         : ListView.separated(
                             controller: scrollController,
                             padding: const EdgeInsets.all(24),
@@ -218,8 +245,8 @@ class _SurahTafsirBottomSheetState extends State<SurahTafsirBottomSheet> {
                             ),
                             itemBuilder: (context, index) {
                               final ayah = _surahModel!.ayahs[index];
-                              final tafsir = _tafsirs![index];
-                              
+                              final tafsir = _result!.ayahs[index];
+
                               return Column(
                                 crossAxisAlignment: CrossAxisAlignment.stretch,
                                 children: [
@@ -229,7 +256,9 @@ class _SurahTafsirBottomSheetState extends State<SurahTafsirBottomSheet> {
                                     decoration: BoxDecoration(
                                       color: colorScheme.primaryContainer.withValues(alpha: 0.3),
                                       borderRadius: BorderRadius.circular(16),
-                                      border: Border.all(color: colorScheme.primary.withValues(alpha: 0.2)),
+                                      border: Border.all(
+                                        color: colorScheme.primary.withValues(alpha: 0.2),
+                                      ),
                                     ),
                                     child: Text(
                                       '${ayah.text} ﴿${ayah.numberInSurah}﴾',
@@ -248,9 +277,7 @@ class _SurahTafsirBottomSheetState extends State<SurahTafsirBottomSheet> {
                                   Text(
                                     tafsir,
                                     textAlign: TextAlign.justify,
-                                    textDirection: widget.locale == 'ar' || widget.locale == 'ur' || widget.locale == 'fa'
-                                        ? TextDirection.rtl
-                                        : TextDirection.ltr,
+                                    textDirection: AppLocaleUtils.textDirectionOf(widget.locale),
                                     style: TextStyle(
                                       fontFamily: 'IBMPlexSansArabic',
                                       fontSize: 18,

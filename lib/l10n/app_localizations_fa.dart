@@ -1731,4 +1731,293 @@ class AppLocalizationsFa extends AppLocalizations {
 
   @override
   String get viewMoreOnWebsite => 'برای مشاهده بیشتر در وب‌سایت';
+
+  @override
+  String get pressBackAgainToExit => 'برای خروج دوباره دکمه بازگشت را بزنید';
+
+  @override
+  String get quickZakat => 'محاسبه زکات';
+
+  @override
+  String get quickMemorise => 'حفظ قرآن';
+
+  @override
+  String get quickGratitude => 'شکرگزاری';
+
+  @override
+  String get quickTheMoon => 'هلال ماه';
+
+  @override
+  String get discoverTitle => 'کاوش';
+
+  @override
+  String get prophetsCampaignsTitle => 'غزوات پیامبر ﷺ';
+
+  @override
+  String get todaysFunTitle => 'چالش‌های امروز';
+
+  @override
+  String get guessCompanionTitle => 'صحابی را بشناس';
+
+  @override
+  String get todaysQuestionReady => 'پرسش امروز آماده است';
+
+  @override
+  String missedQuestionsCount(String count) {
+    return '$count جا مانده';
+  }
+
+  @override
+  String get doneCheck => 'انجام شد ✓';
+
+  @override
+  String get nameOfTheDayTitle => 'نام امروز';
+
+  @override
+  String get fridayChestTitle => 'صندوقچه جمعه';
+
+  @override
+  String get readyToOpen => 'آماده باز شدن!';
+
+  @override
+  String get closedStatus => 'فعلاً بسته است';
+
+  @override
+  String get myQuranMarksTitle => 'نشانک‌های قرآن من';
+
+  @override
+  String get viewAll => 'مشاهده همه';
+
+  @override
+  String get prayerModeIqamaTitle => 'حالت نماز و اقامه';
+
+  @override
+  String get prayerModeIqamaSub => 'سکوت خودکار پس از اذان و یادآور اقامه';
+
+  @override
+  String get vibrationLightAlertsTitle => 'هشدار لرزش و نور';
+
+  @override
+  String get vibrationLightAlertsSub =>
+      'اختیاری — برای کسانی که ترجیح می‌دهند به صدا وابسته نباشند';
+
+  @override
+  String get willAdhanRingTitle => 'آیا اذان پخش می‌شود؟';
+
+  @override
+  String get willAdhanRingSub => 'بررسی مجوزها، باتری، مکان و زمان‌بندی';
+
+  @override
+  String get smartTasbihTitle => 'تسبیح هوشمند';
+
+  @override
+  String get smartTasbihSub =>
+      'دانه‌های لمسی با لرزش • تسبیحات بعد از نماز • هدف روزانه و آمار';
+
+  @override
+  String get zakatCalcTitle => 'محاسبه‌گر زکات';
+
+  @override
+  String get zakatCalcSub =>
+      'با قیمت روز طلا و نقره به ارز شما + یادآور سالانه';
+
+  @override
+  String get prayerTrackerTitle => 'پیگیری نمازها';
+
+  @override
+  String get prayerTrackerSub =>
+      'نمازهایتان را ثبت کنید و درختانتان را پرورش دهید';
+
+  @override
+  String get myGardenTitle => 'باغ من';
+
+  @override
+  String get myGardenSub => 'باغ ماهانه هجری — یک درخت برای هر نماز در هر روز';
+
+  @override
+  String get weeklySummarySub =>
+      'نمازهای این هفته + درخت شما برای اشتراک‌گذاری';
+
+  @override
+  String get shukranLillahTitle => 'شکرگزاری روزانه';
+
+  @override
+  String get shukranLillahSub => 'پرسش هر شب: امروز چه نعمتی را حس کردید؟';
+
+  @override
+  String get letterToMyselfTitle => 'نامه‌ای به خودم';
+
+  @override
+  String get letterToMyselfSub => 'مهر و موم‌شده تا تاریخ هجری دلخواه شما';
+
+  @override
+  String get hijriDayStoryTitle => 'داستان روز هجری';
+
+  @override
+  String get hijriDayStorySub =>
+      'رویدادی تاریخی یا نکته‌ای آموزنده برای هر روز';
+
+  @override
+  String get campaignsBetaTitle => 'غزوات پیامبر ﷺ';
+
+  @override
+  String get campaignsBetaSub => 'صحنه‌های متحرک روی نقشه — آغاز با غزوه بدر';
+
+  @override
+  String get hijrahRoadBetaTitle => 'در مسیر هجرت (آزمایشی)';
+
+  @override
+  String get hijrahRoadBetaSub => 'شبیه‌سازی تعاملی: حرکت به سوی غار ثور';
+
+  @override
+  String get theMoonTitle => 'هلال ماه';
+
+  @override
+  String get theMoonSub => 'فاز ماه و شب استهلال';
+
+  @override
+  String get qiblaShadowTitle => 'سایه قبله';
+
+  @override
+  String get qiblaShadowSub => 'روزی که خورشید دقیقاً بالای کعبه است';
+
+  @override
+  String get ongoingCharityTitle => 'صدقه جاریه';
+
+  @override
+  String get ongoingCharitySub => 'برنامه را با کد دعوت خود به اشتراک بگذارید';
+
+  @override
+  String get seasonThemeTitle => 'حال‌وهوای ماه';
+
+  @override
+  String get seasonThemeSub =>
+      'در رجب: آسمان مهتابی، کارت مسیر رجب تا رمضان و رنگ‌های آرامش‌بخش.';
+
+  @override
+  String get openRajabJourney => 'باز کردن سفر رجب';
+
+  @override
+  String get replayRajabIntro => 'پخش دوباره صحنه هلال رجب';
+
+  @override
+  String get livingThemeTitle => 'پوسته زنده';
+
+  @override
+  String get livingThemeSub =>
+      'فجر، طلوع، ظهر، غروب… خورشید و ماه در جایگاه واقعی شهر شما.';
+
+  @override
+  String get azkarSearchHint => 'جست‌وجوی اذکار (مثلاً: سفر، باران)...';
+
+  @override
+  String get azkarNoResults => 'نتیجه‌ای یافت نشد';
+
+  @override
+  String get azkarEmptyCategory => 'ذکری در این دسته یافت نشد.';
+
+  @override
+  String get storageAppData => 'داده‌های برنامه';
+
+  @override
+  String get storageBoshraLimit => 'سقف حافظه بُشری';
+
+  @override
+  String get radioLiveBadge => 'پخش زنده';
+
+  @override
+  String get tafsirUnavailableNow =>
+      'متأسفانه تفسیر در حال حاضر در دسترس نیست.';
+
+  @override
+  String get privacyStatusActive => 'فعال';
+
+  @override
+  String get privacyStatusOff => 'غیرفعال';
+
+  @override
+  String get privacyHeroTitle => 'حریم خصوصی شما امانت ماست';
+
+  @override
+  String get privacyHeroBody =>
+      'بُشری کاملاً رایگان، بدون تبلیغات و بدون ردیابی است. همه داده‌ها روی دستگاه شما می‌ماند، به جز پیام بُشری اختیاری در صورت فعال‌سازی.';
+
+  @override
+  String get privacyBadgeNoAccount => 'بدون حساب کاربری';
+
+  @override
+  String get privacyBadgeLocalDefault => 'محلی به‌طور پیش‌فرض';
+
+  @override
+  String get privacyBadgeZeroAds => 'بدون تبلیغات';
+
+  @override
+  String get termsOfficialDoc => 'سند رسمی شرایط استفاده';
+
+  @override
+  String get termsUpdatedDec2026 => 'بُشری • به‌روزرسانی: دسامبر ۲۰۲۶';
+
+  @override
+  String get termsKeyPrinciples => 'خلاصه اصول کلیدی:';
+
+  @override
+  String get termsPillFree => '۱۰۰٪ رایگان و وقف';
+
+  @override
+  String get termsPillNoAds => 'کاملاً بدون تبلیغات';
+
+  @override
+  String get termsPillPrivacy => 'حفظ کامل حریم خصوصی';
+
+  @override
+  String get termsPillVerified => 'محتوای معتبر';
+
+  @override
+  String get termsPillPost => 'پیام بُشری اختیاری';
+
+  @override
+  String get termsPillVoice => 'جست‌وجوی صوتی اختیاری';
+
+  @override
+  String get termsPostRulesSub => 'قوانین استفاده و محتوای امن';
+
+  @override
+  String get termsPostAutoModeration =>
+      'نامه‌ها به‌صورت خودکار برای جلوگیری از الفاظ نامناسب، اطلاعات شخصی، لینک‌ها و نام‌ها بررسی می‌شوند. گیرنده می‌تواند هر نامه را برای حذف فوری گزارش کند.';
+
+  @override
+  String get tafsirCachedOffline => 'ذخیره‌شده آفلاین';
+
+  @override
+  String get tafsirTypeExegesis => 'تفسیر';
+
+  @override
+  String get tafsirTypeTranslation => 'ترجمه معانی';
+
+  @override
+  String tafsirSourceLabel(String source) {
+    return 'منبع: $source';
+  }
+
+  @override
+  String get tafsirLoadError =>
+      'بارگذاری تفسیر ناموفق بود. اتصال اینترنت را بررسی کرده و دوباره تلاش کنید.';
+
+  @override
+  String get tafsirRetry => 'تلاش مجدد';
+
+  @override
+  String get qiblaUnsupportedTitle => 'حسگر قطب‌نما در دسترس نیست';
+
+  @override
+  String get qiblaUnsupportedDesc =>
+      'دستگاه شما حسگر مغناطیس‌سنج ندارد. همچنان می‌توانید با استفاده از زاویه دقیق نسبت به شمال جغرافیایی زیر، قبله را بیابید.';
+
+  @override
+  String qiblaBearingFromNorth(String degrees) {
+    return '$degrees° از شمال جغرافیایی';
+  }
+
+  @override
+  String get qiblaUsingCachedLocation => 'با استفاده از آخرین مکان ذخیره‌شده';
 }

@@ -21,6 +21,25 @@ class PostBackend {
   static FirebaseFunctions get _fn =>
       FirebaseFunctions.instanceFor(region: PostConfig.region);
 
+  static void _log(String msg) {
+    if (kDebugMode) debugPrint(msg);
+  }
+
+  /// Resets local Firebase Auth & Messaging session after `deleteMyData()`.
+  static Future<void> resetLocalSession() async {
+    _ready = false;
+    _starting = null;
+    try {
+      if (Firebase.apps.isNotEmpty) {
+        await FirebaseMessaging.instance.setAutoInitEnabled(false);
+        await FirebaseMessaging.instance.deleteToken().catchError((_) {});
+        await FirebaseAuth.instance.signOut().catchError((_) {});
+      }
+    } catch (e) {
+      _log('[BushraPost] resetLocalSession error: $e');
+    }
+  }
+
   /// Firebase + App Check + anonymous sign-in. Safe to call many times.
   static Future<bool> ensureReady() =>
       _starting ??= _start().whenComplete(() => _starting = null);
@@ -28,14 +47,14 @@ class PostBackend {
   static Future<bool> _start() async {
     if (_ready && FirebaseAuth.instance.currentUser != null) return true;
     try {
-      debugPrint(
+      _log(
         '[BushraPost] _start: initializing (region=${PostConfig.region}, debug=$kDebugMode)',
       );
       if (Firebase.apps.isEmpty) {
         await Firebase.initializeApp(
           options: DefaultFirebaseOptions.currentPlatform,
         );
-        debugPrint('[BushraPost] _start: Firebase.initializeApp OK');
+        _log('[BushraPost] _start: Firebase.initializeApp OK');
       }
       await FirebaseAppCheck.instance.activate(
         providerAndroid: kDebugMode
@@ -45,18 +64,18 @@ class PostBackend {
             ? const AppleDebugProvider()
             : const AppleAppAttestWithDeviceCheckFallbackProvider(),
       );
-      debugPrint('[BushraPost] _start: AppCheck.activate OK');
+      _log('[BushraPost] _start: AppCheck.activate OK');
       if (FirebaseAuth.instance.currentUser == null) {
         await FirebaseAuth.instance.signInAnonymously();
       }
-      final uid = FirebaseAuth.instance.currentUser?.uid;
-      debugPrint('[BushraPost] _start: auth OK uid=$uid');
+      final hasUser = FirebaseAuth.instance.currentUser != null;
+      _log('[BushraPost] _start: auth OK hasUser=$hasUser');
       await FirebaseMessaging.instance.setAutoInitEnabled(true);
-      _ready = uid != null;
-      debugPrint('[BushraPost] _start: ready=$_ready');
+      _ready = hasUser;
+      _log('[BushraPost] _start: ready=$_ready');
       return _ready;
-    } catch (e, s) {
-      debugPrint('[BushraPost] _start FAILED: $e\n$s');
+    } catch (e) {
+      _log('[BushraPost] _start FAILED: $e');
       return false;
     }
   }
@@ -65,7 +84,7 @@ class PostBackend {
     String name, [
     Map<String, dynamic>? data,
   ]) async {
-    debugPrint('[BushraPost] _call -> $name (region=${PostConfig.region})');
+    _log('[BushraPost] _call -> $name (region=${PostConfig.region})');
     try {
       final callable = _fn.httpsCallable(
         name,
@@ -74,18 +93,15 @@ class PostBackend {
       final res = await callable.call<dynamic>(data ?? <String, dynamic>{});
       final d = res.data;
       final map = d is Map ? Map<String, dynamic>.from(d) : <String, dynamic>{};
-      debugPrint('[BushraPost] _call <- $name OK keys=${map.keys.toList()}');
+      _log('[BushraPost] _call <- $name OK keys=${map.keys.toList()}');
       return map;
     } on FirebaseFunctionsException catch (e) {
-      debugPrint(
-        '[BushraPost] _call <- $name FirebaseFunctionsException: '
-        'code=${e.code} message=${e.message} details=${e.details}',
+      _log(
+        '[BushraPost] _call <- $name FirebaseFunctionsException: code=${e.code}',
       );
       throw _map(e);
-    } catch (e, s) {
-      debugPrint(
-        '[BushraPost] _call <- $name ERROR (${e.runtimeType}): $e\n$s',
-      );
+    } catch (e) {
+      _log('[BushraPost] _call <- $name ERROR (${e.runtimeType})');
       throw const PostException('network');
     }
   }
@@ -123,11 +139,9 @@ class PostBackend {
     if (consent && receive && t == null) {
       try {
         t = await FirebaseMessaging.instance.getToken();
-        debugPrint(
-          '[BushraPost] register: fcmToken=${t != null ? "OK(${t.length})" : "null"}',
-        );
+        _log('[BushraPost] register: fcmToken=${t != null ? "OK" : "null"}');
       } catch (e) {
-        debugPrint('[BushraPost] register: getToken failed: $e');
+        _log('[BushraPost] register: getToken failed');
       }
     }
     await _call('postRegister', {

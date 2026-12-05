@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../../core/notifications/notification_coordinator.dart';
 import 'package:flutter/material.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -20,6 +21,7 @@ class _QiblaShadowScreenState extends State<QiblaShadowScreen> {
   double _lat = 30.0444, _lng = 31.2357;
   bool _loaded = false;
   bool _notify = true;
+  bool _savingNotify = false;
 
   bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
   String t(String ar, String en) => _ar ? ar : en;
@@ -145,11 +147,34 @@ class _QiblaShadowScreenState extends State<QiblaShadowScreen> {
             title: Text(t('نبّهني قبلها بـ15 دقيقة', 'Remind me 15 minutes before')),
             subtitle: Text(t('فقط لو كانت الشمس ظاهرة عندك', 'Only if the Sun is visible at your place')),
             value: _notify,
-            onChanged: (v) async {
-              final p = await SharedPreferences.getInstance();
-              await p.setBool('shadow_notify', v);
-              setState(() => _notify = v);
-            },
+            onChanged: _savingNotify
+                ? null
+                : (v) async {
+                    setState(() => _savingNotify = true);
+                    final prev = _notify;
+                    try {
+                      final p = await SharedPreferences.getInstance();
+                      await p.setBool('shadow_notify', v);
+                      await NotificationCoordinator.instance.rescheduleAll(force: true);
+                      if (mounted) setState(() => _notify = v);
+                    } catch (_) {
+                      final p = await SharedPreferences.getInstance();
+                      await p.setBool('shadow_notify', prev);
+                      if (mounted) {
+                        setState(() => _notify = prev);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(t(
+                              'تعذّر تحديث التنبيه، تحقق من صلاحية الإشعارات.',
+                              'Could not update reminder. Please check notification permissions.',
+                            )),
+                          ),
+                        );
+                      }
+                    } finally {
+                      if (mounted) setState(() => _savingNotify = false);
+                    }
+                  },
           ),
           const SizedBox(height: 4),
           OutlinedButton.icon(

@@ -75,6 +75,7 @@ class PrayerSchedulerService {
       final khatma = KhatmaStore.instance;
       await khatma.load(fresh: true);
       final ramadanOn = await KhatmaStore.ramadanNotify();
+      final whiteOn = prefs.getBool('white_days_notify') ?? true;
       final hifz = HifzStore.instance;
       await hifz.load(fresh: true);
       final today = DateTime.now();
@@ -138,6 +139,7 @@ class PrayerSchedulerService {
         if (ramadanOn) {
           out.addAll(NotificationPlanBuilders.ramadanNightForDay(date, arabic, isha: times[4]));
         }
+        out.addAll(NotificationPlanBuilders.rajabForDay(date, arabic, isha: times[4], whiteDays: whiteOn));
       }
       // After the per-day loop: plans that need several days / settings.
       out.addAll(_sleepPlans(pset, fajrByDay, l10n));

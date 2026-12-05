@@ -4,7 +4,6 @@ import '../../../../core/constants/app_assets.dart';
 import '../../../../core/notifications/notification_coordinator.dart';
 import '../../../../core/permissions/permission_center.dart';
 import '../../../../core/services/telemetry.dart';
-import '../../../../core/theme/app_colors.dart';
 import '../../../../features/layout/presentation/screens/main_layout_screen.dart';
 import '../../../prayer/presentation/widgets/city_picker_sheet.dart';
 
@@ -117,6 +116,11 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
     }
   }
 
+  Future<void> _deferLocation() async {
+    final prefs = await SharedPreferences.getInstance();
+    await prefs.setInt('location_prompt_deferred_at', DateTime.now().millisecondsSinceEpoch);
+  }
+
   Future<void> _pickCity() async {
     final changed = await CityPickerSheet.show(context);
     if (changed) {
@@ -167,12 +171,15 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
   @override
   Widget build(BuildContext context) {
     final pages = _pages();
-    final cs = Theme.of(context).colorScheme;
+    final theme = Theme.of(context);
+    final cs = theme.colorScheme;
+    final isDark = theme.brightness == Brightness.dark;
+    final accentColor = isDark ? cs.primary : cs.primaryContainer;
     final ok = _granted(_currentPage);
     final isLast = _currentPage == pages.length - 1;
 
     return Scaffold(
-      backgroundColor: AppColors.lightBackground,
+      backgroundColor: theme.scaffoldBackgroundColor,
       body: SafeArea(
         child: Column(
           children: [
@@ -196,8 +203,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
                   width: _currentPage == i ? 24 : 8,
                   decoration: BoxDecoration(
                     color: _currentPage == i
-                        ? cs.primaryContainer
-                        : cs.primaryContainer.withValues(alpha: 0.2),
+                        ? accentColor
+                        : accentColor.withValues(alpha: 0.25),
                     borderRadius: BorderRadius.circular(4),
                   ),
                 ),
@@ -213,14 +220,20 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
                   child: ElevatedButton(
                     onPressed: _busy ? null : _act,
                     style: ElevatedButton.styleFrom(
-                      backgroundColor: ok ? Colors.green.shade700 : cs.primaryContainer,
-                      foregroundColor: cs.onPrimary,
+                      backgroundColor: ok ? Colors.green.shade700 : accentColor,
+                      foregroundColor: ok ? Colors.white : cs.onPrimary,
                       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
                       elevation: 0,
                     ),
                     child: _busy
-                        ? const SizedBox(
-                            width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4, color: Colors.white))
+                        ? SizedBox(
+                            width: 22,
+                            height: 22,
+                            child: CircularProgressIndicator(
+                              strokeWidth: 2.4,
+                              color: ok ? Colors.white : cs.onPrimary,
+                            ),
+                          )
                         : Text(_actionLabel(_currentPage),
                             style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
                   ),
@@ -235,6 +248,8 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
                           icon: const Icon(Icons.location_city_rounded),
                           label: Text(_ar ? 'اختيار المدينة يدويًا' : 'Choose city manually'),
                           style: OutlinedButton.styleFrom(
+                              foregroundColor: cs.onSurface,
+                              side: BorderSide(color: cs.outlineVariant),
                               shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12))),
                         )
                       : (ok || isLast && ok)
@@ -251,10 +266,13 @@ class _OnboardingScreenState extends State<OnboardingScreen> with WidgetsBinding
                 ),
                 if (_currentPage == 0 && !ok)
                   TextButton(
-                    onPressed: _busy ? null : () {
-                      Telemetry.log('onboarding_skip', {'page': 1});
-                      _next();
-                    },
+                    onPressed: _busy
+                        ? null
+                        : () async {
+                            Telemetry.log('onboarding_skip', {'page': 1});
+                            await _deferLocation();
+                            _next();
+                          },
                     child: Text(_ar ? 'لاحقًا' : 'Later'),
                   ),
                 const SizedBox(height: 16),
@@ -299,7 +317,9 @@ class _OnboardingPageWidget extends StatelessWidget {
             style: TextStyle(
               fontSize: 26,
               fontWeight: FontWeight.bold,
-              color: Theme.of(context).colorScheme.primaryContainer,
+              color: Theme.of(context).brightness == Brightness.dark
+                  ? Theme.of(context).colorScheme.onSurface
+                  : Theme.of(context).colorScheme.primaryContainer,
             ),
           ),
           const SizedBox(height: 16),

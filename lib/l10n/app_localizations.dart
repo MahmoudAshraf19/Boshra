@@ -3139,6 +3139,546 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'View more on our website'**
   String get viewMoreOnWebsite;
+
+  /// No description provided for @pressBackAgainToExit.
+  ///
+  /// In en, this message translates to:
+  /// **'Press back again to exit'**
+  String get pressBackAgainToExit;
+
+  /// No description provided for @quickZakat.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat'**
+  String get quickZakat;
+
+  /// No description provided for @quickMemorise.
+  ///
+  /// In en, this message translates to:
+  /// **'Memorise'**
+  String get quickMemorise;
+
+  /// No description provided for @quickGratitude.
+  ///
+  /// In en, this message translates to:
+  /// **'Gratitude'**
+  String get quickGratitude;
+
+  /// No description provided for @quickTheMoon.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon'**
+  String get quickTheMoon;
+
+  /// No description provided for @discoverTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Discover'**
+  String get discoverTitle;
+
+  /// No description provided for @prophetsCampaignsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prophet’s Campaigns ﷺ'**
+  String get prophetsCampaignsTitle;
+
+  /// No description provided for @todaysFunTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s Challenges'**
+  String get todaysFunTitle;
+
+  /// No description provided for @guessCompanionTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Guess the Companion'**
+  String get guessCompanionTitle;
+
+  /// No description provided for @todaysQuestionReady.
+  ///
+  /// In en, this message translates to:
+  /// **'Today’s question'**
+  String get todaysQuestionReady;
+
+  /// No description provided for @missedQuestionsCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{count} missed'**
+  String missedQuestionsCount(String count);
+
+  /// No description provided for @doneCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Done ✓'**
+  String get doneCheck;
+
+  /// No description provided for @nameOfTheDayTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Name of the Day'**
+  String get nameOfTheDayTitle;
+
+  /// No description provided for @fridayChestTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Friday Chest'**
+  String get fridayChestTitle;
+
+  /// No description provided for @readyToOpen.
+  ///
+  /// In en, this message translates to:
+  /// **'Ready to open!'**
+  String get readyToOpen;
+
+  /// No description provided for @closedStatus.
+  ///
+  /// In en, this message translates to:
+  /// **'Closed'**
+  String get closedStatus;
+
+  /// No description provided for @myQuranMarksTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Quran Marks'**
+  String get myQuranMarksTitle;
+
+  /// No description provided for @viewAll.
+  ///
+  /// In en, this message translates to:
+  /// **'View all'**
+  String get viewAll;
+
+  /// No description provided for @prayerModeIqamaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Mode & Iqama'**
+  String get prayerModeIqamaTitle;
+
+  /// No description provided for @prayerModeIqamaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Auto-silence after the Adhan and Iqama alert'**
+  String get prayerModeIqamaSub;
+
+  /// No description provided for @vibrationLightAlertsTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Vibration & Light Alerts'**
+  String get vibrationLightAlertsTitle;
+
+  /// No description provided for @vibrationLightAlertsSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional — for those who prefer not to rely on sound'**
+  String get vibrationLightAlertsSub;
+
+  /// No description provided for @willAdhanRingTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Will the Adhan ring?'**
+  String get willAdhanRingTitle;
+
+  /// No description provided for @willAdhanRingSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Check permissions, battery, location & scheduling'**
+  String get willAdhanRingSub;
+
+  /// No description provided for @smartTasbihTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Smart Tasbih'**
+  String get smartTasbihTitle;
+
+  /// No description provided for @smartTasbihSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Real beads with haptics • after-prayer set • daily goal & stats'**
+  String get smartTasbihSub;
+
+  /// No description provided for @zakatCalcTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Zakat Calculator'**
+  String get zakatCalcTitle;
+
+  /// No description provided for @zakatCalcSub.
+  ///
+  /// In en, this message translates to:
+  /// **'With live gold & silver prices in your currency + yearly reminder'**
+  String get zakatCalcSub;
+
+  /// No description provided for @prayerTrackerTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Prayer Tracker'**
+  String get prayerTrackerTitle;
+
+  /// No description provided for @prayerTrackerSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Log your prayers and grow your trees'**
+  String get prayerTrackerSub;
+
+  /// No description provided for @myGardenTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'My Garden'**
+  String get myGardenTitle;
+
+  /// No description provided for @myGardenSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A monthly Hijri garden — a tree for every prayer, every day'**
+  String get myGardenSub;
+
+  /// No description provided for @weeklySummarySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Your prayers this week + your tree to share'**
+  String get weeklySummarySub;
+
+  /// No description provided for @shukranLillahTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Shukran Lillah'**
+  String get shukranLillahTitle;
+
+  /// No description provided for @shukranLillahSub.
+  ///
+  /// In en, this message translates to:
+  /// **'A nightly question: what blessing did you notice today?'**
+  String get shukranLillahSub;
+
+  /// No description provided for @letterToMyselfTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'A Letter to Myself'**
+  String get letterToMyselfTitle;
+
+  /// No description provided for @letterToMyselfSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Sealed until a Hijri date you choose'**
+  String get letterToMyselfSub;
+
+  /// No description provided for @hijriDayStoryTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Story of the Hijri Day'**
+  String get hijriDayStoryTitle;
+
+  /// No description provided for @hijriDayStorySub.
+  ///
+  /// In en, this message translates to:
+  /// **'A historical event or benefit for every day'**
+  String get hijriDayStorySub;
+
+  /// No description provided for @campaignsBetaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Campaigns of the Prophet ﷺ'**
+  String get campaignsBetaTitle;
+
+  /// No description provided for @campaignsBetaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Animated map scenes — starting with Badr'**
+  String get campaignsBetaSub;
+
+  /// No description provided for @hijrahRoadBetaTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'On the Road of the Hijrah (beta)'**
+  String get hijrahRoadBetaTitle;
+
+  /// No description provided for @hijrahRoadBetaSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Imaginary simulation: walk to the cave of Thawr'**
+  String get hijrahRoadBetaSub;
+
+  /// No description provided for @theMoonTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'The Moon'**
+  String get theMoonTitle;
+
+  /// No description provided for @theMoonSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Moon phase and the crescent-watching night'**
+  String get theMoonSub;
+
+  /// No description provided for @qiblaShadowTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Qibla Shadow'**
+  String get qiblaShadowTitle;
+
+  /// No description provided for @qiblaShadowSub.
+  ///
+  /// In en, this message translates to:
+  /// **'The day the Sun is directly above the Kaaba'**
+  String get qiblaShadowSub;
+
+  /// No description provided for @ongoingCharityTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ongoing Charity'**
+  String get ongoingCharityTitle;
+
+  /// No description provided for @ongoingCharitySub.
+  ///
+  /// In en, this message translates to:
+  /// **'Share the app with your invite code'**
+  String get ongoingCharitySub;
+
+  /// No description provided for @seasonThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Month of the Moment'**
+  String get seasonThemeTitle;
+
+  /// No description provided for @seasonThemeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'During Rajab: a moonlit home sky, the Rajab → Ramadan card and calmer colours.'**
+  String get seasonThemeSub;
+
+  /// No description provided for @openRajabJourney.
+  ///
+  /// In en, this message translates to:
+  /// **'Open the Rajab journey'**
+  String get openRajabJourney;
+
+  /// No description provided for @replayRajabIntro.
+  ///
+  /// In en, this message translates to:
+  /// **'Replay the “crescent of Rajab” scene'**
+  String get replayRajabIntro;
+
+  /// No description provided for @livingThemeTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Living Theme'**
+  String get livingThemeTitle;
+
+  /// No description provided for @livingThemeSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Dawn, sunrise, noon, sunset… the sun and moon at their real place in your city.'**
+  String get livingThemeSub;
+
+  /// No description provided for @azkarSearchHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Search Azkar (e.g., Travel, Rain)...'**
+  String get azkarSearchHint;
+
+  /// No description provided for @azkarNoResults.
+  ///
+  /// In en, this message translates to:
+  /// **'No results found'**
+  String get azkarNoResults;
+
+  /// No description provided for @azkarEmptyCategory.
+  ///
+  /// In en, this message translates to:
+  /// **'No Azkar found for this category.'**
+  String get azkarEmptyCategory;
+
+  /// No description provided for @storageAppData.
+  ///
+  /// In en, this message translates to:
+  /// **'App Data'**
+  String get storageAppData;
+
+  /// No description provided for @storageBoshraLimit.
+  ///
+  /// In en, this message translates to:
+  /// **'Boshra Storage Limit'**
+  String get storageBoshraLimit;
+
+  /// No description provided for @radioLiveBadge.
+  ///
+  /// In en, this message translates to:
+  /// **'Live'**
+  String get radioLiveBadge;
+
+  /// No description provided for @tafsirUnavailableNow.
+  ///
+  /// In en, this message translates to:
+  /// **'Sorry, Tafsir is currently unavailable.'**
+  String get tafsirUnavailableNow;
+
+  /// No description provided for @privacyStatusActive.
+  ///
+  /// In en, this message translates to:
+  /// **'Active'**
+  String get privacyStatusActive;
+
+  /// No description provided for @privacyStatusOff.
+  ///
+  /// In en, this message translates to:
+  /// **'Off'**
+  String get privacyStatusOff;
+
+  /// No description provided for @privacyHeroTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Your Privacy Is Our Sacred Trust'**
+  String get privacyHeroTitle;
+
+  /// No description provided for @privacyHeroBody.
+  ///
+  /// In en, this message translates to:
+  /// **'Boshra is 100% free for the sake of Allah, designed with zero ads, zero tracking, and no collection of personal data. Everything stays on your device, except the optional Boshra’s Post if you turn it on.'**
+  String get privacyHeroBody;
+
+  /// No description provided for @privacyBadgeNoAccount.
+  ///
+  /// In en, this message translates to:
+  /// **'No Account'**
+  String get privacyBadgeNoAccount;
+
+  /// No description provided for @privacyBadgeLocalDefault.
+  ///
+  /// In en, this message translates to:
+  /// **'Local by Default'**
+  String get privacyBadgeLocalDefault;
+
+  /// No description provided for @privacyBadgeZeroAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero Ads'**
+  String get privacyBadgeZeroAds;
+
+  /// No description provided for @termsOfficialDoc.
+  ///
+  /// In en, this message translates to:
+  /// **'Official Terms of Use'**
+  String get termsOfficialDoc;
+
+  /// No description provided for @termsUpdatedDec2026.
+  ///
+  /// In en, this message translates to:
+  /// **'Boshra • Updated: December 2026'**
+  String get termsUpdatedDec2026;
+
+  /// No description provided for @termsKeyPrinciples.
+  ///
+  /// In en, this message translates to:
+  /// **'Key Principles Summary:'**
+  String get termsKeyPrinciples;
+
+  /// No description provided for @termsPillFree.
+  ///
+  /// In en, this message translates to:
+  /// **'100% Free Waqf'**
+  String get termsPillFree;
+
+  /// No description provided for @termsPillNoAds.
+  ///
+  /// In en, this message translates to:
+  /// **'Zero Ads Ever'**
+  String get termsPillNoAds;
+
+  /// No description provided for @termsPillPrivacy.
+  ///
+  /// In en, this message translates to:
+  /// **'Complete Privacy'**
+  String get termsPillPrivacy;
+
+  /// No description provided for @termsPillVerified.
+  ///
+  /// In en, this message translates to:
+  /// **'Verified Content'**
+  String get termsPillVerified;
+
+  /// No description provided for @termsPillPost.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional Boshra’s Post'**
+  String get termsPillPost;
+
+  /// No description provided for @termsPillVoice.
+  ///
+  /// In en, this message translates to:
+  /// **'Optional Voice Search'**
+  String get termsPillVoice;
+
+  /// No description provided for @termsPostRulesSub.
+  ///
+  /// In en, this message translates to:
+  /// **'Usage & Safe Content Guidelines'**
+  String get termsPostRulesSub;
+
+  /// No description provided for @termsPostAutoModeration.
+  ///
+  /// In en, this message translates to:
+  /// **'Letters are screened automatically to block offensive language, personal info, links, and names. Recipients can report any letter for immediate removal; repeat offenders are blocked.'**
+  String get termsPostAutoModeration;
+
+  /// No description provided for @tafsirCachedOffline.
+  ///
+  /// In en, this message translates to:
+  /// **'Saved offline'**
+  String get tafsirCachedOffline;
+
+  /// No description provided for @tafsirTypeExegesis.
+  ///
+  /// In en, this message translates to:
+  /// **'Tafsir'**
+  String get tafsirTypeExegesis;
+
+  /// No description provided for @tafsirTypeTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation of Meaning'**
+  String get tafsirTypeTranslation;
+
+  /// No description provided for @tafsirSourceLabel.
+  ///
+  /// In en, this message translates to:
+  /// **'Source: {source}'**
+  String tafsirSourceLabel(String source);
+
+  /// No description provided for @tafsirLoadError.
+  ///
+  /// In en, this message translates to:
+  /// **'Could not load Tafsir. Check your internet connection and try again.'**
+  String get tafsirLoadError;
+
+  /// No description provided for @tafsirRetry.
+  ///
+  /// In en, this message translates to:
+  /// **'Retry'**
+  String get tafsirRetry;
+
+  /// No description provided for @qiblaUnsupportedTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Compass Sensor Unavailable'**
+  String get qiblaUnsupportedTitle;
+
+  /// No description provided for @qiblaUnsupportedDesc.
+  ///
+  /// In en, this message translates to:
+  /// **'Your device does not provide magnetometer readings. You can still face the Qibla using the exact bearing from True North below.'**
+  String get qiblaUnsupportedDesc;
+
+  /// No description provided for @qiblaBearingFromNorth.
+  ///
+  /// In en, this message translates to:
+  /// **'{degrees}° from True North'**
+  String qiblaBearingFromNorth(String degrees);
+
+  /// No description provided for @qiblaUsingCachedLocation.
+  ///
+  /// In en, this message translates to:
+  /// **'Using last saved location'**
+  String get qiblaUsingCachedLocation;
 }
 
 class _AppLocalizationsDelegate

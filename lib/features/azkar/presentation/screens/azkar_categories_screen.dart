@@ -38,7 +38,7 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
             padding: const EdgeInsets.all(16.0),
             child: TextField(
               decoration: InputDecoration(
-                hintText: 'ابحث عن أذكار (مثال: السفر، المطر)...',
+                hintText: l10n.azkarSearchHint,
                 prefixIcon: const Icon(Icons.search),
                 filled: true,
                 fillColor: isDark ? Colors.grey[900] : Colors.grey[100],
@@ -56,7 +56,7 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
           ),
           Expanded(
             child: categories.isEmpty
-                ? const Center(child: Text('لا توجد نتائج'))
+                ? Center(child: Text(l10n.azkarNoResults))
                 : ListView.separated(
                     itemCount: categories.length,
                     separatorBuilder: (context, index) => const Divider(height: 1),
@@ -71,7 +71,7 @@ class _AzkarCategoriesScreenState extends State<AzkarCategoriesScreen> {
                           category,
                           style: const TextStyle(fontWeight: FontWeight.w600),
                         ),
-                        trailing: const Icon(Icons.arrow_forward_ios, size: 14),
+                        trailing: const Icon(Icons.chevron_right_rounded, size: 18),
                         onTap: () {
                           Navigator.push(
                             context,

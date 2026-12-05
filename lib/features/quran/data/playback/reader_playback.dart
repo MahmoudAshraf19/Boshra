@@ -138,6 +138,7 @@ class ReaderPlayback {
       final src = ConcatenatingAudioSource(children: sources);
       _mine = src;
       _lastIndex = null;
+      await GlobalAudioPlayer.claim(AudioOwner.quran);
       await _p.stop();
       await _p.setAudioSource(src, initialIndex: (ayah - 1).clamp(0, sources.length - 1), initialPosition: Duration.zero);
       await _applyModes();
@@ -171,6 +172,7 @@ class ReaderPlayback {
       );
       _mine = src;
       _lastIndex = null;
+      await GlobalAudioPlayer.claim(AudioOwner.quran);
       await _p.stop();
       await _p.setAudioSource(src);
       await _applyModes();

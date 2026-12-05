@@ -1,17 +1,16 @@
 import 'package:flutter/widgets.dart';
+import '../../../core/utils/app_locale_utils.dart';
 
-/// Tiny ar/en helper for the new Quran features (every other language falls back to English).
-/// Kept out of the ARB files on purpose: no `flutter gen-l10n` run is needed.
-/// If you later want the 6 other languages, move these strings into the ARB files.
+/// Legacy ar/en helper retained for secondary modules undergoing ARB migration.
+/// Prefer `AppLocalizations.of(context)!` for all UI strings and [AppLocaleUtils]
+/// for RTL/LTR directionality, digits, and Hijri month localization.
 extension QuranI18n on BuildContext {
   bool get isAr => Localizations.localeOf(this).languageCode == 'ar';
+  bool get isRtlLocale =>
+      AppLocaleUtils.isRtlCode(Localizations.localeOf(this).languageCode);
   String qt(String ar, String en) => isAr ? ar : en;
 }
 
-/// Arabic-Indic digits for Arabic UI, plain digits otherwise.
-String qNum(Object n, bool ar) {
-  final s = n.toString();
-  if (!ar) return s;
-  const d = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
-  return s.replaceAllMapped(RegExp(r'\d'), (m) => d[int.parse(m.group(0)!)]);
-}
+/// Formats digits according to the Arabic flag (or use [AppLocaleUtils.formatDigits] for all 8 locales).
+String qNum(Object n, bool ar) =>
+    AppLocaleUtils.formatDigits(n, ar ? 'ar' : 'en');

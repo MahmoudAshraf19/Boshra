@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../ghazawat/presentation/screens/ghazawat_screen.dart';
 import '../../../ibtada/data/ib_i18n.dart';
 import '../../../ibtada/presentation/screens/ibtada_home_screen.dart';
 import '../../../prophets/data/prophets_i18n.dart';
 import '../../../prophets/presentation/screens/prophets_screen.dart';
-import '../../../quran/data/quran_i18n.dart';
 import '../../../story/presentation/widgets/hijri_story_card.dart';
 import 'daily_fun_card.dart';
 
@@ -24,7 +24,7 @@ class DiscoverSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final textColor = Theme.of(context).textTheme.bodyMedium?.color;
-    final code = Localizations.localeOf(context).languageCode;
+    final l10n = AppLocalizations.of(context)!;
 
     void open(Widget screen) =>
         Navigator.push(context, MaterialPageRoute(builder: (_) => screen));
@@ -37,14 +37,7 @@ class DiscoverSection extends StatelessWidget {
         onTap: () => open(const ProphetsScreen()),
       ),
       _ExploreItem(
-        title: switch (code) {
-          'ar' => 'غزوات الرسول ﷺ',
-          'fa' => 'غزوات پیامبر ﷺ',
-          'ur' => 'غزواتِ رسول ﷺ',
-          'fr' => 'Les batailles du Prophète ﷺ',
-          'es' => 'Campañas del Profeta ﷺ',
-          _ => 'Prophet’s Campaigns ﷺ',
-        },
+        title: l10n.prophetsCampaignsTitle,
         icon: Icons.military_tech_rounded,
         gradient: const [Color(0xFF7A2E2E), Color(0xFFB5533C)],
         onTap: () => open(const GhazawatScreen()),
@@ -79,7 +72,7 @@ class DiscoverSection extends StatelessWidget {
                 ),
                 const SizedBox(width: 10),
                 Text(
-                  context.qt('اكتشف', 'Discover'),
+                  l10n.discoverTitle,
                   style: TextStyle(fontSize: 17, fontWeight: FontWeight.w800, color: textColor),
                 ),
               ],

@@ -97,6 +97,12 @@ Boshra's Post is optional. If you turn it on, you may send one short letter per 
 - Letters are screened automatically and letters containing such content are rejected. A recipient can report a letter, which removes it; users whose letters are repeatedly reported may be blocked from sending.
 - We store the text of your letter, an anonymous identifier, your language, time zone and notification token on our servers (Firebase) for up to 30 days, then delete them automatically. You can stop receiving letters or delete your data at any time from the Post settings.
 - Letters are delivered anonymously; we do not guarantee delivery, timing, or that a letter will be read.
+
+### Voice Search & Microphone (optional)
+Boshra offers an optional voice search feature to help you find verses in the Holy Quran quickly.
+- Microphone and speech recognition permissions are only requested and used when you explicitly tap the voice search button.
+- Audio is processed solely through your device's built-in speech recognition service to convert your speech into search text. Boshra never records, stores, or transmits your voice to any server of its own.
+- You can revoke microphone access at any time from your device settings without affecting any other feature of the app.
 ''',
 
     'ar': '''## الشروط والأحكام
@@ -190,6 +196,12 @@ Boshra's Post is optional. If you turn it on, you may send one short letter per 
 - تُفحص الرسائل آليًا وتُرفض التي تتضمن شيئًا مما سبق. يمكن للمستلم الإبلاغ عن الرسالة فتُزال، وقد يُمنع من الإرسال من تتكرر البلاغات ضد رسائله.
 - نخزّن نص رسالتك ومعرّفًا مجهولًا ولغتك ومنطقتك الزمنية ورمز الإشعارات على خوادمنا (Firebase) مدة تصل إلى 30 يومًا ثم تُحذف تلقائيًا. يمكنك إيقاف الاستقبال أو حذف بياناتك في أي وقت من إعدادات البريد.
 - تُسلَّم الرسائل بصورة مجهولة، ولا نضمن التسليم ولا توقيته ولا قراءة الرسالة.
+
+### البحث الصوتي والميكروفون (اختياري)
+يوفر تطبيق بُشرى ميزة البحث الصوتي الاختيارية لتسهيل الوصول إلى آيات القرآن الكريم.
+- لا يُطلب إذن الميكروفون والتعرف على الصوت ولا يُستخدم إلا عند ضغطك المباشر على زر البحث الصوتي.
+- تتم معالجة الصوت عبر خدمة التعرف على الصوت المدمجة في جهازك فقط لتحويله إلى نص للبحث، ولا يقوم تطبيق بُشرى أبدًا بتسجيل صوتك أو حفظه أو إرساله لأي خادم خاص به.
+- يمكنك إلغاء صلاحية الميكروفون في أي وقت من إعدادات جهازك دون التأثير على أي ميزة أخرى في التطبيق.
 ''',
 
     'es': '''## Términos y condiciones
@@ -259,6 +271,12 @@ El correo de Bushra es opcional. Si lo activas, puedes enviar una carta corta al
 - Las cartas se revisan automáticamente y se rechazan las que contienen ese contenido. El destinatario puede denunciar una carta, que se elimina; a quienes reciban denuncias repetidas se les puede bloquear el envío.
 - Guardamos el texto de tu carta, un identificador anónimo, tu idioma, tu zona horaria y el token de notificaciones en nuestros servidores (Firebase) hasta 30 días y luego se eliminan automáticamente. Puedes dejar de recibir cartas o borrar tus datos en cualquier momento desde los ajustes del correo.
 - Las cartas se entregan de forma anónima; no garantizamos la entrega, el momento ni que se lea.
+
+### Búsqueda por voz y micrófono (opcional)
+Boshra ofrece una función opcional de búsqueda por voz para encontrar versículos del Sagrado Corán.
+- Los permisos de micrófono y reconocimiento de voz solo se solicitan y utilizan cuando pulsas el botón de búsqueda por voz.
+- El audio se procesa únicamente mediante el servicio de reconocimiento de voz de tu dispositivo para convertirlo en texto; Boshra nunca graba, almacena ni envía tu voz a servidores propios.
+- Puedes revocar este permiso en cualquier momento desde los ajustes del dispositivo.
 ''',
     
     'fr': '''## Conditions générales
@@ -326,6 +344,12 @@ Le courrier de Bushra est facultatif. Si vous l’activez, vous pouvez envoyer u
 - Les lettres sont filtrées automatiquement et celles contenant de tels éléments sont refusées. Le destinataire peut signaler une lettre, qui est alors supprimée ; les utilisateurs dont les lettres sont signalées à répétition peuvent être bloqués.
 - Nous conservons le texte de votre lettre, un identifiant anonyme, votre langue, votre fuseau horaire et le jeton de notification sur nos serveurs (Firebase) jusqu’à 30 jours, puis les supprimons automatiquement. Vous pouvez cesser de recevoir des lettres ou supprimer vos données à tout moment depuis les réglages du courrier.
 - Les lettres sont livrées de façon anonyme ; nous ne garantissons ni la livraison, ni le délai, ni la lecture.
+
+### Recherche vocale et microphone (facultatif)
+Boshra propose une recherche vocale facultative pour trouver rapidement des versets du Saint Coran.
+- Les autorisations de microphone et de reconnaissance vocale ne sont demandées et utilisées que lorsque vous appuyez sur le bouton de recherche vocale.
+- L’audio est traité uniquement via le service de reconnaissance vocale de votre appareil pour le convertir en texte ; Boshra n’enregistre, ne stocke ni n’envoie jamais votre voix vers ses serveurs.
+- Vous pouvez révoquer cet accès à tout moment dans les réglages de votre appareil.
 ''',
     
     'it': '''## Termini e condizioni
@@ -391,6 +415,12 @@ La posta di Bushra è facoltativa. Se la attivi, puoi inviare una breve lettera 
 - Le lettere sono controllate automaticamente e quelle con tali contenuti vengono rifiutate. Il destinatario può segnalare una lettera, che viene rimossa; chi riceve segnalazioni ripetute può essere bloccato dall’invio.
 - Conserviamo il testo della lettera, un identificativo anonimo, la lingua, il fuso orario e il token delle notifiche sui nostri server (Firebase) fino a 30 giorni, poi li eliminiamo automaticamente. Puoi smettere di ricevere lettere o eliminare i tuoi dati in qualsiasi momento dalle impostazioni della posta.
 - Le lettere sono consegnate in forma anonima; non garantiamo consegna, tempi o lettura.
+
+### Ricerca vocale e microfono (facoltativo)
+Boshra offre una ricerca vocale facoltativa per trovare rapidamente versetti del Sacro Corano.
+- I permessi di microfono e riconoscimento vocale vengono richiesti e utilizzati solo quando tocchi il pulsante di ricerca vocale.
+- L’audio viene elaborato esclusivamente tramite il servizio di riconoscimento vocale del tuo dispositivo per convertirlo in testo; Boshra non registra, memorizza né invia mai la tua voce ai propri server.
+- Puoi revocare questo permesso in qualsiasi momento dalle impostazioni del dispositivo.
 ''',
     
     'fa': '''## شرایط و ضوابط
@@ -454,6 +484,12 @@ La posta di Bushra è facoltativa. Se la attivi, puoi inviare una breve lettera 
 - نامه‌ها به‌صورت خودکار بررسی می‌شوند و نامه‌های دارای چنین محتوایی رد می‌شوند. گیرنده می‌تواند نامه را گزارش کند و نامه حذف می‌شود؛ کاربرانی که نامه‌هایشان مکرر گزارش شود ممکن است از ارسال محروم شوند.
 - متن نامه، یک شناسهٔ ناشناس، زبان، منطقهٔ زمانی و توکن اعلان شما تا ۳۰ روز روی سرورهای ما (Firebase) نگهداری و سپس خودکار حذف می‌شود. هر زمان می‌توانید دریافت را متوقف کنید یا داده‌هایتان را از تنظیمات پست حذف کنید.
 - نامه‌ها به‌صورت ناشناس تحویل می‌شوند؛ تحویل، زمان آن یا خوانده‌شدن نامه را تضمین نمی‌کنیم.
+
+### جست‌وجوی صوتی و میکروفون (اختیاری)
+بُشری قابلیت اختیاری جست‌وجوی صوتی را برای یافتن سریع آیات قرآن کریم ارائه می‌دهد.
+- دسترسی میکروفون و تشخیص گفتار تنها هنگام لمس دکمه جست‌وجوی صوتی درخواست و استفاده می‌شود.
+- صدا فقط از طریق سرویس تشخیص گفتار خود دستگاه به متن تبدیل می‌شود؛ بُشری هرگز صدای شما را ضبط، ذخیره یا به سرورهای خود ارسال نمی‌کند.
+- هر زمان می‌توانید این دسترسی را از تنظیمات دستگاه لغو کنید.
 ''',
     
     'ur': '''## شرائط و ضوابط
@@ -517,6 +553,12 @@ Boshra کو کسی بھی وقت اپ ڈیٹ، تبدیل، معطل یا بند
 - خطوط خودکار طور پر جانچے جاتے ہیں اور ایسے مواد والے خطوط مسترد کر دیے جاتے ہیں۔ وصول کنندہ خط کی رپورٹ کر سکتا ہے جس پر وہ ہٹا دیا جاتا ہے؛ جن صارفین کے خطوط کی بار بار رپورٹ ہو انہیں بھیجنے سے روکا جا سکتا ہے۔
 - آپ کے خط کا متن، ایک گمنام آئی ڈی، زبان، ٹائم زون اور نوٹیفکیشن ٹوکن ہمارے سرورز (Firebase) پر 30 دن تک رکھے جاتے ہیں، پھر خودکار طور پر مٹا دیے جاتے ہیں۔ آپ کسی بھی وقت ڈاک کی سیٹنگز سے وصولی بند کر سکتے یا اپنا ڈیٹا مٹا سکتے ہیں۔
 - خطوط گمنام طور پر پہنچائے جاتے ہیں؛ ہم ترسیل، وقت یا خط کے پڑھے جانے کی ضمانت نہیں دیتے۔
+
+### صوتی تلاش اور مائیکروفون (اختیاری)
+بُشریٰ قرآنِ مجید کی آیات تیزی سے تلاش کرنے کے لیے اختیاری صوتی تلاش کی سہولت فراہم کرتا ہے۔
+- مائیکروفون اور آواز کی شناخت کی اجازت صرف اس وقت طلب اور استعمال کی جاتی ہے جب آپ صوتی تلاش کا بٹن دبائیں۔
+- آواز کو صرف آپ کے آلے کی بلٹ اِن اسپیچ ریکگنیشن سروس کے ذریعے متن میں تبدیل کیا جاتا ہے؛ بُشریٰ آپ کی آواز کو کبھی ریکارڈ، محفوظ یا اپنے سرور پر نہیں بھیجتا۔
+- آپ کسی بھی وقت اپنے آلے کی سیٹنگز سے یہ اجازت بند کر سکتے ہیں۔
 ''',
     
     'hi': '''## नियम और शर्तें
@@ -580,6 +622,12 @@ Boshra को किसी भी समय अपडेट, संशोधि�
 - ख़त अपने-आप जाँचे जाते हैं और ऐसी सामग्री वाले ख़त अस्वीकार कर दिए जाते हैं। पाने वाला ख़त की रिपोर्ट कर सकता है, जिस पर वह हटा दिया जाता है; जिनके ख़त बार-बार रिपोर्ट हों उन्हें भेजने से रोका जा सकता है।
 - आपके ख़त का टेक्स्ट, एक अनाम आईडी, भाषा, समय-क्षेत्र और नोटिफ़िकेशन टोकन हमारे सर्वर (Firebase) पर 30 दिन तक रखे जाते हैं, फिर अपने-आप मिटा दिए जाते हैं। आप कभी भी डाक की सेटिंग से ख़त पाना बंद कर सकते हैं या अपना डेटा मिटा सकते हैं।
 - ख़त अनाम रूप से पहुँचाए जाते हैं; हम पहुँचने, समय या पढ़े जाने की गारंटी नहीं देते।
+
+### वॉइस सर्च और माइक्रोफ़ोन (वैकल्पिक)
+Boshra पवित्र क़ुरआन की आयतें तेज़ी से खोजने के लिए वैकल्पिक वॉइस सर्च सुविधा प्रदान करता है।
+- माइक्रोफ़ोन और स्पीच रिकग्निशन की अनुमति केवल तभी माँगी और उपयोग की जाती है जब आप वॉइस सर्च बटन दबाते हैं।
+- ऑडियो को केवल आपके डिवाइस की स्पीच रिकग्निशन सेवा के माध्यम से टेक्स्ट में बदला जाता है; Boshra कभी भी आपकी आवाज़ को रिकॉर्ड, संग्रहीत या अपने सर्वर पर नहीं भेजता।
+- आप किसी भी समय अपने डिवाइस की सेटिंग्स से यह अनुमति हटा सकते हैं।
 '''
   };
 }

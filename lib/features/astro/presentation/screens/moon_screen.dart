@@ -1,4 +1,5 @@
 import 'dart:math' as math;
+import '../../../../core/notifications/notification_coordinator.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/astro/moon.dart';
@@ -20,6 +21,7 @@ class MoonScreen extends StatefulWidget {
 class _MoonScreenState extends State<MoonScreen> {
   bool _loaded = false;
   bool _notify = true;
+  bool _savingNotify = false;
   DateTime? _watchDate; // the evening of the next 29th
   DateTime? _sunset;
 
@@ -166,11 +168,34 @@ class _MoonScreenState extends State<MoonScreen> {
             title: Text(t('نبّهني في ليلة التحري', 'Remind me on the watching night')),
             subtitle: Text(t('إشعار واحد قبل المغرب في 29 كل شهر هجري', 'One notification before sunset on the 29th of every Hijri month')),
             value: _notify,
-            onChanged: (v) async {
-              final p = await SharedPreferences.getInstance();
-              await p.setBool('moon_notify', v);
-              setState(() => _notify = v);
-            },
+            onChanged: _savingNotify
+                ? null
+                : (v) async {
+                    setState(() => _savingNotify = true);
+                    final prev = _notify;
+                    try {
+                      final p = await SharedPreferences.getInstance();
+                      await p.setBool('moon_notify', v);
+                      await NotificationCoordinator.instance.rescheduleAll(force: true);
+                      if (mounted) setState(() => _notify = v);
+                    } catch (_) {
+                      final p = await SharedPreferences.getInstance();
+                      await p.setBool('moon_notify', prev);
+                      if (mounted) {
+                        setState(() => _notify = prev);
+                        ScaffoldMessenger.of(context).showSnackBar(
+                          SnackBar(
+                            content: Text(t(
+                              'تعذّر تحديث التنبيه، تحقق من صلاحية الإشعارات.',
+                              'Could not update reminder. Please check notification permissions.',
+                            )),
+                          ),
+                        );
+                      }
+                    } finally {
+                      if (mounted) setState(() => _savingNotify = false);
+                    }
+                  },
           ),
         ],
       ),

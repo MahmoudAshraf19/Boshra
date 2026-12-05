@@ -7,6 +7,8 @@ import 'bank/sahaba_bank_d.dart';
 import 'bank/sahaba_bank_e.dart';
 import 'bank/sahaba_bank_f.dart';
 import 'bank/sahaba_bank_g.dart';
+import 'bank/sahaba_bank_rajab.dart';
+import '../../tracker/data/hijri_calendar.dart';
 
 class SahabaQuestion {
   final int id;
@@ -214,12 +216,46 @@ class SahabaQuestions {
   /// The question of a given day number (see DayUtils.dayNumber).
   /// If [userSeed] is provided, each user gets their own unique permutation across the 365 days.
   static SahabaQuestion forDay(int dayNumber, [int? userSeed]) {
+    final rajab = _rajabFor(dayNumber, userSeed);
+    if (rajab != null) return rajab;
     final seed = userSeed ?? 2024;
     final order = _userOrders.putIfAbsent(
       seed,
       () => List<int>.generate(all.length, (i) => i)..shuffle(Random(seed)),
     );
     return all[order[dayNumber.abs() % all.length]];
+  }
+
+
+  // ------------------------------------------------------------------ Rajab
+  /// Questions about Rajab (the Night Journey, Tabuk, Jerusalem, sacred months, White Days...).
+  /// They are kept OUT of [all] on purpose: adding them there would reshuffle every user's yearly order.
+  static final List<SahabaQuestion> rajabBank = _buildRajab();
+
+  static List<SahabaQuestion> _buildRajab() {
+    final out = <SahabaQuestion>[];
+    var id = 9001; // ids never collide with the yearly bank
+    for (final raw in kSahabaBankRajab.split('\n')) {
+      final line = raw.trim();
+      if (line.isEmpty) continue;
+      final f = line.split('|');
+      if (f.length != 13) continue;
+      final parsed = int.tryParse(f[0]) ?? 2;
+      final lvl = parsed < 1 ? 1 : (parsed > 3 ? 3 : parsed);
+      out.add(SahabaQuestion(id++, lvl, f[1], f[2], [f[3], f[5], f[7], f[9]], [f[4], f[6], f[8], f[10]], 0, f[11], f[12]));
+    }
+    return out;
+  }
+
+  /// On a day that falls in Rajab (Hijri month 7) the question comes from [rajabBank]: one per Hijri day,
+  /// the order is shifted per user so two people do not get the same sequence. Other days are unchanged.
+  static SahabaQuestion? _rajabFor(int dayNumber, int? userSeed) {
+    if (rajabBank.isEmpty) return null;
+    final date = DateTime.utc(2024, 1, 1).add(Duration(days: dayNumber));
+    final h = HijriCalendar.fromGregorian(DateTime(date.year, date.month, date.day));
+    if (h.month != 7) return null;
+    final shift = (userSeed ?? 0).abs() % rajabBank.length;
+    return rajabBank[(h.day - 1 + shift) % rajabBank.length];
   }
 
   /// Base points by difficulty. Past days give half (rounded up).

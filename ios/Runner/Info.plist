@@ -26,6 +26,21 @@
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>يستخدم تطبيق بُشرى موقعك لحساب مواقيت الصلاة بدقة وتحديد اتجاه القبلة وأقرب المساجد. Boshra uses your location to calculate accurate prayer times, Qibla direction, and nearby mosques.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>audio</string>
+		<string>fetch</string>
+	</array>
+	<key>BGTaskSchedulerPermittedIdentifiers</key>
+	<array>
+		<string>com.app.boshra.prayerRefresh</string>
+	</array>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>يستخدم تطبيق بُشرى الميكروفون للبحث الصوتي داخل القرآن الكريم فقط عند الضغط على زر البحث الصوتي. Boshra uses the microphone only for voice search in the Holy Quran when you tap the microphone button.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>يستخدم تطبيق بُشرى التعرف على الصوت لتحويل كلماتك إلى نص للبحث في آيات القرآن الكريم فقط. Boshra uses speech recognition to convert your spoken words into text for searching Quran verses.</string>
 	<key>UIApplicationSceneManifest</key>
 	<dict>
 		<key>UIApplicationSupportsMultipleScenes</key>

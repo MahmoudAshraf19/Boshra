@@ -2,8 +2,10 @@ import '../../../prayer/presentation/widgets/notification_permission_banner.dart
 import 'package:flutter/material.dart';
 import '../../../../core/theme/sky_theme.dart';
 import '../../../tracker/presentation/widgets/prayer_garden_card.dart';
+import '../../../rajab/presentation/rajab_card.dart';
 import '../../../../l10n/app_localizations.dart';
-import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_theme.dart';
+import '../../../../core/utils/app_locale_utils.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/ayah_of_the_day_card.dart';
 import '../widgets/daily_wird_card.dart';
@@ -114,6 +116,7 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
+    final headerTheme = HomeHeaderTheme.of(context);
     
     return Scaffold(
       body: CustomScrollView(
@@ -146,17 +149,21 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Text(
                             l10n.greeting,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 14,
                               fontWeight: FontWeight.bold,
-                              color: Theme.of(context).colorScheme.primaryContainer,
+                              color: headerTheme.collapsedTitle,
                             ),
                           ),
                           Text(
                             _controller.locationName,
+                            maxLines: 1,
+                            overflow: TextOverflow.ellipsis,
                             style: TextStyle(
                               fontSize: 10,
-                              color: Theme.of(context).textTheme.bodyMedium?.color,
+                              color: headerTheme.collapsedSubtitle,
                             ),
                           ),
                         ],
@@ -199,11 +206,7 @@ class _HomeScreenState extends State<HomeScreen> {
                           gradient: LinearGradient(
                             begin: Alignment.topCenter,
                             end: Alignment.bottomCenter,
-                            colors: [
-                              Colors.black.withValues(alpha: 0.6),
-                              Colors.black.withValues(alpha: 0.2),
-                              isDark ? Colors.black.withValues(alpha: 0.8) : Colors.white.withValues(alpha: 0.1),
-                            ],
+                            colors: headerTheme.scrimColors,
                             stops: const [0.0, 0.5, 1.0],
                           ),
                         ),
@@ -213,9 +216,9 @@ class _HomeScreenState extends State<HomeScreen> {
                       AnimatedBuilder(
                         animation: _controller,
                         builder: (context, _) {
-                          final headerMainColor = isDark ? Colors.black87 : Colors.white;
-                          final headerSubColor = isDark ? Colors.black54 : Colors.white70;
-                          final headerAccentColor = isDark ? const Color(0xFF8B5A2B) : AppColors.lightGoldenAccent;
+                          final headerMainColor = headerTheme.mainText;
+                          final headerSubColor = headerTheme.secondaryText;
+                          final headerAccentColor = headerTheme.accent;
                           
                           return Column(
                             crossAxisAlignment: CrossAxisAlignment.stretch,
@@ -223,7 +226,7 @@ class _HomeScreenState extends State<HomeScreen> {
                               SafeArea(
                                 bottom: false,
                                 child: Padding(
-                                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 16),
+                                  padding: const EdgeInsets.fromLTRB(20, 16, 20, 12),
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
@@ -235,12 +238,16 @@ class _HomeScreenState extends State<HomeScreen> {
                                               children: [
                                                 Icon(Icons.volunteer_activism, color: headerAccentColor, size: 20),
                                                 const SizedBox(width: 8),
-                                                Text(
-                                                  l10n.greeting,
-                                                  style: TextStyle(
-                                                    fontSize: 20,
-                                                    fontWeight: FontWeight.bold,
-                                                    color: headerMainColor,
+                                                Flexible(
+                                                  child: Text(
+                                                    l10n.greeting,
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
+                                                    style: TextStyle(
+                                                      fontSize: 20,
+                                                      fontWeight: FontWeight.bold,
+                                                      color: headerMainColor,
+                                                    ),
                                                   ),
                                                 ),
                                               ],
@@ -250,31 +257,50 @@ class _HomeScreenState extends State<HomeScreen> {
                                               children: [
                                                 Icon(Icons.location_on_outlined, color: headerSubColor, size: 16),
                                                 const SizedBox(width: 4),
-                                                Text(
-                                                  _controller.locationName,
-                                                  style: TextStyle(
-                                                    fontSize: 14,
-                                                    color: headerSubColor,
-                                                  ),
-                                                ),
-                                              ],
-                                            ),
-                                            if (_controller.hijriDate != null) ...[
-                                              const SizedBox(height: 6),
-                                              Row(
-                                                children: [
-                                                  Icon(Icons.calendar_today_outlined, color: headerSubColor, size: 14),
-                                                  const SizedBox(width: 4),
-                                                  Text(
-                                                    '${_controller.hijriDate!.day} ${Localizations.localeOf(context).languageCode == 'ar' ? _controller.hijriDate!.monthAr : _controller.hijriDate!.monthEn} ${_controller.hijriDate!.year}',
+                                                Flexible(
+                                                  child: Text(
+                                                    _controller.locationName,
+                                                    maxLines: 1,
+                                                    overflow: TextOverflow.ellipsis,
                                                     style: TextStyle(
                                                       fontSize: 14,
                                                       color: headerSubColor,
                                                     ),
                                                   ),
-                                                ],
-                                              ),
-                                            ],
+                                                ),
+                                              ],
+                                            ),
+                                              if (_controller.hijriDate != null) ...[
+                                                const SizedBox(height: 6),
+                                                Row(
+                                                  children: [
+                                                    Icon(Icons.calendar_today_outlined, color: headerSubColor, size: 14),
+                                                    const SizedBox(width: 4),
+                                                    Flexible(
+                                                      child: Builder(builder: (context) {
+                                                        final lang = Localizations.localeOf(context).languageCode;
+                                                        final h = _controller.hijriDate!;
+                                                        final parts = h.date.split('-');
+                                                        final mNum = parts.length >= 2 ? int.tryParse(parts[1]) : null;
+                                                        final monthLabel = mNum != null
+                                                            ? AppLocaleUtils.hijriMonthName(mNum, lang)
+                                                            : (AppLocaleUtils.isRtlCode(lang) ? h.monthAr : h.monthEn);
+                                                        final dayLabel = AppLocaleUtils.formatDigits(h.day, lang);
+                                                        final yearLabel = AppLocaleUtils.formatDigits(h.year, lang);
+                                                        return Text(
+                                                          '$dayLabel $monthLabel $yearLabel',
+                                                          maxLines: 1,
+                                                          overflow: TextOverflow.ellipsis,
+                                                          style: TextStyle(
+                                                            fontSize: 14,
+                                                            color: headerSubColor,
+                                                          ),
+                                                        );
+                                                      }),
+                                                    ),
+                                                  ],
+                                                ),
+                                              ],
                                           ],
                                         ),
                                       ),
@@ -287,36 +313,46 @@ class _HomeScreenState extends State<HomeScreen> {
                               
                               // Center Dome Area: Next Prayer Info
                               if (_controller.prayerTimes != null) ...[
-                                Center(
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        _getLocalizedPrayerName(_controller.nextPrayerName, l10n), 
-                                        style: TextStyle(
-                                          fontSize: 36,
-                                          fontWeight: FontWeight.bold,
-                                          color: headerMainColor,
+                                Flexible(
+                                  flex: 4,
+                                  child: Center(
+                                    child: FittedBox(
+                                      fit: BoxFit.scaleDown,
+                                      child: Padding(
+                                        padding: const EdgeInsets.symmetric(horizontal: 16),
+                                        child: Column(
+                                          mainAxisSize: MainAxisSize.min,
+                                          children: [
+                                            Text(
+                                              _getLocalizedPrayerName(_controller.nextPrayerName, l10n), 
+                                              style: TextStyle(
+                                                fontSize: 36,
+                                                fontWeight: FontWeight.bold,
+                                                color: headerMainColor,
+                                              ),
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              _controller.formattedCountdown,
+                                              style: TextStyle(
+                                                fontSize: 42,
+                                                fontWeight: FontWeight.bold,
+                                                color: headerAccentColor,
+                                                fontFamily: 'Courier',
+                                              ),
+                                            ),
+                                            const SizedBox(height: 4),
+                                            Text(
+                                              l10n.untilNextPrayer(_getLocalizedPrayerName(_controller.nextPrayerName, l10n)),
+                                              style: TextStyle(
+                                                fontSize: 14,
+                                                color: headerSubColor,
+                                              ),
+                                            ),
+                                          ],
                                         ),
                                       ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        _controller.formattedCountdown,
-                                        style: TextStyle(
-                                          fontSize: 42,
-                                          fontWeight: FontWeight.bold,
-                                          color: headerAccentColor,
-                                          fontFamily: 'Courier',
-                                        ),
-                                      ),
-                                      const SizedBox(height: 4),
-                                      Text(
-                                        l10n.untilNextPrayer(_getLocalizedPrayerName(_controller.nextPrayerName, l10n)),
-                                        style: TextStyle(
-                                          fontSize: 14,
-                                          color: headerSubColor,
-                                        ),
-                                      ),
-                                    ],
+                                    ),
                                   ),
                                 ),
                                 
@@ -335,17 +371,17 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                     children: [
-                                      _buildPrayerItem(l10n.fajr, _controller.prayerTimes!.timings.fajr, Icons.wb_twilight, _controller.nextPrayerName == 'Fajr'),
-                                      _buildPrayerItem(l10n.dhuhr, _controller.prayerTimes!.timings.dhuhr, Icons.wb_sunny_outlined, _controller.nextPrayerName == 'Dhuhr'),
-                                      _buildPrayerItem(l10n.asr, _controller.prayerTimes!.timings.asr, Icons.light_mode_outlined, _controller.nextPrayerName == 'Asr'),
-                                      _buildPrayerItem(l10n.maghrib, _controller.prayerTimes!.timings.maghrib, Icons.wb_twilight_outlined, _controller.nextPrayerName == 'Maghrib'),
-                                      _buildPrayerItem(l10n.isha, _controller.prayerTimes!.timings.isha, Icons.nights_stay_outlined, _controller.nextPrayerName == 'Isha'),
+                                      Expanded(child: _buildPrayerItem(l10n.fajr, _controller.prayerTimes!.timings.fajr, Icons.wb_twilight, _controller.nextPrayerName == 'Fajr')),
+                                      Expanded(child: _buildPrayerItem(l10n.dhuhr, _controller.prayerTimes!.timings.dhuhr, Icons.wb_sunny_outlined, _controller.nextPrayerName == 'Dhuhr')),
+                                      Expanded(child: _buildPrayerItem(l10n.asr, _controller.prayerTimes!.timings.asr, Icons.light_mode_outlined, _controller.nextPrayerName == 'Asr')),
+                                      Expanded(child: _buildPrayerItem(l10n.maghrib, _controller.prayerTimes!.timings.maghrib, Icons.wb_twilight_outlined, _controller.nextPrayerName == 'Maghrib')),
+                                      Expanded(child: _buildPrayerItem(l10n.isha, _controller.prayerTimes!.timings.isha, Icons.nights_stay_outlined, _controller.nextPrayerName == 'Isha')),
                                     ],
                                   ),
                                 ),
                               ] else if (_controller.isLoading) ...[
                                 const Spacer(),
-                                const Center(child: CircularProgressIndicator(color: Colors.white)),
+                                Center(child: CircularProgressIndicator(color: headerMainColor)),
                                 const Spacer(),
                               ],
                             ],
@@ -378,6 +414,9 @@ class _HomeScreenState extends State<HomeScreen> {
                   return PrayerGardenCard(times: [x.fajr, x.dhuhr, x.asr, x.maghrib, x.isha]);
                 },
               ),
+
+              // Rajab journey card (renders nothing outside Rajab)
+              const RajabCard(),
 
               // Everyday tools
               QuickAccessCard(
@@ -485,12 +524,13 @@ class _HomeScreenState extends State<HomeScreen> {
   Widget _buildPrayerItem(String name, String timeStr, IconData icon, bool isNext) {
     // Format the time slightly
     String formattedTime = timeStr.split(' ')[0]; // Remove timezone part if any
+    final accent = HomeHeaderTheme.of(context).accent;
     
     return Container(
-      padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 12),
+      padding: const EdgeInsets.symmetric(horizontal: 4, vertical: 10),
       decoration: isNext
           ? BoxDecoration(
-              color: AppColors.lightGoldenAccent.withValues(alpha: 0.15),
+              color: accent.withValues(alpha: 0.15),
               borderRadius: BorderRadius.circular(24),
             )
           : null,
@@ -499,25 +539,33 @@ class _HomeScreenState extends State<HomeScreen> {
         children: [
           Icon(
             icon,
-            color: isNext ? AppColors.lightGoldenAccent : Theme.of(context).unselectedWidgetColor,
+            color: isNext ? accent : Theme.of(context).unselectedWidgetColor,
             size: 24,
           ),
-          const SizedBox(height: 8),
-          Text(
-            name, 
-            style: TextStyle(
-              fontSize: 12,
-              fontWeight: isNext ? FontWeight.bold : FontWeight.w500,
-              color: isNext ? AppColors.lightGoldenAccent : Theme.of(context).textTheme.bodyMedium?.color,
+          const SizedBox(height: 6),
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              name, 
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 12,
+                fontWeight: isNext ? FontWeight.bold : FontWeight.w500,
+                color: isNext ? accent : Theme.of(context).textTheme.bodyMedium?.color,
+              ),
             ),
           ),
           const SizedBox(height: 4),
-          Text(
-            formattedTime,
-            style: TextStyle(
-              fontSize: 14,
-              fontWeight: isNext ? FontWeight.bold : FontWeight.normal,
-              color: isNext ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).unselectedWidgetColor,
+          FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Text(
+              formattedTime,
+              maxLines: 1,
+              style: TextStyle(
+                fontSize: 14,
+                fontWeight: isNext ? FontWeight.bold : FontWeight.normal,
+                color: isNext ? Theme.of(context).textTheme.bodyLarge?.color : Theme.of(context).unselectedWidgetColor,
+              ),
             ),
           ),
         ],

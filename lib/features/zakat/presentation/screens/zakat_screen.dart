@@ -89,11 +89,13 @@ class _ZakatScreenState extends State<ZakatScreen> {
     var s = _c[key]!.text.trim();
     if (s.isEmpty) return 0;
     const ar = '٠١٢٣٤٥٦٧٨٩';
+    const fa = '۰۱۲۳۴۵۶۷۸۹';
     for (var i = 0; i < 10; i++) {
-      s = s.replaceAll(ar[i], '$i');
+      s = s.replaceAll(ar[i], '$i').replaceAll(fa[i], '$i');
     }
     s = s.replaceAll('٫', '.').replaceAll('٬', '').replaceAll(',', '');
-    return double.tryParse(s) ?? 0;
+    final parsed = double.tryParse(s) ?? 0;
+    return parsed < 0 ? 0 : parsed;
   }
 
   double? get _g24 => _manualG24 ?? _prices?.gram24(_s.currency);
@@ -107,8 +109,10 @@ class _ZakatScreenState extends State<ZakatScreen> {
 
   double get _silverValue => (_silverG ?? 0) * _n('silver');
 
-  double get _total =>
-      _n('cash') + _goldValue + _silverValue + _n('invest') + _n('trade') + _n('owed') - _n('debts');
+  double get _total {
+    final raw = _n('cash') + _goldValue + _silverValue + _n('invest') + _n('trade') + _n('owed') - _n('debts');
+    return raw < 0 ? 0 : raw;
+  }
 
   double? get _nisabValue {
     final g = _s.nisab == 'gold' ? _g24 : _silverG;
@@ -135,41 +139,58 @@ class _ZakatScreenState extends State<ZakatScreen> {
     final cur = _s.currency;
     final g = TextEditingController(text: _manualG24?.toStringAsFixed(2) ?? '');
     final s = TextEditingController(text: _manualSilver?.toStringAsFixed(2) ?? '');
-    final ok = await showDialog<bool>(
-      context: context,
-      builder: (ctx) => AlertDialog(
-        title: Text(t('أسعار محلية يدوية ($cur)', 'Manual local prices ($cur)')),
-        content: Column(mainAxisSize: MainAxisSize.min, children: [
-          Text(
-            t('سعر جرام السوق عندك قد يختلف عن السعر العالمي (علاوة الصاغة وفرق سعر الصرف). اكتب سعر الجرام من محلات الصاغة لو حبيت. اتركه فارغًا لاستخدام السعر التلقائي.',
-                'Your local jeweller price may differ from the world price. Enter your own per-gram price, or leave empty to use the automatic one.'),
-            style: const TextStyle(fontSize: 13, height: 1.4),
-          ),
-          const SizedBox(height: 12),
-          TextField(
-            controller: g,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(labelText: t('جرام الذهب عيار 24', 'Gold 24k per gram')),
-          ),
-          TextField(
-            controller: s,
-            keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            decoration: InputDecoration(labelText: t('جرام الفضة', 'Silver per gram')),
-          ),
-        ]),
-        actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('إلغاء', 'Cancel'))),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(t('حفظ', 'Save'))),
-        ],
-      ),
-    );
-    if (ok != true) return;
-    final p = await SharedPreferences.getInstance();
-    final gv = double.tryParse(g.text.replaceAll(',', '.'));
-    final sv = double.tryParse(s.text.replaceAll(',', '.'));
-    gv == null ? await p.remove('zakat_manual_g24_$cur') : await p.setDouble('zakat_manual_g24_$cur', gv);
-    sv == null ? await p.remove('zakat_manual_s_$cur') : await p.setDouble('zakat_manual_s_$cur', sv);
-    await _loadManual();
+    try {
+      final ok = await showDialog<bool>(
+        context: context,
+        builder: (ctx) => AlertDialog(
+          title: Text(t('أسعار محلية يدوية ($cur)', 'Manual local prices ($cur)')),
+          content: Column(mainAxisSize: MainAxisSize.min, children: [
+            Text(
+              t('سعر جرام السوق عندك قد يختلف عن السعر العالمي (علاوة الصاغة وفرق سعر الصرف). اكتب سعر الجرام من محلات الصاغة لو حبيت. اتركه فارغًا لاستخدام السعر التلقائي.',
+                  'Your local jeweller price may differ from the world price. Enter your own per-gram price, or leave empty to use the automatic one.'),
+              style: const TextStyle(fontSize: 13, height: 1.4),
+            ),
+            const SizedBox(height: 12),
+            TextField(
+              controller: g,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(labelText: t('جرام الذهب عيار 24', 'Gold 24k per gram')),
+            ),
+            TextField(
+              controller: s,
+              keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              decoration: InputDecoration(labelText: t('جرام الفضة', 'Silver per gram')),
+            ),
+          ]),
+          actions: [
+            TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(t('إلغاء', 'Cancel'))),
+            FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(t('حفظ', 'Save'))),
+          ],
+        ),
+      );
+      if (ok != true) return;
+      double? parsePositive(String raw) {
+        var str = raw.trim();
+        if (str.isEmpty) return null;
+        const ar = '٠١٢٣٤٥٦٧٨٩';
+        const fa = '۰۱۲۳۴۵۶۷۸۹';
+        for (var i = 0; i < 10; i++) {
+          str = str.replaceAll(ar[i], '$i').replaceAll(fa[i], '$i');
+        }
+        str = str.replaceAll('٫', '.').replaceAll(',', '.');
+        final v = double.tryParse(str);
+        return (v != null && v > 0) ? v : null;
+      }
+      final p = await SharedPreferences.getInstance();
+      final gv = parsePositive(g.text);
+      final sv = parsePositive(s.text);
+      gv == null ? await p.remove('zakat_manual_g24_$cur') : await p.setDouble('zakat_manual_g24_$cur', gv);
+      sv == null ? await p.remove('zakat_manual_s_$cur') : await p.setDouble('zakat_manual_s_$cur', sv);
+      await _loadManual();
+    } finally {
+      g.dispose();
+      s.dispose();
+    }
   }
 
   Future<void> _pickHawl() async {

@@ -6,6 +6,7 @@ import 'package:intl/intl.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/data/known_cities.dart';
 import '../../../../core/notifications/notification_coordinator.dart';
+import '../../../../core/season/season_service.dart';
 import '../../../../core/services/hijri_api_service.dart';
 import '../../../../core/services/location_service.dart';
 import '../../../../core/services/quran_api_service.dart';
@@ -35,11 +36,30 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
   String nextPrayerName = '';
   Duration timeUntilNextPrayer = Duration.zero;
   Timer? _timer;
+  DateTime Function() _clock = DateTime.now;
+  int _lastPrayerDay = 0;
 
-  HomeController() {
+  @visibleForTesting
+  bool get hasActiveTimer => _timer?.isActive ?? false;
+
+  @visibleForTesting
+  void setTestClock(DateTime Function() clock) => _clock = clock;
+
+  @visibleForTesting
+  void setPrayerTimesForTest(PrayerTimesModel model) {
+    prayerTimes = model;
+    _lastPrayerDay = _clock().day;
+    _calculateNextPrayer();
+    _startCountdownTimer();
+  }
+
+  @visibleForTesting
+  void tickForTest() => _calculateNextPrayer();
+
+  HomeController({bool autoInit = true}) {
     instance = this;
     WidgetsBinding.instance.addObserver(this);
-    _init();
+    if (autoInit) _init();
   }
 
   @override
@@ -106,6 +126,8 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
     
     // Load Prayer Times (uses its own cache)
     prayerTimes = await _prayerRepo.getTodayPrayerTimes(skipLocationFetch: true);
+    // Rajab starts/ends at Maghrib: tell the season engine today's Maghrib.
+    if (prayerTimes != null) SeasonProvider.reportMaghrib(prayerTimes!.timings.maghrib);
     
     // Load Hijri Date
     final cachedHijri = prefs.getString('cached_hijri_date');
@@ -149,9 +171,11 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
 
     // 2. Fetch Prayer Times fresh (now with location)
     prayerTimes = await _prayerRepo.getTodayPrayerTimes();
+    _lastPrayerDay = _clock().day;
     // Keep the garden's Hijri calendar in step with the date shown on Home (Umm al-Qura).
     final apiHijri = prayerTimes?.dateInfo.hijri.date ?? '';
     if (apiHijri.isNotEmpty) HijriCalendar.calibrate(DateTime.now(), apiHijri);
+    if (prayerTimes != null) SeasonProvider.reportMaghrib(prayerTimes!.timings.maghrib);
     // Location may have changed → (re)schedule notifications; throttled to max once/5 min.
     // force=true only when the location actually moved significantly.
     NotificationCoordinator.instance.rescheduleAll();
@@ -169,33 +193,32 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
     
     notifyListeners();
     
-    if (_timer == null && prayerTimes != null) {
+    if (prayerTimes != null) {
       _calculateNextPrayer();
       _startCountdownTimer();
     }
   }
 
-  /// Uses a 1-second tick when < 60 s remain, otherwise a 1-minute tick.
-  /// Switching avoids ~59 wasted CPU wakes per minute during the long countdown.
+  /// Ticks every 1 second while the screen is in the foreground so the HH:MM:SS
+  /// countdown stays accurate. Cancelled automatically in [didChangeAppLifecycleState]
+  /// when the app enters the background / screen locks, and in [dispose].
   void _startCountdownTimer() {
-    _timer?.cancel();
-    final remaining = timeUntilNextPrayer.inSeconds;
-    final interval = remaining <= 60
-        ? const Duration(seconds: 1)
-        : const Duration(minutes: 1);
-    _timer = Timer.periodic(interval, (_) {
+    _stopTimer();
+    if (prayerTimes == null) return;
+    _timer = Timer.periodic(const Duration(seconds: 1), (_) {
       _calculateNextPrayer();
-      // If we just entered the last-60-seconds window, switch to 1-s ticks.
-      if (timeUntilNextPrayer.inSeconds <= 60 && interval != const Duration(seconds: 1)) {
-        _startCountdownTimer();
-      }
     });
   }
 
   void _calculateNextPrayer() {
     if (prayerTimes == null) return;
 
-    final now = DateTime.now();
+    final now = _clock();
+    if (_lastPrayerDay != 0 && now.day != _lastPrayerDay) {
+      _lastPrayerDay = now.day;
+      // Calendar date rolled over → refresh today's prayer schedule in background.
+      _syncDataInBackground();
+    }
     
     final timings = prayerTimes!.timings;
     
@@ -242,15 +265,10 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
     }
 
     if (nextPrayerTime != null) {
-      final prevSecs = timeUntilNextPrayer.inSeconds;
+      final diff = nextPrayerTime.difference(now);
       nextPrayerName = nextName;
-      timeUntilNextPrayer = nextPrayerTime.difference(now);
+      timeUntilNextPrayer = diff.isNegative ? Duration.zero : diff;
       notifyListeners();
-      // Crossed the 60-second threshold → switch tick rate
-      final nowSecs = timeUntilNextPrayer.inSeconds;
-      if ((prevSecs > 60 && nowSecs <= 60) || (prevSecs < 0 && nowSecs > 60)) {
-        _startCountdownTimer();
-      }
     }
   }
 

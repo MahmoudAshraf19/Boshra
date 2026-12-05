@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../quran/data/marks/marks_store.dart';
 import '../../../quran/data/quran_i18n.dart';
 import '../../../quran/data/quran_text_source.dart';
@@ -57,6 +59,8 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
     final dark = Theme.of(context).brightness == Brightness.dark;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     final ar = context.isAr;
 
     return AnimatedBuilder(
@@ -84,7 +88,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
                       ),
                       const SizedBox(width: 8),
                       Text(
-                        context.qt('علاماتي في القرآن', 'My Quran Marks'),
+                        l10n.myQuranMarksTitle,
                         style: TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -100,7 +104,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
                             borderRadius: BorderRadius.circular(12),
                           ),
                           child: Text(
-                            qNum(marks.length, ar),
+                            AppLocaleUtils.formatDigits(marks.length, lang),
                             style: TextStyle(
                               fontSize: 12,
                               fontWeight: FontWeight.bold,
@@ -120,7 +124,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            context.qt('عرض الكل', 'View all'),
+                            l10n.viewAll,
                             style: TextStyle(
                               fontSize: 13,
                               fontWeight: FontWeight.w600,

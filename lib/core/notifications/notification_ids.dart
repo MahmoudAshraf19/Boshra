@@ -9,6 +9,7 @@
 ///   230000..239999   Gentle "did you pray?" nudges (5 per day)
 ///   256000..256999   Quran khatma wird (after Fajr, 1 per day)
 ///   257000..257099   Last ten nights of Ramadan (1 per night)
+///   257100..257199   Rajab welcome + White Days eve reminders (1 per day)
 ///   259000..259099   Travel & flight prayer reminders (scheduled by the Travel Prayer screen itself;
 ///                    deliberately NOT part of isManaged(), so rescheduleAll never wipes a trip)
 ///   240000..249999   Prayer-mode (auto silence) ON/OFF events (10 per day)
@@ -54,6 +55,8 @@ class NotificationIds {
   static const int khatmaMax = 256999;
   static const int ramadanMin = 257000;
   static const int ramadanMax = 257099;
+  static const int rajabMin = 257100;
+  static const int rajabMax = 257199;
   static const int hifzMin = 258000; // memorisation: plan / review / streak-or-comeback, 3 slots per day
   static const int hifzMax = 258999;
 
@@ -97,6 +100,8 @@ class NotificationIds {
   static int moon(DateTime date) => moonMin + _dayNumber(date) % 99;
   static int khatma(DateTime date) => khatmaMin + _dayNumber(date) % 999;
   static int ramadanNight(DateTime date) => ramadanMin + _dayNumber(date) % 99;
+  static int rajabDay(DateTime date) => rajabMin + _dayNumber(date) % 99;
+  static bool isRajab(int id) => id >= rajabMin && id <= rajabMax;
   /// [slot] 0 = today's new portion, 1 = review reminder, 2 = streak nudge / comeback.
   static int hifz(DateTime date, int slot) => hifzMin + (_dayNumber(date) % 333) * 3 + slot;
   static bool isHifz(int id) => id >= hifzMin && id <= hifzMax;
@@ -128,7 +133,7 @@ class NotificationIds {
       isIqama(id) || isNudge(id) || isMode(id) ||
       isZakat(id) || isSleep(id) || isWeekly(id) ||
       isGratitude(id) || isLetter(id) || isShadow(id) || isMoon(id) ||
-      isKhatma(id) || isRamadanNight(id) || isHifz(id) || legacy.contains(id);
+      isKhatma(id) || isRamadanNight(id) || isRajab(id) || isHifz(id) || legacy.contains(id);
 
   /// 0..4 for a prayer id (Fajr..Isha).
   static int prayerSlot(int id) => ((id - prayerMin) % 10) ~/ 2;

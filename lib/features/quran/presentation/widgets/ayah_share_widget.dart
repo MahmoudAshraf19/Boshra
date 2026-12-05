@@ -167,8 +167,8 @@ class AyahShareWidget extends StatelessWidget {
               children: [
                 Icon(Icons.nightlight_round, color: look.accent, size: 32),
                 const SizedBox(height: 12),
-                Text('بشرى | Boshra',
-                    style: TextStyle(fontFamily: 'IBMPlexSansArabic', fontSize: 26, color: look.sub, letterSpacing: 1.2)),
+                Text('بُشرى | Boshra',
+                    style: TextStyle(fontFamily: 'IBMPlexSansArabic', fontSize: 26, color: look.sub)),
               ],
             ),
           ),

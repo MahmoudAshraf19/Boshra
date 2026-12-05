@@ -1746,4 +1746,301 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get viewMoreOnWebsite => 'Scopri di più sul nostro sito web';
+
+  @override
+  String get pressBackAgainToExit => 'Premi di nuovo indietro per uscire';
+
+  @override
+  String get quickZakat => 'Zakat';
+
+  @override
+  String get quickMemorise => 'Memorizza';
+
+  @override
+  String get quickGratitude => 'Gratitudine';
+
+  @override
+  String get quickTheMoon => 'La Luna';
+
+  @override
+  String get discoverTitle => 'Scopri';
+
+  @override
+  String get prophetsCampaignsTitle => 'Campagne del Profeta ﷺ';
+
+  @override
+  String get todaysFunTitle => 'Sfide di oggi';
+
+  @override
+  String get guessCompanionTitle => 'Indovina il Compagno';
+
+  @override
+  String get todaysQuestionReady => 'Domanda di oggi';
+
+  @override
+  String missedQuestionsCount(String count) {
+    return '$count perse';
+  }
+
+  @override
+  String get doneCheck => 'Fatto ✓';
+
+  @override
+  String get nameOfTheDayTitle => 'Nome del giorno';
+
+  @override
+  String get fridayChestTitle => 'Scrigno del venerdì';
+
+  @override
+  String get readyToOpen => 'Pronto da aprire!';
+
+  @override
+  String get closedStatus => 'Chiuso';
+
+  @override
+  String get myQuranMarksTitle => 'I miei segnalibri';
+
+  @override
+  String get viewAll => 'Vedi tutto';
+
+  @override
+  String get prayerModeIqamaTitle => 'Modalità preghiera e Iqama';
+
+  @override
+  String get prayerModeIqamaSub =>
+      'Silenzioso automatico dopo l’Adhan e avviso Iqama';
+
+  @override
+  String get vibrationLightAlertsTitle => 'Avvisi con vibrazione e luce';
+
+  @override
+  String get vibrationLightAlertsSub =>
+      'Facoltativo — per chi preferisce non affidarsi al suono';
+
+  @override
+  String get willAdhanRingTitle => 'Suonerà l’Adhan?';
+
+  @override
+  String get willAdhanRingSub =>
+      'Controlla permessi, batteria, posizione e programmazione';
+
+  @override
+  String get smartTasbihTitle => 'Tasbih intelligente';
+
+  @override
+  String get smartTasbihSub =>
+      'Grani tattili • dhikr dopo la preghiera • obiettivo e statistiche';
+
+  @override
+  String get zakatCalcTitle => 'Calcolatore Zakat';
+
+  @override
+  String get zakatCalcSub =>
+      'Con prezzi aggiornati di oro e argento nella tua valuta + promemoria';
+
+  @override
+  String get prayerTrackerTitle => 'Monitoraggio preghiere';
+
+  @override
+  String get prayerTrackerSub =>
+      'Registra le tue preghiere e fai crescere i tuoi alberi';
+
+  @override
+  String get myGardenTitle => 'Il mio giardino';
+
+  @override
+  String get myGardenSub =>
+      'Un giardino mensile islamico — un albero per ogni preghiera';
+
+  @override
+  String get weeklySummarySub =>
+      'Le tue preghiere questa settimana e il tuo albero da condividere';
+
+  @override
+  String get shukranLillahTitle => 'Shukran Lillah';
+
+  @override
+  String get shukranLillahSub =>
+      'Una domanda ogni sera: quale benedizione hai notato oggi?';
+
+  @override
+  String get letterToMyselfTitle => 'Una lettera a me stesso';
+
+  @override
+  String get letterToMyselfSub =>
+      'Sigillata fino a una data islamica scelta da te';
+
+  @override
+  String get hijriDayStoryTitle => 'Storia del giorno islamico';
+
+  @override
+  String get hijriDayStorySub =>
+      'Un evento storico o un insegnamento per ogni giorno';
+
+  @override
+  String get campaignsBetaTitle => 'Campagne del Profeta ﷺ';
+
+  @override
+  String get campaignsBetaSub =>
+      'Scene animate sulla mappa — a partire da Badr';
+
+  @override
+  String get hijrahRoadBetaTitle => 'Sulla via dell’Egira (beta)';
+
+  @override
+  String get hijrahRoadBetaSub =>
+      'Simulazione interattiva: cammina verso la grotta di Thawr';
+
+  @override
+  String get theMoonTitle => 'La Luna';
+
+  @override
+  String get theMoonSub => 'Fase lunare e notte di osservazione della falce';
+
+  @override
+  String get qiblaShadowTitle => 'Ombra della Qibla';
+
+  @override
+  String get qiblaShadowSub =>
+      'Il giorno in cui il sole è esattamente sopra la Kaaba';
+
+  @override
+  String get ongoingCharityTitle => 'Carità continua (Sadaqa Jariya)';
+
+  @override
+  String get ongoingCharitySub => 'Condividi l’app con il tuo codice invito';
+
+  @override
+  String get seasonThemeTitle => 'Atmosfera del mese';
+
+  @override
+  String get seasonThemeSub =>
+      'In Rajab: cielo lunare, scheda verso il Ramadan e colori calmi.';
+
+  @override
+  String get openRajabJourney => 'Apri il percorso di Rajab';
+
+  @override
+  String get replayRajabIntro => 'Rivedi la scena della falce di Rajab';
+
+  @override
+  String get livingThemeTitle => 'Tema vivo';
+
+  @override
+  String get livingThemeSub =>
+      'Alba, sorgere, mezzogiorno, tramonto… sole e luna reali nella tua città.';
+
+  @override
+  String get azkarSearchHint => 'Cerca Azkar (es. viaggio, pioggia)...';
+
+  @override
+  String get azkarNoResults => 'Nessun risultato trovato';
+
+  @override
+  String get azkarEmptyCategory => 'Nessun Dhikr trovato in questa categoria.';
+
+  @override
+  String get storageAppData => 'Dati dell’app';
+
+  @override
+  String get storageBoshraLimit => 'Limite di archiviazione Boshra';
+
+  @override
+  String get radioLiveBadge => 'In diretta';
+
+  @override
+  String get tafsirUnavailableNow =>
+      'Spiacenti, il Tafsir non è disponibile al momento.';
+
+  @override
+  String get privacyStatusActive => 'Attivo';
+
+  @override
+  String get privacyStatusOff => 'Disattivato';
+
+  @override
+  String get privacyHeroTitle => 'La tua privacy è la nostra responsabilità';
+
+  @override
+  String get privacyHeroBody =>
+      'Boshra è 100% gratuito per amore di Allah, senza pubblicità né tracciamento. Tutto resta sul tuo dispositivo, tranne la Posta di Boshra facoltativa se la attivi.';
+
+  @override
+  String get privacyBadgeNoAccount => 'Nessun account';
+
+  @override
+  String get privacyBadgeLocalDefault => 'Locale di default';
+
+  @override
+  String get privacyBadgeZeroAds => 'Zero pubblicità';
+
+  @override
+  String get termsOfficialDoc => 'Termini ufficiali di utilizzo';
+
+  @override
+  String get termsUpdatedDec2026 => 'Boshra • Aggiornato: dicembre 2026';
+
+  @override
+  String get termsKeyPrinciples => 'Riepilogo dei principi chiave:';
+
+  @override
+  String get termsPillFree => '100% gratuito';
+
+  @override
+  String get termsPillNoAds => 'Zero pubblicità';
+
+  @override
+  String get termsPillPrivacy => 'Privacy completa';
+
+  @override
+  String get termsPillVerified => 'Contenuto verificato';
+
+  @override
+  String get termsPillPost => 'Posta di Boshra facoltativa';
+
+  @override
+  String get termsPillVoice => 'Ricerca vocale facoltativa';
+
+  @override
+  String get termsPostRulesSub => 'Regole d’uso e contenuti sicuri';
+
+  @override
+  String get termsPostAutoModeration =>
+      'Le lettere sono filtrate automaticamente per bloccare linguaggio offensivo, dati personali, link e nomi. I destinatari possono segnalare ogni lettera per la rimozione immediata.';
+
+  @override
+  String get tafsirCachedOffline => 'Salvato offline';
+
+  @override
+  String get tafsirTypeExegesis => 'Tafsir';
+
+  @override
+  String get tafsirTypeTranslation => 'Traduzione del significato';
+
+  @override
+  String tafsirSourceLabel(String source) {
+    return 'Fonte: $source';
+  }
+
+  @override
+  String get tafsirLoadError =>
+      'Impossibile caricare il Tafsir. Controlla la connessione e riprova.';
+
+  @override
+  String get tafsirRetry => 'Riprova';
+
+  @override
+  String get qiblaUnsupportedTitle => 'Sensore bussola non disponibile';
+
+  @override
+  String get qiblaUnsupportedDesc =>
+      'Il dispositivo non supporta il magnetometro. Puoi comunque orientarti verso la Qibla usando l’angolo esatto dal nord geografico.';
+
+  @override
+  String qiblaBearingFromNorth(String degrees) {
+    return '$degrees° dal Nord geografico';
+  }
+
+  @override
+  String get qiblaUsingCachedLocation => 'Uso dell’ultima posizione salvata';
 }

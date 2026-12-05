@@ -1729,4 +1729,291 @@ class AppLocalizationsHi extends AppLocalizations {
 
   @override
   String get viewMoreOnWebsite => 'वेबसाइट पर अधिक देखें';
+
+  @override
+  String get pressBackAgainToExit => 'बाहर निकलने के लिए फिर से बैक दबाएँ';
+
+  @override
+  String get quickZakat => 'ज़कात';
+
+  @override
+  String get quickMemorise => 'क़ुरआन हिफ़्ज़';
+
+  @override
+  String get quickGratitude => 'शुक्रगुज़ारी';
+
+  @override
+  String get quickTheMoon => 'चाँद की स्थिति';
+
+  @override
+  String get discoverTitle => 'खोजें';
+
+  @override
+  String get prophetsCampaignsTitle => 'नबी ﷺ के ग़ज़वात';
+
+  @override
+  String get todaysFunTitle => 'आज की चुनौतियाँ';
+
+  @override
+  String get guessCompanionTitle => 'सहाबी को पहचानें';
+
+  @override
+  String get todaysQuestionReady => 'आज का सवाल तैयार है';
+
+  @override
+  String missedQuestionsCount(String count) {
+    return '$count छूटे हुए';
+  }
+
+  @override
+  String get doneCheck => 'पूर्ण ✓';
+
+  @override
+  String get nameOfTheDayTitle => 'आज का नाम';
+
+  @override
+  String get fridayChestTitle => 'जुमा का ख़ज़ाना';
+
+  @override
+  String get readyToOpen => 'खोलने के लिए तैयार!';
+
+  @override
+  String get closedStatus => 'अभी बंद है';
+
+  @override
+  String get myQuranMarksTitle => 'मेरे क़ुरआन बुकमार्क';
+
+  @override
+  String get viewAll => 'सभी देखें';
+
+  @override
+  String get prayerModeIqamaTitle => 'नमाज़ मोड और इक़ामत';
+
+  @override
+  String get prayerModeIqamaSub => 'अज़ान के बाद स्वतः साइलेंट और इक़ामत अलर्ट';
+
+  @override
+  String get vibrationLightAlertsTitle => 'वाइब्रेशन और लाइट अलर्ट';
+
+  @override
+  String get vibrationLightAlertsSub =>
+      'वैकल्पिक — उनके लिए जो आवाज़ पर निर्भर नहीं रहना चाहते';
+
+  @override
+  String get willAdhanRingTitle => 'क्या अज़ान समय पर बजेगी?';
+
+  @override
+  String get willAdhanRingSub => 'अनुमतियाँ, बैटरी, स्थान और शेड्यूल जाँचें';
+
+  @override
+  String get smartTasbihTitle => 'स्मार्ट तस्बीह';
+
+  @override
+  String get smartTasbihSub =>
+      'स्पर्श मोती • नमाज़ के बाद के अज़कार • दैनिक लक्ष्य और आँकड़े';
+
+  @override
+  String get zakatCalcTitle => 'ज़कात कैलकुलेटर';
+
+  @override
+  String get zakatCalcSub =>
+      'आपकी मुद्रा में सोने-चाँदी के भाव और वार्षिक रिमाइंडर के साथ';
+
+  @override
+  String get prayerTrackerTitle => 'नमाज़ ट्रैकर';
+
+  @override
+  String get prayerTrackerSub => 'अपनी नमाज़ें दर्ज करें और अपना बाग़ बढ़ाएँ';
+
+  @override
+  String get myGardenTitle => 'मेरा बाग़';
+
+  @override
+  String get myGardenSub => 'मासिक हिजरी बाग़ — हर दिन हर नमाज़ के लिए एक पेड़';
+
+  @override
+  String get weeklySummarySub =>
+      'इस सप्ताह की नमाज़ें और साझा करने के लिए आपका पेड़';
+
+  @override
+  String get shukranLillahTitle => 'शुक्रन लिल्लाह';
+
+  @override
+  String get shukranLillahSub =>
+      'हर रात का सवाल: आज आपने कौन-सी नेमत महसूस की?';
+
+  @override
+  String get letterToMyselfTitle => 'खुद को एक पत्र';
+
+  @override
+  String get letterToMyselfSub => 'आपकी चुनी हुई हिजरी तारीख़ तक सुरक्षित';
+
+  @override
+  String get hijriDayStoryTitle => 'हिजरी दिन की कहानी';
+
+  @override
+  String get hijriDayStorySub => 'हर दिन के लिए एक ऐतिहासिक घटना या सीख';
+
+  @override
+  String get campaignsBetaTitle => 'नबी ﷺ के ग़ज़वात';
+
+  @override
+  String get campaignsBetaSub => 'नक्शे पर एनिमेटेड दृश्य — बद्र से शुरुआत';
+
+  @override
+  String get hijrahRoadBetaTitle => 'हिजरत की राह पर (बीटा)';
+
+  @override
+  String get hijrahRoadBetaSub => 'इंटरैक्टिव अनुभव: ग़ार-ए-सौर की ओर यात्रा';
+
+  @override
+  String get theMoonTitle => 'चाँद और हिलाल';
+
+  @override
+  String get theMoonSub => 'चाँद की कलाएँ और चाँद देखने की रात';
+
+  @override
+  String get qiblaShadowTitle => 'क़िबला छाया';
+
+  @override
+  String get qiblaShadowSub => 'वह दिन जब सूरज ठीक काबा के ऊपर होता है';
+
+  @override
+  String get ongoingCharityTitle => 'सदक़ा-ए-जारिया';
+
+  @override
+  String get ongoingCharitySub => 'अपने आमंत्रण कोड के साथ ऐप साझा करें';
+
+  @override
+  String get seasonThemeTitle => 'महीने का माहौल';
+
+  @override
+  String get seasonThemeSub =>
+      'रजब में: चाँदनी आसमान, रजब से रमज़ान कार्ड और शांत रंग।';
+
+  @override
+  String get openRajabJourney => 'रजब की यात्रा खोलें';
+
+  @override
+  String get replayRajabIntro => 'रजब के चाँद का दृश्य फिर देखें';
+
+  @override
+  String get livingThemeTitle => 'जीवंत थीम';
+
+  @override
+  String get livingThemeSub =>
+      'फ़ज्र, सूर्योदय, दोपहर, सूर्यास्त… आपके शहर के अनुसार सूरज और चाँद।';
+
+  @override
+  String get azkarSearchHint => 'अज़कार खोजें (जैसे: सफ़र, बारिश)...';
+
+  @override
+  String get azkarNoResults => 'कोई परिणाम नहीं मिला';
+
+  @override
+  String get azkarEmptyCategory => 'इस श्रेणी में कोई ज़िक्र नहीं मिला।';
+
+  @override
+  String get storageAppData => 'ऐप डेटा';
+
+  @override
+  String get storageBoshraLimit => 'Boshra स्टोरेज सीमा';
+
+  @override
+  String get radioLiveBadge => 'लाइव';
+
+  @override
+  String get tafsirUnavailableNow => 'क्षमा करें, तफ़सीर अभी उपलब्ध नहीं है।';
+
+  @override
+  String get privacyStatusActive => 'सक्रिय';
+
+  @override
+  String get privacyStatusOff => 'बंद';
+
+  @override
+  String get privacyHeroTitle => 'आपकी निजता हमारी ज़िम्मेदारी है';
+
+  @override
+  String get privacyHeroBody =>
+      'Boshra पूरी तरह मुफ़्त, विज्ञापन-रहित और ट्रैकिंग-रहित है। आपका डेटा आपके डिवाइस पर ही रहता है, वैकल्पिक Boshra पोस्ट को छोड़कर।';
+
+  @override
+  String get privacyBadgeNoAccount => 'कोई खाता नहीं';
+
+  @override
+  String get privacyBadgeLocalDefault => 'डिफ़ॉल्ट रूप से स्थानीय';
+
+  @override
+  String get privacyBadgeZeroAds => 'कोई विज्ञापन नहीं';
+
+  @override
+  String get termsOfficialDoc => 'आधिकारिक उपयोग की शर्तें';
+
+  @override
+  String get termsUpdatedDec2026 => 'Boshra • अपडेट: दिसंबर 2026';
+
+  @override
+  String get termsKeyPrinciples => 'मुख्य सिद्धांतों का सारांश:';
+
+  @override
+  String get termsPillFree => '100% मुफ़्त वक़्फ़';
+
+  @override
+  String get termsPillNoAds => 'कभी विज्ञापन नहीं';
+
+  @override
+  String get termsPillPrivacy => 'पूर्ण निजता';
+
+  @override
+  String get termsPillVerified => 'सत्यापित सामग्री';
+
+  @override
+  String get termsPillPost => 'वैकल्पिक Boshra पोस्ट';
+
+  @override
+  String get termsPillVoice => 'वैकल्पिक वॉइस सर्च';
+
+  @override
+  String get termsPostRulesSub => 'उपयोग और सुरक्षित सामग्री के नियम';
+
+  @override
+  String get termsPostAutoModeration =>
+      'पत्रों की स्वतः जाँच की जाती है ताकि आपत्तिजनक भाषा, निजी जानकारी, लिंक और नाम रोके जा सकें। प्राप्तकर्ता तुरंत हटाने के लिए रिपोर्ट कर सकता है।';
+
+  @override
+  String get tafsirCachedOffline => 'ऑफ़लाइन सहेजा गया';
+
+  @override
+  String get tafsirTypeExegesis => 'तफ़सीर';
+
+  @override
+  String get tafsirTypeTranslation => 'अर्थ का अनुवाद';
+
+  @override
+  String tafsirSourceLabel(String source) {
+    return 'स्रोत: $source';
+  }
+
+  @override
+  String get tafsirLoadError =>
+      'तफ़सीर लोड नहीं हो सकी। इंटरनेट कनेक्शन जाँचें और फिर प्रयास करें।';
+
+  @override
+  String get tafsirRetry => 'पुनः प्रयास करें';
+
+  @override
+  String get qiblaUnsupportedTitle => 'कम्पास सेंसर उपलब्ध नहीं है';
+
+  @override
+  String get qiblaUnsupportedDesc =>
+      'आपके डिवाइस में मैग्नेटोमीटर सेंसर नहीं है। आप नीचे दिए गए सही उत्तर से कोण का उपयोग करके क़िबला की दिशा जान सकते हैं।';
+
+  @override
+  String qiblaBearingFromNorth(String degrees) {
+    return 'सही उत्तर से $degrees°';
+  }
+
+  @override
+  String get qiblaUsingCachedLocation => 'अंतिम सहेजे गए स्थान का उपयोग';
 }

@@ -1,8 +1,10 @@
 import 'dart:async';
 import 'dart:ui' as ui;
+import 'package:flutter/foundation.dart' show defaultTargetPlatform, TargetPlatform, kIsWeb;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:google_maps_flutter/google_maps_flutter.dart';
+import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../prayer/presentation/widgets/map_styles.dart';
 import '../../data/mosque_models.dart';
@@ -10,6 +12,30 @@ import '../../data/mosque_strings.dart';
 import '../mosque_controller.dart';
 
 const _routeColor = Color(0xFF2FA084);
+
+/// Builds platform-ordered candidate URIs for external turn-by-turn directions to [mosque].
+List<Uri> buildMosqueDirectionUris(Mosque mosque, String label, {TargetPlatform? platform}) {
+  final p = platform ?? defaultTargetPlatform;
+  final lat = mosque.lat;
+  final lng = mosque.lng;
+  final qLabel = Uri.encodeComponent(label);
+  final webFallback = Uri.parse(
+    'https://www.google.com/maps/dir/?api=1&destination=$lat,$lng&travelmode=walking',
+  );
+  if (kIsWeb) return [webFallback];
+  if (p == TargetPlatform.iOS) {
+    return [
+      Uri.parse('maps://?daddr=$lat,$lng&dirflg=w'),
+      Uri.parse('https://maps.apple.com/?daddr=$lat,$lng&dirflg=w'),
+      webFallback,
+    ];
+  }
+  return [
+    Uri.parse('google.navigation:q=$lat,$lng&mode=w'),
+    Uri.parse('geo:$lat,$lng?q=$lat,$lng($qLabel)'),
+    webFallback,
+  ];
+}
 
 /// Nearest mosques around the user's CURRENT location. A swipeable card list sits over a map styled
 /// like the app; the selected mosque automatically gets its walking route drawn from the user.
@@ -558,13 +584,40 @@ class _MosqueCard extends StatelessWidget {
             ),
             if (selected && loadingRoute)
               const Padding(
-                padding: EdgeInsetsDirectional.only(start: 8),
+                padding: EdgeInsetsDirectional.only(end: 6),
                 child: SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2)),
               ),
+            FilledButton.tonalIcon(
+              key: ValueKey('mosque_directions_${mosque.id}'),
+              onPressed: () => _openDirections(context, mosque, name),
+              style: FilledButton.styleFrom(
+                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                minimumSize: const Size(0, 34),
+                tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+              ),
+              icon: const Icon(Icons.directions_rounded, size: 17),
+              label: Text(s.directions, style: const TextStyle(fontSize: 12.5, fontWeight: FontWeight.w700)),
+            ),
           ]),
         ]),
       ),
     );
+  }
+
+  Future<void> _openDirections(BuildContext context, Mosque mosque, String label) async {
+    HapticFeedback.lightImpact();
+    for (final uri in buildMosqueDirectionUris(mosque, label)) {
+      try {
+        if (await launchUrl(uri, mode: LaunchMode.externalApplication)) {
+          return;
+        }
+      } catch (_) {}
+    }
+    if (context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        SnackBar(content: Text(s.errTitle)),
+      );
+    }
   }
 }
 

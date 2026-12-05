@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/services/location_service.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../prayer/presentation/widgets/city_picker_sheet.dart';
@@ -190,7 +191,11 @@ class _StartupLocationDialogState extends State<StartupLocationDialog> with Widg
               ),
               const SizedBox(height: 4),
               TextButton(
-                onPressed: () => Navigator.of(context).pop(),
+                onPressed: () async {
+                  final prefs = await SharedPreferences.getInstance();
+                  await prefs.setInt('location_prompt_deferred_at', DateTime.now().millisecondsSinceEpoch);
+                  if (context.mounted) Navigator.of(context).pop();
+                },
                 child: Text(l10n.notNow,
                     style: TextStyle(fontSize: 15, color: colorScheme.onSurfaceVariant)),
               ),

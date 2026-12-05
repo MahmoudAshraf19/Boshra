@@ -263,20 +263,3 @@ class AyahModel {
   }
 }
 
-class SearchResultModel {
-  final int count;
-  final List<AyahModel> matches;
-
-  SearchResultModel({
-    required this.count,
-    required this.matches,
-  });
-
-  factory SearchResultModel.fromJson(Map<String, dynamic> json) {
-    var matchesJson = json['matches'] as List? ?? [];
-    return SearchResultModel(
-      count: json['count'] ?? 0,
-      matches: matchesJson.map((m) => AyahModel.fromJson(m)).toList(),
-    );
-  }
-}

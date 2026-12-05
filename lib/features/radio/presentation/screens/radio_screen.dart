@@ -139,7 +139,7 @@ class _RadioScreenState extends State<RadioScreen> {
                         fontSize: 28,
                         fontWeight: FontWeight.bold,
                         color: Colors.white,
-                        fontFamily: 'Amiri', // Or default font
+                        fontFamily: 'AmiriQuran',
                       ),
                       textAlign: TextAlign.center,
                     ),
@@ -202,15 +202,17 @@ class _RadioScreenState extends State<RadioScreen> {
                         onPressed: () => provider.previousRadio(),
                       ),
                       const SizedBox(width: 24),
-                      // Play/Pause Big Button
+                      // Play/Pause Big Button with real Buffering Indicator
                       GestureDetector(
-                        onTap: () {
-                          if (provider.isPlaying) {
-                            provider.togglePlayPause();
-                          } else {
-                            provider.playSelectedRadio();
-                          }
-                        },
+                        onTap: provider.isBuffering
+                            ? null
+                            : () {
+                                if (provider.isPlaying) {
+                                  provider.togglePlayPause();
+                                } else {
+                                  provider.playSelectedRadio();
+                                }
+                              },
                         child: Container(
                           width: 80,
                           height: 80,
@@ -218,11 +220,19 @@ class _RadioScreenState extends State<RadioScreen> {
                             color: Color(0xFFF3E5AB), // Vanilla/Beige color from mockup
                             shape: BoxShape.circle,
                           ),
-                          child: Icon(
-                            provider.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                            size: 48,
-                            color: const Color(0xFF283618), // Dark olive color
-                          ),
+                          child: provider.isBuffering
+                              ? const Padding(
+                                  padding: EdgeInsets.all(22),
+                                  child: CircularProgressIndicator(
+                                    strokeWidth: 3.2,
+                                    color: Color(0xFF283618),
+                                  ),
+                                )
+                              : Icon(
+                                  provider.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                                  size: 48,
+                                  color: const Color(0xFF283618), // Dark olive color
+                                ),
                         ),
                       ),
                       const SizedBox(width: 24),
@@ -234,6 +244,36 @@ class _RadioScreenState extends State<RadioScreen> {
                       ),
                     ],
                   ),
+                  if (provider.playbackError != null) ...[
+                    const SizedBox(height: 16),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 24),
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          const Icon(Icons.wifi_off_rounded, color: AppColors.lightGoldenAccent, size: 18),
+                          const SizedBox(width: 8),
+                          Flexible(
+                            child: Text(
+                              AppLocalizations.of(context)!.radioLoadFailed,
+                              style: const TextStyle(color: Colors.white70, fontSize: 13),
+                            ),
+                          ),
+                          const SizedBox(width: 8),
+                          TextButton(
+                            onPressed: () => provider.playSelectedRadio(),
+                            child: Text(
+                              AppLocalizations.of(context)!.tafsirRetry,
+                              style: const TextStyle(
+                                color: AppColors.lightGoldenAccent,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
                   
                   const Spacer(flex: 2),
                   
@@ -242,18 +282,22 @@ class _RadioScreenState extends State<RadioScreen> {
                     padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 32.0),
                     child: Row(
                       children: [
-                        // Lock / Background Play button
+                        // Background Play info (audio service already keeps playing in background)
                         IconButton(
                           icon: const Icon(Icons.lock_clock, color: Colors.white70, size: 24),
                           tooltip: isAr ? 'تشغيل في الخلفية' : 'Play in Background',
                           onPressed: () {
+                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
                             ScaffoldMessenger.of(context).showSnackBar(
                               SnackBar(
-                                content: Text(isAr ? 'الإذاعة تعمل في الخلفية الآن' : 'Radio is now playing in background'),
+                                content: Text(
+                                  isAr
+                                      ? 'يمكنك متابعة التصفح أو قفل الشاشة وستستمر الإذاعة في الخلفية'
+                                      : 'You can switch apps or lock your screen; radio continues in the background',
+                                ),
                                 backgroundColor: AppColors.lightGoldenAccent,
                               ),
                             );
-                            SystemNavigator.pop();
                           },
                         ),
                         const SizedBox(width: 8),

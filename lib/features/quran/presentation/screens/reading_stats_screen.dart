@@ -289,7 +289,7 @@ class _WrappedCard extends StatelessWidget {
             const Spacer(),
             const Icon(Icons.nightlight_round, color: gold, size: 36),
             const SizedBox(height: 8),
-            const Text('بشرى | Boshra', style: TextStyle(fontSize: 26, color: Color(0xFFBFD6C6), letterSpacing: 1.2, fontFamily: 'IBMPlexSansArabic')),
+            const Text('بُشرى | Boshra', style: TextStyle(fontSize: 26, color: Color(0xFFBFD6C6), fontFamily: 'IBMPlexSansArabic')),
           ]),
         ),
       ),

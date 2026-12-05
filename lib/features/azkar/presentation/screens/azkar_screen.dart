@@ -15,15 +15,18 @@ class AzkarScreen extends StatefulWidget {
 
 class _AzkarScreenState extends State<AzkarScreen> {
   @override
-  void initState() {
-    super.initState();
-    // Load Azkar if not loaded
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      final provider = context.read<AzkarProvider>();
-      if (provider.groupedAzkar.isEmpty && !provider.isLoading) {
-        provider.loadAzkar(context);
-      }
-    });
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final lang = Localizations.localeOf(context).languageCode;
+    final provider = context.read<AzkarProvider>();
+    if ((provider.groupedAzkar.isEmpty || provider.loadedLanguageCode != lang) &&
+        !provider.isLoading) {
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          context.read<AzkarProvider>().loadAzkarForLanguage(lang);
+        }
+      });
+    }
   }
 
   @override
@@ -98,7 +101,7 @@ class _AzkarScreenState extends State<AzkarScreen> {
                       title: l10n.azkarCategoryProtection,
                       subtitle: l10n.azkarCategoryProtectionSub,
                       icon: Icons.security_outlined,
-                      onTap: () => _navigateToDetails(context, 'أذكار الاستيقاظ من النوم', 'Waking up'),
+                      onTap: () => _navigateToDetails(context, 'الرقية الشرعية من السنة النبوية', 'Ruqyah'),
                     ),
                     AzkarCategoryCard(
                       title: l10n.azkarCategoryDaily,

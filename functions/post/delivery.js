@@ -22,18 +22,55 @@ function createDelivery({ db, FieldValue, Timestamp, getMessaging, logger }) {
   const users = () => db.collection('users');
   const waiting = () => db.collection('waitingLetters');
 
-  /** Up to 25 available-looking receivers of [lang], picked with a random pivot so everyone gets a fair turn. */
-  async function findReceivers(lang) {
-    const LIMIT = 25;
+  const RECEIVE_COOLDOWN_MS = 20 * 3600 * 1000;
+
+  /**
+   * Cursor-paginated receiver selection with a random pivot so every eligible user gets a fair turn
+   * even when the pool exceeds 25 users per language.
+   */
+  async function findReceivers(lang, { pageSize = 25, maxPages = 4 } = {}) {
     const base = users().where('eligible', '==', true).where('lang', '==', lang);
     const pivot = Math.random();
-    const a = await base.where('rand', '>=', pivot).orderBy('rand').limit(LIMIT).get();
-    let docs = a.docs;
-    if (docs.length < LIMIT) {
-      const b = await base.where('rand', '<', pivot).orderBy('rand').limit(LIMIT - docs.length).get();
-      docs = docs.concat(b.docs);
+    const seen = new Set();
+    const result = [];
+    const target = pageSize * maxPages;
+
+    // 1. Scan forward from random pivot with cursor pagination
+    let cursor = null;
+    for (let page = 0; page < maxPages && result.length < target; page++) {
+      let q = base.where('rand', '>=', pivot).orderBy('rand').limit(pageSize);
+      if (cursor && typeof q.startAfter === 'function') q = q.startAfter(cursor);
+      const snap = await q.get();
+      if (!snap.docs.length) break;
+      for (const d of snap.docs) {
+        if (!seen.has(d.id)) {
+          seen.add(d.id);
+          result.push(d);
+        }
+      }
+      cursor = snap.docs[snap.docs.length - 1];
+      if (snap.docs.length < pageSize || typeof q.startAfter !== 'function') break;
     }
-    return docs;
+
+    // 2. Wrap around below pivot if we still need more candidates
+    cursor = null;
+    for (let page = 0; page < maxPages && result.length < target; page++) {
+      const remaining = Math.min(pageSize, target - result.length);
+      let q = base.where('rand', '<', pivot).orderBy('rand').limit(remaining);
+      if (cursor && typeof q.startAfter === 'function') q = q.startAfter(cursor);
+      const snap = await q.get();
+      if (!snap.docs.length) break;
+      for (const d of snap.docs) {
+        if (!seen.has(d.id)) {
+          seen.add(d.id);
+          result.push(d);
+        }
+      }
+      cursor = snap.docs[snap.docs.length - 1];
+      if (snap.docs.length < remaining || typeof q.startAfter !== 'function') break;
+    }
+
+    return result;
   }
 
   /** Atomically hand one letter to one receiver (or say why not). */
@@ -47,8 +84,16 @@ function createDelivery({ db, FieldValue, Timestamp, getMessaging, logger }) {
       if (L.senderUid === receiverRef.id) return { skip: true, same: true }; // never your own letter
       if (!U || !U.eligible || U.blocked || !U.fcmToken || U.lang !== L.lang) return { skip: true };
       const key = dayKey(now, U.tzOffset);
-      if (U.lastReceivedDay === key) return { skip: true }; // max ONE letter per person per day
-      tx.update(receiverRef, { lastReceivedDay: key, lastReceivedLetterId: letterRef.id });
+      const lastRecMs = typeof U.lastReceivedAtMs === 'number' ? U.lastReceivedAtMs : ms(U.lastReceivedAt);
+      if (U.lastReceivedDay === key || (lastRecMs !== null && (now - lastRecMs) < RECEIVE_COOLDOWN_MS)) {
+        return { skip: true }; // max ONE letter per person per day (20h server cooldown)
+      }
+      tx.update(receiverRef, {
+        lastReceivedDay: key,
+        lastReceivedAt: FieldValue.serverTimestamp(),
+        lastReceivedAtMs: now,
+        lastReceivedLetterId: letterRef.id,
+      });
       tx.update(letterRef, { status: 'delivered', receiverUid: receiverRef.id, deliveredAt: FieldValue.serverTimestamp() });
       tx.delete(waiting().doc(letterRef.id));
       return { token: U.fcmToken, lang: U.lang, uid: receiverRef.id };

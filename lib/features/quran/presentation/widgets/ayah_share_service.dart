@@ -10,6 +10,7 @@ import '../../../../core/theme/sky_theme.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/quran_models.dart';
 import '../../data/quran_text_utils.dart';
+import '../../data/search/search_stores.dart';
 import 'ayah_share_widget.dart';
 
 /// Renders an ayah to a 1080×1350 PNG and opens the share sheet.
@@ -99,6 +100,7 @@ class AyahShareService {
         text: '$plainText ﴿${ayah.numberInSurah}﴾\n— ${surah.name}',
         sharePositionOrigin: origin,
       );
+      SharedAyahsLog.record(ayah.number); // feeds "Shared by me" in the Quran search
     } catch (e, s) {
       AppLogger.e(_tag, e, s, 'share failed');
       if (dialogOpen && navigator.canPop()) navigator.pop();

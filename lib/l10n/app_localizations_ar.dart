@@ -1720,4 +1720,288 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get viewMoreOnWebsite => 'للاطلاع على المزيد عبر الموقع';
+
+  @override
+  String get pressBackAgainToExit => 'اضغط مرة أخرى للخروج من التطبيق';
+
+  @override
+  String get quickZakat => 'حاسبة الزكاة';
+
+  @override
+  String get quickMemorise => 'حفظ القرآن';
+
+  @override
+  String get quickGratitude => 'شكرًا لله';
+
+  @override
+  String get quickTheMoon => 'هلال الشهر';
+
+  @override
+  String get discoverTitle => 'اكتشف';
+
+  @override
+  String get prophetsCampaignsTitle => 'غزوات الرسول ﷺ';
+
+  @override
+  String get todaysFunTitle => 'تحدّيات اليوم';
+
+  @override
+  String get guessCompanionTitle => 'اعرف الصحابي';
+
+  @override
+  String get todaysQuestionReady => 'سؤال اليوم جاهز';
+
+  @override
+  String missedQuestionsCount(String count) {
+    return 'فاتتك $count';
+  }
+
+  @override
+  String get doneCheck => 'تم ✓';
+
+  @override
+  String get nameOfTheDayTitle => 'اسم اليوم';
+
+  @override
+  String get fridayChestTitle => 'صندوق الجمعة';
+
+  @override
+  String get readyToOpen => 'جاهز للفتح!';
+
+  @override
+  String get closedStatus => 'مغلق الآن';
+
+  @override
+  String get myQuranMarksTitle => 'علاماتي في القرآن';
+
+  @override
+  String get viewAll => 'عرض الكل';
+
+  @override
+  String get prayerModeIqamaTitle => 'وضع الصلاة والإقامة';
+
+  @override
+  String get prayerModeIqamaSub => 'كتم تلقائي بعد الأذان وتنبيه الإقامة';
+
+  @override
+  String get vibrationLightAlertsTitle => 'تنبيه بالاهتزاز والضوء';
+
+  @override
+  String get vibrationLightAlertsSub =>
+      'اختياري — لمن يفضّل عدم الاعتماد على الصوت';
+
+  @override
+  String get willAdhanRingTitle => 'فحص عمل الأذان والتنبيهات';
+
+  @override
+  String get willAdhanRingSub => 'فحص الأذونات والبطارية والموقع والجدولة';
+
+  @override
+  String get smartTasbihTitle => 'المسبحة الذكية';
+
+  @override
+  String get smartTasbihSub =>
+      'خرز تفاعلي بالاهتزاز • أذكار بعد الصلاة • هدف يومي وإحصائيات';
+
+  @override
+  String get zakatCalcTitle => 'حاسبة الزكاة';
+
+  @override
+  String get zakatCalcSub => 'بأسعار الذهب والفضة بعملتك + تذكير سنوي بالحول';
+
+  @override
+  String get prayerTrackerTitle => 'متتبّع الصلوات';
+
+  @override
+  String get prayerTrackerSub => 'سجّل صلواتك وكبّر شجرتك';
+
+  @override
+  String get myGardenTitle => 'حديقتي';
+
+  @override
+  String get myGardenSub => 'حديقة شهرية بالهجري — شجرة لكل صلاة في كل يوم';
+
+  @override
+  String get weeklySummarySub => 'صلواتك هذا الأسبوع + شجرتك للمشاركة';
+
+  @override
+  String get shukranLillahTitle => 'شكرًا لله';
+
+  @override
+  String get shukranLillahSub => 'سؤال كل ليلة: ما النعمة التي لاحظتها اليوم؟';
+
+  @override
+  String get letterToMyselfTitle => 'رسالة لنفسي';
+
+  @override
+  String get letterToMyselfSub => 'تُفتح في تاريخ هجري تختاره';
+
+  @override
+  String get hijriDayStoryTitle => 'قصة اليوم الهجري';
+
+  @override
+  String get hijriDayStorySub => 'حدث تاريخي أو فائدة لكل يوم';
+
+  @override
+  String get campaignsBetaTitle => 'غزوات رسول الله ﷺ';
+
+  @override
+  String get campaignsBetaSub => 'مشاهد متحركة على الخريطة — تبدأ بغزوة بدر';
+
+  @override
+  String get hijrahRoadBetaTitle => 'على درب الهجرة (تجريبي)';
+
+  @override
+  String get hijrahRoadBetaSub => 'محاكاة تخيّلية: امشِ نحو غار ثور';
+
+  @override
+  String get theMoonTitle => 'هلال الشهر';
+
+  @override
+  String get theMoonSub => 'طور القمر وليلة تحري الهلال';
+
+  @override
+  String get qiblaShadowTitle => 'ظل القبلة';
+
+  @override
+  String get qiblaShadowSub => 'يوم تكون الشمس متعامدة فوق الكعبة';
+
+  @override
+  String get ongoingCharityTitle => 'صدقة جارية';
+
+  @override
+  String get ongoingCharitySub => 'شارك التطبيق بكود الدعوة الخاص بك';
+
+  @override
+  String get seasonThemeTitle => 'أجواء الشهر';
+
+  @override
+  String get seasonThemeSub =>
+      'في رجب: سماء مقمرة في الرئيسية، وكارت رحلة رجب ← رمضان، وألوان هادئة.';
+
+  @override
+  String get openRajabJourney => 'افتح رحلة رجب';
+
+  @override
+  String get replayRajabIntro => 'شاهد مشهد «هلّ هلال رجب»';
+
+  @override
+  String get livingThemeTitle => 'المظهر الحي';
+
+  @override
+  String get livingThemeSub =>
+      'فجر، شروق، ظهر، غروب… الشمس والقمر في مكانهما الحقيقي بمدينتك.';
+
+  @override
+  String get azkarSearchHint => 'ابحث عن أذكار (مثال: السفر، المطر)...';
+
+  @override
+  String get azkarNoResults => 'لا توجد نتائج';
+
+  @override
+  String get azkarEmptyCategory => 'لا توجد أذكار في هذا القسم.';
+
+  @override
+  String get storageAppData => 'بيانات التطبيق';
+
+  @override
+  String get storageBoshraLimit => 'حد تخزين بُشرى';
+
+  @override
+  String get radioLiveBadge => 'مباشر';
+
+  @override
+  String get tafsirUnavailableNow => 'عذرًا، التفسير غير متوفر حاليًا.';
+
+  @override
+  String get privacyStatusActive => 'مفعّل';
+
+  @override
+  String get privacyStatusOff => 'غير مفعّل';
+
+  @override
+  String get privacyHeroTitle => 'أمانك وخصوصيتك أمانة ومسؤولية';
+
+  @override
+  String get privacyHeroBody =>
+      'تطبيق بُشرى مجاني بالكامل لوجه الله تعالى، صُمّم بلا إعلانات، وبلا تتبع، وبلا جمع لبياناتك الشخصية. كل ما تقوم به يبقى على جهازك فقط، باستثناء ميزة «بريد بُشرى» الاختيارية إن فعّلتها.';
+
+  @override
+  String get privacyBadgeNoAccount => 'بدون حسابات';
+
+  @override
+  String get privacyBadgeLocalDefault => 'محلي افتراضيًا';
+
+  @override
+  String get privacyBadgeZeroAds => 'بدون إعلانات';
+
+  @override
+  String get termsOfficialDoc => 'وثيقة الاستخدام الرسمية';
+
+  @override
+  String get termsUpdatedDec2026 => 'بُشرى • آخر تحديث: ديسمبر 2026';
+
+  @override
+  String get termsKeyPrinciples => 'ملخص المبادئ الأساسية:';
+
+  @override
+  String get termsPillFree => 'مجاني 100% لوجه الله';
+
+  @override
+  String get termsPillNoAds => 'خلو تام من الإعلانات';
+
+  @override
+  String get termsPillPrivacy => 'حماية كاملة للخصوصية';
+
+  @override
+  String get termsPillVerified => 'محتوى شرعي مراجع';
+
+  @override
+  String get termsPillPost => 'بريد بُشرى اختياري';
+
+  @override
+  String get termsPillVoice => 'بحث صوتي اختياري';
+
+  @override
+  String get termsPostRulesSub => 'قواعد الاستخدام والمحتوى الآمن';
+
+  @override
+  String get termsPostAutoModeration =>
+      'تُفحص الرسائل تلقائيًا لمنع الألفاظ غير اللائقة وبيانات التواصل والروابط والأسماء، ويحق للمستلم الإبلاغ عن أي رسالة لإزالتها فورًا وحظر المسيء عند تكرار المخالفات.';
+
+  @override
+  String get tafsirCachedOffline => 'محفوظ محليًا';
+
+  @override
+  String get tafsirTypeExegesis => 'تفسير';
+
+  @override
+  String get tafsirTypeTranslation => 'ترجمة المعاني';
+
+  @override
+  String tafsirSourceLabel(String source) {
+    return 'المصدر: $source';
+  }
+
+  @override
+  String get tafsirLoadError =>
+      'تعذّر تحميل التفسير. تحقّق من اتصالك بالإنترنت وحاول مرة أخرى.';
+
+  @override
+  String get tafsirRetry => 'إعادة المحاولة';
+
+  @override
+  String get qiblaUnsupportedTitle => 'مستشعر البوصلة غير متوفر';
+
+  @override
+  String get qiblaUnsupportedDesc =>
+      'هذا الجهاز لا يدعم مستشعر البوصلة المغناطيسية. يمكنك تحديد القبلة بدقة عبر الزاوية الرقمية من الشمال الجغرافي أدناه.';
+
+  @override
+  String qiblaBearingFromNorth(String degrees) {
+    return '$degrees° من الشمال الجغرافي';
+  }
+
+  @override
+  String get qiblaUsingCachedLocation => 'باستخدام آخر موقع محفوظ';
 }

@@ -19,7 +19,7 @@ import '../../../../core/services/tafsir_api_service.dart';
 ///  2. DOWNLOAD / OFFLINE → [AudioDownloadManager]
 ///     Only audio needs downloading. Use the manager directly.
 ///
-/// Network is used only for things that truly need it: search, tafsir,
+/// Network is used only for things that truly need it: tafsir,
 /// translations, surah info and streaming audio that isn't downloaded yet.
 class QuranRepository {
   final QuranApiService _apiService;
@@ -133,8 +133,6 @@ class QuranRepository {
   Future<SurahModel?> getSurahAudio(int surahNumber, String reciterEdition) =>
       _apiService.getSurah(surahNumber, edition: reciterEdition);
 
-  Future<SearchResultModel?> search(String keyword, {String language = 'ar'}) =>
-      _apiService.search(keyword, language: language);
 
   Future<String?> getAyahTafsir(
           int surahNumber, int ayahNumberInSurah, String editionKey, bool isUmmahApi) =>

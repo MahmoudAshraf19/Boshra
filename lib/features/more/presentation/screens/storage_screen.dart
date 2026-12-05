@@ -22,8 +22,11 @@ class _StorageScreenState extends State<StorageScreen> {
     _loadStorageInfo();
   }
 
-  Future<void> _loadStorageInfo() async {
-    final info = await _storageService.getStorageInfo();
+  Future<void> _loadStorageInfo({bool force = false}) async {
+    if (force && mounted) {
+      setState(() => _isLoading = true);
+    }
+    final info = await _storageService.getStorageInfo(force: force);
     if (mounted) {
       setState(() {
         _storageInfo = info;
@@ -76,7 +79,7 @@ class _StorageScreenState extends State<StorageScreen> {
                   
                   // Legend
                   _buildLegendItem(colorScheme.primary, l10n.systemApp, _formatBytes(_storageInfo!.systemBytes)),
-                  _buildLegendItem(const Color(0xFF8B5A2B), 'App Data', _formatBytes(_storageInfo!.appDataBytes)),
+                  _buildLegendItem(const Color(0xFF8B5A2B), l10n.storageAppData, _formatBytes(_storageInfo!.appDataBytes)),
                   _buildLegendItem(const Color(0xFFB89F78), l10n.downloadedSurahs, _formatBytes(_storageInfo!.downloadedSurahsBytes)),
                   _buildLegendItem(const Color(0xFFDDA15E), l10n.azkar, _formatBytes(_storageInfo!.azkarBytes)),
                   _buildLegendItem(const Color(0xFF3A86FF), l10n.cache, _formatBytes(_storageInfo!.cacheBytes)),
@@ -159,8 +162,15 @@ class _StorageScreenState extends State<StorageScreen> {
                       );
                       
                       if (confirm == true) {
-                        await _storageService.clearAllDownloads();
-                        await _loadStorageInfo();
+                        final ok = await _storageService.clearAllDownloads();
+                        await _loadStorageInfo(force: true);
+                        if (context.mounted) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            SnackBar(
+                              content: Text(ok ? '${l10n.clearAllDownloads} ✓' : l10n.errorGeneric),
+                            ),
+                          );
+                        }
                       }
                     },
                   ),
@@ -195,13 +205,22 @@ class _StorageScreenState extends State<StorageScreen> {
                       );
                       
                       if (confirm == true) {
-                        await _storageService.clearAllData();
+                        final ok = await _storageService.clearAllData();
                         if (context.mounted) {
-                          Navigator.pushAndRemoveUntil(
-                            context,
-                            MaterialPageRoute(builder: (context) => const SplashScreen()),
-                            (route) => false,
-                          );
+                          if (ok) {
+                            Navigator.pushAndRemoveUntil(
+                              context,
+                              MaterialPageRoute(builder: (context) => const SplashScreen()),
+                              (route) => false,
+                            );
+                          } else {
+                            await _loadStorageInfo(force: true);
+                            if (context.mounted) {
+                              ScaffoldMessenger.of(context).showSnackBar(
+                                SnackBar(content: Text(l10n.errorGeneric)),
+                              );
+                            }
+                          }
                         }
                       }
                     },
@@ -299,7 +318,7 @@ class _StorageScreenState extends State<StorageScreen> {
           mainAxisAlignment: MainAxisAlignment.spaceBetween,
           children: [
             Text(
-              'Boshra Storage Limit',
+              AppLocalizations.of(context)!.storageBoshraLimit,
               style: TextStyle(
                 color: colorScheme.onSurface,
                 fontWeight: FontWeight.bold,

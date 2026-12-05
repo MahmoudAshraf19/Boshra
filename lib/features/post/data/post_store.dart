@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:convert';
 
+import 'package:flutter/foundation.dart';
 import 'package:flutter/widgets.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -205,7 +206,7 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
     } catch (_) {}
   }
 
-  /// Wipes my data on the server and on this device.
+  /// Wipes my data on the server and on this device (idempotent).
   Future<bool> deleteMyData() async {
     try {
       if (!await PostBackend.ensureReady()) return false;
@@ -213,6 +214,8 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
     } catch (_) {
       return false;
     }
+    PostPush.stop();
+    await PostBackend.resetLocalSession();
     final p = _p ??= await SharedPreferences.getInstance();
     for (final k in [
       _kConsent,
@@ -222,6 +225,8 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
       _kOutbox,
       _kInbox,
       _kPendingRead,
+      _kRegSig,
+      _kRegAt,
     ]) {
       await p.remove(k);
     }
@@ -232,7 +237,10 @@ class PostStore extends ChangeNotifier with WidgetsBindingObserver {
     sentCount = 0;
     _sentDay = null;
     _serverCanSend = true;
+    _blocked = false;
+    _lastRefresh = null;
     _flightTimer?.cancel();
+    _flightTimer = null;
     notifyListeners();
     return true;
   }

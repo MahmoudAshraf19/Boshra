@@ -12,25 +12,35 @@ class AzkarProvider extends ChangeNotifier {
   Map<String, List<AzkarModel>> _groupedAzkar = {};
   Map<String, List<AzkarModel>> get groupedAzkar => _groupedAzkar;
 
+  String? _loadedLanguageCode;
+  String? get loadedLanguageCode => _loadedLanguageCode;
+
   bool _isLoading = false;
   bool get isLoading => _isLoading;
 
   String? _error;
   String? get error => _error;
 
-  /// Loads Azkar based on the current app language
+  /// Loads Azkar based on the current app language.
   Future<void> loadAzkar(BuildContext context) async {
+    final languageCode = Localizations.localeOf(context).languageCode;
+    await loadAzkarForLanguage(languageCode);
+  }
+
+  /// Loads or reloads Azkar for a specific [languageCode] (called on startup and language switch).
+  Future<void> loadAzkarForLanguage(String languageCode, {bool force = false}) async {
+    if (!force &&
+        _loadedLanguageCode == languageCode &&
+        _groupedAzkar.isNotEmpty) {
+      return;
+    }
     _isLoading = true;
     _error = null;
     notifyListeners();
 
     try {
-      // 1. Get the current app locale (e.g. 'en', 'ar', 'es')
-      String languageCode = Localizations.localeOf(context).languageCode;
-      
-      // 2. Fetch the Azkar grouped by category for this specific language
       _groupedAzkar = await _repository.getGroupedAzkar(languageCode);
-      
+      _loadedLanguageCode = languageCode;
     } catch (e) {
       _error = 'Failed to load Azkar: $e';
       appLog(_error);

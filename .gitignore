@@ -43,9 +43,13 @@ app.*.map.json
 /android/app/debug
 /android/app/release
 
-# Keystore files
+# Keystore & local secrets
 android/key.properties
+android/local.properties
 android/app/*.jks
+ios/Flutter/Secrets.xcconfig
+.env
+.env.*
 
 # Independent subprojects
 Boshra main website/

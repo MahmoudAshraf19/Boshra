@@ -322,6 +322,16 @@ class MawarithI18n {
       "Il nonno insieme a fratelli o sorelle germani o consanguinei è un caso delicato su cui giuristi e leggi divergono; questo calcolatore non lo tratta. Rivolgiti a uno studioso o al tribunale competente.",
       "دادا کے ساتھ حقیقی یا علاتی بھائی بہنوں کا ہونا نازک مسئلہ ہے جس میں فقہاء اور قوانین کا اختلاف ہے؛ یہ کیلکولیٹر اسے شمار نہیں کرتا۔ کسی عالم یا مجاز عدالت سے پوچھیں۔",
     ],
+    'issue_mushtarakah': [
+      "هذه هي «المسألة المشتركة» (الحمارية): اجتماع الزوج والأم/الجدة واثنين فأكثر من الإخوة لأم مع أخ شقيق فأكثر. اختلف فيها الفقهاء (تشريك الإخوة الأشقاء في الثلث عند الشافعية والمالكية والقانون المصري 77/1943 مادة 10، مقابل سقوطهم عند الحنفية والحنابلة)، ولا تحسبها هذه الحاسبة؛ اعرضها على عالم شرعي أو المحكمة المختصة.",
+      "This is Al-Mushtarakah (husband, mother/grandmother, 2+ maternal siblings, and 1+ full brothers). Jurists and laws differ (Shafi'i, Maliki, and Egyptian Law 77/1943 Art. 10 share the 1/3 equally; Hanafi and Hanbali exclude full brothers). This calculator does not compute it; please consult a scholar or the competent court.",
+      "Este es el caso de Al-Mushtarakah (esposo, madre/abuela, 2+ hermanos maternos y 1+ hermanos carnales). Juristas y leyes difieren sobre este caso; esta calculadora no lo calcula. Consulta a un erudito o al tribunal competente.",
+      "این «مسئله مشترکه» است (شوهر، مادر/مادربزرگ، ۲ یا بیشتر برادر/خواهر مادری و ۱ یا بیشتر برادر تنی) که فقها و قوانین در آن اختلاف دارند؛ این ماشین‌حساب آن را محاسبه نمی‌کند. از عالم دینی یا دادگاه صالح بپرسید.",
+      "Il s'agit du cas d'Al-Mushtarakah (époux, mère/grand-mère, 2+ frères/sœurs utérins et 1+ frères germains), sur lequel juristes et lois divergent ; ce calculateur ne le traite pas. Consultez un savant ou le tribunal compétent.",
+      "यह अल-मुश्तरका मसला है (पति, माँ/दादी-नानी, 2+ माँ की ओर के भाई-बहन और 1+ सगे भाई) जिसमें फ़क़ीहों और क़ानूनों में मतभेद है; यह कैलकुलेटर इसे नहीं गिनता। किसी आलिम या सक्षम अदालत से पूछें।",
+      "Questo è il caso di Al-Mushtarakah (marito, madre/nonna, 2+ fratelli/sorelle uterini e 1+ fratelli germani), su cui giuristi e leggi divergono; questo calcolatore non lo tratta. Rivolgiti a uno studioso o al tribunale competente.",
+      "یہ «مسئلہ مشترکہ» (حماريہ) ہے (شوہر، ماں/دادی-نانی، 2 یا زیادہ اخیافی بہن بھائی اور 1 یا زیادہ حقیقی بھائی) جس میں فقہاء اور قوانین کا اختلاف ہے؛ یہ کیلکولیٹر اسے شمار نہیں کرتا۔ کسی عالم یا مجاز عدالت سے پوچھیں۔",
+    ],
     'issue_spouse': [
       "لا يوجد غير الزوج/الزوجة: يأخذ فرضه المبيّن أعلاه، وأما الباقي فيذهب لذوي الأرحام إن وُجدوا (أقارب لم تشملهم الحاسبة)، وإلا فحكمه يرجع لمختص. اعرضها على عالم أو المحكمة.",
       "Only a spouse is present: they take the fixed share shown above; the rest goes to distant blood relatives (dhawu al-arham) if any exist (not covered here), otherwise a specialist must decide. Please consult a scholar or the court.",

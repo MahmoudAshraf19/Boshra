@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.0.1+11
+version: 1.0.1+12
 
 
 environment:
@@ -80,6 +80,7 @@ dependencies:
   firebase_messaging: ^17.1.0
   firebase_app_check: ^0.5.2
   cloud_functions: ^7.1.0
+  speech_to_text: ^7.5.0
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -159,6 +160,9 @@ flutter:
         - asset: assets/fonts/ArefRuqaa-Regular.ttf
         - asset: assets/fonts/ArefRuqaa-Bold.ttf
           weight: 700
+    - family: RajabDiwani
+      fonts:
+        - asset: assets/fonts/layla_diwani/layla-diwani.ttf
 
 flutter_launcher_icons:
   android: true

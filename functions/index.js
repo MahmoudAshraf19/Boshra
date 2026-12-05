@@ -65,6 +65,8 @@ function runModerate(text) {
 }
 
 const MAX_STRIKES = 3;
+const SEND_COOLDOWN_MS = 20 * 3600 * 1000; // 20-hour server-side cooldown (immune to client tzOffset spoofing)
+const RECEIVE_COOLDOWN_MS = 20 * 3600 * 1000;
 const REPORT_REASONS = new Set(['inappropriate', 'contact', 'name', 'hate', 'spam', 'other']);
 
 function uidOf(request) {
@@ -137,6 +139,10 @@ exports.postSend = onCall(CALL, async (request) => {
     if (!us.exists || us.data().consent !== true) throw new HttpsError('failed-precondition', 'consent_required');
     const u = us.data();
     if (u.blocked) throw new HttpsError('permission-denied', 'blocked');
+    const lastSentMs = typeof u.lastSentAtMs === 'number' ? u.lastSentAtMs : ms(u.lastSentAt);
+    if (lastSentMs !== null && (now - lastSentMs) < SEND_COOLDOWN_MS) {
+      throw new HttpsError('already-exists', 'daily_limit');
+    }
     if (u.lastSentDay === today) throw new HttpsError('already-exists', 'daily_limit');
     tx.set(letterRef, {
       senderUid: uid,
@@ -152,7 +158,14 @@ exports.postSend = onCall(CALL, async (request) => {
       notifyOk: null,
       reports: 0,
     });
-    tx.update(userRef, { lastSentDay: today, lastLetterId: letterRef.id, lang, tzOffset: tz });
+    tx.update(userRef, {
+      lastSentDay: today,
+      lastSentAt: FieldValue.serverTimestamp(),
+      lastSentAtMs: now,
+      lastLetterId: letterRef.id,
+      lang,
+      tzOffset: tz,
+    });
   });
   return { letterId: letterRef.id, returnAtMs };
 });
@@ -182,7 +195,9 @@ exports.postStatus = onCall(CALL, async (request) => {
   let inbox = await readInbox();
   // Available (receiving on, nothing waiting for them, no letter yet today) → the oldest letter in the waiting queue
   // is handed over right now. No push: they are looking at the app.
-  if (!inbox && u.eligible && !u.blocked && u.lastReceivedDay !== dayKey(now, tz)) {
+  const lastRecMs = typeof u.lastReceivedAtMs === 'number' ? u.lastReceivedAtMs : ms(u.lastReceivedAt);
+  const receiveCoolingDown = lastRecMs !== null && (now - lastRecMs) < RECEIVE_COOLDOWN_MS;
+  if (!inbox && u.eligible && !u.blocked && !receiveCoolingDown && u.lastReceivedDay !== dayKey(now, tz)) {
     try {
       if (await delivery.drainForUser(uid, u.lang, now)) inbox = await readInbox();
     } catch (e) {
@@ -207,11 +222,14 @@ exports.postStatus = onCall(CALL, async (request) => {
     }
   }
 
+  const lastSentMs = typeof u.lastSentAtMs === 'number' ? u.lastSentAtMs : ms(u.lastSentAt);
+  const sendCoolingDown = lastSentMs !== null && (now - lastSentMs) < SEND_COOLDOWN_MS;
+
   return {
     serverNowMs: now,
     inbox,
     outbox,
-    canSend: u.lastSentDay !== dayKey(now, tz) && !u.blocked,
+    canSend: !sendCoolingDown && u.lastSentDay !== dayKey(now, tz) && !u.blocked,
     consent: u.consent === true,
     receive: u.receive === true,
     blocked: u.blocked === true,
@@ -306,7 +324,7 @@ async function purgeOld() {
   logger.info('purged letters', { total });
 }
 
-exports.postDeliver = onSchedule({ schedule: 'every 60 minutes', timeZone: 'UTC', timeoutSeconds: 300, retryCount: 0 }, async () => {
+exports.postDeliver = onSchedule({ schedule: 'every 15 minutes', timeZone: 'UTC', timeoutSeconds: 300, retryCount: 0 }, async () => {
   const { delivery } = runtime();
   const now = new Date();
   const due = await delivery.runDue(now.getTime());

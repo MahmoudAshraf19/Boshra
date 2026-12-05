@@ -363,4 +363,57 @@ class NotificationPlanBuilders {
     ];
   }
 
+  /// Rajab: one welcome on the 1st (morning) and, in every Hijri month, a calm reminder on the evening
+  /// BEFORE each White Day (12th, 13th, 14th) so the person can make the fasting intention at night.
+  /// Skipped in Ramadan (already fasting) and Dhu al-Hijjah (the 13th is a Tashreeq day: fasting is not allowed).
+  /// Uses the app's Hijri calendar, which can differ by a day from the official announcement.
+  static List<NotificationPlan> rajabForDay(DateTime date, bool ar, {DateTime? isha, bool whiteDays = true}) {
+    final h = HijriCalendar.fromGregorian(date);
+    final now = DateTime.now();
+    final out = <NotificationPlan>[];
+
+    if (h.month == 7 && h.day == 1) {
+      final at = _at(date, 9, 0);
+      if (at.isAfter(now)) {
+        out.add(NotificationPlan(
+          id: NotificationIds.rajabDay(date),
+          title: ar ? '🌙 حلّ شهر رجب' : '🌙 Rajab has begun',
+          body: ar
+              ? 'من الأشهر الحُرم. ازرع اليوم عادة صغيرة تبلغ بها رمضان وهي مثمرة. افتح رحلتك.'
+              : 'One of the sacred months. Plant a small habit today and reach Ramadan in fruit. Open your journey.',
+          when: at,
+          sound: NotificationSound.short,
+          channelId: chQuran,
+          islamicStyle: true,
+          route: 'rajab',
+        ));
+      }
+      return out;
+    }
+
+    if (!whiteDays || h.month == 9 || h.month == 12) return out;
+    if (h.day < 12 || h.day > 14) return out;
+    final next = h.day + 1; // the white day that starts this evening
+    var at = isha != null ? isha.add(const Duration(minutes: 30)) : _at(date, 21, 0);
+    final cap = _at(date, 23, 0);
+    if (at.isAfter(cap)) at = cap;
+    if (!at.isAfter(now)) return out;
+    final first = next == 13;
+    out.add(NotificationPlan(
+      id: NotificationIds.rajabDay(date),
+      title: ar
+          ? (first ? '🌕 غدًا أول الأيام البيض' : '🌕 غدًا من الأيام البيض ($next)')
+          : (first ? '🌕 Tomorrow begins the White Days' : '🌕 Tomorrow is a White Day ($next)'),
+      body: ar
+          ? 'انوِ الصيام من الليل. قال ﷺ: «إذا صمتَ من الشهر ثلاثة أيام فصم ثلاث عشرة وأربع عشرة وخمس عشرة».'
+          : 'Make your intention tonight. The Prophet ﷺ said: “If you fast three days of the month, fast the 13th, 14th and 15th.”',
+      when: at,
+      sound: NotificationSound.short,
+      channelId: chQuran,
+      islamicStyle: true,
+      route: 'rajab',
+    ));
+    return out;
+  }
+
 }

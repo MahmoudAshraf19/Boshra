@@ -14,6 +14,7 @@ class WidgetSettingsScreen extends StatefulWidget {
 
 class _WidgetSettingsScreenState extends State<WidgetSettingsScreen> {
   bool _enabled = true;
+  bool _pinSupported = false;
   bool _loaded = false;
 
   @override
@@ -24,20 +25,20 @@ class _WidgetSettingsScreenState extends State<WidgetSettingsScreen> {
 
   Future<void> _load() async {
     final e = await WidgetSettings.isEnabled();
-    // We always show the pin button — try regardless of launcher support
-    // ignore: unused_local_variable
     final p = await WidgetSyncService.pinSupported();
     if (mounted) {
       setState(() {
         _enabled = e;
+        _pinSupported = p;
         _loaded = true;
       });
     }
   }
 
-  Future<void> _requestPin(BuildContext ctx, Map<String, String> s) async {
+  Future<void> _requestPin(BuildContext ctx, Map<String, String> s, {required bool gardenWidget}) async {
     try {
-      await WidgetSyncService.requestPin();
+      await WidgetSyncService.sync();
+      await WidgetSyncService.requestPin(gardenWidget: gardenWidget);
     } catch (_) {
       if (ctx.mounted) {
         ScaffoldMessenger.of(ctx).showSnackBar(
@@ -89,12 +90,21 @@ class _WidgetSettingsScreenState extends State<WidgetSettingsScreen> {
                 ]),
               ),
               const SizedBox(height: 20),
-              if (_enabled)
+              if (_enabled && _pinSupported) ...[
                 FilledButton.icon(
-                  onPressed: () => _requestPin(context, s),
-                  icon: const Icon(Icons.add_to_home_screen_rounded),
-                  label: Text(s['add']!),
+                  key: const Key('pin_next_prayer_widget_btn'),
+                  onPressed: () => _requestPin(context, s, gardenWidget: false),
+                  icon: const Icon(Icons.access_time_filled_rounded),
+                  label: Text(s['addNext'] ?? s['add']!),
                 ),
+                const SizedBox(height: 10),
+                OutlinedButton.icon(
+                  key: const Key('pin_garden_widget_btn'),
+                  onPressed: () => _requestPin(context, s, gardenWidget: true),
+                  icon: const Icon(Icons.add_to_home_screen_rounded),
+                  label: Text(s['addGarden'] ?? s['add']!),
+                ),
+              ],
               if (_enabled) ...[
                 const SizedBox(height: 10),
                 Text(s['help']!,

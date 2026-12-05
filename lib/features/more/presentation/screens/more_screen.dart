@@ -1,4 +1,4 @@
-﻿import 'package:flutter/material.dart';
+import 'package:flutter/material.dart';
 import '../../../post/presentation/post_settings_tile.dart';
 import 'package:flutter/services.dart';
 import 'package:boshra/l10n/app_localizations.dart';
@@ -9,6 +9,8 @@ import 'terms_screen.dart';
 import 'package:url_launcher/url_launcher.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/theme/sky_theme.dart';
+import '../../../../core/season/season_service.dart';
+import '../../../rajab/presentation/rajab_screen.dart';
 import '../../../zakat/presentation/screens/zakat_screen.dart';
 import '../../../tasbih/presentation/screens/tasbih_screen.dart';
 import '../../../tracker/presentation/screens/weekly_summary_screen.dart';
@@ -157,6 +159,15 @@ class MoreScreen extends StatelessWidget {
                 onTap: () => _showLivingThemeSheet(context, isAr),
               ),
               _SettingsTile(
+                iconData: Icons.nightlight_round,
+                title: t('أجواء الشهر', 'Month of the moment'),
+                subtitle: t(
+                  'مظهر ورحلة خاصة بشهر رجب: عدّاد رمضان وشجرة الموسم والأيام البيض',
+                  'A Rajab look and journey: Ramadan countdown, season tree and White Days',
+                ),
+                onTap: () => _showSeasonSheet(context, isAr),
+              ),
+              _SettingsTile(
                 iconData: Icons.language_outlined,
                 title: l10n.appLanguage,
                 subtitle: currentLangName,
@@ -187,20 +198,14 @@ class MoreScreen extends StatelessWidget {
               const PostReceiveTile(),
               _SettingsTile(
                 iconData: Icons.do_not_disturb_on_outlined,
-                title: t('وضع الصلاة والإقامة', 'Prayer mode & Iqama'),
-                subtitle: t(
-                  'كتم تلقائي بعد الأذان وتنبيه الإقامة',
-                  'Auto-silence after the Adhan and iqama alert',
-                ),
+                title: l10n.prayerModeIqamaTitle,
+                subtitle: l10n.prayerModeIqamaSub,
                 onTap: () => open(const PrayerModeScreen()),
               ),
               _SettingsTile(
                 iconData: Icons.vibration_rounded,
-                title: t('تنبيه بالاهتزاز والضوء', 'Vibration & light alerts'),
-                subtitle: t(
-                  'اختياري — لمن يفضّل عدم الاعتماد على الصوت',
-                  'Optional — for those who prefer not to rely on sound',
-                ),
+                title: l10n.vibrationLightAlertsTitle,
+                subtitle: l10n.vibrationLightAlertsSub,
                 onTap: () => open(const AccessAlertScreen()),
               ),
               _SettingsTile(
@@ -211,11 +216,8 @@ class MoreScreen extends StatelessWidget {
               ),
               _SettingsTile(
                 iconData: Icons.health_and_safety_outlined,
-                title: t('هل الأذان هيشتغل؟', 'Will the Adhan ring?'),
-                subtitle: t(
-                  'فحص الأذونات والبطارية والموقع والجدولة',
-                  'Check permissions, battery, location & scheduling',
-                ),
+                title: l10n.willAdhanRingTitle,
+                subtitle: l10n.willAdhanRingSub,
                 onTap: () => open(const AdhanDiagnosticsScreen()),
               ),
             ],
@@ -235,20 +237,14 @@ class MoreScreen extends StatelessWidget {
               ),
               _SettingsTile(
                 iconData: Icons.blur_circular_rounded,
-                title: t('المسبحة الذكية', 'Smart tasbih'),
-                subtitle: t(
-                  'خرز حقيقي بالاهتزاز • ورد ما بعد الصلاة • هدف يومي وإحصائيات',
-                  'Real beads with haptics • after-prayer set • daily goal & stats',
-                ),
+                title: l10n.smartTasbihTitle,
+                subtitle: l10n.smartTasbihSub,
                 onTap: () => open(const TasbihScreen()),
               ),
               _SettingsTile(
                 iconData: Icons.calculate_outlined,
-                title: t('حاسبة الزكاة', 'Zakat calculator'),
-                subtitle: t(
-                  'بأسعار الذهب والفضة بعملتك + تذكير سنوي',
-                  'With live gold & silver prices in your currency + yearly reminder',
-                ),
+                title: l10n.zakatCalcTitle,
+                subtitle: l10n.zakatCalcSub,
                 onTap: () => open(const ZakatScreen()),
               ),
               _SettingsTile(
@@ -268,44 +264,32 @@ class MoreScreen extends StatelessWidget {
             children: [
               _SettingsTile(
                 iconData: Icons.park_outlined,
-                title: t('متتبّع الصلوات', 'Prayer tracker'),
-                subtitle: t('سجّل صلواتك وكبّر شجرتك', 'Log your prayers and grow your trees'),
+                title: l10n.prayerTrackerTitle,
+                subtitle: l10n.prayerTrackerSub,
                 onTap: () => open(const PrayerTrackerScreen()),
               ),
               _SettingsTile(
                 iconData: Icons.yard_outlined,
-                title: t('حديقتي', 'My garden'),
-                subtitle: t(
-                  'حديقة شهرية بالهجري — شجرة لكل صلاة في كل يوم',
-                  'A monthly Hijri garden — a tree for every prayer, every day',
-                ),
+                title: l10n.myGardenTitle,
+                subtitle: l10n.myGardenSub,
                 onTap: () => open(const PrayerGardenScreen()),
               ),
               _SettingsTile(
                 iconData: Icons.insights_outlined,
-                title: t('ملخّصك الأسبوعي', 'Weekly summary'),
-                subtitle: t(
-                  'صلواتك هذا الأسبوع + شجرتك للمشاركة',
-                  'Your prayers this week + your tree to share',
-                ),
+                title: l10n.weeklySummaryTitle,
+                subtitle: l10n.weeklySummarySub,
                 onTap: () => open(const WeeklySummaryScreen()),
               ),
               _SettingsTile(
                 iconData: Icons.favorite_border_rounded,
-                title: t('شكرًا لله', 'Shukran lillah'),
-                subtitle: t(
-                  'سؤال كل ليلة: إيه النعمة اللي لاحظتها؟',
-                  'A nightly question: what blessing did you notice?',
-                ),
+                title: l10n.shukranLillahTitle,
+                subtitle: l10n.shukranLillahSub,
                 onTap: () => open(const GratitudeScreen()),
               ),
               _SettingsTile(
                 iconData: Icons.mail_outline_rounded,
-                title: t('رسالة لنفسي', 'A letter to myself'),
-                subtitle: t(
-                  'تُفتح في تاريخ هجري تختاره',
-                  'Sealed until a Hijri date you choose',
-                ),
+                title: l10n.letterToMyselfTitle,
+                subtitle: l10n.letterToMyselfSub,
                 onTap: () => open(const LettersScreen()),
               ),
             ],
@@ -319,11 +303,8 @@ class MoreScreen extends StatelessWidget {
             children: [
               _SettingsTile(
                 iconData: Icons.auto_stories_outlined,
-                title: t('قصة اليوم الهجري', 'Story of the Hijri day'),
-                subtitle: t(
-                  'حدث تاريخي أو فائدة لكل يوم',
-                  'A historical event or benefit for every day',
-                ),
+                title: l10n.hijriDayStoryTitle,
+                subtitle: l10n.hijriDayStorySub,
                 onTap: () => open(const HijriStoryScreen()),
               ),
               _SettingsTile(
@@ -340,11 +321,8 @@ class MoreScreen extends StatelessWidget {
               ),
               _SettingsTile(
                 iconData: Icons.military_tech_outlined,
-                title: t('غزوات رسول الله ﷺ (تجريبي)', 'Campaigns of the Prophet ﷺ (beta)'),
-                subtitle: t(
-                  'مشاهد متحركة على الخريطة — تبدأ بغزوة بدر',
-                  'Animated map scenes — starting with Badr',
-                ),
+                title: l10n.campaignsBetaTitle,
+                subtitle: l10n.campaignsBetaSub,
                 onTap: () => open(const GhazawatScreen()),
               ),
               _SettingsTile(
@@ -355,29 +333,20 @@ class MoreScreen extends StatelessWidget {
               ),
               _SettingsTile(
                 iconData: Icons.terrain_rounded,
-                title: t('على درب الهجرة (تجريبي)', 'On the road of the Hijrah (beta)'),
-                subtitle: t(
-                  'محاكاة تخيّلية: امشِ نحو غار ثور',
-                  'Imaginary simulation: walk to the cave of Thawr',
-                ),
+                title: l10n.hijrahRoadBetaTitle,
+                subtitle: l10n.hijrahRoadBetaSub,
                 onTap: () => _HijraComingSoonSheet.show(context),
               ),
               _SettingsTile(
                 iconData: Icons.dark_mode_outlined,
-                title: t('هلال الشهر', 'The Moon'),
-                subtitle: t(
-                  'طور القمر وليلة تحري الهلال',
-                  'Moon phase and the crescent-watching night',
-                ),
+                title: l10n.theMoonTitle,
+                subtitle: l10n.theMoonSub,
                 onTap: () => open(const MoonScreen()),
               ),
               _SettingsTile(
                 iconData: Icons.wb_sunny_outlined,
-                title: t('ظل القبلة', 'Qibla shadow'),
-                subtitle: t(
-                  'يوم تكون الشمس فوق الكعبة',
-                  'The day the Sun is above the Kaaba',
-                ),
+                title: l10n.qiblaShadowTitle,
+                subtitle: l10n.qiblaShadowSub,
                 onTap: () => open(const QiblaShadowScreen()),
               ),
             ],
@@ -391,11 +360,8 @@ class MoreScreen extends StatelessWidget {
             children: [
               _SettingsTile(
                 iconData: Icons.volunteer_activism_outlined,
-                title: t('صدقة جارية', 'Ongoing charity'),
-                subtitle: t(
-                  'شارك التطبيق بكود الدعوة الخاص بك',
-                  'Share the app with your invite code',
-                ),
+                title: l10n.ongoingCharityTitle,
+                subtitle: l10n.ongoingCharitySub,
                 onTap: () => open(const SadaqaJariyaScreen()),
               ),
               _SettingsTile(
@@ -468,6 +434,56 @@ class MoreScreen extends StatelessWidget {
     );
   }
 
+
+  static void _showSeasonSheet(BuildContext context, bool ar) {
+    showModalBottomSheet<void>(
+      context: context,
+      showDragHandle: true,
+      builder: (_) => Consumer<SeasonProvider>(
+        builder: (ctx, season, __) => SafeArea(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              SwitchListTile(
+                secondary: const Icon(Icons.nightlight_round),
+                title: Text(AppLocalizations.of(ctx)!.seasonThemeTitle),
+                subtitle: Text(AppLocalizations.of(ctx)!.seasonThemeSub),
+                value: season.enabled,
+                onChanged: (v) => season.setEnabled(v),
+              ),
+              if (season.info.isRajab && season.enabled)
+                ListTile(
+                  leading: const Icon(Icons.park_rounded),
+                  title: Text(AppLocalizations.of(ctx)!.openRajabJourney),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    Navigator.push(context, MaterialPageRoute(builder: (_) => const RajabScreen()));
+                  },
+                ),
+              if (season.active)
+                ListTile(
+                  leading: const Icon(Icons.replay_rounded),
+                  title: Text(AppLocalizations.of(ctx)!.replayRajabIntro),
+                  onTap: () {
+                    Navigator.pop(ctx);
+                    season.replayIntro();
+                  },
+                ),
+              if (SeasonConfig.alwaysOn)
+                ListTile(
+                  leading: const Icon(Icons.science_outlined),
+                  title: Text(ar ? 'وضع المعاينة مفعّل' : 'Design-review mode is ON'),
+                  subtitle: Text(ar
+                      ? 'رجب ظاهر الآن للمراجعة (اليوم ${SeasonConfig.previewDay}). اجعل SeasonConfig.alwaysOn = false قبل النشر.'
+                      : 'Rajab is forced on for review (day ${SeasonConfig.previewDay}). Set SeasonConfig.alwaysOn = false before release.'),
+                ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
   static void _showLivingThemeSheet(BuildContext context, bool ar) {
     showModalBottomSheet<void>(
       context: context,
@@ -477,10 +493,8 @@ class MoreScreen extends StatelessWidget {
         builder: (ctx, on, __) => SafeArea(
           child: SwitchListTile(
             secondary: const Icon(Icons.wb_twilight_rounded),
-            title: Text(ar ? 'المظهر الحي' : 'Living theme'),
-            subtitle: Text(ar
-                ? 'فجر، شروق، ظهر، غروب… الشمس والقمر في مكانهم الحقيقي بمدينتك، ولمسة تتغيّر مع الفصل.'
-                : 'Dawn, sunrise, noon, sunset… the sun and moon at their real place in your city, with a seasonal touch.'),
+            title: Text(AppLocalizations.of(ctx)!.livingThemeTitle),
+            subtitle: Text(AppLocalizations.of(ctx)!.livingThemeSub),
             value: on,
             onChanged: (v) => SkyTheme.setEnabled(v),
           ),
@@ -663,12 +677,10 @@ class _SettingsTile extends StatelessWidget {
                 ],
               ),
             ),
-            // Trailing Chevron
+            // Trailing Chevron (auto-mirrors for RTL via matchTextDirection)
             Icon(
-              Directionality.of(context) == TextDirection.rtl
-                  ? Icons.arrow_forward_ios_rounded
-                  : Icons.arrow_back_ios_new_rounded,
-              size: 16,
+              Icons.chevron_right_rounded,
+              size: 20,
               color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
             ),
           ],
