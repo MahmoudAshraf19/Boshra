@@ -1,5 +1,7 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../quran/data/quran_i18n.dart';
 import '../../../quran/data/quran_meta.dart';
 import '../../../quran/data/quran_text_source.dart';
@@ -221,7 +223,9 @@ class HifzQuranText extends StatelessWidget {
 
 /// Bottom sheet: choose one of the 114 surahs (with search). Returns the surah number.
 Future<int?> showHifzSurahPicker(BuildContext context, {int? selected}) {
-  final ar = context.isAr;
+  final l10n = AppLocalizations.of(context)!;
+  final lang = Localizations.localeOf(context).languageCode;
+  final ar = lang == 'ar';
   return showModalBottomSheet<int>(
     context: context,
     isScrollControlled: true,
@@ -248,7 +252,7 @@ Future<int?> showHifzSurahPicker(BuildContext context, {int? selected}) {
               child: TextField(
                 decoration: InputDecoration(
                   prefixIcon: const Icon(Icons.search_rounded),
-                  hintText: ar ? 'ابحث عن سورة…' : 'Search a surah…',
+                  hintText: l10n.hifzSearchSurahHint,
                   border: OutlineInputBorder(borderRadius: BorderRadius.circular(16)),
                   isDense: true,
                 ),
@@ -266,10 +270,10 @@ Future<int?> showHifzSurahPicker(BuildContext context, {int? selected}) {
                     leading: CircleAvatar(
                       radius: 16,
                       backgroundColor: Theme.of(ctx).colorScheme.primary.withValues(alpha: 0.12),
-                      child: Text(qNum(s, ar), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
+                      child: Text(AppLocaleUtils.formatDigits(s, lang), style: const TextStyle(fontSize: 12, fontWeight: FontWeight.bold)),
                     ),
                     title: Text(ar ? m.name : m.englishName),
-                    subtitle: Text(ar ? '${qNum(m.numberOfAyahs, true)} آية' : '${m.numberOfAyahs} ayahs'),
+                    subtitle: Text(l10n.ayahsCount(AppLocaleUtils.formatDigits(m.numberOfAyahs, lang))),
                     selected: s == selected,
                     onTap: () => Navigator.pop(ctx, s),
                   );
@@ -369,7 +373,7 @@ class HifzWeekStrip extends StatelessWidget {
 /// A small, reusable result dialog for newly unlocked badges.
 Future<void> showHifzUnlocked(BuildContext context, List<(IconData, String, String)> badges) async {
   if (badges.isEmpty || !context.mounted) return;
-  final ar = context.isAr;
+  final l10n = AppLocalizations.of(context)!;
   await showDialog<void>(
     context: context,
     builder: (ctx) => AlertDialog(
@@ -377,7 +381,7 @@ Future<void> showHifzUnlocked(BuildContext context, List<(IconData, String, Stri
       title: Row(children: [
         const Icon(Icons.celebration_rounded, color: hifzGold),
         const SizedBox(width: 8),
-        Text(ar ? 'إنجاز جديد!' : 'New achievement!'),
+        Text(l10n.hifzNewAchievementTitle),
       ]),
       content: Column(mainAxisSize: MainAxisSize.min, children: [
         for (final b in badges)
@@ -388,7 +392,7 @@ Future<void> showHifzUnlocked(BuildContext context, List<(IconData, String, Stri
             subtitle: Text(b.$3),
           ),
       ]),
-      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ar ? 'الحمد لله' : 'Alhamdulillah'))],
+      actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.alhamdulillahAction))],
     ),
   );
 }

@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/marks/marks_store.dart';
 import '../../data/playback/reader_playback.dart';
-import '../../data/quran_i18n.dart';
 import '../../data/quran_text_source.dart';
 import '../../data/quran_text_utils.dart';
 import '../widgets/mark_editor_sheet.dart';
@@ -32,9 +33,11 @@ class _MarksScreenState extends State<MarksScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     return Scaffold(
-      appBar: AppBar(title: Text(context.qt('علاماتي', 'My marks')), centerTitle: true),
+      appBar: AppBar(title: Text(l10n.marksScreenTitle), centerTitle: true),
       body: AnimatedBuilder(
         animation: _store,
         builder: (context, _) {
@@ -49,7 +52,7 @@ class _MarksScreenState extends State<MarksScreen> {
                   Padding(
                     padding: const EdgeInsetsDirectional.only(end: 8),
                     child: ChoiceChip(
-                      label: Text('${context.qt('الكل', 'All')} (${qNum(_store.all.length, ar)})'),
+                      label: Text('${l10n.radioFilterAll} (${AppLocaleUtils.formatDigits(_store.all.length, lang)})'),
                       selected: _filter == 'all',
                       onSelected: (_) => setState(() => _filter = 'all'),
                     ),
@@ -64,11 +67,11 @@ class _MarksScreenState extends State<MarksScreen> {
                                 final ok = await showDialog<bool>(
                                   context: context,
                                   builder: (ctx) => AlertDialog(
-                                    title: Text(ctx.qt('حذف المجموعة؟', 'Delete collection?')),
-                                    content: Text(ctx.qt('ستنتقل علاماتها إلى «علامات مرجعية».', 'Its marks will move to “Bookmarks”.')),
+                                    title: Text(l10n.marksDeleteCollectionTitle),
+                                    content: Text(l10n.marksDeleteCollectionBody),
                                     actions: [
-                                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ctx.qt('إلغاء', 'Cancel'))),
-                                      FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ctx.qt('حذف', 'Delete'))),
+                                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
+                                      FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.deleteAction)),
                                     ],
                                   ),
                                 );
@@ -79,7 +82,7 @@ class _MarksScreenState extends State<MarksScreen> {
                               },
                         child: ChoiceChip(
                           avatar: Icon(c.icon, size: 16),
-                          label: Text('${ar ? c.ar : c.en} (${qNum(_store.countIn(c.id), ar)})'),
+                          label: Text('${ar ? c.ar : c.en} (${AppLocaleUtils.formatDigits(_store.countIn(c.id), lang)})'),
                           selected: _filter == c.id,
                           onSelected: (_) => setState(() => _filter = c.id),
                         ),
@@ -97,8 +100,7 @@ class _MarksScreenState extends State<MarksScreen> {
                           Icon(Icons.bookmarks_outlined, size: 56, color: cs.onSurfaceVariant),
                           const SizedBox(height: 12),
                           Text(
-                              context.qt('لا علامات هنا بعد.\nاضغط على أي آية أثناء القراءة ثم «علامة · تظليل · ملاحظة».',
-                                  'No marks yet.\nTap any ayah while reading, then “Bookmark · highlight · note”.'),
+                              l10n.marksEmptyScreenHint,
                               textAlign: TextAlign.center,
                               style: TextStyle(color: cs.onSurfaceVariant, height: 1.6)),
                         ]),
@@ -128,7 +130,9 @@ class _MarkCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     final surah = QuranTextSource.surah(mark.surah);
     final ayah = surah.ayahs[mark.ayah - 1];
     final text = QuranText.stripBismillah(ayah.text, surahNumber: mark.surah, ayahNumber: mark.ayah);
@@ -151,7 +155,7 @@ class _MarkCard extends StatelessWidget {
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Row(children: [
                     Expanded(
-                      child: Text('${surah.name} · ${context.qt('آية', 'Ayah')} ${qNum(mark.ayah, ar)}',
+                      child: Text('${surah.name} · ${l10n.ayahLabel} ${AppLocaleUtils.formatDigits(mark.ayah, lang)}',
                           style: TextStyle(fontWeight: FontWeight.bold, color: cs.primary)),
                     ),
                     Icon(col.icon, size: 14, color: cs.onSurfaceVariant),
@@ -169,9 +173,9 @@ class _MarkCard extends StatelessWidget {
                         }
                       },
                       itemBuilder: (_) => [
-                        PopupMenuItem(value: 'edit', child: Text(context.qt('تعديل', 'Edit'))),
-                        PopupMenuItem(value: 'play', child: Text(context.qt('استمع وتابع', 'Listen & follow'))),
-                        PopupMenuItem(value: 'del', child: Text(context.qt('حذف', 'Remove'))),
+                        PopupMenuItem(value: 'edit', child: Text(l10n.editAction)),
+                        PopupMenuItem(value: 'play', child: Text(l10n.marksListenAndFollow)),
+                        PopupMenuItem(value: 'del', child: Text(l10n.deleteAction)),
                       ],
                     ),
                   ]),

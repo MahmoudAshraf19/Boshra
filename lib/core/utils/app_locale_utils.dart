@@ -1,7 +1,8 @@
 import 'package:flutter/widgets.dart';
 
-/// Unified locale, directionality, digit, and Hijri month utilities for all 8 supported languages:
-/// ar (RTL), en (LTR), es (LTR), fr (LTR), it (LTR), fa (RTL), ur (RTL), hi (LTR).
+/// Unified locale, directionality, digit, and Hijri month utilities for all 12 supported languages:
+/// ar (RTL), en (LTR), es (LTR), fr (LTR), it (LTR), fa (RTL), ur (RTL), hi (LTR),
+/// id (LTR), tr (LTR), bn (LTR), de (LTR).
 class AppLocaleUtils {
   AppLocaleUtils._();
 
@@ -15,6 +16,10 @@ class AppLocaleUtils {
     'fa',
     'ur',
     'hi',
+    'id',
+    'tr',
+    'bn',
+    'de',
   ];
 
   /// Returns true for Arabic, Persian, and Urdu.
@@ -22,9 +27,10 @@ class AppLocaleUtils {
       rtlLanguages.contains(languageCode.toLowerCase());
 
   /// Returns true when the script connects letters (no positive letterSpacing should be applied).
-  static bool isConnectedScript(String languageCode) =>
-      rtlLanguages.contains(languageCode.toLowerCase()) ||
-      languageCode.toLowerCase() == 'hi';
+  static bool isConnectedScript(String languageCode) {
+    final code = languageCode.toLowerCase();
+    return rtlLanguages.contains(code) || code == 'hi' || code == 'bn';
+  }
 
   /// Returns the proper [TextDirection] for a language code.
   static TextDirection textDirectionOf(String languageCode) =>
@@ -161,9 +167,65 @@ class AppLocaleUtils {
       'ज़ुल-क़ादा',
       'ज़ुल-हिज्जा',
     ],
+    'id': [
+      'Muharram',
+      'Safar',
+      'Rabiul Awal',
+      'Rabiul Akhir',
+      'Jumadil Awal',
+      'Jumadil Akhir',
+      'Rajab',
+      'Syaban',
+      'Ramadan',
+      'Syawal',
+      'Zulkaidah',
+      'Zulhijah',
+    ],
+    'tr': [
+      'Muharrem',
+      'Safer',
+      'Rebiülevvel',
+      'Rebiülahir',
+      'Cemaziyelevvel',
+      'Cemaziyelahir',
+      'Recep',
+      'Şaban',
+      'Ramazan',
+      'Şevval',
+      'Zilkade',
+      'Zilhicce',
+    ],
+    'bn': [
+      'মহররম',
+      'সফর',
+      'রবিউল আউয়াল',
+      'রবিউস সানি',
+      'জমাদিউল আউয়াল',
+      'জমাদিউস সানি',
+      'রজব',
+      'শাবান',
+      'রমজান',
+      'শাওয়াল',
+      'জিলকদ',
+      'জিলহজ',
+    ],
+    'de': [
+      'Muharram',
+      'Safar',
+      'Rabi al-Awwal',
+      'Rabi ath-Thani',
+      'Dschumada l-Ula',
+      'Dschumada th-Thaniya',
+      'Radschab',
+      'Schaban',
+      'Ramadan',
+      'Schawwal',
+      'Dhu l-Qa\'da',
+      'Dhu l-Hiddscha',
+    ],
   };
 
-  /// Returns the localized Hijri month name (1..12) for any of the 8 supported languages.
+  /// Returns the localized Hijri month name (1..12) for any of the 12 supported languages.
   static String hijriMonthName(int monthNumber, String languageCode) {
     final idx = (monthNumber - 1).clamp(0, 11);
     final list = _hijriMonths[languageCode.toLowerCase()] ?? _hijriMonths['en']!;

@@ -1,5 +1,7 @@
 import 'dart:async';
+import 'package:flutter/foundation.dart' show kDebugMode, visibleForTesting;
 import 'package:flutter/material.dart';
+import 'package:package_info_plus/package_info_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/prayer/domain/prayer_scheduler_service.dart';
 import '../../features/prayer/domain/reminder_settings.dart';
@@ -23,9 +25,63 @@ class NotificationCoordinator {
   static final NotificationCoordinator instance = NotificationCoordinator._();
   static const _tag = 'NotifCoordinator';
 
+  /// Time of the last run that produced a COMPLETE plan. An incomplete/failed run must never
+  /// start the throttle window, otherwise the retry (e.g. once the location is known) is skipped.
   DateTime? _lastRun;
   bool _running = false;
   bool _rerun = false;
+
+  /// true until a COMPLETE plan has been applied with a clean native re-arm (new install / update).
+  bool _rearmNext = false;
+
+  static const _kBuildKey = 'notif_scheduled_build';
+  static const throttle = Duration(minutes: 5);
+
+  /// Pure decision used by [rescheduleAll] (unit-tested).
+  @visibleForTesting
+  static bool shouldSkip({required bool force, required DateTime? lastCompleteRun, required DateTime now}) {
+    if (force) return false;
+    return lastCompleteRun != null && now.difference(lastCompleteRun) < throttle;
+  }
+
+  /// Call ONCE per process start (from main, independent of which screen opens first).
+  ///
+  /// After an app update / reinstall / `flutter run` Android wipes every AlarmManager alarm.
+  /// The native engine re-arms what it stored (see MainActivity + AdhanReceiver), and this call
+  /// rebuilds the full plan from the Dart side. It is forced, so the 5-minute throttle can never
+  /// swallow it, and it is idempotent, so running it on every start is safe.
+  Future<void> onAppStart() async {
+    String? build;
+    try {
+      final info = await PackageInfo.fromPlatform();
+      // version+build catches store updates; the install/update TIME (when this plugin version
+      // exposes it) also catches a re-install of the SAME version (`flutter run`, adb install -r).
+      int? updatedMs;
+      try {
+        final dynamic d = info;
+        final t = d.updateTime;
+        if (t is DateTime) updatedMs = t.millisecondsSinceEpoch;
+      } catch (_) {}
+      build = '${info.version}+${info.buildNumber}|${updatedMs ?? 0}';
+      final prefs = await SharedPreferences.getInstance();
+      final prev = prefs.getString(_kBuildKey);
+      if (prev != build) {
+        Telemetry.log('build_changed', {'from': prev ?? 'none', 'to': build});
+        _rearmNext = true;
+      }
+      // Debug runs may re-install the same build without a visible change → always re-arm.
+      if (kDebugMode) _rearmNext = true;
+    } catch (_) {
+      if (kDebugMode) _rearmNext = true;
+    }
+    await rescheduleAll(force: true);
+    if (build != null && _lastRun != null && !_rearmNext) {
+      // remembered only after a COMPLETE plan was applied AND the clean re-arm happened
+      try {
+        (await SharedPreferences.getInstance()).setString(_kBuildKey, build);
+      } catch (_) {}
+    }
+  }
 
   static Future<AppLocalizations> currentL10n() async {
     final prefs = await SharedPreferences.getInstance();
@@ -43,9 +99,7 @@ class NotificationCoordinator {
       _rerun = true; // coalesce: run once more right after the current run
       return;
     }
-    final recent = _lastRun != null &&
-        DateTime.now().difference(_lastRun!) < const Duration(minutes: 5);
-    if (!force && recent) return;
+    if (shouldSkip(force: force, lastCompleteRun: _lastRun, now: DateTime.now())) return;
 
     _running = true;
     try {
@@ -81,20 +135,25 @@ class NotificationCoordinator {
         ...await NotificationPlanBuilders.ayah(l10n, reminders),
         ...prayer.plans, // prayers + pre-prayer + Azkar
       ];
+      // A clean re-arm is only safe with a COMPLETE plan (never wipe future prayers we cannot rebuild).
+      final rearm = _rearmNext && prayer.complete && !background;
       await ns.applyPlan(
         plans,
         cancelStalePrayers: prayer.complete,
         enabledSlots: prayer.enabledSlots,
         adhanSlots: prayer.adhanSlots,
         preEnabled: prayer.preEnabled,
+        rearm: rearm,
       );
+      if (rearm) _rearmNext = false;
       // In-app banner (only does something while the app UI is open).
       AdhanBannerController.instance.schedule(plans);
-      _lastRun = DateTime.now();
+      // Only a COMPLETE plan starts the throttle window (see [_lastRun]).
+      if (prayer.complete) _lastRun = DateTime.now();
       // For the Diagnostics screen: when/what was last scheduled.
       try {
         final prefs = await SharedPreferences.getInstance();
-        await prefs.setInt('diag_last_schedule_ms', _lastRun!.millisecondsSinceEpoch);
+        await prefs.setInt('diag_last_schedule_ms', DateTime.now().millisecondsSinceEpoch);
         await prefs.setInt('diag_last_plan_count', plans.length);
         await prefs.setBool('diag_last_complete', prayer.complete);
         await prefs.setBool('diag_last_background', background);

@@ -8,6 +8,7 @@ import '../../../../core/services/location_service.dart';
 import '../../../../core/services/weather_service.dart';
 import '../../../bushra/data/bushra_life.dart';
 import '../../../bushra/data/bushra_look.dart';
+export '../../../bushra/data/bushra_look.dart';
 import '../../../bushra/data/bushra_strings.dart';
 import '../../../bushra/presentation/bushra_sheets.dart';
 import '../../../prayer/data/repositories/prayer_repository.dart';

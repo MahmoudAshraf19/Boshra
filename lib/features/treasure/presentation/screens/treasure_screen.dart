@@ -3,7 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:boshra/core/utils/app_locale_utils.dart';
 import 'package:boshra/features/quran/data/quran_i18n.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../data/treasure_data.dart';
 import '../../data/treasure_store.dart';
 
@@ -52,21 +54,24 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     final s = _s;
     final total = TreasureData.all.length;
-    final ar = context.isAr;
     return Scaffold(
-      appBar: AppBar(title: Text(context.qt('صندوق الكنز', 'Treasure Chest'))),
+      appBar: AppBar(title: Text(l10n.treasureTitle)),
       body: s == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(
               padding: const EdgeInsets.fromLTRB(18, 8, 18, 32),
               children: [
-                _chest(context, cs, s),
+                _chest(context, cs, s, l10n, lang),
                 const SizedBox(height: 24),
                 Text(
-                  context.qt('🗂️ مجموعتي (${qNum(s.opened.toSet().length, ar)}/${qNum(total, ar)})',
-                      '🗂️ My collection (${s.opened.toSet().length}/$total)'),
+                  l10n.treasureMyCollection(
+                    AppLocaleUtils.formatDigits(s.opened.toSet().length, lang),
+                    AppLocaleUtils.formatDigits(total, lang),
+                  ),
                   style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
                 ),
                 const SizedBox(height: 10),
@@ -80,14 +85,14 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
                     childAspectRatio: 0.9,
                   ),
                   itemCount: total,
-                  itemBuilder: (c, i) => _slot(c, cs, i, s),
+                  itemBuilder: (c, i) => _slot(c, cs, i, s, l10n),
                 ),
               ],
             ),
     );
   }
 
-  Widget _chest(BuildContext context, ColorScheme cs, TreasureState s) {
+  Widget _chest(BuildContext context, ColorScheme cs, TreasureState s, AppLocalizations l10n, String lang) {
     return Container(
       padding: const EdgeInsets.all(22),
       decoration: BoxDecoration(
@@ -109,15 +114,14 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
           ),
           const SizedBox(height: 8),
           Text(
-            s.canOpen ? context.qt('صندوق الجمعة جاهز!', 'Your Friday chest is ready!') : context.qt('الصندوق مغلق', 'The chest is closed'),
+            s.canOpen ? l10n.treasureReadyTitle : l10n.treasureClosedTitle,
             style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold, color: s.canOpen ? Colors.white : null),
           ),
           const SizedBox(height: 6),
           Text(
             s.canOpen
-                ? context.qt('فيه مفاجأة: دعاء نادر أو معلومة أو قصة قصيرة', 'A surprise inside: a rare dua, a fact or a short story')
-                : context.qt('الصندوق الجاي بعد ${s.daysLeft == 1 ? 'يوم واحد' : s.daysLeft == 2 ? 'يومين' : '${qNum(s.daysLeft, true)} أيام'}',
-                    'Next chest in ${s.daysLeft} day${s.daysLeft == 1 ? '' : 's'}'),
+                ? l10n.treasureReadySub
+                : l10n.treasureNextInDays(AppLocaleUtils.formatDigits(s.daysLeft, lang)),
             textAlign: TextAlign.center,
             style: TextStyle(color: s.canOpen ? Colors.white70 : cs.onSurfaceVariant),
           ),
@@ -127,7 +131,7 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
               style: FilledButton.styleFrom(backgroundColor: Colors.white, foregroundColor: const Color(0xFFBC6C25)),
               onPressed: _opening ? null : _open,
               icon: const Icon(Icons.card_giftcard_rounded),
-              label: Text(context.qt('افتح الصندوق', 'Open the chest')),
+              label: Text(l10n.treasureOpenBtn),
             ),
           ],
         ],
@@ -135,7 +139,7 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
     );
   }
 
-  Widget _slot(BuildContext context, ColorScheme cs, int slot, TreasureState s) {
+  Widget _slot(BuildContext context, ColorScheme cs, int slot, TreasureState s, AppLocalizations l10n) {
     final have = slot < s.opened.length;
     final item = have ? TreasureData.all[s.opened[slot]] : null;
     return InkWell(
@@ -153,7 +157,7 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
             Text(item?.emoji ?? '🔒', style: TextStyle(fontSize: 30, color: item == null ? Colors.grey : null)),
             const SizedBox(height: 6),
             Text(
-              item == null ? context.qt('لسه مقفول', 'Locked') : context.qt(item.titleAr, item.titleEn),
+              item == null ? l10n.treasureLocked : context.qt(item.titleAr, item.titleEn),
               textAlign: TextAlign.center,
               maxLines: 2,
               overflow: TextOverflow.ellipsis,
@@ -166,15 +170,16 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
   }
 
   void _showItem(TreasureItem it, {bool isNew = false}) {
+    final l10n = AppLocalizations.of(context)!;
     final kind = switch (it.kind) {
-      TreasureKind.dua => context.qt('🤲 دعاء', '🤲 Dua'),
-      TreasureKind.fact => context.qt('💡 معلومة', '💡 Fact'),
-      TreasureKind.story => context.qt('📖 قصة', '📖 Story'),
+      TreasureKind.dua => l10n.treasureKindDua,
+      TreasureKind.fact => l10n.treasureKindFact,
+      TreasureKind.story => l10n.treasureKindStory,
     };
     final rarity = switch (it.rarity) {
-      3 => context.qt('نادر ⭐⭐⭐', 'Rare ⭐⭐⭐'),
-      2 => context.qt('مميّز ⭐⭐', 'Special ⭐⭐'),
-      _ => context.qt('عادي ⭐', 'Common ⭐'),
+      3 => l10n.treasureRarityRare,
+      2 => l10n.treasureRaritySpecial,
+      _ => l10n.treasureRarityCommon,
     };
     showModalBottomSheet<void>(
       context: context,
@@ -190,7 +195,7 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
               mainAxisSize: MainAxisSize.min,
               children: [
                 if (isNew)
-                  Text(context.qt('🎉 كنز جديد!', '🎉 New treasure!'), style: TextStyle(color: cs.primary, fontWeight: FontWeight.bold, fontSize: 16)),
+                  Text(l10n.treasureNewBanner, style: TextStyle(color: cs.primary, fontWeight: FontWeight.bold, fontSize: 16)),
                 Text(it.emoji, style: const TextStyle(fontSize: 64)),
                 Text(context.qt(it.titleAr, it.titleEn), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
                 const SizedBox(height: 6),
@@ -214,10 +219,10 @@ class _TreasureScreenState extends State<TreasureScreen> with SingleTickerProvid
                 OutlinedButton.icon(
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: '${context.qt(it.textAr, it.textEn)}\n— ${context.qt(it.srcAr, it.srcEn)}'));
-                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.qt('تم النسخ', 'Copied'))));
+                    ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.copiedToClipboard)));
                   },
                   icon: const Icon(Icons.copy_rounded),
-                  label: Text(context.qt('نسخ', 'Copy')),
+                  label: Text(l10n.copy),
                 ),
               ],
             ),

@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../../quran/data/playback/reader_playback.dart';
 import '../../../quran/data/quran_i18n.dart';
 import '../../../quran/data/quran_pages.dart';
@@ -121,16 +122,17 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
       }
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.qt('تعذّر تشغيل الصوت', 'Could not play audio'))));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.hifzAudioPlayError)));
       }
     }
   }
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.qt('المراجعة', 'Review')),
+        title: Text(l10n.hifzReviewTitle),
         centerTitle: true,
       ),
       body: !_ready
@@ -140,6 +142,7 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
   }
 
   Widget _empty(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     return Center(
       child: Padding(
@@ -147,21 +150,22 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
         child: Column(mainAxisSize: MainAxisSize.min, children: [
           Icon(Icons.verified_rounded, size: 72, color: hifzGreen),
           const SizedBox(height: 14),
-          Text(context.qt('لا مراجعات اليوم 🎉', 'Nothing to review today 🎉'),
+          Text(l10n.hifzNothingToReview,
               style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Text(
-              context.qt('محفوظك في أمان. يمكنك حفظ مقطع جديد أو إجراء اختبار.', 'Your memorisation is safe. Learn something new or take an exam.'),
+              l10n.hifzNothingToReviewSub,
               textAlign: TextAlign.center,
               style: TextStyle(color: cs.onSurfaceVariant)),
           const SizedBox(height: 20),
-          FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.qt('رجوع', 'Back'))),
+          FilledButton(onPressed: () => Navigator.pop(context), child: Text(l10n.back)),
         ]),
       ),
     );
   }
 
   Widget _cardView(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final c = _card!;
@@ -185,7 +189,7 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
             Text('${qNum(done + 1, ar)} / ${qNum(_queue.length, ar)}', style: TextStyle(color: cs.onSurfaceVariant)),
             const Spacer(),
             if (c.relearn)
-              Chip(label: Text(context.qt('إعادة', 'Practice again')), visualDensity: VisualDensity.compact)
+              Chip(label: Text(l10n.hifzPracticeAgain), visualDensity: VisualDensity.compact)
             else
               Chip(
                 avatar: Icon(Icons.speed_rounded, size: 16, color: hifzStrengthColor(strength)),
@@ -200,15 +204,15 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
               Text(hifzSurahName(it.surah, ar), style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
               Text(
-                  '${context.qt('الآيات', 'Ayahs')} ${qNum(it.from, ar)}–${qNum(it.to, ar)}  ·  ${context.qt('صفحة', 'page')} ${qNum(QuranPages.pageOf(it.surah, it.from), ar)}',
+                  '${l10n.hifzAyahsRangeLabel(qNum(it.from, ar), qNum(it.to, ar))}  ·  ${l10n.hifzPageUnit} ${qNum(QuranPages.pageOf(it.surah, it.from), ar)}',
                   style: TextStyle(color: cs.onSurfaceVariant)),
               const SizedBox(height: 14),
               if (!_revealed) ...[
-                Text(context.qt('اقرأ المقطع كاملًا من حفظك ثم اضغط «أظهر»', 'Recite the whole portion from memory, then tap “Show”'),
+                Text(l10n.hifzReciteThenShow,
                     textAlign: TextAlign.center, style: TextStyle(color: cs.onSurfaceVariant)),
                 if (_store.settings.hint) ...[
                   const SizedBox(height: 14),
-                  Text(context.qt('تلميح', 'Hint'), style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+                  Text(l10n.hifzHintLabel, style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
                   HifzQuranText.text('$hint …', fontSize: 26),
                 ],
               ] else
@@ -225,7 +229,7 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
               valueListenable: ReaderPlayback.instance.playing,
               builder: (_, playing, __) => TextButton.icon(
                 icon: Icon(playing ? Icons.stop_circle_rounded : Icons.headphones_rounded),
-                label: Text(playing ? context.qt('إيقاف', 'Stop') : context.qt('استمع للتلاوة', 'Listen')),
+                label: Text(playing ? l10n.stopAction : l10n.listen),
                 onPressed: () => _play(it),
               ),
             ),
@@ -242,7 +246,7 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
                   height: 54,
                   child: FilledButton.icon(
                     icon: const Icon(Icons.visibility_rounded),
-                    label: Text(context.qt('أظهر', 'Show'), style: const TextStyle(fontSize: 16)),
+                    label: Text(l10n.hifzShowBtn, style: const TextStyle(fontSize: 16)),
                     onPressed: () => setState(() => _revealed = true),
                   ),
                 )
@@ -252,17 +256,21 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
     ]);
   }
 
-  Widget _relearnButton(BuildContext context) => SizedBox(
-        width: double.infinity,
-        height: 54,
-        child: FilledButton.icon(
-          icon: const Icon(Icons.check_rounded),
-          label: Text(context.qt('كرّرتها، التالي', 'Repeated it — next'), style: const TextStyle(fontSize: 16)),
-          onPressed: () => _grade(HifzGrade.good),
-        ),
-      );
+  Widget _relearnButton(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    return SizedBox(
+      width: double.infinity,
+      height: 54,
+      child: FilledButton.icon(
+        icon: const Icon(Icons.check_rounded),
+        label: Text(l10n.hifzRepeatedNext, style: const TextStyle(fontSize: 16)),
+        onPressed: () => _grade(HifzGrade.good),
+      ),
+    );
+  }
 
   Widget _gradeButtons(BuildContext context, HifzItem it) {
+    final l10n = AppLocalizations.of(context)!;
     final ar = context.isAr;
     final now = DateTime.now();
     final max = _store.settings.maxInterval;
@@ -290,19 +298,20 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
     }
 
     return Column(mainAxisSize: MainAxisSize.min, children: [
-      Text(context.qt('كيف كان تذكّرك؟', 'How well did you recall it?'),
+      Text(l10n.hifzHowWellRecalled,
           style: TextStyle(fontSize: 13, color: Theme.of(context).colorScheme.onSurfaceVariant)),
       const SizedBox(height: 8),
       Row(children: [
-        btn(HifzGrade.again, context.qt('نسيت', 'Forgot'), const Color(0xFFC0563B)),
-        btn(HifzGrade.hard, context.qt('بصعوبة', 'Hard'), const Color(0xFFD08A2E)),
-        btn(HifzGrade.good, context.qt('جيد', 'Good'), const Color(0xFF4F772D)),
-        btn(HifzGrade.easy, context.qt('ممتاز', 'Easy'), const Color(0xFF2E6F8E)),
+        btn(HifzGrade.again, l10n.hifzGradeForgot, const Color(0xFFC0563B)),
+        btn(HifzGrade.hard, l10n.hifzGradeHard, const Color(0xFFD08A2E)),
+        btn(HifzGrade.good, l10n.hifzGradeGood, const Color(0xFF4F772D)),
+        btn(HifzGrade.easy, l10n.hifzGradeEasy, const Color(0xFF2E6F8E)),
       ]),
     ]);
   }
 
   Widget _summary(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final n = _grades.length;
@@ -318,24 +327,24 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
       Text(HifzMessages.sessionSummary(acc, ar), textAlign: TextAlign.center, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
       const SizedBox(height: 18),
       Row(children: [
-        Expanded(child: HifzStat(Icons.check_circle_rounded, hifzGreen, qNum(good, ar), context.qt('متقنة', 'Solid'))),
+        Expanded(child: HifzStat(Icons.check_circle_rounded, hifzGreen, qNum(good, ar), l10n.hifzSolidLabel)),
         const SizedBox(width: 8),
-        Expanded(child: HifzStat(Icons.timelapse_rounded, hifzGold, qNum(hard, ar), context.qt('بصعوبة', 'Hard'))),
+        Expanded(child: HifzStat(Icons.timelapse_rounded, hifzGold, qNum(hard, ar), l10n.hifzGradeHard)),
         const SizedBox(width: 8),
-        Expanded(child: HifzStat(Icons.refresh_rounded, const Color(0xFFC0563B), qNum(forgot, ar), context.qt('نسيت', 'Forgot'))),
+        Expanded(child: HifzStat(Icons.refresh_rounded, const Color(0xFFC0563B), qNum(forgot, ar), l10n.hifzGradeForgot)),
       ]),
       const SizedBox(height: 10),
       Row(children: [
-        Expanded(child: HifzStat(Icons.local_fire_department_rounded, Colors.deepOrange, qNum(_store.streak, ar), context.qt('أيام متتالية', 'Day streak'))),
+        Expanded(child: HifzStat(Icons.local_fire_department_rounded, Colors.deepOrange, qNum(_store.streak, ar), l10n.tasbihDayStreak)),
         const SizedBox(width: 8),
-        Expanded(child: HifzStat(Icons.timer_rounded, cs.primary, hifzMinutes(_watch.elapsed.inSeconds, ar), context.qt('وقت الجلسة', 'Session time'))),
+        Expanded(child: HifzStat(Icons.timer_rounded, cs.primary, hifzMinutes(_watch.elapsed.inSeconds, ar), l10n.hifzSessionTime)),
       ]),
       const SizedBox(height: 20),
       if (left > 0 && widget.items == null) ...[
         FilledButton.icon(
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           icon: const Icon(Icons.play_arrow_rounded),
-          label: Text(context.qt('تبقّى ${qNum(left, true)} — تابع المراجعة', '$left left — keep going')),
+          label: Text(l10n.hifzLeftKeepGoing(qNum(left, ar))),
           onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const HifzReviewScreen())),
         ),
         const SizedBox(height: 8),
@@ -343,7 +352,7 @@ class _HifzReviewScreenState extends State<HifzReviewScreen> {
       OutlinedButton(
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
         onPressed: () => Navigator.pop(context),
-        child: Text(context.qt('تم', 'Done')),
+        child: Text(l10n.doneAction),
       ),
     ]);
   }

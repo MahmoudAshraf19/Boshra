@@ -409,7 +409,7 @@ class _RecitationBottomSheetState extends State<RecitationBottomSheet> {
                   child: Row(
                     children: [
                       Text(
-                        isArabic ? 'تكرار' : 'Repeat',
+                        AppLocalizations.of(context)!.readerRepeatTip,
                         style: TextStyle(
                           color: _isLooping ? primaryColor : theme.colorScheme.onSurface.withOpacity(0.8),
                           fontWeight: _isLooping ? FontWeight.bold : FontWeight.normal,
@@ -431,9 +431,7 @@ class _RecitationBottomSheetState extends State<RecitationBottomSheet> {
                   ScaffoldMessenger.of(context).showSnackBar(
                     SnackBar(
                       content: Text(
-                        isArabic
-                            ? 'تم تفعيل التلاوة في الخلفية، يمكنك قفل الشاشة الآن'
-                            : 'Background play enabled. You can lock the screen now.',
+                        AppLocalizations.of(context)!.recitationBgEnabled,
                       ),
                       backgroundColor: primaryColor,
                       duration: const Duration(seconds: 2),
@@ -473,14 +471,14 @@ class _RecitationBottomSheetState extends State<RecitationBottomSheet> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        isArabic ? 'الآية الحالية' : 'Current Ayah',
+                        AppLocalizations.of(context)!.recitationCurrentAyah,
                         style: const TextStyle(
                           color: Colors.white70,
                           fontSize: 12,
                         ),
                       ),
                       Text(
-                        '${isArabic ? widget.surah.name : widget.surah.englishName} - ${isArabic ? 'آية' : 'Ayah'} ${_currentAyah.numberInSurah}',
+                        '${isArabic ? widget.surah.name : widget.surah.englishName} - ${AppLocalizations.of(context)!.ayahLabel} ${_currentAyah.numberInSurah}',
                         style: const TextStyle(
                           color: Colors.white,
                           fontWeight: FontWeight.bold,
@@ -517,7 +515,7 @@ class _RecitationBottomSheetState extends State<RecitationBottomSheet> {
               Padding(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
                 child: Text(
-                  isArabic ? 'اختر القارئ' : 'Select Reciter',
+                  AppLocalizations.of(context)!.recitationSelectReciter,
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                 ),
               ),

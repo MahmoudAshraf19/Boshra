@@ -7,6 +7,7 @@ import '../../../../core/constants/adhan_reciters.dart';
 import '../../../../core/notifications/notification_coordinator.dart';
 import '../../../../core/services/audio_service.dart';
 import '../../../../core/utils/app_logger.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../domain/prayer_settings.dart';
 
 /// Lets the user pick the Muadhin whose Adhan plays at prayer time,
@@ -132,13 +133,14 @@ class _AdhanReciterScreenState extends State<AdhanReciterScreen> with WidgetsBin
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     final ar = Localizations.localeOf(context).languageCode == 'ar';
     final selected = _settings?.adhanReciter ?? AdhanReciters.defaultId;
 
     return Scaffold(
       backgroundColor: Theme.of(context).scaffoldBackgroundColor,
       appBar: AppBar(
-        title: Text(ar ? 'اختيار المؤذن' : 'Choose Muadhin',
+        title: Text(l10n.adhanChooseMuadhin,
             style: TextStyle(color: cs.primary, fontWeight: FontWeight.bold)),
         backgroundColor: Colors.transparent,
         elevation: 0,
@@ -157,9 +159,7 @@ class _AdhanReciterScreenState extends State<AdhanReciterScreen> with WidgetsBin
                   return Padding(
                     padding: const EdgeInsets.only(bottom: 4),
                     child: Text(
-                      ar
-                          ? 'يُشغَّل الأذان بصوت المؤذن المختار عند دخول وقت الصلاة.'
-                          : 'The selected Muadhin plays when the prayer time arrives.',
+                      l10n.adhanMuadhinDesc,
                       style: TextStyle(color: cs.onSurfaceVariant, fontSize: 14),
                     ),
                   );
@@ -197,7 +197,7 @@ class _AdhanReciterScreenState extends State<AdhanReciterScreen> with WidgetsBin
                       ),
                     ),
                     subtitle: (r.id == AdhanReciters.defaultId)
-                        ? Text(ar ? 'الافتراضي' : 'Default')
+                        ? Text(l10n.defaultLabel)
                         : null,
                     trailing: Icon(
                       isSel ? Icons.check_circle_rounded : Icons.radio_button_unchecked,

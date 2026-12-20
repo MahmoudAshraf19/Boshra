@@ -13,6 +13,7 @@ import '../../../../core/services/quran_api_service.dart';
 import '../../../../core/utils/app_logger.dart';
 import '../../../prayer/data/models/prayer_times_model.dart';
 import '../../../prayer/data/repositories/prayer_repository.dart';
+import '../../../prayer/domain/iqama_settings.dart';
 import '../../../quran/data/models/quran_models.dart';
 import '../../../tracker/data/hijri_calendar.dart';
 
@@ -35,6 +36,17 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
 
   String nextPrayerName = '';
   Duration timeUntilNextPrayer = Duration.zero;
+  /// Adhan → iqama window: from the Adhan until the mosque's iqama the Home stays on the CURRENT
+  /// prayer ("it's time for the Dhuhr Adhan") before moving on to the next one.
+  bool inAdhanWindow = false;
+  String currentPrayerName = ''; // 'Fajr' | 'Dhuhr' | 'Asr' | 'Maghrib' | 'Isha' while [inAdhanWindow]
+  int currentPrayerIndex = -1;
+  Duration timeUntilIqama = Duration.zero;
+  static const _prayerKeys = ['Fajr', 'Dhuhr', 'Asr', 'Maghrib', 'Isha'];
+
+  /// The prayer to highlight in the 5-prayer row: the current one during the window, else the next.
+  String get highlightedPrayerName => inAdhanWindow ? currentPrayerName : nextPrayerName;
+
   Timer? _timer;
   DateTime Function() _clock = DateTime.now;
   int _lastPrayerDay = 0;
@@ -71,6 +83,7 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
       _stopTimer();
     } else if (state == AppLifecycleState.resumed) {
       // App brought back to foreground: recalculate and resume countdown.
+      unawaited(IqamaSettings.load(fresh: true).then((_) => _calculateNextPrayer()));
       _calculateNextPrayer();
       _startCountdownTimer();
       onAppResumed();
@@ -108,6 +121,8 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
     isLoading = false;
     notifyListeners();
     
+    await IqamaSettings.load(); // the mosque's iqama delays (needed for the Adhan window)
+
     // 3. Start Timer for next prayer countdown
     if (prayerTimes != null) {
       _calculateNextPrayer();
@@ -146,12 +161,15 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
     
     // 1. Resolve location (manual city > GPS > saved > regional default). Never Makkah.
     ResolvedLocation? loc;
+    var locationChanged = false; // first resolve ever, or the user really moved
     try {
       loc = await _locationService.resolve(requestPermission: false);
       final prevLat = prefs.getDouble('home_loc_lat');
       final prevLng = prefs.getDouble('home_loc_lng');
-      if (prevLat != null && prevLng != null &&
-          LocationService.distanceKm(prevLat, prevLng, loc.lat, loc.lng) > LocationService.movedKm) {
+      if (prevLat == null || prevLng == null) {
+        locationChanged = true;
+      } else if (LocationService.distanceKm(prevLat, prevLng, loc.lat, loc.lng) > LocationService.movedKm) {
+        locationChanged = true;
         PrayerRepository.invalidateLocation(); // the user travelled → recompute for the new place
       }
       await prefs.setDouble('home_loc_lat', loc.lat);
@@ -176,9 +194,9 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
     final apiHijri = prayerTimes?.dateInfo.hijri.date ?? '';
     if (apiHijri.isNotEmpty) HijriCalendar.calibrate(DateTime.now(), apiHijri);
     if (prayerTimes != null) SeasonProvider.reportMaghrib(prayerTimes!.timings.maghrib);
-    // Location may have changed → (re)schedule notifications; throttled to max once/5 min.
-    // force=true only when the location actually moved significantly.
-    NotificationCoordinator.instance.rescheduleAll();
+    // Location may have changed → (re)schedule notifications. Forced when the location is new or
+    // really moved (the throttle must never keep a schedule built for the wrong place).
+    NotificationCoordinator.instance.rescheduleAll(force: locationChanged);
 
     // 3. Fetch Hijri Date
     final todayStr = DateFormat('dd-MM-yyyy').format(DateTime.now());
@@ -221,7 +239,29 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
     }
     
     final timings = prayerTimes!.timings;
-    
+
+    // --- Adhan → iqama window
+    final starts = [timings.fajr, timings.dhuhr, timings.asr, timings.maghrib, timings.isha];
+    final delays = IqamaSettings.current.profile.minutes;
+    var win = false;
+    var winIdx = -1;
+    var untilIqama = Duration.zero;
+    for (var i = 0; i < 5; i++) {
+      final s = _clockTime(starts[i], now);
+      if (s == null) continue;
+      final end = s.add(Duration(minutes: i < delays.length ? delays[i] : 15));
+      if (!now.isBefore(s) && now.isBefore(end)) {
+        win = true;
+        winIdx = i;
+        untilIqama = end.difference(now);
+        break;
+      }
+    }
+    inAdhanWindow = win;
+    currentPrayerIndex = winIdx;
+    currentPrayerName = winIdx >= 0 ? _prayerKeys[winIdx] : '';
+    timeUntilIqama = untilIqama;
+
     // Map prayer names to their times
     final Map<String, String> prayers = {
       'Fajr': timings.fajr,
@@ -313,6 +353,21 @@ class HomeController extends ChangeNotifier with WidgetsBindingObserver {
       dailyAyah = newAyah;
       prefs.setString(dayKey, json.encode(newAyah.toJson()));
     }
+  }
+
+  DateTime? _clockTime(String raw, DateTime now) {
+    final m = RegExp(r'(\d{1,2}):(\d{2})').firstMatch(raw);
+    if (m == null) return null;
+    final h = int.parse(m.group(1)!);
+    final mi = int.parse(m.group(2)!);
+    if (h > 23 || mi > 59) return null;
+    return DateTime(now.year, now.month, now.day, h, mi);
+  }
+
+  /// mm:ss until the iqama (only meaningful while [inAdhanWindow]).
+  String get formattedIqamaCountdown {
+    String two(int n) => n.toString().padLeft(2, '0');
+    return '${two(timeUntilIqama.inMinutes)}:${two(timeUntilIqama.inSeconds.remainder(60))}';
   }
 
   String get formattedCountdown {

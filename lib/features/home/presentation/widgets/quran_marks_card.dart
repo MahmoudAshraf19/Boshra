@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../../../core/utils/app_locale_utils.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../quran/data/marks/marks_store.dart';
-import '../../../quran/data/quran_i18n.dart';
 import '../../../quran/data/quran_text_source.dart';
 import '../../../quran/data/quran_text_utils.dart';
 import '../../../quran/presentation/screens/marks_screen.dart';
@@ -61,7 +60,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
     final dark = Theme.of(context).brightness == Brightness.dark;
     final l10n = AppLocalizations.of(context)!;
     final lang = Localizations.localeOf(context).languageCode;
-    final ar = context.isAr;
+    final ar = lang == 'ar';
 
     return AnimatedBuilder(
       animation: _store,
@@ -156,11 +155,11 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
                 ),
                 clipBehavior: Clip.antiAlias,
                 child: marks.isEmpty
-                    ? _buildEmptyState(context, cs, dark)
+                    ? _buildEmptyState(context, cs, dark, l10n)
                     : Column(
                         children: [
                           for (var i = 0; i < preview.length; i++) ...[
-                            _buildMarkRow(context, preview[i], cs, dark, ar),
+                            _buildMarkRow(context, preview[i], cs, dark, ar, lang, l10n),
                             if (i < preview.length - 1)
                               Divider(
                                 height: 1,
@@ -184,10 +183,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
                                   mainAxisAlignment: MainAxisAlignment.center,
                                   children: [
                                     Text(
-                                      context.qt(
-                                        'عرض جميع العلامات (${qNum(marks.length, true)})',
-                                        'View all marks (${marks.length})',
-                                      ),
+                                      l10n.marksViewAllCount(AppLocaleUtils.formatDigits(marks.length, lang)),
                                       style: TextStyle(
                                         fontSize: 13,
                                         fontWeight: FontWeight.w700,
@@ -211,7 +207,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
     );
   }
 
-  Widget _buildEmptyState(BuildContext context, ColorScheme cs, bool dark) {
+  Widget _buildEmptyState(BuildContext context, ColorScheme cs, bool dark, AppLocalizations l10n) {
     return InkWell(
       onTap: _openQuran,
       child: Padding(
@@ -237,7 +233,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    context.qt('احفظ آياتك المفضلة', 'Save your favourite ayahs'),
+                    l10n.marksEmptyTitle,
                     style: TextStyle(
                       fontSize: 15,
                       fontWeight: FontWeight.bold,
@@ -246,10 +242,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    context.qt(
-                      'اضغط على أي آية أثناء القراءة لإضافة علامة أو تظليل أو ملاحظة والرجوع إليها من هنا.',
-                      'Tap any ayah while reading to add a bookmark, highlight, or note and reach it quickly here.',
-                    ),
+                    l10n.marksEmptyDesc,
                     style: TextStyle(
                       fontSize: 12,
                       color: cs.onSurfaceVariant,
@@ -273,6 +266,8 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
     ColorScheme cs,
     bool dark,
     bool ar,
+    String lang,
+    AppLocalizations l10n,
   ) {
     final surah = QuranTextSource.surah(mark.surah);
     final ayah = surah.ayahs[mark.ayah - 1];
@@ -309,7 +304,7 @@ class _QuranMarksCardState extends State<QuranMarksCard> {
                       children: [
                         Expanded(
                           child: Text(
-                            '${surah.name} · ${context.qt('آية', 'Ayah')} ${qNum(mark.ayah, ar)}',
+                            '${surah.name} · ${l10n.ayahLabel} ${AppLocaleUtils.formatDigits(mark.ayah, lang)}',
                             maxLines: 1,
                             overflow: TextOverflow.ellipsis,
                             style: TextStyle(

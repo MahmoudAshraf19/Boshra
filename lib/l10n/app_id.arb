@@ -1,0 +1,2736 @@
+{
+  "@@locale": "id",
+  "appTitle": "Boshra",
+  "onboarding1Title": "Boshra... Teman setia di jalan kebaikan",
+  "onboarding1Desc": "Jadikan harimu lebih dekat kepada Allah, dengan langkah sederhana dan ibadah yang selalu hadir bersamamu.",
+  "onboarding2Title": "Semua kebutuhan ibadahmu, di satu tempat",
+  "onboarding2Desc": "Al-Qur'an, jadwal shalat, zikir, kiblat, dan doa... dalam satu pengalaman yang sederhana.",
+  "onboarding3Title": "Langkah kecil setiap hari... membawa dampak besar",
+  "onboarding3Desc": "Bangun kebiasaan iman, dan manfaatkan setiap momen harimu.",
+  "startJourney": "Mulai perjalananmu",
+  "next": "Lanjut",
+  "skip": "Lewati",
+  "navHome": "Beranda",
+  "navQuran": "Al-Qur'an",
+  "navAzkar": "Zikir",
+  "navQibla": "Kiblat",
+  "navRadio": "Radio",
+  "navMore": "Lainnya",
+  "nextPrayerTitle": "{prayerName}",
+  "@nextPrayerTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "untilNextPrayer": "Menuju {prayerName}",
+  "@untilNextPrayer": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "greeting": "Assalamu'alaikum👋",
+  "surahs": "Surah",
+  "juzs": "Juz",
+  "prayerSettingsTitle": "Pengaturan Shalat & Azan",
+  "prePrayerAlertTitle": "Pengingat Sebelum Shalat (Pra-Azan)",
+  "minutesBeforeAdhan": "{minutes} menit sebelum Azan",
+  "@minutesBeforeAdhan": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "enablePrayerAlertsTitle": "Aktifkan Pengingat Shalat",
+  "fajr": "Subuh",
+  "dhuhr": "Zuhur",
+  "asr": "Asar",
+  "maghrib": "Magrib",
+  "isha": "Isya",
+  "ayahOfTheDay": "Ayat Hari Ini",
+  "listen": "Dengarkan",
+  "tafseer": "Tafsir",
+  "surahAndVerse": "{surahName} • Ayat {verseNumber}",
+  "@surahAndVerse": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "verseNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyWird": "Selesaikan Wirid Harianmu",
+  "morningAzkar": "Zikir Pagi",
+  "eveningAzkar": "Zikir Petang",
+  "continueReading": "Lanjutkan",
+  "morningAzkarNotificationTitle": "Zikir Pagi 🌅",
+  "morningAzkarNotificationBody": "Awali harimu dengan mengingat Allah",
+  "eveningAzkarNotificationTitle": "Zikir Petang 🌙",
+  "eveningAzkarNotificationBody": "Akhiri harimu dengan mengingat Allah",
+  "quickAccess": "Akses Cepat",
+  "qibla": "Kiblat",
+  "recitation": "Tilawah",
+  "quran": "Al-Qur'an",
+  "quranRadio": "Radio Al-Qur'an",
+  "azkar": "Zikir",
+  "continueReadingCardTitle": "Lanjut Membaca",
+  "surahName": "Surah {surahName}",
+  "@surahName": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahNumber": "Ayat {number}",
+  "@ayahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedRecitationTitle": "Tilawah Pilihan",
+  "live": "Langsung",
+  "quranScreenTitle": "Al-Qur'an Al-Karim",
+  "startQuranJourney": "Mulai perjalananmu bersama Al-Qur'an",
+  "openSurahAndRead": "Buka sebuah surah dan mulai membaca",
+  "browseSurahs": "Jelajahi Surah",
+  "searchSurah": "Cari surah...",
+  "tabSurahs": "Surah",
+  "tabJuzs": "Juz",
+  "tabHizbs": "Hizb",
+  "meccan": "Makkiyah",
+  "medinan": "Madaniyah",
+  "ayahsCount": "{count} Ayat",
+  "tafsirOption": "Tafsir",
+  "recitationOption": "Tilawah",
+  "downloadOption": "Unduh",
+  "shareOption": "Bagikan",
+  "infoOption": "Informasi",
+  "copyOption": "Salin",
+  "copiedSuccessfully": "Ayat disalin ke papan klip",
+  "azkarScreenTitle": "Zikir",
+  "azkarScreenSubtitle": "Dekat dengan Allah... di setiap waktu",
+  "azkarCategoryMorning": "Zikir Pagi",
+  "azkarCategoryMorningSub": "Zikir-zikir di waktu pagi",
+  "azkarCategoryEvening": "Zikir Petang",
+  "azkarCategoryEveningSub": "Zikir-zikir di waktu petang",
+  "azkarCategoryPrayer": "Setelah Shalat",
+  "azkarCategoryPrayerSub": "Zikir-zikir setelah shalat",
+  "azkarCategorySleep": "Zikir Tidur",
+  "azkarCategorySleepSub": "Zikir-zikir sebelum tidur",
+  "azkarCategoryProtection": "Zikir Perlindungan",
+  "azkarCategoryProtectionSub": "Untuk perlindungan dan ketenangan",
+  "azkarCategoryDaily": "Zikir Harian",
+  "azkarCategoryDailySub": "Berbagai zikir sepanjang hari",
+  "azkarAllCategories": "Semua Kategori",
+  "quranMessageNotificationTitle": "Pesan dari Al-Qur'an 🌿",
+  "saveBookmark": "Simpan Penanda",
+  "bookmarkSavedSuccessfully": "Penanda disimpan di Surah {surahName} Ayat {ayahNumber}",
+  "@bookmarkSavedSuccessfully": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "ayahNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDirection": "Arah Kiblat",
+  "qiblaAccurate": "Kiblat Akurat",
+  "youAreFacingQibla": "Anda sekarang menghadap Kiblat",
+  "qiblaCalibration": "Kalibrasi Kiblat",
+  "qiblaCalibrationDesc": "Gerakkan ponsel perlahan membentuk angka 8 hingga kompas terkalibrasi.",
+  "findingLocation": "Mencari lokasi...",
+  "locationPermissionError": "Tidak dapat mengakses lokasi. Mohon aktifkan GPS.",
+  "locationPermissionTitle": "Izinkan Akses Lokasi",
+  "locationPermissionDesc": "Kami memerlukan lokasi Anda untuk menghitung arah Kiblat secara akurat berdasarkan posisi saat ini.",
+  "preciseQibla": "Kiblat Akurat",
+  "exactLocation": "Lokasi Tepat Anda",
+  "alwaysUpToDate": "Selalu Diperbarui",
+  "allowLocationBtn": "Izinkan Akses Lokasi",
+  "notNow": "Nanti Saja",
+  "startupLocationTitle": "Akses Lokasi",
+  "startupLocationDescSaved": "Kami memerlukan lokasi Anda untuk Jadwal Shalat dan arah Kiblat yang akurat.\n\nJika tidak diizinkan, kami akan menggunakan lokasi terakhir yang tersimpan: {locationName}.",
+  "@startupLocationDescSaved": {
+    "placeholders": {
+      "locationName": {
+        "type": "String"
+      }
+    }
+  },
+  "startupLocationDescDefault": "Kami memerlukan lokasi Anda untuk Jadwal Shalat dan arah Kiblat yang akurat.\n\nJika tidak diizinkan, kami akan menggunakan lokasi default: Makkah, Arab Saudi.",
+  "moreScreenTitle": "Lainnya",
+  "generalSettings": "Umum",
+  "appearance": "Tampilan",
+  "systemDefault": "Default Sistem",
+  "appLanguage": "Bahasa Aplikasi",
+  "alertsSettings": "Pengingat",
+  "notifications": "Notifikasi",
+  "adhanAndReminders": "Azan & pengingat shalat",
+  "dataAndStorage": "Data & Penyimpanan",
+  "storage": "Penyimpanan",
+  "storageDesc": "Kelola surah yang diunduh",
+  "infoAndSupport": "Info & Dukungan",
+  "privacyAndPermissions": "Privasi & Izin",
+  "aboutBoshra": "Tentang Boshra",
+  "downloadedOption": "Terunduh",
+  "totalUsed": "Total Terpakai",
+  "systemApp": "Sistem (Ukuran Aplikasi)",
+  "downloadedSurahs": "Surah Terunduh",
+  "cache": "Cache",
+  "manageDownloads": "Kelola Unduhan",
+  "clearCache": "Hapus Cache",
+  "clearAllDownloads": "Hapus Semua Unduhan",
+  "clearWarning": "Ini akan menghapus semua konten yang diunduh dan tidak dapat dibatalkan.",
+  "notEnoughSpace": "Ruang penyimpanan tidak cukup (batas 3 GB tercapai).",
+  "clearCacheWarning": "Apakah Anda yakin? Ini akan menghapus sebagian data sementara seperti lokasi tersimpan Anda.",
+  "clearAllData": "Hapus Semua Data",
+  "clearDataWarning": "Apakah Anda yakin? Ini akan menghapus semua data, pengaturan, dan unduhan Anda. Aplikasi akan kembali ke kondisi awal.",
+  "yesClear": "Ya, Hapus",
+  "cancel": "Batal",
+  "yourPrivacyMatters": "Privasi Anda sangat penting bagi kami.",
+  "privacyRequestsDesc": "Boshra hanya meminta izin yang diperlukan untuk menjalankan fitur-fiturnya.",
+  "permissions": "Izin",
+  "locationPermDesc": "Digunakan untuk menghitung jadwal shalat yang akurat dan menentukan arah Kiblat berdasarkan lokasi Anda.",
+  "statusAllowed": "Diizinkan",
+  "statusDenied": "Ditolak",
+  "notificationsPermDesc": "Digunakan untuk mengirim jadwal shalat, pengingat Azan, dan pengingat Zikir.",
+  "yourData": "Data Anda",
+  "yourDataDesc1": "Boshra tidak memerlukan akun atau masuk (login).",
+  "yourDataDesc2": "Preferensi, konten unduhan, dan pengaturan aplikasi lokal Anda disimpan di perangkat Anda untuk menjalankan fitur aplikasi.",
+  "privacy": "Privasi",
+  "privacyPolicyDesc": "Pelajari cara Boshra mengumpulkan, menggunakan, menyimpan, dan melindungi informasi.",
+  "termsAndConditions": "Syarat & Ketentuan",
+  "termsDesc": "Baca ketentuan yang mengatur penggunaan Boshra.",
+  "dataAndPrivacy": "Data & Privasi",
+  "dataPrivacyDesc": "Pelajari informasi yang diproses oleh Boshra dan pilihan privasi Anda.",
+  "permissionManagement": "Pengelolaan Izin",
+  "manageLocationPerm": "Kelola Izin Lokasi",
+  "manageLocationDesc": "Buka pengaturan perangkat untuk mengubah akses lokasi.",
+  "manageNotificationsPerm": "Kelola Izin Notifikasi",
+  "manageNotificationsDesc": "Buka pengaturan perangkat untuk mengubah akses notifikasi.",
+  "localData": "Data Lokal",
+  "clearLocalDataDesc": "Hapus data Boshra yang tersimpan secara lokal di perangkat ini.",
+  "clearDownloadsDesc": "Hapus audio Al-Qur'an yang diunduh dan konten luring lainnya.",
+  "privacyNote": "Catatan Privasi",
+  "privacyNoteDesc": "Boshra menggunakan lokasi hanya untuk fitur yang membutuhkannya, seperti Jadwal Shalat dan arah Kiblat.",
+  "boshraTagline": "Teman harianmu untuk Al-Qur'an, shalat, dan zikir.",
+  "boshraAboutDesc": "Boshra adalah pendamping Islami yang dirancang untuk membuat ibadah sehari-hari lebih mudah, tenang, dan terjangkau.",
+  "whatYouCanDo": "Apa yang bisa Anda lakukan dengan Boshra",
+  "quranDesc": "Baca Al-Qur'an dengan pengalaman membaca yang bersih dan nyaman.",
+  "quranRecitation": "Tilawah Al-Qur'an",
+  "quranRecitationDesc": "Dengarkan tilawah Al-Qur'an dari qari pilihan Anda.",
+  "azkarDesc": "Jaga zikir harian Anda dengan kumpulan zikir yang rapi dan mudah digunakan.",
+  "prayerTimesDesc": "Dapatkan jadwal shalat yang akurat sesuai lokasi Anda.",
+  "qiblaDesc": "Temukan arah Ka'bah menggunakan lokasi dan kompas perangkat Anda.",
+  "reminders": "Pengingat",
+  "remindersDesc": "Terima pengingat tepat waktu agar tetap terhubung dengan ibadah sepanjang hari.",
+  "appInfo": "Informasi Aplikasi",
+  "version": "Versi",
+  "buildNumber": "Build",
+  "moreOptions": "Lainnya",
+  "rateBoshra": "Beri Rating Boshra",
+  "rateBoshraDesc": "Dukung Boshra dengan meninggalkan ulasan.",
+  "shareBoshra": "Bagikan Boshra",
+  "shareBoshraDesc": "Bagikan Boshra kepada keluarga dan teman.",
+  "contactUs": "Hubungi Kami",
+  "contactUsDesc": "Hubungi Mahmoud Ashraf.",
+  "openSourceLicenses": "Lisensi Sumber Terbuka",
+  "openSourceDesc": "Lihat lisensi perangkat lunak sumber terbuka pihak ketiga yang digunakan Boshra.",
+  "madeWithCare": "Dibuat dengan penuh perhatian bagi siapa saja yang ingin lebih dekat dengan Al-Qur'an dan zikir.",
+  "locationText": "Lokasi",
+  "privacyPolicyText": "Kebijakan Privasi",
+  "clearLocalDataText": "Hapus Data Lokal",
+  "prayerTimesText": "Jadwal Shalat",
+  "themeLight": "Terang",
+  "themeLightDesc": "Tampilan krem hangat yang bersih",
+  "themeDark": "Gelap",
+  "themeDarkDesc": "Tampilan zaitun gelap yang tenang",
+  "themeSystem": "Sistem",
+  "themeSystemDesc": "Ikuti pengaturan perangkat",
+  "soundType": "Jenis Notifikasi",
+  "soundSilent": "Senyap (Tanpa suara)",
+  "soundShort": "Nada Singkat",
+  "soundAdhan": "Azan Penuh",
+  "prePrayerAlertDesc": "Ingatkan sebelum Azan selama",
+  "prayerNotifTitle": "Waktunya shalat {prayerName}",
+  "@prayerNotifTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerNotifBody": "Mari menunaikan shalat",
+  "prePrayerNotifTitle": "Waktu shalat {prayerName} sudah dekat",
+  "@prePrayerNotifTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "prePrayerNotifBody": "{minutes} menit lagi menuju Azan",
+  "@prePrayerNotifBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDisabledTitle": "Notifikasi dimatikan",
+  "notifDisabledDesc": "Aktifkan notifikasi agar Azan dan pengingat tiba tepat waktu.",
+  "exactAlarmTitle": "Alarm tepat waktu dimatikan",
+  "exactAlarmDesc": "Izinkan “Alarm & pengingat” agar Azan berkumandang tepat pada waktunya.",
+  "openSettings": "Buka Pengaturan",
+  "retry": "Coba Lagi",
+  "errorGeneric": "Terjadi kesalahan. Silakan coba lagi.",
+  "errorNoInternet": "Tidak ada koneksi internet. Periksa koneksi Anda lalu coba lagi.",
+  "errorLoadFailed": "Gagal memuat konten.",
+  "downloadingProgress": "Mengunduh…",
+  "downloadSuccess": "Berhasil diunduh",
+  "downloadFailed": "Unduhan gagal. Silakan coba lagi.",
+  "shareFailed": "Gagal membuat gambar. Silakan coba lagi.",
+  "audioLoadFailed": "Gagal memutar audio. Periksa koneksi Anda.",
+  "radioLoadFailed": "Gagal memuat stasiun radio",
+  "continueReadingBtn": "Lanjut Membaca",
+  "permSetupTitle": "Jangan lewatkan waktu shalat",
+  "permSetupSubtitle": "Berikan beberapa izin sekali saja agar Azan dan pengingat selalu tiba tepat waktu — bahkan saat aplikasi ditutup.",
+  "permNotifTitle": "Notifikasi",
+  "permNotifDesc": "Untuk menampilkan Azan, pengingat shalat, zikir, dan pesan Al-Qur'an.",
+  "permExactTitle": "Alarm & pengingat",
+  "permExactDesc": "Memungkinkan Android mengumandangkan Azan tepat pada menitnya.",
+  "permBatteryTitle": "Baterai tanpa batasan",
+  "permBatteryDesc": "Mencegah sistem menonaktifkan aplikasi di latar belakang dan melewatkan notifikasi.",
+  "permAutostartTitle": "Mulai otomatis & latar belakang",
+  "permAutostartDesc": "Merek ponsel Anda ({brand}) mungkin memblokir aplikasi latar belakang. Izinkan Boshra untuk mulai otomatis dan berjalan di latar belakang.",
+  "@permAutostartDesc": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "permChannelsTitle": "Kategori notifikasi & suara",
+  "permChannelsDesc": "Beberapa kategori notifikasi dimatikan. Aktifkan agar suara Azan terdengar.",
+  "permAllowAll": "Izinkan semua",
+  "permAllow": "Izinkan",
+  "permGranted": "Diizinkan",
+  "permContinue": "Lanjutkan",
+  "permLater": "Nanti",
+  "permAllSet": "Semua siap! Notifikasi akan tiba secara andal.",
+  "permMissingNote": "Beberapa izin masih nonaktif. Notifikasi mungkin terlambat atau tidak muncul.",
+  "permFix": "Perbaiki sekarang",
+  "adhanStopAction": "Hentikan Azan",
+  "adhanBannerTitle": "Spanduk Azan",
+  "adhanBannerDesc": "Muncul di bagian atas layar dan layar kunci saat waktu Azan, dilengkapi tombol untuk menghentikannya.",
+  "adhanBannerPreview": "Pratinjau spanduk",
+  "adhanBannerVerse": "Sungguh, shalat itu adalah kewajiban yang ditentukan waktunya atas orang-orang yang beriman.",
+  "notifSettingsTitle": "Notifikasi & Azan",
+  "modeSilent": "Senyap",
+  "modeShort": "Peringatan singkat",
+  "modeAdhan": "Azan Penuh",
+  "modeSilentDesc": "Notifikasi tanpa suara",
+  "modeShortDesc": "Suara notifikasi biasa",
+  "modeAdhanDesc": "Azan penuh dengan tombol Hentikan",
+  "minutesShort": "{minutes} mnt",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersSection": "Pengingat harian",
+  "afterFajrDesc": "{minutes} mnt setelah Subuh",
+  "@afterFajrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "afterAsrDesc": "{minutes} mnt setelah Asar (sebelum magrib)",
+  "@afterAsrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahReminderTitle": "Ayat hari ini",
+  "ayahReminderDesc": "Ayat baru setiap hari pada waktu pilihan Anda",
+  "reminderTime": "Waktu",
+  "muadhinTitle": "Muazin",
+  "atAdhanTime": "Saat waktu Azan",
+  "advancedSection": "Akurasi & perhitungan",
+  "calcMethodTitle": "Metode perhitungan",
+  "calcMethodAuto": "Otomatis (sesuai lokasi Anda)",
+  "asrSchoolTitle": "Perhitungan Asar",
+  "asrStandard": "Standar (Syafi'i, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "adjustTimesTitle": "Penyesuaian waktu (menit)",
+  "testAdhanButton": "Uji Azan sekarang",
+  "locationFallbackWarning": "Lokasi Anda tidak tersedia, sehingga waktu dihitung untuk Makkah. Aktifkan lokasi agar jadwal akurat.",
+  "sadaqaJariyaTitle": "Sedekah Jariyah",
+  "sadaqaHadith": "“Barangsiapa menunjukkan kepada kebaikan, maka baginya pahala seperti orang yang melakukannya.”",
+  "narratedByMuslim": "HR. Muslim",
+  "yourInviteCode": "Kode undangan Anda",
+  "codeCopied": "Kode disalin",
+  "shareAppButton": "Bagikan aplikasi",
+  "shareViaWhatsApp": "Bagikan lewat WhatsApp",
+  "startFirstShare": "Buat bagikan pertamamu 🌱",
+  "sharedTimesCount": "Anda telah membagikan aplikasi {count} kali — semoga Allah menerimanya",
+  "haveFriendCode": "Punya kode undangan dari teman?",
+  "recordedInviteFrom": "Undangan {code} tercatat — semoga Allah membalas kebaikan mereka",
+  "invalidInviteCode": "Kode tidak valid (contoh: BSH-AB3K9)",
+  "ownInviteCodeError": "Itu adalah kode Anda sendiri 🙂",
+  "inviteShareMessage": "Saya memakai \"Boshra\" untuk Azan, Al-Qur'an, dan Zikir — sangat saya rekomendasikan 🌙\nBagikan sebagai sedekah jariyah — “Barangsiapa menunjukkan kepada kebaikan, maka baginya pahala seperti orang yang melakukannya.”\n\n{link}\nKode undangan: {code}",
+  "diagTitle": "Apakah Azan akan berbunyi?",
+  "diagAllGood": "Semua baik — insyaAllah Azan akan berkumandang tepat waktu",
+  "diagCanImprove": "Azan seharusnya berbunyi, namun {count} hal dapat ditingkatkan",
+  "diagProblemsFound": "{count} masalah dapat menghambat Azan — perbaiki dengan tombol di bawah",
+  "diagFix": "Perbaiki",
+  "diagTestAdhanNow": "Uji Azan sekarang",
+  "diagReschedule": "Jadwalkan ulang",
+  "diagRecentEvents": "Aktivitas terbaru",
+  "diagNoEvents": "Belum ada aktivitas",
+  "diagCopyReport": "Salin laporan untuk dukungan",
+  "diagReportCopied": "Laporan dukungan disalin",
+  "diagNotifications": "Notifikasi",
+  "diagNotifEnabled": "Aktif",
+  "diagNotifBlocked": "Diblokir — Azan tidak dapat muncul",
+  "diagEnable": "Aktifkan",
+  "diagChannels": "Saluran notifikasi",
+  "diagChannelsAllEnabled": "Semua aktif",
+  "diagChannelMuted": "Ada saluran yang dibisukan di pengaturan sistem",
+  "diagOpenSettings": "Buka pengaturan",
+  "diagExactAlarms": "Alarm tepat waktu",
+  "diagExactAlarmsAllowed": "Diizinkan — Azan berbunyi tepat detik",
+  "diagExactAlarmsNotAllowed": "Tidak diizinkan — Azan bisa terlambat",
+  "diagAllow": "Izinkan",
+  "diagBattery": "Optimasi baterai",
+  "diagBatteryExempt": "Aplikasi dikecualikan",
+  "diagBatteryMayKill": "Sistem dapat menghentikan aplikasi di latar belakang",
+  "diagExempt": "Kecualikan",
+  "diagPrayerMode": "Mode shalat",
+  "diagPrayerModeFullSilence": "Senyap penuh siap (akses Jangan Ganggu diberikan)",
+  "diagPrayerModeVibrateOnly": "Tanpa akses “Jangan Ganggu”, kami hanya dapat mengalihkan ke mode getar",
+  "diagGrantPermission": "Beri akses",
+  "diagAutostart": "Mulai otomatis",
+  "diagAutostartConfigured": "Sudah diatur ({brand})",
+  "diagAutostartNeeds": "{brand} menutup aplikasi latar belakang — aktifkan mulai otomatis",
+  "diagOpen": "Buka",
+  "diagLocation": "Lokasi",
+  "diagLocationManual": "Kota manual: {city}",
+  "diagLocationApprox": "Perkiraan",
+  "diagLocationUnknown": "Tidak diketahui — memakai kota default",
+  "diagLocationGpsOff": "Layanan lokasi (GPS) mati",
+  "diagLocationDenied": "Izin lokasi ditolak",
+  "diagLocationPermanentlyDenied": "Izin ditolak permanen — buka pengaturan",
+  "diagLocationNoFix": "Perangkat gagal mendapatkan lokasi (sinyal lemah / akurasi lokasi mati)",
+  "diagLocationMock": "Lokasi palsu aktif di perangkat — diabaikan",
+  "diagLocationTzMismatch": "Lokasi bertentangan dengan zona waktu perangkat (lokasi palsu?)",
+  "diagFixLocation": "Perbaiki lokasi",
+  "diagSetLocation": "Atur",
+  "diagLastScheduling": "Penjadwalan terakhir",
+  "diagNeverScheduled": "Belum pernah dijadwalkan",
+  "diagScheduleNow": "Jadwalkan sekarang",
+  "diagScheduleAlertsCount": "{count} pengingat",
+  "diagScheduleIncomplete": "belum lengkap (perhitungan luring)",
+  "diagScheduleError": "kesalahan",
+  "diagNextAdhan": "Azan berikutnya",
+  "diagAllPrayersSilent": "Semua shalat disetel singkat/senyap (tanpa Azan penuh)",
+  "diagArmedAdhansCount": "{count} Azan terjadwal di sistem",
+  "diagNoAdhanArmed": "Tidak ada Azan terjadwal di sistem alarm! Ketuk jadwalkan",
+  "diagOfflineMode": "Mode luring",
+  "diagOfflineMonthsCached": "{count} bulan tersimpan — bisa tanpa internet",
+  "diagOfflineMonthsOnly": "Hanya {count} bulan tersimpan (otomatis dilengkapi saat daring)",
+  "diagInternet": "Internet",
+  "diagInternetConnected": "Terhubung ke server jadwal shalat",
+  "diagInternetUnavailable": "Tidak tersedia saat ini — jadwal tersimpan sudah mencukupi",
+  "diagTestAdhanTitle": "Uji Azan",
+  "diagTestAdhanBody": "Jika Anda mendengar ini, semuanya berjalan baik",
+  "diagStop": "Hentikan",
+  "diagAgoJustNow": "baru saja",
+  "diagAgoMinutes": "{m} mnt lalu",
+  "diagAgoHours": "{h} jam lalu",
+  "diagAgoDays": "{d} hari lalu",
+  "zakatCalculatorTitle": "Kalkulator Zakat",
+  "zakatCurrency": "Mata Uang",
+  "zakatTodayPricesGram": "Harga hari ini (per gram)",
+  "zakatRefresh": "Muat ulang",
+  "zakatEditManually": "Ubah manual",
+  "zakatCouldNotLoadPrices": "Tidak dapat memuat harga (luring). Ketuk ✏️ untuk memasukkan harga per gram.",
+  "zakatGold24": "Emas 24k",
+  "zakatGold21": "Emas 21k",
+  "zakatGold18": "Emas 18k",
+  "zakatSilver": "Perak",
+  "zakatGram": "g",
+  "zakatUsingManualPrices": "✏️ Menggunakan harga manual Anda",
+  "zakatWorldPriceStamp": "Harga dunia × kurs — diperbarui {date}",
+  "zakatPriceOld": " (lama)",
+  "zakatNisab": "Nisab",
+  "zakatGoldNisab": "Emas (85 g)",
+  "zakatSilverNisab": "Perak (595 g)",
+  "zakatNisabExplanation": "Gunakan nisab sesuai pendapat ulama yang Anda ikuti. Nisab perak lebih rendah nilainya sehingga mencakup lebih banyak orang.",
+  "zakatYourWealth": "Harta Anda",
+  "zakatCashSavings": "Uang tunai, tabungan & rekening bank",
+  "zakatSharesInvestments": "Saham & investasi",
+  "zakatTradeGoods": "Barang dagangan (nilai pasar)",
+  "zakatMoneyOwedToYou": "Piutang (yang dapat diharapkan kembali)",
+  "zakatDebtsDue": "Utang jatuh tempo saat ini (pengurang)",
+  "zakatJewelleryNote": "Ulama berbeda pendapat soal zakat perhiasan yang dipakai; di sini tetap dihitung — kosongkan kolom emas jika mengikuti pendapat sebaliknya.",
+  "zakatTotalZakatableWealth": "Total harta wajib zakat",
+  "zakatEnterPriceForNisab": "Masukkan harga emas/perak untuk menghitung nisab",
+  "zakatNisabValue": "Nisab: {amount} {cur}",
+  "zakatDue25": "Zakat wajib dibayar (2,5%)",
+  "zakatHawlCondition": "Dengan syarat telah mencapai haul (satu tahun hijriah penuh).",
+  "zakatNotEligibleShort": "Di bawah nisab (kurang {amount} {cur}) — belum wajib zakat saat ini.",
+  "zakatCopyResult": "Salin hasil",
+  "zakatResultCopied": "Hasil disalin",
+  "zakatYearlyReminder": "Pengingat zakat tahunan",
+  "zakatReminderExplanation": "Pilih tanggal harta Anda mencapai nisab. Kami ingatkan sepekan sebelum haul genap dan pada harinya, setiap tahun (≈354 hari).",
+  "zakatSetDate": "Atur tanggal",
+  "zakatNextDue": "Jatuh tempo berikutnya: {date}",
+  "zakatScholarsDisclaimer": "Catatan: hanya panduan umum. Untuk kasus khusus (saham, perusahaan, utang, properti niaga…) silakan bertanya kepada ulama.",
+  "zakatManualPricesTitle": "Harga lokal manual ({cur})",
+  "zakatManualPricesDesc": "Harga toko emas lokal dapat berbeda dari harga dunia. Masukkan harga per gram Anda sendiri, atau kosongkan untuk memakai harga otomatis.",
+  "zakatGold24PerGram": "Emas 24k per gram",
+  "zakatSilverPerGram": "Perak per gram",
+  "zakatPickHawlHelp": "Tanggal harta Anda mencapai nisab",
+  "zakatSummaryShare": "Zakat — Boshra\nHarta wajib zakat: {total} {cur}\nNisab ({nisabType}): {nisabVal} {cur}\nZakat wajib (2,5%): {due} {cur}",
+  "trackerTitle": "Pelacak Shalat",
+  "trackerTimeNotStarted": "Waktunya belum masuk 🌙",
+  "trackerLearningHabits": "🧠 Mempelajari kebiasaan Anda",
+  "trackerLearningDesc": "Catat shalat Anda minimal 5 hari, lalu kami akan menyarankan perbaikan yang dipersonalisasi (dianalisis hanya di perangkat Anda).",
+  "trackerFajrSlips": "🌅 Subuh terlewat: {missed} dari {days} hari terakhir",
+  "trackerSleepReminderActive": "Pengingat tidur lebih awal aktif pukul {time} setiap malam 🌿",
+  "trackerSleepReminderSuggest": "Melewatkan Subuh biasanya karena tidur terlalu larut. Ingin pengingat malam untuk tidur lebih awal?",
+  "trackerTurnOnTime": "Aktifkan ({time})",
+  "trackerNotNow": "Nanti saja",
+  "trackerChangeTime": "Ubah waktu",
+  "trackerTurnOff": "Matikan",
+  "trackerPickAnotherTime": "Pilih waktu lain",
+  "trackerPrayerNearEnd": "⏰ {prayer} biasanya di akhir waktu",
+  "trackerPrayerNearEndDesc": "Pengingat lembut untuk {prayer} kini datang lebih awal (pertengahan waktu, bukan menjelang habis).",
+  "trackerGreatConsistency": "✨ Konsistensi luar biasa",
+  "trackerWeakestPrayer": "🌿 Shalat terlemah Anda: {prayer}",
+  "trackerNoPrayerSlipping": "Tidak ada shalat yang berulang kali terlewat. Pertahankan!",
+  "trackerPrayerMissedCount": "Terlewat {missed} kali dalam {days} hari terakhir. Pengingat lembut dapat membantu.",
+  "trackerTurnOffNudge": "Matikan pengingat lembut",
+  "trackerTurnOnNudge": "Aktifkan pengingat lembut",
+  "trackerStopLearning": "Berhenti mempelajari kebiasaan saya",
+  "trackerStartLearning": "Pelajari kebiasaan saya",
+  "trackerStartStreakToday": "Mulai rentetan hari ini",
+  "trackerStreakDays": "Rentetan {count} hari, lima waktu penuh",
+  "trackerBestStreakStats": "Rentetan terbaik: {best} — pekan ini: {pct}%",
+  "trackerToday": "Hari ini",
+  "trackerYesterday": "Kemarin",
+  "trackerYourGarden": "Taman Anda 🌳",
+  "trackerGardenDesc": "Setiap shalat memiliki pohon yang tumbuh setiap hari Anda menjaganya",
+  "trackerDayUnit": "hr",
+  "trackerTodayPrayers": "Shalat hari ini",
+  "trackerPrayersOnDate": "Shalat {date}",
+  "trackerPrayedMark": "Sudah shalat ✓",
+  "trackerNotMarked": "Belum ditandai",
+  "trackerThisWeek": "Pekan ini",
+  "trackerTotalPrayedCount": "Total tercatat: {count} shalat",
+  "gardenTitle": "Tamanku",
+  "gardenHomeCardTitle": "Taman shalat Anda 🌳",
+  "gardenEnterFull": "Masuk ke taman penuh 🌿",
+  "gardenTooEarlySeed": "Masih terlalu dini… benih sedang menunggu 🌱",
+  "gardenChooseMonth": "Pilih bulan",
+  "gardenOf": "Taman",
+  "gardenHijriSuffix": "H",
+  "gardenPerfectDaysCount": "{count} hari sempurna",
+  "gardenBestStreakCount": "Rentetan terbaik {count}",
+  "gardenBlessedForest": "Hutan penuh berkah",
+  "gardenWeekNumber": "Pekan {num}",
+  "gardenMsgFlourishing": "MasyaAllah! Taman yang subur 🌳🌳🌳",
+  "gardenMsgKeepGoing": "Taman yang indah — teruskan hingga menjadi hutan 🌿",
+  "gardenMsgWaterToday": "Setiap shalat menyirami pohon. Mulai hari ini 💧",
+  "gardenMsgWaitingFirst": "Taman menanti… shalat pertamamu menanam pohon pertama 🌱",
+  "plantStatusPrayedAt": "Sudah shalat ✓ pukul {time}",
+  "plantStatusPrayed": "Sudah shalat ✓",
+  "plantStatusPending": "Waktunya telah masuk — belum dicatat 💧",
+  "plantStatusMissed": "Belum dicatat — pohon membutuhkan air",
+  "plantStatusUpcoming": "Waktunya belum masuk 🌱",
+  "plantStreakFruit": "Pohon berbuah! {streak} hari berturut-turut untuk {prayer} 🍎",
+  "plantStreakWeekPlus": "{streak} hari berturut-turut untuk {prayer} 🔥",
+  "plantStreakDayNum": "Hari ke-{streak} rentetan untuk {prayer}",
+  "plantWaterConsistency": "Setiap shalat menumbuhkan pohon — istikamah adalah airnya 💧",
+  "plantUndo": "Batalkan",
+  "plantWaterAction": "Saya sudah shalat — sirami pohon 💧",
+  "plantStageSeed": "Benih",
+  "plantStageSprout": "Tunas",
+  "plantStageSapling": "Bibit",
+  "plantStageYoungTree": "Pohon muda",
+  "plantStageTree": "Pohon",
+  "plantStageFruitTree": "Pohon berbuah",
+  "treeCherryBlossom": "Sakura",
+  "treeDatePalm": "Kurma",
+  "treeOrangeTree": "Jeruk",
+  "treePomegranate": "Delima",
+  "treeCypress": "Cemara",
+  "weeklySummaryTitle": "Ringkasan mingguan",
+  "weeklyShareAsImage": "Bagikan sebagai gambar",
+  "weeklyNoPrayersLogged": "Belum ada shalat tercatat pekan ini. Mulai dari taman di Beranda 🌱",
+  "weeklyShareYourTree": "Bagikan pohon mingguanmu",
+  "weeklyNotificationHint": "Setiap Jumat petang Anda menerima notifikasi berisi ringkasan mingguan.",
+  "weeklyImageError": "Gagal membuat gambar, coba lagi",
+  "weeklyCardTitle": "Ringkasan mingguanku",
+  "weeklyCardTreeSubtitle": "Pohon shalatku pekan ini 🌳",
+  "weeklyCardPercentLogged": "{pct}% shalatku tercatat",
+  "weeklyCardStrongest": "Terkuat: {prayer}",
+  "weeklyCardWeakest": "Terlemah: {prayer}",
+  "weeklyCardStreak": "🔥 Rentetan {count} hari, lima waktu penuh",
+  "weeklyCardAppBranding": "Boshra — Azan, Zikir & Al-Qur'an",
+  "weeklySentencePrayed": "Anda shalat {total} dari {max}",
+  "weeklySentenceStrongest": "terkuat: {prayer}",
+  "weeklySentenceWeakest": "terlemah: {prayer}",
+  "amLabel": "AM",
+  "pmLabel": "PM",
+  "exactAlarmPermissionTitle": "Alarm Tepat Waktu",
+  "exactAlarmPermissionDesc": "Memastikan Azan berbunyi tepat pada detiknya bahkan saat perangkat diam atau layar terkunci",
+  "storagePermissionTitle": "Penyimpanan Perangkat",
+  "storagePermissionDesc": "Untuk menyimpan tilawah Al-Qur'an yang diunduh secara lokal agar dapat diputar luring",
+  "notificationsPermissionFullDesc": "Untuk menyampaikan pengingat Azan tepat waktu, pengingat pra-shalat, dan pengingat zikir harian",
+  "noCommercialTrackingDesc": "Boshra 100% bebas iklan tanpa pelacak komersial, analitik profit, atau monetisasi data; disediakan murni sebagai sedekah jariyah.",
+  "quranRecitationsFeatureDesc": "Tilawah merdu dari para qari ternama dengan Tafsir, pengulangan ayat, dan unduhan luring",
+  "islamicRadiosFeatureTitle": "Radio Islami",
+  "islamicRadiosFeatureDesc": "Siaran langsung 165+ stasiun radio Al-Qur'an dan Islami tersedia 24/7",
+  "prayerTimesFeatureDesc": "Jadwal shalat akurat dengan 9 suara muazin ternama, pengingat pra-shalat, dan spanduk yang mudah ditutup",
+  "smartTasbeehFeatureTitle": "Tasbih Pintar",
+  "smartTasbeehFeatureDesc": "Penghitung tasbih digital interaktif dengan getaran haptik, prasetel, dan riwayat catatan",
+  "visitWebsite": "Kunjungi Situs Web Kami",
+  "visitWebsiteDesc": "Jelajahi fitur, unduh tilawah, dan lainnya",
+  "viewMoreOnWebsite": "Lihat selengkapnya di situs web kami",
+  "pressBackAgainToExit": "Tekan kembali lagi untuk keluar",
+  "quickZakat": "Zakat",
+  "quickMemorise": "Hafalan",
+  "quickGratitude": "Syukur",
+  "quickTheMoon": "Bulan",
+  "discoverTitle": "Jelajahi",
+  "prophetsCampaignsTitle": "Peperangan Nabi ﷺ",
+  "todaysFunTitle": "Tantangan Hari Ini",
+  "guessCompanionTitle": "Tebak Sahabat",
+  "todaysQuestionReady": "Pertanyaan hari ini",
+  "missedQuestionsCount": "{count} terlewat",
+  "@missedQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "doneCheck": "Selesai ✓",
+  "nameOfTheDayTitle": "Asma Hari Ini",
+  "fridayChestTitle": "Peti Jumat",
+  "readyToOpen": "Siap dibuka!",
+  "closedStatus": "Tertutup",
+  "myQuranMarksTitle": "Tanda Al-Qur'anku",
+  "viewAll": "Lihat semua",
+  "prayerModeIqamaTitle": "Mode shalat & Iqamah",
+  "prayerModeIqamaSub": "Senyap otomatis setelah Azan + pengingat X menit setelah Azan",
+  "vibrationLightAlertsTitle": "Pengingat Getar & Cahaya",
+  "vibrationLightAlertsSub": "Opsional — bagi yang memilih tidak bergantung pada suara",
+  "willAdhanRingTitle": "Apakah Azan akan berbunyi?",
+  "willAdhanRingSub": "Pemeriksaan hijau/merah untuk semua hal yang bisa membisukan Azan, dengan perbaikan satu ketukan",
+  "smartTasbihTitle": "Tasbih Pintar",
+  "smartTasbihSub": "Butir tasbih realistis dengan haptik • zikir bakda shalat • target harian & statistik",
+  "zakatCalcTitle": "Kalkulator Zakat",
+  "zakatCalcSub": "Dengan harga emas & perak langsung sesuai mata uang Anda + pengingat tahunan",
+  "prayerTrackerTitle": "Pelacak Shalat",
+  "prayerTrackerSub": "Catat shalat Anda dan tumbuhkan pohon Anda",
+  "myGardenTitle": "Tamanku",
+  "myGardenSub": "Taman Hijriah bulanan — satu pohon untuk setiap shalat, setiap hari",
+  "weeklySummarySub": "Shalat Anda pekan ini + pohon untuk dibagikan",
+  "shukranLillahTitle": "Syukran Lillah",
+  "shukranLillahSub": "Pertanyaan tiap malam: nikmat apa yang Anda rasakan hari ini?",
+  "letterToMyselfTitle": "Surat untuk Diriku",
+  "letterToMyselfSub": "Tersegel hingga tanggal Hijriah pilihan Anda",
+  "hijriDayStoryTitle": "Kisah Hari Hijriah",
+  "hijriDayStorySub": "Peristiwa sejarah atau faedah untuk setiap hari",
+  "campaignsBetaTitle": "Peperangan Nabi ﷺ",
+  "campaignsBetaSub": "Adegan peta animasi — dimulai dari Badar",
+  "hijrahRoadBetaTitle": "Di Jalan Hijrah (beta)",
+  "hijrahRoadBetaSub": "Simulasi imajinatif: berjalan menuju Gua Tsur",
+  "theMoonTitle": "Bulan",
+  "theMoonSub": "Fase bulan dan malam rukyatul hilal",
+  "qiblaShadowTitle": "Bayangan Kiblat",
+  "qiblaShadowSub": "Hari saat Matahari tepat di atas Ka'bah",
+  "ongoingCharityTitle": "Sedekah Jariyah",
+  "ongoingCharitySub": "Bagikan aplikasi dengan kode undangan Anda",
+  "seasonThemeTitle": "Tema Bulan Ini",
+  "seasonThemeSub": "Selama Rajab: langit beranda bercahaya bulan, kartu Rajab → Ramadan, dan warna lebih tenang.",
+  "openRajabJourney": "Buka perjalanan Rajab",
+  "replayRajabIntro": "Putar ulang adegan “hilal Rajab”",
+  "livingThemeTitle": "Tema Langit Hidup",
+  "livingThemeSub": "Fajar, terbit, tengah hari, senja… matahari dan bulan di posisi nyata kota Anda.",
+  "azkarSearchHint": "Cari zikir (misal: Safar, Hujan)...",
+  "azkarNoResults": "Tidak ada hasil ditemukan",
+  "azkarEmptyCategory": "Tidak ada zikir untuk kategori ini.",
+  "storageAppData": "Data Aplikasi",
+  "storageBoshraLimit": "Batas Penyimpanan Boshra",
+  "radioLiveBadge": "Langsung",
+  "tafsirUnavailableNow": "Maaf, Tafsir sedang tidak tersedia saat ini.",
+  "privacyStatusActive": "Aktif",
+  "privacyStatusOff": "Mati",
+  "privacyHeroTitle": "Privasi Anda Adalah Amanah Suci Kami",
+  "privacyHeroBody": "Boshra 100% gratis karena Allah, dirancang tanpa iklan, tanpa pelacakan, dan tanpa pengumpulan data pribadi. Semua tetap di perangkat Anda, kecuali Pos Boshra opsional jika Anda mengaktifkannya.",
+  "privacyBadgeNoAccount": "Tanpa Akun",
+  "privacyBadgeLocalDefault": "Lokal Secara Default",
+  "privacyBadgeZeroAds": "Bebas Iklan",
+  "termsOfficialDoc": "Ketentuan Penggunaan Resmi",
+  "termsUpdatedDec2026": "Boshra • Diperbarui: Desember 2026",
+  "termsKeyPrinciples": "Ringkasan Prinsip Utama:",
+  "termsPillFree": "100% Wakaf Gratis",
+  "termsPillNoAds": "Tanpa Iklan Selamanya",
+  "termsPillPrivacy": "Privasi Penuh",
+  "termsPillVerified": "Konten Terverifikasi",
+  "termsPillPost": "Pos Boshra Opsional",
+  "termsPillVoice": "Pencarian Suara Opsional",
+  "termsPostRulesSub": "Panduan Penggunaan & Konten Aman",
+  "termsPostAutoModeration": "Surat disaring otomatis untuk memblokir kata kasar, info pribadi, tautan, dan nama. Penerima dapat melaporkan surat apa pun untuk segera dihapus; pelanggar berulang akan diblokir.",
+  "tafsirCachedOffline": "Tersimpan luring",
+  "tafsirTypeExegesis": "Tafsir",
+  "tafsirTypeTranslation": "Terjemahan Makna",
+  "tafsirSourceLabel": "Sumber: {source}",
+  "@tafsirSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "tafsirLoadError": "Gagal memuat Tafsir. Periksa koneksi internet Anda lalu coba lagi.",
+  "tafsirRetry": "Coba Lagi",
+  "qiblaUnsupportedTitle": "Sensor Kompas Tidak Tersedia",
+  "qiblaUnsupportedDesc": "Perangkat Anda tidak memiliki sensor magnetometer. Anda tetap dapat menghadap Kiblat menggunakan sudut arah dari Utara Sejati di bawah ini.",
+  "qiblaBearingFromNorth": "{degrees}° dari Utara Sejati",
+  "@qiblaBearingFromNorth": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaUsingCachedLocation": "Menggunakan lokasi terakhir tersimpan",
+  "radioSleepTitle": "Pengatur waktu tidur",
+  "radioSleepSubtitle": "Radio berhenti otomatis setelah waktu yang Anda pilih",
+  "radioSleepFade": "Pudar bertahap",
+  "radioSleepFadeSub": "Volume mengecil perlahan sebelum berhenti",
+  "radioSleepCancel": "Batalkan pengatur waktu",
+  "radioSleepAdd15": "+15 mnt",
+  "radioSleepLeft": "Berhenti dalam {time}",
+  "@radioSleepLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepMinutes": "{count} mnt",
+  "@radioSleepMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepOneHour": "1 jam",
+  "radioSleepTwoHours": "2 jam",
+  "radioSleepHours": "{count} jam",
+  "@radioSleepHours": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioAdhanPause": "Jeda radio saat Azan",
+  "radioAdhanPauseSub": "Dijeda sementara dan dilanjutkan setelah Azan",
+  "radioAdhanPaused": "Dijeda untuk Azan",
+  "radioLiveStream": "Siaran langsung",
+  "radioStationsTitle": "Stasiun",
+  "radioSearchHint": "Cari qari atau stasiun…",
+  "radioFilterAll": "Semua",
+  "radioFilterFavorites": "Favorit",
+  "radioFilterRecent": "Terbaru",
+  "radioNoResults": "Tidak ada hasil",
+  "radioNoFavorites": "Ketuk ♥ untuk menambahkan stasiun ke favorit",
+  "radioNoRecent": "Anda belum mendengarkan stasiun mana pun",
+  "radioAddFavorite": "Tambahkan ke favorit",
+  "radioRemoveFavorite": "Hapus dari favorit",
+  "radioRiwayaLabel": "Riwayat Qira'at",
+  "radioReconnecting": "Menyambungkan kembali…",
+  "radioPlaybackFailed": "Gagal memutar stasiun ini saat ini",
+  "radioContinueListening": "Lanjutkan mendengarkan",
+  "radioTapToPlay": "Ketuk untuk memutar",
+  "radioKindQuran": "Al-Qur'an",
+  "radioKindTafsir": "Tafsir",
+  "radioKindLectures": "Sirah & kajian",
+  "radioKindHadith": "Hadis & fikih",
+  "radioKindDhikr": "Zikir & rukyah",
+  "radioKindTranslation": "Terjemahan",
+  "radioKindNasheed": "Nasyid",
+  "radioRiwayaWarsh": "Warsy",
+  "radioRiwayaQalun": "Qalun",
+  "radioRiwayaDuri": "Ad-Duri",
+  "radioRiwayaSusi": "As-Susi",
+  "radioRiwayaShuba": "Syu'bah",
+  "radioRiwayaBazzi": "Al-Bazzi",
+  "radioRiwayaQunbul": "Qunbul",
+  "homeRamadanLetterChip": "✉️ Surat Ramadan",
+  "homeAtYourAgeChip": "🎂 Di usiamu",
+  "homeDuaJarChip": "🫙 Toples doa",
+  "homeDailyBlessingsChip": "🌴 Nikmat harian",
+  "khatmaAcceptedTitle": "Semoga Allah menerima khatammu 🎉",
+  "khatmaStartTitle": "Mulai khatam Al-Qur'an",
+  "khatmaStartSub": "Wirid harian sesuai waktumu — kami lacak progresnya.",
+  "khatmaTodayWirdTitle": "Wirid Al-Qur'an hari ini",
+  "khatmaStartsOn": "Mulai {date}",
+  "@khatmaStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayDone": "Wirid hari ini selesai ✓",
+  "khatmaPagesLeft": "Sisa {count} halaman",
+  "@khatmaPagesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaContinueBtn": "Baca",
+  "marksViewAllCount": "Lihat semua tanda ({count})",
+  "@marksViewAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marksEmptyTitle": "Simpan ayat favoritmu",
+  "marksEmptyDesc": "Ketuk ayat mana saja saat membaca untuk menambah penanda, sorotan, atau catatan agar mudah diakses di sini.",
+  "ayahLabel": "Ayat",
+  "unknownLabel": "Tidak diketahui",
+  "termsQuestionsPrompt": "Ada pertanyaan tentang ketentuan ini?",
+  "emailAction": "Email",
+  "sadaqaTitle": "Sedekah jariyah",
+  "sadaqaNarratedMuslim": "HR. Muslim",
+  "sadaqaYourInviteCode": "Kode undangan Anda",
+  "sadaqaCodeCopied": "Kode disalin",
+  "sadaqaShareApp": "Bagikan aplikasi",
+  "sadaqaShareWhatsApp": "Bagikan lewat WhatsApp",
+  "sadaqaFirstSharePrompt": "Buat bagikan pertamamu 🌱",
+  "sadaqaSharedCount": "Anda membagikan {count} kali — semoga Allah menerimanya",
+  "@sadaqaSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sadaqaFriendCodePrompt": "Punya kode undangan dari teman?",
+  "sadaqaInvalidCode": "Kode tidak valid (contoh: BSH-AB3K9)",
+  "sadaqaOwnCodeError": "Itu adalah kode Anda sendiri",
+  "sadaqaRecordedInvite": "Undangan {code} tercatat — semoga Allah membalas kebaikan mereka",
+  "@sadaqaRecordedInvite": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeTitle": "Syukran lillah",
+  "gratitudePrompt": "Nikmat apa yang Anda sadari hari ini? 🤍",
+  "gratitudeHint": "misal: secangkir teh hangat, telepon dari ibu…",
+  "gratitudeSavedLabel": "Tersimpan ✓ — Alhamdulillah",
+  "gratitudeNightlyTitle": "Pertanyaan setiap malam",
+  "gratitudeNightlySub": "Notifikasi tenang satu jam setelah Isya (dilewati jika Anda sudah menulis hari ini)",
+  "gratitudeMonthCardTitle": "Kartu syukur — {month} {year} H",
+  "@gratitudeMonthCardTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeMonthEmpty": "Belum ada nikmat ditulis bulan ini. Baris pertama malam ini memulai kartunya 🌱",
+  "gratitudeMonthCount": "{count} nikmat bulan ini — di akhir bulan kartu Anda siap dibagikan.",
+  "@gratitudeMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeShareCard": "Bagikan kartu bulan ini",
+  "gratitudeHistoryTitle": "Nikmat-nikmat Anda",
+  "gratitudeDeviceOnlyNote": "Semua yang Anda tulis hanya tersimpan di perangkat Anda.",
+  "gratitudeImageError": "Gagal membuat gambar",
+  "gratitudeCardHeader": "Nikmat {month} {year} H",
+  "@gratitudeCardHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardSubtitle": "Alhamdulillah atas segala nikmat-Nya 🤍",
+  "gratitudeCardMore": "dan {count} lainnya…",
+  "@gratitudeCardMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardFooter": "Aplikasi Boshra",
+  "treasureTitle": "Peti Harta Karun",
+  "treasureMyCollection": "🗂️ Koleksiku ({opened}/{total})",
+  "@treasureMyCollection": {
+    "placeholders": {
+      "opened": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureReadyTitle": "Peti Jumatmu sudah siap!",
+  "treasureClosedTitle": "Peti masih tertutup",
+  "treasureReadySub": "Kejutan di dalamnya: doa langka, fakta, atau kisah singkat",
+  "treasureNextInDays": "Peti berikutnya dalam {days} hari",
+  "@treasureNextInDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureOpenBtn": "Buka peti",
+  "treasureLocked": "Terkunci",
+  "treasureKindDua": "🤲 Doa",
+  "treasureKindFact": "💡 Fakta",
+  "treasureKindStory": "📖 Kisah",
+  "treasureRarityRare": "Langka ⭐⭐⭐",
+  "treasureRaritySpecial": "Istimewa ⭐⭐",
+  "treasureRarityCommon": "Umum ⭐",
+  "treasureNewBanner": "🎉 Harta karun baru!",
+  "namesOfAllahTitle": "Asmaul Husna",
+  "namesTestYourself": "Uji dirimu",
+  "namesMemorizedProgress": "Terhafal {done} dari {total}",
+  "@namesMemorizedProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesFilterMemorized": "Terhafal",
+  "namesFilterRemaining": "Tersisa",
+  "namesMemorizedCheck": "Terhafal ✓",
+  "namesMarkMemorized": "Saya sudah hafal",
+  "namesLearnMore": "Pelajari lebih lanjut",
+  "namesPracticeScore": "Skor Anda: {score} / {total}",
+  "@namesPracticeScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesPracticeQuestion": "Asma Allah manakah yang berarti:",
+  "copiedToClipboard": "Disalin",
+  "copy": "Salin",
+  "save": "Simpan",
+  "back": "Kembali",
+  "adhanChooseMuadhin": "Pilih Muazin",
+  "adhanMuadhinDesc": "Muazin terpilih akan berkumandang saat waktu shalat tiba.",
+  "defaultLabel": "Default",
+  "placeSearchHint": "Cari kota, kelurahan, atau alamat…",
+  "placeLocateFailed": "Gagal menemukan tempat tersebut, coba yang lain",
+  "placeNoResults": "Tidak ada hasil untuk \"{query}\"",
+  "@placeNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "mapCurrentLocFailed": "Gagal mendapatkan lokasi Anda saat ini",
+  "mapPrayerLocationLabel": "Lokasi jadwal shalat",
+  "mapFindingName": "Mencari nama tempat…",
+  "mapPointOnMap": "Titik di peta",
+  "mapConfirmLocation": "Konfirmasi lokasi ini",
+  "locHelpServiceOff": "Layanan lokasi (GPS) mati",
+  "locHelpPermissionDenied": "Izin lokasi belum diberikan",
+  "locHelpMockLocation": "Ponsel menggunakan lokasi palsu",
+  "locHelpTzMismatch": "Lokasi bertentangan dengan zona waktu perangkat",
+  "locHelpInaccurate": "Ponsel gagal mendapatkan titik akurat",
+  "locHelpIntro": "Coba langkah berikut secara berurutan (mengatasi ~95% kasus):",
+  "locHelpStepCommon": "Pastikan Lokasi AKTIF dari pengaturan cepat.",
+  "locHelpStepGoogleAccuracy": "Pengaturan → Lokasi → aktifkan Akurasi Lokasi Google.",
+  "locHelpStepAppPerm": "Pengaturan → Aplikasi → Boshra → Izin → Lokasi: Saat digunakan + Lokasi tepat.",
+  "locHelpStepBattery": "Pengaturan → Baterai → Boshra → izinkan aktivitas latar belakang tanpa batasan.",
+  "locHelpStepSamsungAccuracy": "Pengaturan → Lokasi → Layanan lokasi → Tingkatkan akurasi: aktifkan pemindaian Wi-Fi dan Bluetooth.",
+  "locHelpStepPowerSaving": "Matikan Penghemat Daya sementara, lalu ketuk Coba Lagi dan tunggu ~20 detik dekat jendela.",
+  "locHelpStepMockOff": "Jika aplikasi Lokasi Palsu aktif di Opsi Pengembang, matikan.",
+  "locHelpStepHuawei": "Aktifkan: Pengaturan → Lokasi → Lanjutan → Tingkatkan akurasi lokasi.",
+  "locHelpOpenAccuracy": "Buka pengaturan akurasi lokasi",
+  "locHelpOpenAppSettings": "Pengaturan aplikasi (izin)",
+  "locHelpChooseCity": "Pilih kota manual (100% andal)",
+  "ayahSajdaNote": "Ayat ini adalah ayat sajdah (disunahkan sujud tilawah).",
+  "ayahPlayFromHere": "Putar dari sini (ikuti bacaan)",
+  "ayahMarkHighlightNote": "Penanda · sorotan · catatan",
+  "surahInfoFetchFailed": "Maaf, gagal mengambil informasi untuk surah ini.",
+  "surahInfoServerError": "Terjadi kesalahan saat menghubungi server.",
+  "storageOf3Gb": "dari 3 GB",
+  "prayerLocUpdatedPrecisely": "Lokasi diperbarui dengan akurat ✓",
+  "prayerLocManual": "Dipilih secara manual",
+  "prayerLocDefault": "Lokasi default (tidak akurat)",
+  "prayerLocNetwork": "Perkiraan (jaringan) — mohon konfirmasi kota Anda",
+  "prayerLocCached": "Lokasi terakhir tersimpan",
+  "prayerLocAutoGps": "Otomatis (GPS)",
+  "prayerAlertTypeTitle": "Jenis pengingat per shalat",
+  "prayerAlertTypeSub": "Azan penuh / pengingat singkat / senyap — dengan pratinjau langsung",
+  "openAction": "Buka",
+  "checkNowAction": "Periksa sekarang",
+  "willAdhanWorkSub": "Periksa izin, baterai, lokasi, dan jadwal terakhir",
+  "chooseYourCityAction": "Pilih kota Anda",
+  "updateMyLocationAction": "Perbarui lokasiku",
+  "showOnMapAction": "Tampilkan di peta",
+  "changeCityAction": "Ganti kota",
+  "wrongLocationAction": "Lokasi salah?",
+  "fridayRemindersTitle": "Pengingat Jumat",
+  "fridayRemindersSub": "5 pengingat: shalawat kepada Nabi ﷺ dan Surah Al-Kahfi (Kamis malam → Asar)",
+  "fridayRemindersTimes": "Kamis bakda Isya · sebelum Subuh · terbit · bakda Zuhur · bakda Asar",
+  "aboutTitle": "Tentang Boshra",
+  "aboutTagline": "Pendamping Islami Harianmu • 100% Gratis & Bebas Iklan",
+  "aboutMissionTitle": "Misi Kami",
+  "aboutMissionBody": "Boshra dirancang untuk menjadi ruang spiritual yang tenang; memadukan jadwal shalat dan Azan yang akurat, membaca serta merenungi Al-Qur'an, pelacakan kebiasaan shalat melalui taman shalat dan burung Boshra, beserta wawasan Islami lewat kuis Sahabat dan 99 Asmaul Husna — semuanya dalam lingkungan bebas iklan dan bebas gangguan.",
+  "aboutCoreFeatures": "Fitur Utama",
+  "aboutFeatQuranTitle": "Al-Qur'an Al-Karim & Tafsir",
+  "aboutFeatQuranSub": "Rasm Utsmani, Tafsir ringkas, indeks Surah, dan rencana Khatam pribadi.",
+  "aboutFeatAudioTitle": "Audio Al-Qur'an & Unduhan Luring",
+  "aboutFeatAudioSub": "Tilawah merdu dari para qari ternama dengan unduhan surah lengkap untuk luring.",
+  "aboutFeatPrayerTitle": "Jadwal Shalat Akurat & Azan",
+  "aboutFeatPrayerSub": "Perhitungan presisi, 9 suara muazin ikonik, spanduk Azan yang mudah ditutup, dan pengingat pra-shalat.",
+  "aboutFeatBirdTitle": "Burung Pendamping Boshra",
+  "aboutFeatBirdSub": "Pendamping interaktif yang menemani shalatmu, berkunjung ke masjid, dan membawa hadiah nabawi.",
+  "aboutFeatGardenTitle": "Taman Shalat & Rentetan",
+  "aboutFeatGardenSub": "Taman spiritual yang bertumbuh dengan pohon per shalat, semakin subur bersama rentetan harianmu.",
+  "aboutFeatQuizTitle": "Kuis Sahabat (365 Hari)",
+  "aboutFeatQuizSub": "Pertanyaan harian dari Sirah dengan tingkat kesulitan, poin, dan medali kehormatan.",
+  "aboutFeatNamesTitle": "99 Asmaul Husna",
+  "aboutFeatNamesSub": "Jelajahi makna, penjelasan, dan renungan spiritual dari 99 Nama Allah yang Indah.",
+  "aboutFeatChestTitle": "Peti Jumat & Harta Mingguan",
+  "aboutFeatChestSub": "Hadiah mingguan hari Jumat, sunnah nabawi, dan pengingat spiritual untuk hari Jumat.",
+  "aboutFeatTasbihTitle": "Tasbih Pintar & Zikir",
+  "aboutFeatTasbihSub": "Zikir pagi/petang, Hisnul Muslim, dengan tasbih digital bergetar haptik.",
+  "aboutFeatQiblaTitle": "Kompas Kiblat Presisi",
+  "aboutFeatQiblaSub": "Kompas waktu nyata yang menunjuk akurat ke arah Ka'bah yang Mulia.",
+  "aboutFeatRadioTitle": "165+ Radio Islami Langsung",
+  "aboutFeatRadioSub": "Siaran 24/7 untuk stasiun Al-Qur'an internasional, Tafsir, dan kajian Islami.",
+  "aboutFeatBattlesTitle": "Simulator Peperangan Interaktif",
+  "aboutFeatBattlesSub": "Kanvas animasi interaktif dan rangkuman strategis sejarah peperangan awal Islam.",
+  "aboutFeatThemeTitle": "Tema Langit Hidup",
+  "aboutFeatThemeSub": "Estetika dinamis yang menyatu dengan fase matahari dan suasana langit secara nyata.",
+  "aboutConnectSection": "Terhubung & Dukungan",
+  "aboutRateTitle": "Beri Rating Boshra di Google Play",
+  "aboutRateSub": "Ulasan bintang 5 Anda membantu lebih banyak Muslim menemukan Boshra",
+  "aboutShareTitle": "Bagikan Boshra kepada Orang Tercinta",
+  "aboutShareSub": "Berbagi pahala dengan menyebarkan aplikasi kepada keluarga dan teman",
+  "aboutShareMessage": "Boshra: Pendamping Islami harianmu dengan Al-Qur'an, Azan, Zikir, dan pelacak ibadah — 100% gratis dan bebas iklan:\nhttps://play.google.com/store/apps/details?id=com.app.boshra",
+  "aboutWhatsappTitle": "Dukungan WhatsApp",
+  "aboutWhatsappSub": "Usulkan fitur baru atau kirim masukan secara langsung",
+  "aboutEmailTitle": "Email Pengembang",
+  "aboutLicensesTitle": "Lisensi Sumber Terbuka",
+  "aboutLicensesSub": "Pustaka sumber terbuka pihak ketiga yang memungkinkan hadirnya Boshra",
+  "aboutLegalese": "Boshra adalah wakaf gratis karena Allah • Dipersembahkan untuk Umat",
+  "aboutDevelopedBy": "Dikembangkan Oleh",
+  "aboutDeveloperName": "Eng. Mahmoud Ashraf",
+  "aboutDedicationBadge": "Sedekah Jariyah • Mengenang Almarhumah",
+  "aboutDedicationPerson": "Mohon doakan rahmat dan ampunan untuk almarhumah:\nBoshra Mohamed",
+  "aboutDedicationDua": "“Semoga Allah melimpahkan rahmat dan ampunan-Nya yang luas kepada beliau, menerangi peristirahatannya, dan memasukkannya ke Surga Tertinggi (Al-Firdaus) tanpa hisab.”",
+  "aboutClosingDua": "“Ya Allah, jadikanlah amal ini ikhlas semata-mata mengharap Wajah-Mu yang Mulia, serta sedekah jariyah bagi diriku, kedua orang tuaku, dan setiap orang yang turut mengembangkan serta menyebarkannya.”",
+  "aboutVersionLine": "Versi {version} (Build {build})",
+  "@aboutVersionLine": {
+    "placeholders": {
+      "build": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutFooterLove": "Dibuat dengan penuh pengabdian untuk Umat 🤍",
+  "privacyPermsSectionTitle": "Izin & Alasan Diperlukan",
+  "privacyPermsSectionSub": "Kami hanya meminta izin yang penting untuk fitur ibadah yang akurat:",
+  "privacyPermLocationTitle": "Akses Lokasi (Opsional)",
+  "privacyPermLocationReason": "Opsional — digunakan untuk menghitung jadwal shalat yang akurat, arah Kiblat (secara lokal), dan masjid terdekat. Saat daring, koordinat hanya dikirim ke layanan eksternal yang diperlukan (AlAdhan, Open-Meteo, serta Google Maps/Places atau OpenStreetMap hanya saat membuka peta atau masjid terdekat). Anda dapat menolak izin dan memilih kota secara manual.",
+  "privacyPermLocationStatus": "Opsional • Kota Manual Didukung",
+  "privacyPermNotifTitle": "Izin Notifikasi",
+  "privacyPermNotifReason": "Untuk mengumandangkan Azan saat waktu shalat, pengingat pra-shalat, zikir pagi/petang harian, dan pemberitahuan saat surat dari Pos Boshra tiba (jika diaktifkan).",
+  "privacyPermNotifStatus": "Pengingat Azan",
+  "privacyPermAlarmTitle": "Izin Alarm Tepat Waktu",
+  "privacyPermAlarmReason": "Diperlukan di Android untuk memicu Azan tepat pada detiknya, bahkan saat perangkat sedang tidur.",
+  "privacyPermAlarmStatus": "Waktu Tepat",
+  "privacyPermStorageTitle": "Akses Penyimpanan",
+  "privacyPermStorageReason": "Untuk menyimpan tilawah Al-Qur'an yang diunduh agar dapat didengarkan secara luring tanpa internet.",
+  "privacyPermStorageStatus": "Audio Luring",
+  "privacyPermMicTitle": "Mikrofon & Pencarian Suara",
+  "privacyPermMicReason": "Digunakan secara opsional hanya saat Anda mengetuk pencarian suara untuk mencari ayat Al-Qur'an. Suara Anda tidak pernah direkam, disimpan, atau dikirim ke server kami.",
+  "privacyPermMicStatus": "Opsional • Hanya Pencarian",
+  "privacyPermBatteryTitle": "Pengecualian Penghemat Baterai",
+  "privacyPermBatteryReason": "Mencegah manajemen daya Android menghentikan atau menunda alarm Azan di latar belakang.",
+  "privacyPermBatteryStatus": "Tetap Aktif di Latar Belakang",
+  "privacyGuaranteesTitle": "Jaminan Data & Privasi",
+  "privacyGuaranteesSub": "Prinsip yang tidak pernah kami kompromikan:",
+  "privacyGuarLocalTitle": "Data Anda Tetap di Perangkat Anda",
+  "privacyGuarLocalDesc": "Catatan shalat, progres taman, poin kuis sahabat, rencana khatam, dan hitungan tasbih Anda tersimpan sepenuhnya di perangkat lokal. Satu-satunya pengecualian adalah Pos Boshra opsional, seperti dijelaskan di bawah.",
+  "privacyGuarNoAdsTitle": "100% Non-Komersial & Bebas Iklan",
+  "privacyGuarNoAdsDesc": "Tanpa jaringan iklan, tanpa SDK pelacak komersial, dan nol monetisasi. Wakaf murni karena Allah.",
+  "privacyGuarRadioTitle": "Siaran Publik & Resmi",
+  "privacyGuarRadioDesc": "Radio Islami langsung dan audio Al-Qur'an dialirkan langsung dari sumber siaran Islami publik yang tepercaya.",
+  "privacyGuarExternalTitle": "Layanan Eksternal & GPS vs. IP",
+  "privacyGuarExternalDesc": "Boshra tidak menjalankan server yang menyimpan lokasi Anda. Saat diperlukan, koordinat dikirim langsung ke AlAdhan (jadwal shalat), Open-Meteo (cuaca & zona waktu), dan Google Maps/Places atau OpenStreetMap (hanya saat membuka peta atau masjid terdekat). Jika GPS ditolak, perkiraan kota dapat menggunakan IP saja. Harga logam zakat & kurs mata uang diambil dari API publik hanya saat dibuka.",
+  "privacyZeroServerTitle": "Tanpa Kontak Server Sebelum Persetujuan",
+  "privacyZeroServerDesc": "Firebase, masuk anonim, dan token notifikasi push tidak pernah diinisialisasi atau dikirim kecuali Anda secara eksplisit mengaktifkan Pos Boshra.",
+  "privacyManageTitle": "Kelola Izin",
+  "privacyOpenAppPermsTitle": "Buka Pengaturan Izin Aplikasi",
+  "privacyOpenAppPermsSub": "Ubah izin lokasi, mikrofon, penyimpanan, dan notifikasi di pengaturan sistem",
+  "privacySystemNotifTitle": "Pengaturan Notifikasi Sistem",
+  "privacySystemNotifSub": "Atur saluran notifikasi, suara Azan, dan spanduk layar kunci",
+  "privacyReadTermsTitle": "Baca Syarat & Ketentuan Lengkap",
+  "privacyReadTermsSub": "Panduan penggunaan resmi dan ketentuan konten keagamaan",
+  "privacyFooterNote": "Kami menjaga privasi dan keamanan Anda sebagaimana kami menjaga milik kami sendiri. Semoga Allah menerima amal kebaikan kita bersama.",
+  "tasbihTitle": "Tasbih pintar",
+  "tasbihGoalReached": "MasyaAllah! Target harian {goal} tercapai 🎯",
+  "@tasbihGoalReached": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihNewBadge": "Lencana baru",
+  "tasbihYourGift": "Hadiah Anda",
+  "tasbihMayAllahAccept": "Semoga Allah menerimanya 🤍",
+  "tasbihSeqComplete": "Rangkaian selesai — semoga Allah menerimanya.\nUntuk menggenapkan 100: “La ilaha illallah wahdahu la syarika lah, lahul-mulku wa lahul-hamdu wa huwa 'ala kulli syai'in qadir”",
+  "tasbihNextLabel": "Berikutnya",
+  "tasbihRestartTitle": "Ulangi hitungan dari nol?",
+  "tasbihRestartBody": "Total keseluruhan Anda tetap tersimpan di statistik.",
+  "tasbihRestartAction": "Ulangi",
+  "tasbihSeqFixedToast": "Ukuran putaran tetap selama rangkaian bakda shalat",
+  "tasbihEyesFreeToast": "Mode tanpa melihat — ketuk di mana saja",
+  "tasbihEyesFreeTip": "Mode tanpa melihat",
+  "tasbihStatsTip": "Statistik",
+  "tasbihSugFriday": "Hari Jumat — perbanyak shalawat kepada Nabi ﷺ",
+  "tasbihSugMorning": "Zikir pagi: Subhanallah wa bihamdih ×100",
+  "tasbihSugEvening": "Zikir petang: Subhanallah wa bihamdih ×100",
+  "tasbihSugNight": "Tutup harimu dengan istigfar",
+  "tasbihSugTahlil": "Zikir terbaik: La ilaha illallah",
+  "tasbihEndSetTip": "Akhiri rangkaian",
+  "tasbihGoalRaised": "Target harian dinaikkan menjadi {goal} 💪",
+  "@tasbihGoalRaised": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihRoundsDoneCount": "{count} putaran selesai",
+  "@tasbihRoundsDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihUndoTip": "Urungkan satu butir",
+  "tasbihRoundPill": "Putaran: {count}",
+  "@tasbihRoundPill": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihOpenCount": "Hitungan bebas",
+  "tasbihResetTip": "Ulangi",
+  "tasbihGestureHint": "Ketuk di mana saja · atau usap ke atas seperti menarik butir tasbih",
+  "tasbihExitTip": "Keluar",
+  "tasbihTodayWord": "hari ini",
+  "tasbihMyOwnDhikr": "Zikirku sendiri",
+  "tasbihTypeDhikrHint": "Tulis zikir atau doa Anda",
+  "addAction": "Tambah",
+  "tasbihCustomCountTitle": "Hitungan kustom",
+  "tasbihCustomCountHint": "misal: 700",
+  "doneAction": "Selesai",
+  "tasbihChooseDhikr": "Pilih zikir Anda",
+  "tasbihAfterPrayerSet": "Rangkaian bakda shalat",
+  "tasbihTodayAndAllTime": "Hari ini {today} · Total {total}",
+  "@tasbihTodayAndAllTime": {
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihDeleteDhikrTitle": "Hapus zikir ini?",
+  "tasbihRoundSizeTitle": "Jumlah per putaran",
+  "tasbihOpenInfinity": "Bebas ∞",
+  "tasbihCustomLabel": "Kustom",
+  "tasbihSettingsTitle": "Pengaturan tasbih",
+  "tasbihHapticsLabel": "Getaran di setiap butir",
+  "tasbihHapticOff": "Mati",
+  "tasbihHapticSoft": "Lembut",
+  "tasbihHapticStrong": "Kuat",
+  "tasbihClickSound": "Suara klik lembut",
+  "tasbihDailyGoalLabel": "Target harian",
+  "tasbihBeadMaterialLabel": "Bahan butir — terbuka lewat target & lencana",
+  "tasbihNewTag": "Baru",
+  "tasbihBadgeEarned": "Selamat — lencana diraih ✓",
+  "tasbihBadgeGiftsTitle": "Hadiah lencana ini",
+  "tasbihUseItAction": "Gunakan",
+  "tasbihStatsTitle": "Statistik tasbih",
+  "tasbihLast7Days": "7 hari terakhir",
+  "tasbihLast12Weeks": "12 pekan terakhir",
+  "tasbihByDhikr": "Berdasarkan zikir",
+  "tasbihYourBadges": "Lencana Anda",
+  "tasbihAllTimeTitle": "Total tasbih sepanjang waktu",
+  "tasbihTitlePrefix": "Gelar",
+  "tasbihAllMilestonesPassed": "Anda telah melewati semua pencapaian — barakallahu fiikum 🤍",
+  "tasbihToReachNext": "{left} lagi untuk mencapai {target}",
+  "@tasbihToReachNext": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihThisWeek": "Pekan ini",
+  "tasbihDayStreak": "Rentetan hari",
+  "tasbihBestStreak": "Rentetan terbaik",
+  "tasbihRoundsLabel": "Putaran selesai",
+  "tasbihBestDay": "Hari terbaik",
+  "tasbihGoalsReached": "Target tercapai",
+  "tasbihSalawatLabel": "Shalawat",
+  "tasbihBadgesLabel": "Lencana",
+  "tasbihLessLabel": "Sedikit",
+  "tasbihMoreLabel": "Banyak",
+  "tasbihEmptyStats": "Hitung tasbih pertamamu dan setiap zikir akan muncul di sini 🌱",
+  "tasbihOtherAdhkar": "Zikir lainnya",
+  "tasbihNextReward": "Hadiah berikutnya",
+  "tasbihLeftWord": "Tersisa",
+  "tasbihShareCardTitle": "Tasbihku di Boshra",
+  "tasbihShareTodaySub": "tasbih hari ini",
+  "deleteAction": "Hapus",
+  "settingsLabel": "Pengaturan",
+  "todayLabel": "Hari ini",
+  "shareAchievementTip": "Bagikan",
+  "loadingEllipsis": "Memuat…",
+  "stopAction": "Hentikan",
+  "readerFollowAlongTip": "Ikuti bacaan",
+  "readerRepeatTip": "Ulangi",
+  "readerRepeatEachAyah": "Ulangi tiap ayat",
+  "readerRepeatEachSub": "Sangat cocok untuk menghafal dan murajaah.",
+  "readerRepeatOff": "Mati",
+  "readerRepeatEndless": "Tanpa henti ∞",
+  "readerLoopSurah": "Ulangi surah",
+  "readerAutoNextSurah": "Lanjut ke surah berikutnya",
+  "readerSleepChip": "Tidur",
+  "readerEndOfSurah": "Akhir surah",
+  "readerAtEndOfSurah": "Di akhir surah",
+  "readerBgLabel": "Latar belakang",
+  "readerThemeAuto": "Otomatis",
+  "readerThemePaper": "Kertas hangat",
+  "readerThemeWarmNight": "Malam hangat",
+  "readerThemeBlack": "Hitam",
+  "readerThemeSky": "Ikuti langit",
+  "readerThemeSkyHint": "Beralih ke halaman malam hangat setelah Magrib hingga Subuh, sesuai lokasi Anda.",
+  "readerFontLabel": "Huruf",
+  "readerFontSizeLabel": "Ukuran huruf",
+  "readerLineSpacingLabel": "Jarak baris",
+  "readerTajweedTitle": "Warna tajwid",
+  "readerTajweedSub": "Warna berasal dari teks tajwid yang terverifikasi.",
+  "readerTajweedMissingTitle": "Data tajwid belum terpasang",
+  "readerTajweedMissingBody": "Data warna tajwid belum tersedia; hukum tajwid tidak pernah ditebak otomatis demi menjaga akurasi.",
+  "readerAutoScrollTitle": "Gulir otomatis",
+  "readerFocusModeTitle": "Mode fokus",
+  "readerFocusModeSub": "Menyembunyikan bilah atas dan bawah. Ketuk tombol mata untuk kembali.",
+  "okAction": "Oke",
+  "marksScreenTitle": "Tandaku",
+  "marksNewCollection": "Koleksi baru",
+  "marksCollectionNameHint": "Nama",
+  "marksCollectionLabel": "Koleksi",
+  "marksHighlightColorLabel": "Warna sorotan",
+  "marksNoteOptionalLabel": "Catatan (opsional)",
+  "marksDeleteCollectionTitle": "Hapus koleksi?",
+  "marksDeleteCollectionBody": "Tanda di dalamnya akan dipindahkan ke “Penanda”.",
+  "marksEmptyScreenHint": "Belum ada tanda.\nKetuk ayat mana saja saat membaca, lalu pilih “Penanda · sorotan · catatan”.",
+  "editAction": "Ubah",
+  "marksListenAndFollow": "Dengar & ikuti",
+  "moodAyahTitle": "Ayat untuk suasana hatimu",
+  "moodHowDoYouFeel": "Bagaimana perasaanmu saat ini?",
+  "moodChooseSub": "Pilih, dan kami akan menampilkan ayat yang menenangkanmu.",
+  "moodWriteGratitude": "Tulis syukur hari ini",
+  "moodShuffle": "Acak",
+  "moodAudioError": "Gagal memutar audio",
+  "readingStatsTitle": "Statistikku",
+  "readingStatsTodayTime": "Hari ini",
+  "readingStatsAyahsRead": "Ayat dibaca/didengar",
+  "readingStatsCalendar": "Kalender membaca",
+  "readingStatsYourYear": "Tahun {year} Anda bersama Al-Qur'an",
+  "@readingStatsYourYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsShareSummary": "Bagikan ringkasanmu",
+  "readingStatsShareFailed": "Gagal membagikan",
+  "readingStatsMyYear": "Tahun {year} saya bersama Al-Qur'an",
+  "@readingStatsMyYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsWithQuran": "bersama Al-Qur'an",
+  "readingStatsAyahsWord": "ayat",
+  "readingStatsActiveDays": "hari aktif",
+  "readingStatsMostVisited": "Surah paling sering dibuka",
+  "readingStatsCompletedKhatmas": "Khatam selesai: {count}",
+  "@readingStatsCompletedKhatmas": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPlanTitle": "Rencana khatam",
+  "khatmaSetupHeadline": "Mulai khatam sesuai ritmemu",
+  "khatmaSetupSub": "Kami membagi Mushaf (604 halaman) ke hari-hari dan melacak progres saat Anda membaca.",
+  "khatmaPreset30Days": "Khatam 30 hari",
+  "khatmaPresetRamadan": "Khatam Ramadan",
+  "khatmaPreset3Months": "Khatam 3 bulan",
+  "khatmaPresetCustom": "Durasi kustom",
+  "khatmaDaysCount": "{days} hari",
+  "@khatmaDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDailyWirdApprox": "Wirid harian Anda ≈ {pages} halaman",
+  "@khatmaDailyWirdApprox": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaStartDate": "Tanggal mulai",
+  "khatmaStartFromLast": "Mulai dari tempat terakhir berhenti",
+  "khatmaStartFromLastSub": "Jika tidak, kita mulai dari awal.",
+  "khatmaRemindAfterFajr": "Ingatkan setelah Subuh",
+  "khatmaAfterFajrBy": "Setelah Subuh selama",
+  "khatmaStartBtn": "Mulai khatam",
+  "khatmaAheadBy": "Lebih cepat {pages} halaman dari rencana",
+  "@khatmaAheadBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaBehindBy": "Tertinggal {pages} halaman",
+  "@khatmaBehindBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDayOfTotal": "Hari {day} dari {total}",
+  "@khatmaDayOfTotal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPagesProgress": "{read} / {target} halaman",
+  "@khatmaPagesProgress": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayWirdShort": "Wirid hari ini",
+  "khatmaCatchUpNotice": "Anda tertinggal {behind} halaman. Baca {remaining} hari ini untuk mengejar, atau bagi ke sisa hari ({perDay} halaman per hari).",
+  "@khatmaCatchUpNotice": {
+    "placeholders": {
+      "behind": {
+        "type": "String"
+      },
+      "perDay": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaRespawnPlan": "Atur ulang pembagian rencana",
+  "khatmaOverdueNotice": "Masa rencana berakhir dengan halaman tersisa. Lanjutkan dengan rencana baru 7 hari?",
+  "yesAction": "Ya",
+  "khatmasWord": "Khatam",
+  "khatmaLast10NightsTitle": "Pengingat sepuluh malam terakhir Ramadan",
+  "khatmaLast10NightsSub": "Notifikasi setiap malam setelah Isya, menandai malam-malam ganjil.",
+  "khatmaFinishedBtn": "Saya sudah selesai",
+  "khatmaDeletePlan": "Hapus rencana",
+  "khatmaDeletePlanBody": "Progres Anda dalam rencana ini akan dihapus.",
+  "khatmaDuaText": "Ya Allah, rahmatilah aku dengan Al-Qur'an, dan jadikanlah ia imam, cahaya, petunjuk, dan rahmat bagiku.",
+  "khatmaStartNewBtn": "Mulai khatam baru",
+  "quranSajdaToast": "۩ Tempat sujud tilawah — disunahkan bersujud saat mendengarnya.",
+  "quranCloseSurahTip": "Tutup Surah",
+  "quranSearchTip": "Cari di Al-Qur'an",
+  "quranSurahsListTip": "Daftar surah",
+  "quranShowBarsTip": "Tampilkan bilah",
+  "quranSearchBarPlaceholder": "Cari kata, ayat, topik, atau lewat suara…",
+  "quranCardKhatmaSub": "Wirid harian sesuai waktumu",
+  "quranCardMarksSub": "Penanda, sorotan, catatan",
+  "quranCardMoodSub": "Ayat yang sesuai perasaanmu",
+  "quranCardStatsSub": "Tahunmu bersama Al-Qur'an",
+  "recitationBgEnabled": "Pemutaran latar belakang aktif, Anda dapat mengunci layar sekarang",
+  "recitationCurrentAyah": "Ayat Saat Ini",
+  "recitationSelectReciter": "Pilih Qari",
+  "searchRecitationFailed": "Gagal memutar tilawah",
+  "searchPickSecondCompare": "Pilih ayat kedua lalu ketuk “Bandingkan”",
+  "searchFilterResults": "Filter hasil",
+  "searchSurahLabel": "Surah",
+  "searchAllSurahs": "Semua surah",
+  "searchJuzLabel": "Juz",
+  "searchAllJuz": "Semua juz",
+  "searchMakki": "Makkiyah",
+  "searchMadani": "Madaniyah",
+  "clearAction": "Hapus",
+  "applyAction": "Terapkan",
+  "searchBoxHint": "Cari: kata, ayat, surah, topik…",
+  "searchVoiceTip": "Pencarian suara",
+  "searchFilterTip": "Filter",
+  "searchPreparingIndex": "Menyiapkan indeks Al-Qur'an…",
+  "searchModeAnywhere": "Di mana saja",
+  "searchModeStartsWith": "Dimulai dengan",
+  "searchModeEndsWith": "Diakhiri dengan",
+  "searchScopeWholeQuran": "Seluruh Al-Qur'an",
+  "searchScopeSharedByMe": "Dibagikan olehku",
+  "searchCompareBanner": "Membandingkan dengan {surah} {ayah} — pilih ayat lain",
+  "@searchCompareBanner": {
+    "placeholders": {
+      "ayah": {
+        "type": "String"
+      },
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoMarksYet": "Belum ada tanda",
+  "searchNoSharedYet": "Anda belum membagikan ayat apa pun",
+  "searchScopeEmptySub": "Ayat-ayat itu akan muncul di sini dan dapat Anda cari di dalamnya.",
+  "searchVoiceClosest": "Ayat terdekat dengan yang Anda ucapkan: “{query}”",
+  "@searchVoiceClosest": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDidYouMean": "Maksud Anda: {suggestion}?",
+  "@searchDidYouMean": {
+    "placeholders": {
+      "suggestion": {
+        "type": "String"
+      }
+    }
+  },
+  "searchForMoodPrefix": "Saat Anda merasa: {mood}",
+  "@searchForMoodPrefix": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDirectResult": "Hasil langsung",
+  "searchFromMarksNotes": "Dari tanda & catatan Anda",
+  "searchPartialResults": "Tidak ada ayat yang memuat semua kata — {count} terdekat",
+  "@searchPartialResults": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchResultsCount": "{count} hasil",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsSub": "Coba kata lebih pendek, tanpa harakat, atau longgarkan mode / filter.",
+  "searchShowMore": "Tampilkan lagi ({count})",
+  "@searchShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSurahWordsTip": "Kata dalam surah",
+  "searchCuratedAyahsCount": "{count} ayat pilihan",
+  "@searchCuratedAyahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecentTitle": "Pencarian terbaru",
+  "searchTryTyping": "Coba ketik…",
+  "searchByMoodTitle": "Sesuai perasaanmu",
+  "searchTopicsTitle": "Topik",
+  "searchVoiceTileTitle": "Ingat sebagian ayat? Bacakan saja",
+  "searchVoiceTileSub": "Kami sarankan ayat yang paling mendekati",
+  "micConsentTitle": "Pencarian Suara di Al-Qur'an",
+  "micConsentSub": "Bacakan sebagian ayat yang Anda ingat dan temukan seketika",
+  "micPillNoRecord": "Tanpa Rekaman",
+  "micPillInstant": "Instan",
+  "micPillOptional": "Opsional",
+  "micRow1Title": "Suara ke Teks Khusus Pencarian",
+  "micRow1Sub": "Mikrofon hanya aktif saat Anda mengetuk pencarian suara.",
+  "micRow2Title": "Privasi Anda Tetap Terjaga",
+  "micRow2Sub": "Suara Anda tidak pernah direkam, disimpan, atau dikirim ke server Boshra.",
+  "micRow3Title": "Selalu Dalam Kendali Anda",
+  "micRow3Sub": "Anda dapat mencabut akses mikrofon kapan saja dari pengaturan perangkat.",
+  "micPermDeniedBanner": "Akses mikrofon sebelumnya ditolak. Aktifkan dari pengaturan aplikasi.",
+  "micDeniedOnceNote": "Izin tidak diberikan. Anda dapat mencoba lagi atau menggunakan pencarian teks.",
+  "micAllowBtn": "Izinkan Pencarian Suara",
+  "micOpenSettingsBtn": "Buka Pengaturan Aplikasi",
+  "notNowAction": "Nanti Saja",
+  "voiceUnavailableErr": "Pengenalan suara tidak tersedia atau izin mikrofon ditolak.",
+  "voiceRecitePrompt": "Bacakan ayat yang Anda ingat",
+  "voiceListening": "Mendengarkan…",
+  "searchContextTip": "Konteks",
+  "searchSimilarAyahsTip": "Ayat serupa",
+  "searchCompareAction": "Bandingkan",
+  "searchWordStatsSummary": "Muncul {occurrences}× dalam {ayahs} ayat di {surahs} surah (semua bentuk)",
+  "@searchWordStatsSummary": {
+    "placeholders": {
+      "ayahs": {
+        "type": "String"
+      },
+      "occurrences": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMakkiMadaniStats": "Makkiyah: {makki} · Madaniyah: {madani}",
+  "@searchMakkiMadaniStats": {
+    "placeholders": {
+      "madani": {
+        "type": "String"
+      },
+      "makki": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMoreSurahsCount": "+{count} surah lainnya",
+  "@searchMoreSurahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCompareTwoTitle": "Bandingkan dua ayat",
+  "searchCompareDiffHint": "Kata yang berbeda disorot warna merah",
+  "searchSimilarSheetTitle": "Ayat yang menyerupai ayat ini",
+  "searchNoSimilarFound": "Tidak ditemukan kecocokan dekat.",
+  "searchTopWordsTitle": "Kata paling sering muncul di {surah}",
+  "@searchTopWordsTitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTopWordsSub": "Bentuk turunan dikelompokkan · ketuk kata untuk mencari dalam surah",
+  "hifzSystemBtn": "Sistem hafalan",
+  "hifzSettingsTitle": "Pengaturan hafalan",
+  "hifzDailyTargets": "Target harian",
+  "hifzTimeLabel": "Waktu",
+  "hifzDailyNewLabel": "Hafalan baru (tanpa target): {count} ayat / hari",
+  "@hifzDailyNewLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewPerSession": "Porsi per sesi murajaah: {count}",
+  "@hifzReviewPerSession": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMaxInterval": "Jeda terjauh antar murajaah: {days} hari",
+  "@hifzMaxInterval": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzWhileLearning": "Saat menghafal",
+  "hifzRepeatListen": "Pengulangan tiap ayat: {count} kali",
+  "@hifzRepeatListen": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHintInReviews": "Petunjuk saat murajaah",
+  "hifzHintInReviewsSub": "Tampilkan kata-kata awal porsi sebelum membaca.",
+  "hifzRemindersSection": "Pengingat & penyemangat",
+  "hifzDailyNewReminder": "Pengingat hafalan baru harian",
+  "hifzReviewReminder": "Pengingat murajaah",
+  "hifzStreakProtection": "Perlindungan rentetan (jika belum berlatih)",
+  "hifzComebackTitle": "“Kami merindukanmu” setelah jeda",
+  "hifzComebackSub": "Sapaan lembut setelah 2, 4, 7, 14 hari tanpa murajaah.",
+  "hifzReminderFootnote": "Setiap pengingat membawa hadis atau ayat penyemangat, dan otomatis dibatalkan begitu Anda menyelesaikannya.",
+  "hifzStatsTitle": "Statistik & pencapaian",
+  "hifzAyahsMemorised": "Ayat terhafal",
+  "hifzStrengthLabel": "Kekuatan",
+  "hifzReviewsDone": "Murajaah selesai",
+  "hifzNewThisWeek": "Ayat baru pekan ini",
+  "hifzTotalTime": "Total waktu",
+  "hifzExamAverage": "Rata-rata ujian",
+  "hifzLast30Days": "30 hari terakhir",
+  "hifzLegendNew": "Baru",
+  "hifzLegendReview": "Murajaah",
+  "hifzExamsSection": "Ujian",
+  "hifzExamOral": "Lisan",
+  "hifzExamQuiz": "Kuis",
+  "hifzAchievementsSection": "Pencapaian",
+  "hifzSearchSurahHint": "Cari surah…",
+  "hifzNewAchievementTitle": "Pencapaian baru!",
+  "alhamdulillahAction": "Alhamdulillah",
+  "hifzToReviewLabel": "untuk dimurajaah",
+  "hifzTodaySummary": "Hari ini: {newAyahs} baru · {reviews} murajaah",
+  "@hifzTodaySummary": {
+    "placeholders": {
+      "newAyahs": {
+        "type": "String"
+      },
+      "reviews": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBeginJourney": "Awali perjalananmu dengan porsi pertama 🌱",
+  "hifzReviewNowPrompt": "Murajaah sekarang sebelum terlupa",
+  "hifzReviewsDoneMsg": "Murajaah selesai — barakallahu fiik 🌟",
+  "hifzStartReview": "Mulai murajaah",
+  "hifzLearnNewBtn": "Hafal baru",
+  "hifzYourGoalSection": "Target Anda",
+  "hifzSetGoalTitle": "Tetapkan target hafalan",
+  "hifzSetGoalSub": "Pilih bagian dan batas waktunya — kami hitung porsi harian dan mengingatkan Anda.",
+  "hifzToolsSection": "Alat",
+  "hifzQuizTitle": "Kuis",
+  "hifzQuizSub": "Uji dirimu",
+  "hifzOralSub": "Untuk guru / orang tua",
+  "hifzMyMapTitle": "Hafalanku",
+  "hifzMyMapSub": "Surah & juz",
+  "hifzLast14Days": "14 hari terakhir",
+  "hifzWeakestPortions": "Porsi terlemah Anda",
+  "hifzReviewThem": "Murajaah sekarang",
+  "hifzGoalComplete": "Target selesai — alhamdulillah 🎉",
+  "hifzGoalOverdue": "Melewati tenggat — sesuaikan atau perpanjang target",
+  "hifzGoalAhead": "Sesuai jalur — lebih cepat {amount}",
+  "@hifzGoalAhead": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGoalBehind": "Tertinggal {amount} — sedikit percepat ritmemu",
+  "@hifzGoalBehind": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStudyDaysLeft": "Sisa {days} hari belajar",
+  "@hifzStudyDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAtYourPace": "dengan ritmemu {date}",
+  "@hifzAtYourPace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDayToday": "Hari istirahat hari ini 🌿",
+  "hifzTodayGoalProgress": "Hari ini: {perDay} · selesai {done}",
+  "@hifzTodayGoalProgress": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzEditGoal": "Ubah target",
+  "hifzGoalScreenTitle": "Target hafalan",
+  "hifzWhatToMemorise": "Apa yang ingin Anda hafal?",
+  "hifzRangeAmma": "Juz Amma",
+  "hifzRangeJuz2930": "Juz 29 & 30",
+  "hifzRangeWholeQuran": "Seluruh Al-Qur'an",
+  "hifzRangeJuzRange": "Rentang juz",
+  "hifzRangeSurahRange": "Rentang surah",
+  "hifzFromJuz": "Dari juz",
+  "hifzToJuz": "Sampai juz",
+  "hifzStartFromEnd": "Mulai dari akhir rentang",
+  "hifzStartFromEndSub": "Jalur umum bagi pemula: dari An-Nas mundur ke An-Naba (surah pendek dulu).",
+  "hifzTimeframeSection": "Jangka waktu Anda",
+  "hifzPickDateMode": "Saya pilih tanggal",
+  "hifzPickPaceMode": "Saya pilih ritme harian",
+  "hifzFinishByLabel": "Saya ingin selesai pada",
+  "hifzMyPacePerDay": "Ritmeku: {amount} per hari",
+  "@hifzMyPacePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDaysLabel": "Hari istirahat (tanpa hafalan baru)",
+  "hifzDaySat": "Sab",
+  "hifzDaySun": "Min",
+  "hifzDayMon": "Sen",
+  "hifzDayTue": "Sel",
+  "hifzDayWed": "Rab",
+  "hifzDayThu": "Kam",
+  "hifzDayFri": "Jum",
+  "hifzYourPlanSection": "Rencana Anda",
+  "hifzAlreadyMemorisedRange": "Anda sudah menghafal seluruh rentang ini 🎉 Pilih rentang lain.",
+  "hifzPlanTotalLabel": "Total",
+  "hifzPlanDoneLabel": "selesai",
+  "hifzPlanRemainingLabel": "Tersisa",
+  "hifzPlanNewEachDay": "Baru tiap hari",
+  "hifzPageUnit": "halaman",
+  "hifzPlanFinishLabel": "Selesai",
+  "hifzStudyDaysCount": "{days} hari belajar",
+  "@hifzStudyDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzDailyTimeLabel": "Waktu harian",
+  "hifzMinEstimate": "≈ {minutes} mnt (perkiraan)",
+  "@hifzMinEstimate": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHeavyPaceWarn": "⚠ Ritme tersebut cukup berat — kami sarankan di bawah 12 ayat per hari. Pertimbangkan waktu lebih panjang.",
+  "hifzSetGoalBtn": "Tetapkan target",
+  "hifzUpdateGoalBtn": "Perbarui target",
+  "hifzGoalSavedSnack": "Target ditetapkan — kami akan mengingatkan Anda setiap hari 💚",
+  "hifzRemoveGoalBtn": "Hapus target",
+  "hifzAlsoSection": "Lainnya",
+  "hifzCurrentGoalLabel": "Target Anda saat ini",
+  "hifzCompleteTag": "Selesai 🎉",
+  "hifzAheadByShort": "Lebih cepat {amount}",
+  "@hifzAheadByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBehindByShort": "Tertinggal {amount}",
+  "@hifzBehindByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAddWhatIKnow": "Tambahkan yang sudah saya hafal",
+  "hifzFullJuzSurahs": "{juz} juz penuh  ·  {surahs} surah penuh",
+  "@hifzFullJuzSurahs": {
+    "placeholders": {
+      "juz": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzJuzPlural": "Juz",
+  "hifzSurahsPlural": "Surah",
+  "hifzTapSurahHint": "Ketuk sebuah surah",
+  "hifzAyahsMemorisedRatio": "{done} / {total} ayat terhafal",
+  "@hifzAyahsMemorisedRatio": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNothingInSurahYet": "Belum ada hafalan di surah ini.",
+  "hifzAyahsRangeLabel": "Ayat {from}–{to}",
+  "@hifzAyahsRangeLabel": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNextReviewLabel": "berikutnya",
+  "hifzNowLabel": "sekarang",
+  "hifzReviewAction": "Murajaah",
+  "hifzRemovePortionTitle": "Hapus dari hafalan?",
+  "hifzRemovePortionBody": "Porsi ini akan dikeluarkan dari sistem murajaah.",
+  "hifzImportTitle": "Tambahkan yang sudah Anda hafal",
+  "hifzImportSub": "Kami membaginya ke beberapa porsi dan menyebar murajaah pertama ke beberapa hari ke depan agar tidak menumpuk.",
+  "hifzJuzNum": "Juz {num}",
+  "@hifzJuzNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzFromPrefix": "Dari",
+  "hifzToPrefix": "Sampai",
+  "hifzHowWellKnow": "Seberapa kuat hafalan Anda?",
+  "hifzLevelWeak": "Lemah",
+  "hifzLevelMedium": "Sedang",
+  "hifzLevelStrong": "Kuat",
+  "hifzAlreadyAddedRange": "Rentang ini sudah ditambahkan.",
+  "hifzPortionsAddedSnack": "{count} porsi ditambahkan ke murajaah Anda 💚",
+  "@hifzPortionsAddedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewTitle": "Murajaah",
+  "hifzAudioPlayError": "Gagal memutar audio",
+  "hifzAudioConnError": "Gagal memutar audio — periksa koneksi Anda",
+  "hifzNothingToReview": "Tidak ada murajaah hari ini 🎉",
+  "hifzNothingToReviewSub": "Hafalan Anda aman. Hafalkan bagian baru atau ikuti ujian.",
+  "hifzPracticeAgain": "Latihan lagi",
+  "hifzReciteThenShow": "Bacakan seluruh porsi dari hafalan, lalu ketuk “Tampilkan”",
+  "hifzHintLabel": "Petunjuk",
+  "hifzShowBtn": "Tampilkan",
+  "hifzRepeatedNext": "Sudah diulang — lanjut",
+  "hifzHowWellRecalled": "Seberapa lancar Anda mengingatnya?",
+  "hifzGradeForgot": "Lupa",
+  "hifzGradeHard": "Sulit",
+  "hifzGradeGood": "Baik",
+  "hifzGradeEasy": "Mudah",
+  "hifzSolidLabel": "Kokoh",
+  "hifzSessionTime": "Waktu sesi",
+  "hifzLeftKeepGoing": "Tersisa {count} — teruskan",
+  "@hifzLeftKeepGoing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnTitle": "Hafal baru",
+  "hifzLearnIntro": "Kami pandu langkah demi langkah: dengarkan, baca, lalu ingat kembali dengan petunjuk yang makin sedikit.",
+  "hifzSuggestedToday": "Saran untuk hari ini",
+  "hifzGoalShortLabel": "target",
+  "hifzDayUnit": "hari",
+  "hifzFromAyah": "Dari ayat",
+  "hifzToAyah": "Sampai ayat",
+  "hifzLongPortionWarn": "Cukup panjang — maksimal 15 ayat lebih mudah dikuasai.",
+  "hifzOverlapWarn": "Sebagian rentang ini sudah terhafal. Pilih rentang lain.",
+  "hifzStartMemorising": "Mulai menghafal",
+  "hifzStep1Listen": "1) Dengarkan",
+  "hifzStep1Hint": "Dengarkan saksama sambil mengikuti teks. Diulang {times} kali.",
+  "@hifzStep1Hint": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep2Read": "2) Baca dengan suara",
+  "hifzStep2Hint": "Baca ayat dengan suara keras 3 kali, ketuk “Sudah dibaca” setiap selesai.",
+  "hifzStep3Recall": "3) Ingat kembali — level {level} dari 4",
+  "@hifzStep3Recall": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep3FullHidden": "Sepenuhnya tersembunyi. Bacakan dari hafalan, lalu periksa.",
+  "hifzStep3PartialHidden": "Sebagian kata disembunyikan. Lengkapi ayat dari hafalan, lalu periksa.",
+  "hifzStep4Chain": "4) Sambungkan ayat-ayat",
+  "hifzStep4Hint": "Bacakan ayat {from} sampai {to} sekaligus dari hafalan, lalu periksa.",
+  "@hifzStep4Hint": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzKnowItTestMe": "Saya sudah hafal — uji saya",
+  "hifzPlayBtn": "Putar",
+  "hifzIListenedNext": "Sudah didengar — lanjut",
+  "hifzSkipAudio": "Lewati audio",
+  "hifzIReadItCount": "Sudah dibaca ({count}/3)",
+  "@hifzIReadItCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGreatNext": "Bagus — lanjut",
+  "hifzCheckBtn": "Periksa",
+  "hifzTryAgainBtn": "Coba lagi",
+  "hifzGotItBtn": "Mengerti",
+  "hifzOverlapSaveErr": "Gagal menyimpan: bertumpuk dengan bagian yang sudah terhafal.",
+  "hifzMemorisedDoneTitle": "MasyaAllah! Anda telah menghafalnya",
+  "hifzSrsReminderInfo": "Kami akan mengingatkan untuk murajaah besok, lalu setelah 3 hari, sepekan… hingga hafalan kokoh, insyaAllah.",
+  "hifzTodayGoalDoneLine": "Hari ini: {todayNew} · progres target {pct}",
+  "@hifzTodayGoalDoneLine": {
+    "placeholders": {
+      "todayNew": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnNextPortion": "Hafal porsi berikutnya",
+  "hifzExamTitle": "Ujian",
+  "hifzScopeMine": "Hafalanku",
+  "hifzScopeWeakest": "Terlemahku",
+  "hifzExamTooLittle": "Materi terlalu sedikit. Tambah hafalan atau pilih surah/juz.",
+  "hifzExamPrepError": "Gagal menyiapkan soal untuk rentang ini.",
+  "hifzExamTestHeading": "Uji hafalan Anda",
+  "hifzOralExaminerTab": "Lisan (penguji)",
+  "hifzOralDesc": "Untuk guru atau orang tua: murid membaca, penguji menyimak dan menilai hingga 100.",
+  "hifzQuizDesc": "Soal beragam dengan pilihan yang sengaja mirip, untuk menguji hafalan sesungguhnya.",
+  "hifzScopeSection": "Cakupan",
+  "hifzNumPrompts": "Jumlah pancingan",
+  "hifzNumQuestions": "Jumlah soal",
+  "hifzOralAyahsPrompt": "Ayat yang dibaca setelah tiap pancingan",
+  "hifzQuestionTypes": "Jenis soal",
+  "hifzTimedLabel": "Berwaktu (30 dtk per soal)",
+  "hifzStartExamBtn": "Mulai ujian",
+  "hifzRecentExams": "Ujian terbaru",
+  "hifzPlayAgain": "Main lagi",
+  "hifzCorrectFeedback": "Benar! ✓",
+  "hifzTimeUpFeedback": "Waktu habis ⏱",
+  "hifzRightAnswerLabel": "Jawaban benar:",
+  "hifzSeeResultBtn": "Lihat hasil",
+  "hifzNextBtn": "Lanjut",
+  "hifzReadToStudent": "Bacakan ayat ini kepada murid:",
+  "hifzAskStudentContinue": "Minta murid melanjutkan dari ayat {from} sampai {to} dari hafalan.",
+  "@hifzAskStudentContinue": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzShowAnswerExaminer": "Tampilkan jawaban untuk penguji",
+  "hifzScoreStudent": "Nilai bacaan murid:",
+  "hifzOralFlawless": "Sempurna",
+  "hifzOralHesitant": "Ragu-ragu",
+  "hifzOralMistakes": "Ada kesalahan",
+  "hifzOralFailed": "Belum hafal",
+  "hifzOralScoreOf": "{score} dari {total} poin",
+  "@hifzOralScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzQuizScoreOf": "{score} benar dari {total}",
+  "@hifzQuizScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzResultExcellent": "MasyaAllah, hafalan yang kokoh 🌟",
+  "hifzResultGood": "Bagus — murajaah bagian lemah agar makin kuat.",
+  "hifzResultNeedsWork": "Tidak apa-apa — ujian ini menunjukkan bagian yang perlu dilatih. Akan muncul lagi segera.",
+  "hifzYourAverage": "Rata-rata Anda",
+  "hifzYourMistakesCount": "Kesalahan Anda ({count})",
+  "@hifzYourMistakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMissedAddedNote": "Porsi yang salah otomatis ditambahkan kembali ke murajaah hari ini.",
+  "hifzSpotsToRevise": "Bagian untuk diperbaiki",
+  "hifzNewExamBtn": "Ujian baru",
+  "hifzReviewNowCount": "Murajaah sekarang ({count})",
+  "@hifzReviewNowCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTitle": "Tebak Sahabat",
+  "sahabaDiffEasy": "Mudah",
+  "sahabaDiffMedium": "Sedang",
+  "sahabaDiffHard": "Sulit",
+  "sahabaTodayDate": "Hari ini • {date}",
+  "@sahabaTodayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYesterdayDate": "Kemarin • {date}",
+  "@sahabaYesterdayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTwoDaysAgoDate": "2 hari lalu • {date}",
+  "@sahabaTwoDaysAgoDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDaysAgoDate": "{days} hari lalu • {date}",
+  "@sahabaDaysAgoDate": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGreetMorning": "Selamat pagi",
+  "sahabaGreetAfternoon": "Selamat siang",
+  "sahabaGreetEvening": "Selamat malam",
+  "sahabaJourneyBeginsTitle": "Perjalananmu dimulai sekarang",
+  "sahabaJourneyBeginsBody": "Jawab pertanyaan hari ini untuk meraih medali pertamamu.",
+  "sahabaStreakWaitingTitle": "Rentetan {days} harimu menanti",
+  "@sahabaStreakWaitingTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStreakWaitingBody": "Jawab sebelum tengah malam untuk menjaganya dan raih bonus +5 poin.",
+  "sahabaTodayReadyBody": "Pertanyaan hari ini siap. Beberapa menit memberi dampak besar.",
+  "sahabaChestReadyTitle": "Petimu sudah siap!",
+  "sahabaChestReadyBody": "Misi harian selesai. Buka peti di Arena untuk bantuan gratis.",
+  "sahabaAlmostRankTitle": "Hampir naik peringkat",
+  "sahabaAlmostRankBody": "Hanya {pts} poin lagi untuk mencapai “{rank}”.",
+  "@sahabaAlmostRankBody": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountTitle": "Ada {count} pertanyaan terlewat",
+  "@sahabaMissedCountTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountBody": "Setiap jawaban benar, meski soal lama, membuka medali baru.",
+  "sahabaOutstandingTitle": "Luar biasa",
+  "sahabaOutstandingBody": "Akurasimu sejauh ini {pct}%. Pertahankan!",
+  "@sahabaOutstandingBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDoneTodayTitle": "Bagus sekali hari ini",
+  "sahabaWellDoneTodayBody": "Setiap pertanyaan mendekatkanmu pada kisah para Sahabat. Sampai jumpa besok, insyaAllah.",
+  "sahabaSeerahRanks": "Peringkat Sirah",
+  "sahabaSeerahRanksSub": "Setiap jawaban benar membawamu lebih dekat ke peringkat berikutnya",
+  "sahabaYourRankUpper": "PERINGKATMU",
+  "sahabaPointsUnit": "poin",
+  "sahabaPtsShort": "poin",
+  "sahabaHighestRankReached": "👑 Kamu mencapai peringkat tertinggi",
+  "sahabaPtsToRank": "{pts} poin menuju {rank}",
+  "@sahabaPtsToRank": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStatAnswered": "Dijawab",
+  "sahabaStatAccuracy": "Akurasi",
+  "sahabaStatMedals": "Medali",
+  "sahabaArenaTitle": "Arena Tantangan",
+  "sahabaArenaDefaultSub": "10 Harian • Bertahan • misi & hadiah",
+  "sahabaArenaChestSub": "🎁 Petimu sudah siap! Buka sekarang",
+  "sahabaArenaDailyWaiting": "10 Harianmu sedang menanti",
+  "sahabaArenaDailyLeft": "Selesaikan 10 Harian • sisa {left}",
+  "@sahabaArenaDailyLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaArenaSurvivalBest": "Rekor bertahanmu: {best}",
+  "@sahabaArenaSurvivalBest": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionOfDay": "🎯 Pertanyaan hari ini",
+  "sahabaPlusPts": "+{pts} poin",
+  "@sahabaPlusPts": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDone": "Bagus sekali!",
+  "sahabaNotThisTime": "Belum tepat kali ini",
+  "sahabaAnswerPrefix": "Jawaban: {answer}",
+  "@sahabaAnswerPrefix": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDidYouKnow": "Tahukah kamu?",
+  "sahabaNiceTry": "Usaha yang bagus! Setiap hari adalah kesempatan baru 🌿",
+  "sahabaMissedBtnLeft": "Pertanyaan terlewat (sisa {count})",
+  "@sahabaMissedBtnLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaFinishedAll": "🎉 Kamu menyelesaikan semua yang tersedia",
+  "sahabaNewQuestionIn": "Pertanyaan baru dalam ",
+  "sahabaAcedToday": "Kamu menaklukkan tantangan hari ini!",
+  "sahabaAttemptDone": "Percobaan hari ini selesai",
+  "sahabaKeepStreakTomorrow": "Kembali besok untuk menjaga rentetanmu 🔥",
+  "sahabaTomorrowNewChance": "Besok ada kesempatan baru, insyaAllah",
+  "sahabaTomorrowQuestionIn": "Pertanyaan besok dalam ",
+  "sahabaAnswerMissedBtn": "Jawab pertanyaan terlewat ({count})",
+  "@sahabaAnswerMissedBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYourJourney": "Perjalananmu",
+  "sahabaJourneySub": "{days} hari terakhir • {ok} benar",
+  "@sahabaJourneySub": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionTitle": "📅 Pertanyaan terlewat ({count})",
+  "@sahabaMissedSectionTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionSub": "Jawab kapan saja untuk setengah poin dan buka medali",
+  "sahabaStartBtn": "Mulai",
+  "sahabaShowMoreBtn": "Lihat selengkapnya",
+  "sahabaMedalsTitle": "🏅 Medali & hadiah",
+  "sahabaAllMedalsCollected": "👑 Kamu mengumpulkan semua medali, masyaAllah!",
+  "sahabaNextMedalHint": "Satu jawaban benar membuka medali berikutnya",
+  "sahabaLockedMedalSnack": "🔒 {count} jawaban benar lagi untuk membuka medali ini",
+  "@sahabaLockedMedalSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCorrectExcl": "Benar!",
+  "sahabaNewMedal": "Medali baru",
+  "sahabaNewRankUnlocked": "Peringkat baru terbuka!",
+  "sahabaThanksBtn": "Terima kasih!",
+  "sahabaMedalWord": "Medali",
+  "sahabaYouBadge": "Kamu",
+  "sahabaStartingRank": "Peringkat awal",
+  "sahabaPointsToGo": "{pts} poin lagi",
+  "@sahabaPointsToGo": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGotItBadge": "Berhasil",
+  "sahabaMissedBadge": "Terlewat",
+  "sahabaDiffUpToast": "Kesulitan naik: {level}",
+  "@sahabaDiffUpToast": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCombo5Toast": "KOMBO! 5 berturut-turut",
+  "sahabaOnFire3Toast": "Membara! 3 berturut-turut",
+  "sahabaInARowToast": "{count} berturut-turut, hebat!",
+  "@sahabaInARowToast": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaLeaveTitle": "Tinggalkan tantangan?",
+  "sahabaLeaveDailyBody": "Pertanyaan saat ini akan dihitung salah. Anda dapat melanjutkan sisanya nanti hari ini. Waktu tetap berjalan.",
+  "sahabaLeaveSurvivalBody": "Permainan saat ini akan berakhir; skor terbaik Anda sudah tersimpan. Waktu tetap berjalan.",
+  "sahabaKeepPlaying": "Lanjut bermain",
+  "sahabaLeaveBtn": "Keluar",
+  "sahabaArenaSubtitle": "Uji pengetahuanmu tentang para Sahabat di bawah tekanan",
+  "sahabaBestLabel": "Terbaik {best}",
+  "@sahabaBestLabel": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSkipWord": "Lewati",
+  "sahabaDaily10Title": "10 Harian",
+  "sahabaDaily10Sub": "Pertanyaan sama untuk semua • satu kesempatan",
+  "sahabaContinueChallenge": "Lanjutkan • {done}/{total}",
+  "@sahabaContinueChallenge": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStartChallengeBtn": "Mulai tantangan",
+  "sahabaDaily10Rule": "20 detik per soal. Keluar di tengah soal dianggap salah.",
+  "sahabaNextChallengeIn": "Tantangan berikutnya dalam ",
+  "sahabaCopyChallengeFriends": "Salin hasil dan tantang teman",
+  "sahabaSurvivalTitle": "Bertahan",
+  "sahabaSurvivalDesc": "3 nyawa dan soal yang makin sulit: mudah, sedang, lalu sulit. Sejauh mana kamu bisa bertahan?",
+  "sahabaStartSurvivalBtn": "Mulai bertahan",
+  "sahabaDailyQuestsTitle": "Misi harian",
+  "sahabaDailyQuestsSub": "Selesaikan semua untuk membuka peti",
+  "sahabaQuestAnswerToday": "Jawab pertanyaan hari ini",
+  "sahabaQuestFinishDaily10": "Selesaikan 10 Harian",
+  "sahabaQuest5InRow": "5 benar berturut-turut",
+  "sahabaChestStreak": "🔥 Rentetan peti",
+  "sahabaChestWeekHint": "{progress}/7 • peti besar di hari ke-7",
+  "@sahabaChestWeekHint": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaChestOpenedToday": "Peti dibuka hari ini",
+  "sahabaOpenChestBtn": "Buka peti (bantuan gratis)",
+  "sahabaFinishQuestsChest": "Selesaikan misi untuk membuka peti",
+  "sahabaGetReady": "Bersiaplah…",
+  "sahabaSecondsShort": "{sec} dtk",
+  "@sahabaSecondsShort": {
+    "placeholders": {
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNumOf": "Soal {num} dari {total}",
+  "@sahabaQuestionNumOf": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNum": "Soal {num}",
+  "@sahabaQuestionNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTimeIsUpExcl": "Waktu habis!",
+  "sahabaWrongAnswer": "Jawaban salah",
+  "sahabaResultsBtn": "Hasil",
+  "sahabaGradePerfect": "Sempurna!",
+  "sahabaGradeExcellent": "Luar biasa!",
+  "sahabaGradeGood": "Bagus",
+  "sahabaGradeTomorrow": "Besok pasti lebih baik",
+  "sahabaGradeNewRecord": "Rekor baru!",
+  "sahabaGradeChampion": "Juara Sirah",
+  "sahabaGradeWarrior": "Pejuang tangguh",
+  "sahabaGradeGoodStart": "Awal yang bagus",
+  "sahabaDaily10ResultTitle": "Hasil 10 Harian",
+  "sahabaSurvivalOverTitle": "Permainan bertahan selesai",
+  "sahabaPersonalBestBadge": "Rekor pribadi",
+  "sahabaCombo5TodayBadge": "Kombo ×5 hari ini",
+  "sahabaStatCorrect": "Benar",
+  "sahabaStatWrong": "Salah",
+  "sahabaStatYourBest": "Terbaikmu",
+  "sahabaStatTopStage": "Tahap tertinggi",
+  "sahabaPlayAgainBtn": "Main lagi",
+  "sahabaBackToArena": "Kembali ke Arena",
+  "sahabaGrandChest": "Peti Agung!",
+  "sahabaChestOpened": "Peti terbuka!",
+  "sahabaChestStreakDays": "🔥 Rentetan peti: {days} hari",
+  "@sahabaChestStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaAwesomeBtn": "Keren!",
+  "lifeUndoAction": "Urungkan",
+  "lifeRamadanTitle": "Niat Ramadan",
+  "lifeRamadanCompletedToday": "🌙 MasyaAllah! Kamu menuntaskan niat hari ini",
+  "lifeIntentionRemoved": "Niat dihapus",
+  "lifeSealTitle": "Segel niatmu 🔒",
+  "lifeSealBody": "Niat tersegel tetap tersembunyi dan terkunci hingga 1 Ramadan, lalu terbuka agar kamu dapat melacaknya hari demi hari. Kamu tetap bisa menambah niat baru setelah disegel.",
+  "lifeNotYetBtn": "Belum",
+  "lifeSealBtn": "Segel",
+  "lifeNextRamadanTitle": "Ramadan Berikutnya 🌙",
+  "lifeRollOverBody": "Hasilmu ({pct}%) akan disimpan ke riwayat. Bawa serta {count} niat yang belum selesai?",
+  "@lifeRollOverBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeStartFreshBtn": "Mulai baru",
+  "lifeCarryOverBtn": "Bawa serta",
+  "lifeNewIntention": "Niat baru",
+  "lifeEditIntention": "Ubah niat",
+  "lifeIntentionHint": "misal: Khatam Al-Qur'an dua kali",
+  "lifeTrackDailyTitle": "Lacak setiap hari selama Ramadan",
+  "lifeTrackDailySub": "30 kotak, centang satu setiap hari",
+  "lifeOneTimeGoalSub": "Target satu kali",
+  "lifeQuickIdeas": "Ide cepat",
+  "lifeWriteFirstIntention": "Tulis niat pertamamu.\nSetiap niat adalah poin yang dapat dilacak dan diubah.",
+  "lifeAddOneTap": "Tambah dengan satu ketukan",
+  "lifeUntilRamadan": "Menuju Ramadan {year} H",
+  "@lifeUntilRamadan": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeDaysWord": "hari",
+  "lifePrepareRamadanSub": "Persiapkan dari sekarang; siapa yang merencanakan Ramadan menyambutnya dengan hati dan niat yang jernih.",
+  "lifeSealedWaiting": "🔒 {count} niat tersegel menanti 1 Ramadan",
+  "@lifeSealedWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealWrittenBtn": "Segel niat yang tertulis",
+  "lifeRamadanKareem": "Ramadan Karim 🌙",
+  "lifeDayOf30": "Hari ke-{day} dari 30",
+  "@lifeDayOf30": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeLastTenBanner": "🌟 Sepuluh hari terakhir: bersungguh-sungguhlah dan cari Lailatulqadar di malam-malam ganjilnya.",
+  "lifeSmallDeedToday": "Amal kecil hari ini",
+  "lifeEidMubarakHeading": "🌙 Selamat Idulfitri. Bagaimana Ramadanmu?",
+  "lifeAfterMsgGreat": "MasyaAllah! Ramadan yang penuh buah kebaikan. Semoga Allah meneguhkanmu setelahnya.",
+  "lifeAfterMsgGood": "Langkah yang baik. Yang terlewat dapat dikejar dengan istikamah.",
+  "lifeAfterMsgGentle": "Jangan bersedih; Allah mencintai amal kecil yang terus-menerus. Mulai lagi di Ramadan berikutnya.",
+  "lifeWriteNextRamadan": "Tulis untuk Ramadan berikutnya",
+  "lifeNoIntentionsThisYear": "Belum ada niat tahun ini. Mulai sekarang untuk Ramadan berikutnya.",
+  "lifePastRamadans": "Ramadanmu yang lalu",
+  "lifeIntentionsCount": "{count} niat",
+  "@lifeIntentionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealedIntention": "Niat tersegel",
+  "lifeDailyFreq": "Harian",
+  "lifeOnceFreq": "Sekali",
+  "lifeYourAgeTitle": "Di Usiamu",
+  "lifeGoalAtAge": "Targetku di usia {age}",
+  "@lifeGoalAtAge": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeGoalYearHint": "Apa yang ingin kamu capai tahun ini?",
+  "lifeChangeBirthDate": "Ubah tanggal lahir",
+  "lifeGridTitle": "Peta usiamu",
+  "lifeGridSub": "Setiap lingkaran adalah satu tahun. Tahun bertitik emas menyimpan kisah. Ketuk tahun mana saja.",
+  "lifeDuaFortyTitle": "Doa menginjak usia empat puluh",
+  "lifeHadithLifespan": "“Umur umatku antara enam puluh hingga tujuh puluh tahun, dan sedikit yang melampauinya.” — HR. Tirmidzi",
+  "lifeAgesApproxNote": "Usia bersifat perkiraan; para sejarawan berbeda pendapat pada sebagian riwayat.",
+  "lifeAgeIntro": "Temukan apa yang dilakukan para Sahabat dan ulama di usiamu",
+  "lifePickBirthDate": "Pilih tanggal lahirmu",
+  "lifeChirp1": "Setiap hari adalah kesempatan. Tanyakan: apa yang telah kulakukan dengannya?",
+  "lifeChirp2": "Para Sahabat adalah manusia sepertimu; mereka hanya memulainya lebih awal.",
+  "lifeChirp3": "Manfaatkan masa mudamu sebelum datang masa tuamu.",
+  "lifeHappyBirthday": "🎂 Selamat ulang tahun! Tahun baru, target baru",
+  "lifeYouAreLabel": "Usiamu",
+  "lifeYearsUnit": "tahun",
+  "lifeDaysLived": "hari telah dijalani",
+  "lifePrayersPassed": "shalat terlewati",
+  "lifeRamadansPassed": "Ramadan",
+  "lifeDaysToBirthday": "{days} hari menuju ulang tahunmu",
+  "@lifeDaysToBirthday": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeRoleModelOfDay": "Teladan hari ini · usia {age}",
+  "@lifeRoleModelOfDay": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSavedFilter": "Tersimpan",
+  "lifeSavedStoriesTitle": "⭐ Kisah tersimpanmu",
+  "lifeAtAgeHeading": "Di usia {age}",
+  "@lifeAtAgeHeading": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeYourAgeTag": " (kamu)",
+  "lifeNothingSavedYet": "Belum ada yang disimpan. Ketuk ⭐ pada kisah mana saja.",
+  "lifeNoStoryAtAge": "Tidak ada kisah tercatat di usia ini, namun berikut yang terdekat:",
+  "lifeAgeTagShort": "usia {age}",
+  "@lifeAgeTagShort": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeWhatLiesAhead": "Yang menanti di depan",
+  "lifeGoalThisYear": "Targetku tahun ini",
+  "lifeWriteOneGoalHint": "Tulis satu target yang kamu tekadkan di usia ini",
+  "lifeGoalYearPassed": "Setahun telah berlalu. Sudah tercapai? Ketuk untuk menulis target baru",
+  "lifeDuaJarTitle": "Toples Doa",
+  "lifeJarFullSnack": "🫙 Toplesmu penuh hari ini. Semoga Allah mengabulkan",
+  "lifeWhoPrayFor": "Siapa yang ingin kamu doakan?",
+  "lifeNameOrDescHint": "Nama atau keterangan",
+  "lifeAddToJarBtn": "Masukkan ke toples",
+  "lifeRemovedFromJar": "Dihapus dari toples",
+  "lifeAddSomeoneBtn": "Tambah seseorang",
+  "lifeJarEmptyTitle": "Toplesmu masih kosong",
+  "lifePrayedForCount": "Sudah mendoakan {done} dari {total}",
+  "@lifePrayedForCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBestStreakColon": "Rentetan terbaik: {best}",
+  "@lifeBestStreakColon": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "lifePrayedForAllBtn": "Sudah mendoakan semua 🤲",
+  "lifeTodayJarComplete": "✨ Toples hari ini selesai",
+  "lifeSuggestedDuaTap": "Saran doa · ketuk untuk lainnya",
+  "lifeJarEmptyBody": "Tambahkan orang-orang tercinta dan kembalilah setiap hari untuk mendoakan mereka. Doa seorang Muslim bagi saudaranya tanpa sepengetahuannya dikabulkan, dan malaikat berkata: “Amin, dan bagimu hal yang sama.”",
+  "lifePrayedTimes": "Didoakan {count} kali",
+  "@lifePrayedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsTitle": "Nikmat Harian",
+  "lifeBlessingsCompleteSnack": "🌴 Alhamdulillah, 3 nikmat hari ini lengkap",
+  "lifeNoOldBlessings": "Belum ada nikmat lama. Kembali besok untuk mengenangnya.",
+  "lifeStageSeed": "Benih syukur",
+  "lifeStageSprout": "Tunas syukur",
+  "lifeStageTree": "Pohon syukur",
+  "lifeStagePalm": "Kurma syukur",
+  "lifeBlessingsCounted": "{count} nikmat tercatat",
+  "@lifeBlessingsCounted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeTodayBlessingsHeading": "Nikmat hari ini ({count}/{max})",
+  "@lifeTodayBlessingsHeading": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsVerseNote": "“Dan jika kamu menghitung nikmat Allah, niscaya kamu tidak akan mampu menghitungnya.” (QS. An-Nahl: 18)\nNikmat Allah atas kita tak terhitung; kita berhenti sejenak untuk tiga nikmat tiap hari sekadar mengingatkan hati dan merasakan karunia-Nya.",
+  "lifeAlhamdulillahForHint": "Alhamdulillah atas…",
+  "lifeBlessingsDoneBanner": "Alhamdulillah, kamu mencatat 3 nikmat hari ini — dan nikmat Allah tak pernah putus. Sampai jumpa besok dengan hati bersyukur.",
+  "lifeRemindOldBlessing": "💌 Ingatkan aku nikmat yang lalu",
+  "lifePreviousDays": "Hari-hari sebelumnya",
+  "ghazawatTitle": "Peperangan Nabi ﷺ",
+  "ghazawatExperimentalBadge": "Eksperimental",
+  "ghazawatSoonBadge": "Segera",
+  "ghazawatIntroBanner": "Eksperimental: adegan animasi yang menggambarkan kembali tiap peperangan di petanya. Simulasi imajinatif — Nabi ﷺ, para Sahabat, dan malaikat tidak pernah digambarkan.",
+  "ghazwaBadrName": "Perang Badar",
+  "ghazwaUhudName": "Perang Uhud",
+  "ghazwaKhandaqName": "Perang Khandaq",
+  "ghazwaFathName": "Fathu Makkah",
+  "ghazwaHunaynName": "Perang Hunain",
+  "ghazwaMuslimsSide": "Kaum Muslimin",
+  "ghazwaQurayshSide": "Quraisy",
+  "ghazwaConfederatesSide": "Pasukan Ahzab",
+  "ghazwaIdolsSide": "Berhala",
+  "ghazwaMartyrsLabel": "Syuhada",
+  "ghazwaSlainLabel": "Tewas",
+  "ghazwaCaptivesLabel": "Tawanan",
+  "ghazwaSlainKhandama": "Tewas di Khandamah",
+  "ghazwaSceneNum": "ADEGAN {num}",
+  "@ghazwaSceneNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "ghazwaDisclaimer1": "Simulasi imajinatif — Nabi ﷺ, para Sahabat, dan malaikat tidak pernah digambarkan: pasukan berupa titik, cahaya adalah simbol.",
+  "ghazwaDisclaimer2": "Simulasi imajinatif — Nabi ﷺ, para Sahabat, dan malaikat tidak pernah digambarkan: pasukan berupa titik (tiap titik = dua pejuang), cahaya adalah simbol.",
+  "ghazwaBadrEndTitle": "Kemenangan pada 17 Ramadan",
+  "ghazwaBadrEndNote": "‘Ubaidah bin al-Harits termasuk dari empat belas syuhada: beliau wafat akibat luka-lukanya setelah pertempuran.",
+  "ghazwaUhudEndTitle": "Pelajaran yang tak pernah terlupakan",
+  "ghazwaUhudArchersStat": "pemanah meninggalkan posnya",
+  "ghazwaUhudEndNote": "Ketaatan pada perintah membawa kemenangan; meninggalkannya — walau demi rampasan perang — membalikkan keadaan. Uhud tetap menjadi pelajaran tentang kesabaran dan keteguhan.",
+  "ghazwaKhandaqEndTitle": "Kemenangan melalui sabar & siasat",
+  "ghazwaKhandaqSiegeStat": "malam pengepungan",
+  "ghazwaKhandaqEndNote": "Parit yang mereka gali, kesabaran yang meneguhkan mereka, siasat yang memecah koalisi, dan angin yang mengakhiri pengepungan.",
+  "ghazwaFathEndTitle": "Penaklukan Terbesar",
+  "ghazwaFathIdolsStat": "berhala dihancurkan",
+  "ghazwaFathDaysStat": "hari di Makkah",
+  "ghazwaFathEndNote": "Mereka memasuki Makkah hampir tanpa pertempuran — dan beliau bersabda kepada penduduknya: “Pergilah — kalian semua bebas.”",
+  "weeklyShareTooltip": "Bagikan sebagai gambar",
+  "weeklyEmptyPrompt": "Belum ada shalat tercatat pekan ini. Mulai dari taman di Beranda 🌱",
+  "weeklyShareTreeBtn": "Bagikan pohon mingguanmu",
+  "weeklyFridayNote": "Setiap Jumat petang Anda menerima notifikasi berisi ringkasan mingguan.",
+  "ornamentScreenTitle": "Ornamen bulan ini",
+  "ornamentShareHeader": "Ornamen {month} {year} H",
+  "@ornamentShareHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentLitPrayers": "Kamu menyalakan {prayed} dari {possible} shalat bulan ini",
+  "@ornamentLitPrayers": {
+    "placeholders": {
+      "prayed": {
+        "type": "String"
+      },
+      "possible": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentDesc": "Setiap cincin adalah satu shalat, setiap kelopak satu hari. Makin terjaga, makin bercahaya — dan tampilannya berbeda tiap bulan. Bagikan atau simpan sebagai wallpaper ponsel.",
+  "ornamentShareSaveBtn": "Bagikan / simpan sebagai gambar",
+  "hijriEraSuffix": "H"
+}

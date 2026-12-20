@@ -5,6 +5,7 @@ import 'package:google_maps_flutter/google_maps_flutter.dart';
 import '../../../../core/data/known_cities.dart';
 import '../../../../core/services/location_service.dart';
 import '../../../../core/services/places_service.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../widgets/map_styles.dart';
 import '../widgets/place_search_box.dart';
 
@@ -34,8 +35,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   final Map<String, String> _nameCache = {};
 
   bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
-  String t(String ar, String en) => _ar ? ar : en;
-  String get _lang => Localizations.localeOf(context).languageCode == 'ar' ? 'ar' : Localizations.localeOf(context).languageCode;
+  String get _lang => Localizations.localeOf(context).languageCode;
 
   @override
   void initState() {
@@ -131,7 +131,8 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
       await _goTo(r.lat, r.lng, zoom: 15);
       _resolveName();
     } else {
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t('تعذّر تحديد موقعك الحالي', 'Could not get your current location'))));
+      final l10n = AppLocalizations.of(context)!;
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.mapCurrentLocFailed)));
     }
   }
 
@@ -143,6 +144,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     final dark = Theme.of(context).brightness == Brightness.dark;
     final media = MediaQuery.of(context);
 
@@ -230,12 +232,12 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                     boxShadow: const [BoxShadow(blurRadius: 18, color: Colors.black26)],
                   ),
                   child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(t('موقع مواعيد الصلاة', 'Prayer-times location'), style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12.5)),
+                    Text(l10n.mapPrayerLocationLabel, style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12.5)),
                     const SizedBox(height: 4),
                     Row(children: [
                       Expanded(
                         child: Text(
-                          _resolving ? t('جارٍ تحديد الاسم…', 'Finding the name…') : (_name ?? t('موقع على الخريطة', 'Point on the map')),
+                          _resolving ? l10n.mapFindingName : (_name ?? l10n.mapPointOnMap),
                           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
                           maxLines: 2,
                           overflow: TextOverflow.ellipsis,
@@ -252,7 +254,7 @@ class _MapPickerScreenState extends State<MapPickerScreen> {
                       child: FilledButton.icon(
                         onPressed: _moving ? null : _confirm,
                         icon: const Icon(Icons.check_rounded),
-                        label: Text(t('تأكيد هذا الموقع', 'Confirm this location'), style: const TextStyle(fontSize: 16)),
+                        label: Text(l10n.mapConfirmLocation, style: const TextStyle(fontSize: 16)),
                       ),
                     ),
                   ]),

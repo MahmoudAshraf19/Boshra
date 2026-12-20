@@ -1,3 +1,4 @@
+import 'package:boshra/features/daily_extras/life_screens.dart';
 import 'package:flutter/material.dart';
 
 import 'package:boshra/core/utils/app_locale_utils.dart';
@@ -68,6 +69,16 @@ class _DailyFunCardState extends State<DailyFunCard> {
             padding: const EdgeInsets.fromLTRB(6, 2, 6, 10),
             child: Text('✨ ${l10n.todaysFunTitle}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
           ),
+          Wrap(
+            spacing: 8,
+            children: [
+              ActionChip(label: Text(l10n.homeRamadanLetterChip), onPressed: () => _go(const RamadanLetterScreen())),
+              ActionChip(label: Text(l10n.homeAtYourAgeChip), onPressed: () => _go(const YourAgeScreen())),
+              ActionChip(label: Text(l10n.homeDuaJarChip), onPressed: () => _go(const DuaJarScreen())),
+              ActionChip(label: Text(l10n.homeDailyBlessingsChip), onPressed: () => _go(const GratitudeScreen())),
+            ],
+          ),
+          const SizedBox(height: 10),
           Row(
             children: [
               _tile(

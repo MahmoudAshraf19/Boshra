@@ -2,6 +2,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../../../../core/config/maps_config.dart';
 import '../../../../core/services/places_service.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// Search-as-you-type for any place on Earth (Google Places), with a built-in cities fallback
 /// when offline. Shows its results right under the field.
@@ -38,9 +39,7 @@ class _PlaceSearchBoxState extends State<PlaceSearchBox> {
   bool _active = false;
   int _seq = 0;
 
-  String get _lang => Localizations.localeOf(context).languageCode == 'ar' ? 'ar' : Localizations.localeOf(context).languageCode;
-  bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
-  String t(String ar, String en) => _ar ? ar : en;
+  String get _lang => Localizations.localeOf(context).languageCode;
 
   @override
   void dispose() {
@@ -98,8 +97,9 @@ class _PlaceSearchBoxState extends State<PlaceSearchBox> {
     if (!mounted) return;
     setState(() => _loading = false);
     if (place == null) {
+      final l10n = AppLocalizations.of(context)!;
       ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(t('تعذّر تحديد هذا المكان، جرّب غيره', 'Could not locate that place, try another'))));
+          SnackBar(content: Text(l10n.placeLocateFailed)));
       return;
     }
     await _service.addRecent(place);
@@ -109,6 +109,7 @@ class _PlaceSearchBoxState extends State<PlaceSearchBox> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Column(crossAxisAlignment: CrossAxisAlignment.stretch, mainAxisSize: MainAxisSize.min, children: [
       TextField(
         controller: _c,
@@ -128,7 +129,7 @@ class _PlaceSearchBoxState extends State<PlaceSearchBox> {
                         _onChanged('');
                       },
                     )),
-          hintText: t('ابحث عن مدينة أو حي أو عنوان…', 'Search a city, neighbourhood or address…'),
+          hintText: l10n.placeSearchHint,
           filled: true,
           fillColor: cs.surfaceContainerHighest.withValues(alpha: 0.6),
           border: OutlineInputBorder(borderRadius: BorderRadius.circular(16), borderSide: BorderSide.none),
@@ -141,7 +142,7 @@ class _PlaceSearchBoxState extends State<PlaceSearchBox> {
           child: _results.isEmpty
               ? Padding(
                   padding: const EdgeInsets.all(16),
-                  child: Text(t('لا نتائج لـ «${_c.text.trim()}»', 'No results for "${_c.text.trim()}"'),
+                  child: Text(l10n.placeNoResults(_c.text.trim()),
                       style: TextStyle(color: cs.onSurfaceVariant)),
                 )
               : Column(mainAxisSize: MainAxisSize.min, children: [

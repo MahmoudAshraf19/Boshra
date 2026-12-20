@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../navigation/app_navigator.dart';
 import '../notifications/adhan_banner_controller.dart';
 import 'adhan_banner.dart';
 
@@ -56,14 +57,23 @@ class _AdhanBannerHostState extends State<AdhanBannerHost> {
                           padding: const EdgeInsets.only(top: 8),
                           child: Material(
                             type: MaterialType.transparency,
-                            child: AdhanBannerView(
-                              margin: const EdgeInsets.symmetric(horizontal: 12),
-                              title: data.title,
-                              subtitle: data.subtitle,
-                              verse: data.verse,
-                              stopLabel: data.stopLabel,
-                              onStop: _c.stop,
-                              onClose: _c.dismiss,
+                            // Tap the banner → the Adhan scene (the buttons inside keep their own taps).
+                            child: GestureDetector(
+                              behavior: HitTestBehavior.opaque,
+                              onTap: () {
+                                final i = data.prayerIndex;
+                                _c.dismiss();
+                                AppRoutes.handle(i >= 0 ? 'adhan:$i' : 'adhan');
+                              },
+                              child: AdhanBannerView(
+                                margin: const EdgeInsets.symmetric(horizontal: 12),
+                                title: data.title,
+                                subtitle: data.subtitle,
+                                verse: data.verse,
+                                stopLabel: data.stopLabel,
+                                onStop: _c.stop,
+                                onClose: _c.dismiss,
+                              ),
                             ),
                           ),
                         ),

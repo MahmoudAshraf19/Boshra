@@ -1,0 +1,2736 @@
+{
+  "@@locale": "bn",
+  "appTitle": "বুশরা",
+  "onboarding1Title": "বুশরা... কল্যাণের পথে আপনার সঙ্গী",
+  "onboarding1Desc": "সহজ পদক্ষেপ এবং সর্বদা আপনার সাথে থাকা ইবাদতের মাধ্যমে আপনার দিনটিকে আল্লাহর আরও কাছাকাছি নিয়ে আসুন।",
+  "onboarding2Title": "আপনার ইবাদতের প্রয়োজনীয় সবকিছু, এক জায়গায়",
+  "onboarding2Desc": "কুরআন, নামাজের সময়সূচী, জিকির, কিবলা এবং দোয়া... এক সহজ অভিজ্ঞতায়।",
+  "onboarding3Title": "প্রতিদিনের একটি ছোট পদক্ষেপ... বড় প্রভাব ফেলে",
+  "onboarding3Desc": "আপনার ঈমানী অভ্যাস গড়ে তুলুন এবং দিনের প্রতিটি মুহূর্তকে কাজে লাগান।",
+  "startJourney": "আপনার যাত্রা শুরু করুন",
+  "next": "পরবর্তী",
+  "skip": "এড়িয়ে যান",
+  "navHome": "হোম",
+  "navQuran": "কুরআন",
+  "navAzkar": "জিকির",
+  "navQibla": "কিবলা",
+  "navRadio": "রেডিও",
+  "navMore": "আরও",
+  "nextPrayerTitle": "{prayerName}",
+  "@nextPrayerTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "untilNextPrayer": "{prayerName} পর্যন্ত বাকি",
+  "@untilNextPrayer": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "greeting": "আসসালামু আলাইকুম👋",
+  "surahs": "সূরা",
+  "juzs": "পারা",
+  "prayerSettingsTitle": "নামাজ ও আজান সেটিংস",
+  "prePrayerAlertTitle": "নামাজ-পূর্ব সতর্কতা (আজানের আগে)",
+  "minutesBeforeAdhan": "আজানের {minutes} মিনিট আগে",
+  "@minutesBeforeAdhan": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "enablePrayerAlertsTitle": "নামাজের সতর্কতা চালু করুন",
+  "fajr": "ফজর",
+  "dhuhr": "যোহর",
+  "asr": "আসর",
+  "maghrib": "মাগরিব",
+  "isha": "এশা",
+  "ayahOfTheDay": "দিনের আয়াত",
+  "listen": "শুনুন",
+  "tafseer": "তাফসীর",
+  "surahAndVerse": "{surahName} • আয়াত {verseNumber}",
+  "@surahAndVerse": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "verseNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyWird": "আপনার দৈনিক অজিফা সম্পন্ন করুন",
+  "morningAzkar": "সকালের জিকির",
+  "eveningAzkar": "সন্ধ্যার জিকির",
+  "continueReading": "পড়া চালিয়ে যান",
+  "morningAzkarNotificationTitle": "সকালের জিকির 🌅",
+  "morningAzkarNotificationBody": "আল্লাহর স্মরণ দিয়ে আপনার দিন শুরু করুন",
+  "eveningAzkarNotificationTitle": "সন্ধ্যার জিকির 🌙",
+  "eveningAzkarNotificationBody": "আল্লাহর স্মরণ দিয়ে আপনার দিন শেষ করুন",
+  "quickAccess": "দ্রুত অ্যাক্সেস",
+  "qibla": "কিবলা",
+  "recitation": "তিলাওয়াত",
+  "quran": "কুরআন",
+  "quranRadio": "কুরআন রেডিও",
+  "azkar": "জিকির",
+  "continueReadingCardTitle": "পড়া চালিয়ে যান",
+  "surahName": "সূরা {surahName}",
+  "@surahName": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahNumber": "আয়াত {number}",
+  "@ayahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedRecitationTitle": "নির্বাচিত তিলাওয়াত",
+  "live": "লাইভ",
+  "quranScreenTitle": "পবিত্র কুরআন",
+  "startQuranJourney": "কুরআনের সাথে আপনার যাত্রা শুরু করুন",
+  "openSurahAndRead": "একটি সূরা খুলুন এবং পড়া শুরু করুন",
+  "browseSurahs": "সূরাসমূহ দেখুন",
+  "searchSurah": "সূরা খুঁজুন...",
+  "tabSurahs": "সূরা",
+  "tabJuzs": "পারা",
+  "tabHizbs": "হিযব",
+  "meccan": "মাক্কী",
+  "medinan": "মাদানী",
+  "ayahsCount": "{count}টি আয়াত",
+  "tafsirOption": "তাফসীর",
+  "recitationOption": "তিলাওয়াত",
+  "downloadOption": "ডাউনলোড",
+  "shareOption": "শেয়ার",
+  "infoOption": "তথ্য",
+  "copyOption": "কপি",
+  "copiedSuccessfully": "আয়াত ক্লিপবোর্ডে কপি করা হয়েছে",
+  "azkarScreenTitle": "জিকির",
+  "azkarScreenSubtitle": "প্রতিটি মুহূর্তে... আল্লাহর সান্নিধ্যে",
+  "azkarCategoryMorning": "সকালের জিকির",
+  "azkarCategoryMorningSub": "সকালের মাসনুন জিকির ও দোয়া",
+  "azkarCategoryEvening": "সন্ধ্যার জিকির",
+  "azkarCategoryEveningSub": "সন্ধ্যার মাসনুন জিকির ও দোয়া",
+  "azkarCategoryPrayer": "নামাজের পর",
+  "azkarCategoryPrayerSub": "ফরজ নামাজের পরের জিকিরসমূহ",
+  "azkarCategorySleep": "ঘুমানোর জিকির",
+  "azkarCategorySleepSub": "ঘুমানোর আগে পড়ার জিকিরসমূহ",
+  "azkarCategoryProtection": "সুরক্ষার জিকির",
+  "azkarCategoryProtectionSub": "সুরক্ষা ও মানসিক প্রশান্তির জন্য",
+  "azkarCategoryDaily": "দৈনিক জিকির",
+  "azkarCategoryDailySub": "সারাদিনের বিভিন্ন জিকির ও দোয়া",
+  "azkarAllCategories": "সকল বিভাগ",
+  "quranMessageNotificationTitle": "কুরআনের বাণী 🌿",
+  "saveBookmark": "বুকমার্ক সংরক্ষণ করুন",
+  "bookmarkSavedSuccessfully": "সূরা {surahName}-এর {ayahNumber} নং আয়াতে বুকমার্ক সংরক্ষণ করা হয়েছে",
+  "@bookmarkSavedSuccessfully": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "ayahNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDirection": "কিবলার দিক",
+  "qiblaAccurate": "কিবলা সঠিক আছে",
+  "youAreFacingQibla": "আপনি এখন কিবলামুখী আছেন",
+  "qiblaCalibration": "কিবলা ক্যালিব্রেশন",
+  "qiblaCalibrationDesc": "কম্পাস ক্যালিব্রেট না হওয়া পর্যন্ত আপনার ফোনটি ধীরে ধীরে ইংরেজি ৮ (figure-8) আকৃতিতে ঘোরান।",
+  "findingLocation": "অবস্থান নির্ণয় করা হচ্ছে...",
+  "locationPermissionError": "অবস্থান অ্যাক্সেস করা যাচ্ছে না। অনুগ্রহ করে GPS চালু করুন।",
+  "locationPermissionTitle": "অবস্থান অ্যাক্সেসের অনুমতি দিন",
+  "locationPermissionDesc": "আপনার বর্তমান অবস্থান অনুযায়ী সঠিকভাবে কিবলার দিক নির্ণয় করতে আমাদের আপনার অবস্থান প্রয়োজন।",
+  "preciseQibla": "সঠিক কিবলা",
+  "exactLocation": "আপনার সঠিক অবস্থান",
+  "alwaysUpToDate": "সর্বদা হালনাগাদ",
+  "allowLocationBtn": "অবস্থানের অনুমতি দিন",
+  "notNow": "এখন নয়",
+  "startupLocationTitle": "অবস্থান অ্যাক্সেস",
+  "startupLocationDescSaved": "সঠিক নামাজের সময়সূচী ও কিবলার দিক নির্ণয়ের জন্য আমাদের আপনার অবস্থান প্রয়োজন।\n\nঅনুমতি না দিলে আমরা আপনার সর্বশেষ সংরক্ষিত অবস্থান ব্যবহার করব: {locationName}।",
+  "@startupLocationDescSaved": {
+    "placeholders": {
+      "locationName": {
+        "type": "String"
+      }
+    }
+  },
+  "startupLocationDescDefault": "সঠিক নামাজের সময়সূচী ও কিবলার দিক নির্ণয়ের জন্য আমাদের আপনার অবস্থান প্রয়োজন।\n\nঅনুমতি না দিলে আমরা ডিফল্ট অবস্থান ব্যবহার করব: মক্কা, সৌদি আরব।",
+  "moreScreenTitle": "আরও",
+  "generalSettings": "সাধারণ",
+  "appearance": "চেহারা ও থিম",
+  "systemDefault": "সিস্টেম ডিফল্ট",
+  "appLanguage": "অ্যাপের ভাষা",
+  "alertsSettings": "সতর্কতা",
+  "notifications": "নোটিফিকেশন",
+  "adhanAndReminders": "আজান ও নামাজের রিমাইন্ডার",
+  "dataAndStorage": "ডেটা ও স্টোরেজ",
+  "storage": "স্টোরেজ",
+  "storageDesc": "ডাউনলোড করা সূরাসমূহ পরিচালনা করুন",
+  "infoAndSupport": "তথ্য ও সহায়তা",
+  "privacyAndPermissions": "গোপনীয়তা ও অনুমতি",
+  "aboutBoshra": "বুশরা সম্পর্কে",
+  "downloadedOption": "ডাউনলোড করা হয়েছে",
+  "totalUsed": "মোট ব্যবহৃত",
+  "systemApp": "সিস্টেম (অ্যাপের আকার)",
+  "downloadedSurahs": "ডাউনলোড করা সূরাসমূহ",
+  "cache": "ক্যাশে",
+  "manageDownloads": "ডাউনলোড পরিচালনা করুন",
+  "clearCache": "ক্যাশে মুছুন",
+  "clearAllDownloads": "সব ডাউনলোড মুছুন",
+  "clearWarning": "এটি ডাউনলোড করা সকল কন্টেন্ট মুছে ফেলবে এবং তা আর ফেরানো যাবে না।",
+  "notEnoughSpace": "পর্যাপ্ত স্টোরেজ নেই (৩ জিবি সীমা পূর্ণ হয়েছে)।",
+  "clearCacheWarning": "আপনি কি নিশ্চিত? এটি আপনার সংরক্ষিত অবস্থানের মতো কিছু অস্থায়ী ডেটা মুছে ফেলবে।",
+  "clearAllData": "সকল ডেটা মুছুন",
+  "clearDataWarning": "আপনি কি নিশ্চিত? এটি আপনার সকল ডেটা, সেটিংস এবং ডাউনলোড মুছে ফেলবে। অ্যাপটি তার প্রাথমিক অবস্থায় ফিরে যাবে।",
+  "yesClear": "হ্যাঁ, মুছুন",
+  "cancel": "বাতিল",
+  "yourPrivacyMatters": "আপনার গোপনীয়তা আমাদের কাছে গুরুত্বপূর্ণ।",
+  "privacyRequestsDesc": "বুশরা কেবল তার ফিচারগুলো প্রদানের জন্য প্রয়োজনীয় অনুমতিই চেয়ে থাকে।",
+  "permissions": "অনুমতিসমূহ",
+  "locationPermDesc": "আপনার অবস্থান অনুযায়ী সঠিক নামাজের সময়সূচী গণনা এবং কিবলার দিক নির্ণয়ে ব্যবহৃত হয়।",
+  "statusAllowed": "অনুমোদিত",
+  "statusDenied": "প্রত্যাখ্যাত",
+  "notificationsPermDesc": "নামাজের সময়, আজানের সতর্কতা এবং জিকিরের রিমাইন্ডার পাঠাতে ব্যবহৃত হয়।",
+  "yourData": "আপনার ডেটা",
+  "yourDataDesc1": "বুশরা ব্যবহারে কোনো অ্যাকাউন্ট বা সাইন-ইন প্রয়োজন হয় না।",
+  "yourDataDesc2": "অ্যাপের ফিচারগুলো প্রদানের জন্য আপনার পছন্দ, ডাউনলোড করা কন্টেন্ট এবং স্থানীয় সেটিংস আপনার ডিভাইসে সংরক্ষিত থাকতে পারে।",
+  "privacy": "গোপনীয়তা",
+  "privacyPolicyDesc": "বুশরা কীভাবে তথ্য সংগ্রহ, ব্যবহার, সংরক্ষণ ও সুরক্ষা করে তা জানুন।",
+  "termsAndConditions": "শর্তাবলী",
+  "termsDesc": "বুশরা ব্যবহারের শর্তাবলী পড়ুন।",
+  "dataAndPrivacy": "ডেটা ও গোপনীয়তা",
+  "dataPrivacyDesc": "বুশরা দ্বারা প্রক্রিয়াকৃত তথ্য এবং আপনার গোপনীয়তার পছন্দগুলো জানুন।",
+  "permissionManagement": "অনুমতি ব্যবস্থাপনা",
+  "manageLocationPerm": "অবস্থানের অনুমতি পরিচালনা করুন",
+  "manageLocationDesc": "অবস্থান অ্যাক্সেস পরিবর্তন করতে আপনার ডিভাইসের সেটিংস খুলুন।",
+  "manageNotificationsPerm": "নোটিফিকেশনের অনুমতি পরিচালনা করুন",
+  "manageNotificationsDesc": "নোটিফিকেশন অ্যাক্সেস পরিবর্তন করতে আপনার ডিভাইসের সেটিংস খুলুন।",
+  "localData": "স্থানীয় ডেটা",
+  "clearLocalDataDesc": "এই ডিভাইস থেকে স্থানীয়ভাবে সংরক্ষিত বুশরার ডেটা মুছুন।",
+  "clearDownloadsDesc": "ডাউনলোড করা কুরআন অডিও এবং অন্যান্য অফলাইন কন্টেন্ট মুছুন।",
+  "privacyNote": "গোপনীয়তা নোট",
+  "privacyNoteDesc": "বুশরা কেবল যেসব ফিচারের জন্য অবস্থান প্রয়োজন—যেমন নামাজের সময়সূচী ও কিবলার দিক—তাদের জন্যই অবস্থান ব্যবহার করে।",
+  "boshraTagline": "কুরআন, নামাজ ও জিকিরের আপনার দৈনন্দিন সঙ্গী।",
+  "boshraAboutDesc": "বুশরা একটি ইসলামিক সহচর অ্যাপ, যা প্রতিদিনের ইবাদতকে আরও সহজ, প্রশান্তিময় এবং সহজলভ্য করার জন্য তৈরি করা হয়েছে।",
+  "whatYouCanDo": "বুশরা দিয়ে আপনি যা করতে পারবেন",
+  "quranDesc": "পরিচ্ছন্ন ও আরামদায়ক পাঠের অভিজ্ঞতায় পবিত্র কুরআন পড়ুন।",
+  "quranRecitation": "কুরআন তিলাওয়াত",
+  "quranRecitationDesc": "আপনার পছন্দের কারীর কণ্ঠে কুরআন তিলাওয়াত শুনুন।",
+  "azkarDesc": "সাজানো ও সহজে ব্যবহারযোগ্য জিকিরের মাধ্যমে আপনার দৈনিক স্মরণকে কাছে রাখুন।",
+  "prayerTimesDesc": "আপনার অবস্থান অনুযায়ী নামাজের সঠিক সময়সূচী পান।",
+  "qiblaDesc": "আপনার ডিভাইসের অবস্থান ও কম্পাস ব্যবহার করে পবিত্র কাবার দিক নির্ণয় করুন।",
+  "reminders": "রিমাইন্ডার",
+  "remindersDesc": "সারাদিন ইবাদতের সাথে যুক্ত থাকতে সময়মতো রিমাইন্ডার পান।",
+  "appInfo": "অ্যাপের তথ্য",
+  "version": "সংস্করণ",
+  "buildNumber": "বিল্ড",
+  "moreOptions": "আরও",
+  "rateBoshra": "বুশরাকে রেটিং দিন",
+  "rateBoshraDesc": "একটি রিভিউ দিয়ে বুশরাকে সহায়তা করুন।",
+  "shareBoshra": "বুশরা শেয়ার করুন",
+  "shareBoshraDesc": "পরিবার ও বন্ধুদের সাথে বুশরা শেয়ার করুন।",
+  "contactUs": "যোগাযোগ করুন",
+  "contactUsDesc": "মাহমুদ আশরাফের সাথে যোগাযোগ করুন।",
+  "openSourceLicenses": "ওপেন সোর্স লাইসেন্স",
+  "openSourceDesc": "বুশরায় ব্যবহৃত তৃতীয় পক্ষের ওপেন সোর্স সফটওয়্যারের লাইসেন্স দেখুন।",
+  "madeWithCare": "যারা কুরআন ও জিকিরের সাথে আরও গভীর সম্পর্ক গড়তে চান, তাদের সবার জন্য যত্নের সাথে নির্মিত।",
+  "locationText": "অবস্থান",
+  "privacyPolicyText": "গোপনীয়তা নীতি",
+  "clearLocalDataText": "স্থানীয় ডেটা মুছুন",
+  "prayerTimesText": "নামাজের সময়সূচী",
+  "themeLight": "লাইট",
+  "themeLightDesc": "পরিচ্ছন্ন ও স্নিগ্ধ ক্রিম ইন্টারফেস",
+  "themeDark": "ডার্ক",
+  "themeDarkDesc": "গভীর অলিভ ডার্ক ইন্টারফেস",
+  "themeSystem": "সিস্টেম",
+  "themeSystemDesc": "ডিভাইসের সেটিংস অনুসরণ করুন",
+  "soundType": "নোটিফিকেশনের ধরন",
+  "soundSilent": "নীরব (কোনো শব্দ নেই)",
+  "soundShort": "সংক্ষিপ্ত বিপ",
+  "soundAdhan": "পূর্ণ আজান",
+  "prePrayerAlertDesc": "আজানের আগে আমাকে সতর্ক করুন",
+  "prayerNotifTitle": "{prayerName} নামাজের সময় হয়েছে",
+  "@prayerNotifTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerNotifBody": "নামাজের দিকে আসুন",
+  "prePrayerNotifTitle": "{prayerName} নামাজের সময় নিকটবর্তী",
+  "@prePrayerNotifTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "prePrayerNotifBody": "আজানের {minutes} মিনিট বাকি আছে",
+  "@prePrayerNotifBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDisabledTitle": "নোটিফিকেশন বন্ধ আছে",
+  "notifDisabledDesc": "আজান ও রিমাইন্ডার সময়মতো পেতে নোটিফিকেশন চালু করুন।",
+  "exactAlarmTitle": "সঠিক সময়ের অ্যালার্ম বন্ধ আছে",
+  "exactAlarmDesc": "আজান ঠিক সময়ে বাজতে “অ্যালার্ম ও রিমাইন্ডার” অনুমতি দিন।",
+  "openSettings": "সেটিংস খুলুন",
+  "retry": "আবার চেষ্টা করুন",
+  "errorGeneric": "কিছু একটা ভুল হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "errorNoInternet": "ইন্টারনেট সংযোগ নেই। সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+  "errorLoadFailed": "কন্টেন্ট লোড করা যায়নি।",
+  "downloadingProgress": "ডাউনলোড হচ্ছে…",
+  "downloadSuccess": "সফলভাবে ডাউনলোড হয়েছে",
+  "downloadFailed": "ডাউনলোড ব্যর্থ হয়েছে। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "shareFailed": "ছবি তৈরি করা যায়নি। অনুগ্রহ করে আবার চেষ্টা করুন।",
+  "audioLoadFailed": "অডিও চালানো যায়নি। আপনার সংযোগ পরীক্ষা করুন।",
+  "radioLoadFailed": "রেডিও স্টেশন লোড করা যায়নি",
+  "continueReadingBtn": "পড়া চালিয়ে যান",
+  "permSetupTitle": "একটি নামাজও বাদ দেবেন না",
+  "permSetupSubtitle": "একবার কয়েকটি অনুমতি দিন যাতে অ্যাপ বন্ধ থাকলেও আজান ও রিমাইন্ডার সর্বদা সময়মতো পৌঁছায়।",
+  "permNotifTitle": "নোটিফিকেশন",
+  "permNotifDesc": "আজান, নামাজের রিমাইন্ডার, জিকির এবং কুরআনের বাণী দেখানোর জন্য।",
+  "permExactTitle": "অ্যালার্ম ও রিমাইন্ডার",
+  "permExactDesc": "অ্যান্ড্রয়েডকে ঠিক মিনিটেই আজান শোনানোর অনুমতি দেয়।",
+  "permBatteryTitle": "অবাধ ব্যাটারি ব্যবহার",
+  "permBatteryDesc": "সিস্টেম যেন অ্যাপটিকে ঘুমিয়ে না দেয় এবং নোটিফিকেশন বাদ না পড়ে।",
+  "permAutostartTitle": "অটো-স্টার্ট ও ব্যাকগ্রাউন্ড",
+  "permAutostartDesc": "আপনার ফোনের ব্র্যান্ড ({brand}) ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দিতে পারে। বুশরাকে অটো-স্টার্ট ও ব্যাকগ্রাউন্ডে চলার অনুমতি দিন।",
+  "@permAutostartDesc": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "permChannelsTitle": "নোটিফিকেশন ক্যাটাগরি ও শব্দ",
+  "permChannelsDesc": "কিছু নোটিফিকেশন ক্যাটাগরি বন্ধ আছে। আজান শুনতে সেগুলো চালু করুন।",
+  "permAllowAll": "সব অনুমতি দিন",
+  "permAllow": "অনুমতি দিন",
+  "permGranted": "অনুমোদিত",
+  "permContinue": "চালিয়ে যান",
+  "permLater": "পরে",
+  "permAllSet": "সব প্রস্তুত! নোটিফিকেশন নির্ভরযোগ্যভাবে পৌঁছাবে।",
+  "permMissingNote": "কিছু অনুমতি এখনো বন্ধ আছে। নোটিফিকেশন দেরিতে আসতে পারে বা মিস হতে পারে।",
+  "permFix": "এখনই ঠিক করুন",
+  "adhanStopAction": "আজান থামান",
+  "adhanBannerTitle": "আজান ব্যানার",
+  "adhanBannerDesc": "আজানের সময় স্ক্রিনের উপরে ও লক স্ক্রিনে থামানোর বোতামসহ প্রদর্শিত হয়।",
+  "adhanBannerPreview": "ব্যানার প্রিভিউ",
+  "adhanBannerVerse": "নিশ্চয়ই নির্ধারিত সময়ে নামাজ আদায় করা মুমিনদের ওপর ফরজ করা হয়েছে।",
+  "notifSettingsTitle": "নোটিফিকেশন ও আজান",
+  "modeSilent": "নীরব",
+  "modeShort": "সংক্ষিপ্ত সতর্কতা",
+  "modeAdhan": "পূর্ণ আজান",
+  "modeSilentDesc": "শব্দহীন নোটিফিকেশন",
+  "modeShortDesc": "সাধারণ নোটিফিকেশন শব্দ",
+  "modeAdhanDesc": "থামানোর বোতামসহ পূর্ণ আজান",
+  "minutesShort": "{minutes} মিনিট",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersSection": "দৈনিক রিমাইন্ডার",
+  "afterFajrDesc": "ফজরের {minutes} মিনিট পর",
+  "@afterFajrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "afterAsrDesc": "আসরের {minutes} মিনিট পর (সূর্যাস্তের আগে)",
+  "@afterAsrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahReminderTitle": "দিনের আয়াত",
+  "ayahReminderDesc": "আপনার নির্ধারিত সময়ে প্রতিদিন একটি নতুন আয়াত",
+  "reminderTime": "সময়",
+  "muadhinTitle": "মুয়াজ্জিন",
+  "atAdhanTime": "আজানের সময়",
+  "advancedSection": "সঠিকতা ও গণনা",
+  "calcMethodTitle": "গণনা পদ্ধতি",
+  "calcMethodAuto": "স্বয়ংক্রিয় (আপনার অবস্থান অনুযায়ী)",
+  "asrSchoolTitle": "আসরের ওয়াক্ত গণনা",
+  "asrStandard": "জমহুর (শাফেয়ী, মালেকী, হাম্বলী)",
+  "asrHanafi": "হানাফী",
+  "adjustTimesTitle": "সময় সমন্বয় (মিনিট)",
+  "testAdhanButton": "এখনই আজান পরীক্ষা করুন",
+  "locationFallbackWarning": "আপনার অবস্থান পাওয়া যায়নি, তাই মক্কার সময়সূচী দেখানো হচ্ছে। সঠিক সময়ের জন্য অবস্থান চালু করুন।",
+  "sadaqaJariyaTitle": "সদকায়ে জারিয়া",
+  "sadaqaHadith": "“যে ব্যক্তি কাউকে কল্যাণের পথ দেখায়, তার জন্য সেই কাজটি সম্পাদনকারীর সমান সওয়াব রয়েছে।”",
+  "narratedByMuslim": "সহীহ মুসলিম",
+  "yourInviteCode": "আপনার আমন্ত্রণ কোড",
+  "codeCopied": "কোড কপি হয়েছে",
+  "shareAppButton": "অ্যাপটি শেয়ার করুন",
+  "shareViaWhatsApp": "হোয়াটসঅ্যাপে শেয়ার করুন",
+  "startFirstShare": "আপনার প্রথম শেয়ার করুন 🌱",
+  "sharedTimesCount": "আপনি অ্যাপটি {count} বার শেয়ার করেছেন — আল্লাহ কবুল করুন",
+  "haveFriendCode": "বন্ধুর আমন্ত্রণ কোড আছে?",
+  "recordedInviteFrom": "আমন্ত্রণ কোড {code} সংরক্ষিত হয়েছে — আল্লাহ তাকে উত্তম প্রতিদান দিন",
+  "invalidInviteCode": "ভুল কোড (যেমন: BSH-AB3K9)",
+  "ownInviteCodeError": "এটি আপনার নিজের কোড 🙂",
+  "inviteShareMessage": "আমি আজান, কুরআন ও জিকিরের জন্য \"বুশরা\" ব্যবহার করি — আপনারও ভালো লাগবে 🌙\nসদকায়ে জারিয়া হিসেবে শেয়ার করুন — “যে ব্যক্তি কাউকে কল্যাণের পথ দেখায়, তার জন্য সেই কাজটি সম্পাদনকারীর সমান সওয়াব রয়েছে।”\n\n{link}\nআমন্ত্রণ কোড: {code}",
+  "diagTitle": "আজান কি বাজবে?",
+  "diagAllGood": "সব ঠিক আছে — ইনশাআল্লাহ আজান সময়মতো বাজবে",
+  "diagCanImprove": "আজান বাজবে, তবে {count}টি বিষয় আরও উন্নত করা যেতে পারে",
+  "diagProblemsFound": "{count}টি সমস্যা আজান বাজাতে বাধা দিতে পারে — নিচের বোতামগুলো দিয়ে ঠিক করুন",
+  "diagFix": "ঠিক করুন",
+  "diagTestAdhanNow": "এখনই আজান পরীক্ষা করুন",
+  "diagReschedule": "পুনরায় নির্ধারণ করুন",
+  "diagRecentEvents": "সাম্প্রতিক কার্যক্রম",
+  "diagNoEvents": "এখনো কোনো কার্যক্রম নেই",
+  "diagCopyReport": "সহায়তার জন্য রিপোর্ট কপি করুন",
+  "diagReportCopied": "সহায়তা রিপোর্ট কপি হয়েছে",
+  "diagNotifications": "নোটিফিকেশন",
+  "diagNotifEnabled": "চালু আছে",
+  "diagNotifBlocked": "ব্লক করা আছে — আজান দেখানো যাবে না",
+  "diagEnable": "চালু করুন",
+  "diagChannels": "নোটিফিকেশন চ্যানেল",
+  "diagChannelsAllEnabled": "সব চালু আছে",
+  "diagChannelMuted": "সিস্টেম সেটিংসে একটি চ্যানেল মিউট করা আছে",
+  "diagOpenSettings": "সেটিংস খুলুন",
+  "diagExactAlarms": "সঠিক সময়ের অ্যালার্ম",
+  "diagExactAlarmsAllowed": "অনুমোদিত — আজান ঠিক সেকেন্ডেই বাজবে",
+  "diagExactAlarmsNotAllowed": "অনুমোদিত নয় — আজান দেরিতে বাজতে পারে",
+  "diagAllow": "অনুমতি দিন",
+  "diagBattery": "ব্যাটারি অপ্টিমাইজেশন",
+  "diagBatteryExempt": "অ্যাপটি আওতামুক্ত",
+  "diagBatteryMayKill": "সিস্টেম ব্যাকগ্রাউন্ডে অ্যাপটি বন্ধ করে দিতে পারে",
+  "diagExempt": "আওতামুক্ত করুন",
+  "diagPrayerMode": "নামাজ মোড",
+  "diagPrayerModeFullSilence": "সম্পূর্ণ নীরব মোড প্রস্তুত (DND অনুমতি আছে)",
+  "diagPrayerModeVibrateOnly": "\"Do Not Disturb অ্যাক্সেস\" ছাড়া কেবল ভাইব্রেট মোডে নেওয়া যাবে",
+  "diagGrantPermission": "অনুমতি দিন",
+  "diagAutostart": "অটো-স্টার্ট",
+  "diagAutostartConfigured": "কনফিগার করা হয়েছে ({brand})",
+  "diagAutostartNeeds": "{brand} ব্যাকগ্রাউন্ড অ্যাপ বন্ধ করে দেয় — অটো-স্টার্ট চালু করুন",
+  "diagOpen": "খুলুন",
+  "diagLocation": "অবস্থান",
+  "diagLocationManual": "ম্যানুয়াল শহর: {city}",
+  "diagLocationApprox": "আনুমানিক",
+  "diagLocationUnknown": "অজানা — ডিফল্ট শহর ব্যবহৃত হচ্ছে",
+  "diagLocationGpsOff": "অবস্থান সেবা (GPS) বন্ধ আছে",
+  "diagLocationDenied": "অবস্থানের অনুমতি প্রত্যাখ্যাত",
+  "diagLocationPermanentlyDenied": "অনুমতি স্থায়ীভাবে প্রত্যাখ্যাত — সেটিংস খুলুন",
+  "diagLocationNoFix": "ডিভাইস সঠিক অবস্থান পায়নি (দুর্বল সিগন্যাল / লোকেশন অ্যাকুরেসি বন্ধ)",
+  "diagLocationMock": "ডিভাইসে মক লোকেশন চালু আছে — উপেক্ষা করা হয়েছে",
+  "diagLocationTzMismatch": "অবস্থানটি ডিভাইসের টাইম জোনের সাথে মিলছে না (মক লোকেশন?)",
+  "diagFixLocation": "অবস্থান ঠিক করুন",
+  "diagSetLocation": "নির্ধারণ করুন",
+  "diagLastScheduling": "সর্বশেষ সময় নির্ধারণ",
+  "diagNeverScheduled": "এখনো কখনো নির্ধারণ করা হয়নি",
+  "diagScheduleNow": "এখনই নির্ধারণ করুন",
+  "diagScheduleAlertsCount": "{count}টি সতর্কতা",
+  "diagScheduleIncomplete": "অসম্পূর্ণ (অফলাইন গণনা)",
+  "diagScheduleError": "ত্রুটি",
+  "diagNextAdhan": "পরবর্তী আজান",
+  "diagAllPrayersSilent": "সব নামাজ সংক্ষিপ্ত/নীরব মোডে আছে (পূর্ণ আজান নেই)",
+  "diagArmedAdhansCount": "সিস্টেমে {count}টি আজান প্রস্তুত আছে",
+  "diagNoAdhanArmed": "অ্যালার্ম সিস্টেমে কোনো আজান প্রস্তুত নেই! নির্ধারণ করুন-এ ট্যাপ করুন",
+  "diagOfflineMode": "অফলাইন মোড",
+  "diagOfflineMonthsCached": "{count} মাস ক্যাশে সংরক্ষিত — ইন্টারনেট ছাড়াই চলবে",
+  "diagOfflineMonthsOnly": "মাত্র {count} মাস ক্যাশে সংরক্ষিত (অনলাইনে স্বয়ংক্রিয়ভাবে পূর্ণ হবে)",
+  "diagInternet": "ইন্টারনেট",
+  "diagInternetConnected": "নামাজের সময়সূচী সার্ভারে সংযুক্ত হচ্ছে",
+  "diagInternetUnavailable": "এখন সংযোগ নেই — সংরক্ষিত সময়সূচী যথেষ্ট",
+  "diagTestAdhanTitle": "আজান পরীক্ষা",
+  "diagTestAdhanBody": "আপনি যদি এটি শুনতে পান, তবে সবকিছু ঠিকমতো কাজ করছে",
+  "diagStop": "থামান",
+  "diagAgoJustNow": "এইমাত্র",
+  "diagAgoMinutes": "{m} মিনিট আগে",
+  "diagAgoHours": "{h} ঘণ্টা আগে",
+  "diagAgoDays": "{d} দিন আগে",
+  "zakatCalculatorTitle": "যাকাত ক্যালকুলেটর",
+  "zakatCurrency": "মুদ্রা",
+  "zakatTodayPricesGram": "আজকের দর (প্রতি গ্রাম)",
+  "zakatRefresh": "রিফ্রেশ",
+  "zakatEditManually": "ম্যানুয়ালি সম্পাদনা করুন",
+  "zakatCouldNotLoadPrices": "দর লোড করা যায়নি (অফলাইন)। প্রতি গ্রামের দর লিখতে ✏️-এ ট্যাপ করুন।",
+  "zakatGold24": "স্বর্ণ ২৪ ক্যারেট",
+  "zakatGold21": "স্বর্ণ ২১ ক্যারেট",
+  "zakatGold18": "স্বর্ণ ১৮ ক্যারেট",
+  "zakatSilver": "রূপা",
+  "zakatGram": "গ্রাম",
+  "zakatUsingManualPrices": "✏️ আপনার ম্যানুয়াল দর ব্যবহৃত হচ্ছে",
+  "zakatWorldPriceStamp": "বিশ্ববাজারের দর × বিনিময় হার — হালনাগাদ {date}",
+  "zakatPriceOld": " (পুরনো)",
+  "zakatNisab": "নিসাব",
+  "zakatGoldNisab": "স্বর্ণ (৮৫ গ্রাম)",
+  "zakatSilverNisab": "রূপা (৫৯৫ গ্রাম)",
+  "zakatNisabExplanation": "আপনার নির্ভরযোগ্য আলেমদের মত অনুযায়ী নিসাব বেছে নিন। রূপার নিসাবের মূল্য কম হওয়ায় এর আওতায় বেশি মানুষ আসেন।",
+  "zakatYourWealth": "আপনার সম্পদ",
+  "zakatCashSavings": "নগদ টাকা, সঞ্চয় ও ব্যাংক হিসাব",
+  "zakatSharesInvestments": "শেয়ার ও বিনিয়োগ",
+  "zakatTradeGoods": "ব্যবসায়িক পণ্য (বাজারমূল্য)",
+  "zakatMoneyOwedToYou": "অন্যের কাছে আপনার পাওনা (নিশ্চিত)",
+  "zakatDebtsDue": "আপনার তাৎক্ষণিক ঋণ (বাদ যাবে)",
+  "zakatJewelleryNote": "ব্যবহৃত অলংকারের যাকাত নিয়ে আলেমদের মধ্যে মতভেদ রয়েছে; এখানে এটি হিসাব করা হয়েছে — আপনি অন্য মত অনুসরণ করলে স্বর্ণের ঘরগুলো খালি রাখুন।",
+  "zakatTotalZakatableWealth": "মোট যাকাতযোগ্য সম্পদ",
+  "zakatEnterPriceForNisab": "নিসাব গণনা করতে স্বর্ণ/রূপার দর লিখুন",
+  "zakatNisabValue": "নিসাব: {amount} {cur}",
+  "zakatDue25": "প্রদেয় যাকাত (২.৫%)",
+  "zakatHawlCondition": "শর্ত হলো এর ওপর পূর্ণ এক চান্দ্র বছর (হাওল) অতিক্রান্ত হতে হবে।",
+  "zakatNotEligibleShort": "নিসাবের নিচে ({amount} {cur} কম) — বর্তমানে যাকাত ফরজ নয়।",
+  "zakatCopyResult": "ফলাফল কপি করুন",
+  "zakatResultCopied": "ফলাফল কপি হয়েছে",
+  "zakatYearlyReminder": "বার্ষিক যাকাত রিমাইন্ডার",
+  "zakatReminderExplanation": "আপনার সম্পদ যে তারিখে নিসাব পরিমাণ হয়েছে তা নির্বাচন করুন। প্রতি বছর (≈৩৫৪ দিন) চান্দ্র বছর পূর্ণ হওয়ার এক সপ্তাহ আগে এবং নির্ধারিত দিনে আমরা আপনাকে মনে করিয়ে দেব।",
+  "zakatSetDate": "তারিখ নির্ধারণ করুন",
+  "zakatNextDue": "পরবর্তী যাকাত: {date}",
+  "zakatScholarsDisclaimer": "দ্রষ্টব্য: এটি কেবল সাধারণ নির্দেশনা। বিশেষ ক্ষেত্রের জন্য (শেয়ার, কোম্পানি, ঋণ, ব্যবসায়িক সম্পত্তি…) একজন আলেমের পরামর্শ নিন।",
+  "zakatManualPricesTitle": "স্থানীয় ম্যানুয়াল দর ({cur})",
+  "zakatManualPricesDesc": "আপনার স্থানীয় জুয়েলারির দর বিশ্ববাজারের দরের চেয়ে ভিন্ন হতে পারে। প্রতি গ্রামের নিজস্ব দর লিখুন, অথবা স্বয়ংক্রিয় দর ব্যবহার করতে খালি রাখুন।",
+  "zakatGold24PerGram": "প্রতি গ্রাম ২৪ ক্যারেট স্বর্ণ",
+  "zakatSilverPerGram": "প্রতি গ্রাম রূপা",
+  "zakatPickHawlHelp": "যে তারিখে আপনার সম্পদ নিসাব পরিমাণ হয়েছে",
+  "zakatSummaryShare": "যাকাত — বুশরা\nযাকাতযোগ্য সম্পদ: {total} {cur}\nনিসাব ({nisabType}): {nisabVal} {cur}\nপ্রদেয় যাকাত (২.৫%): {due} {cur}",
+  "trackerTitle": "নামাজ ট্র্যাকার",
+  "trackerTimeNotStarted": "এর ওয়াক্ত এখনো শুরু হয়নি 🌙",
+  "trackerLearningHabits": "🧠 আপনার অভ্যাস বিশ্লেষণ করা হচ্ছে",
+  "trackerLearningDesc": "অন্তত ৫ দিন আপনার নামাজ রেকর্ড করুন, আমরা আপনাকে ব্যক্তিগত উন্নতির পরামর্শ দেব (শুধুমাত্র আপনার ডিভাইসে বিশ্লেষিত)।",
+  "trackerFajrSlips": "🌅 ফজর বাদ পড়ছে: গত {days} দিনের মধ্যে {missed} দিন",
+  "trackerSleepReminderActive": "আপনার তাড়াতাড়ি ঘুমানোর রিমাইন্ডার প্রতিদিন রাত {time}-এ চালু আছে 🌿",
+  "trackerSleepReminderSuggest": "ফজর বাদ পড়ার প্রধান কারণ সাধারণত দেরিতে ঘুমানো। তাড়াতাড়ি ঘুমানোর জন্য কি প্রতি রাতে রিমাইন্ডার চান?",
+  "trackerTurnOnTime": "চালু করুন ({time})",
+  "trackerNotNow": "এখন নয়",
+  "trackerChangeTime": "সময় পরিবর্তন করুন",
+  "trackerTurnOff": "বন্ধ করুন",
+  "trackerPickAnotherTime": "অন্য সময় বেছে নিন",
+  "trackerPrayerNearEnd": "⏰ {prayer} সাধারণত ওয়াক্তের শেষ দিকে পড়া হয়",
+  "trackerPrayerNearEndDesc": "{prayer}-এর জন্য আপনার মৃদু রিমাইন্ডার এখন আরও আগে আসবে (শেষ সময়ের বদলে ওয়াক্তের মাঝামাঝি)।",
+  "trackerGreatConsistency": "✨ চমৎকার ধারাবাহিকতা",
+  "trackerWeakestPrayer": "🌿 আপনার সবচেয়ে দুর্বল নামাজ: {prayer}",
+  "trackerNoPrayerSlipping": "কোনো নামাজই বারবার বাদ পড়ছে না। এভাবেই চালিয়ে যান!",
+  "trackerPrayerMissedCount": "গত {days} দিনে {missed} বার বাদ পড়েছে। মৃদু রিমাইন্ডার সাহায্য করবে।",
+  "trackerTurnOffNudge": "মৃদু রিমাইন্ডার বন্ধ করুন",
+  "trackerTurnOnNudge": "মৃদু রিমাইন্ডার চালু করুন",
+  "trackerStopLearning": "আমার অভ্যাস বিশ্লেষণ বন্ধ করুন",
+  "trackerStartLearning": "আমার অভ্যাস বিশ্লেষণ করুন",
+  "trackerStartStreakToday": "আজ থেকেই আপনার ধারাবাহিকতা শুরু করুন",
+  "trackerStreakDays": "টানা {count} দিন, পাঁচ ওয়াক্ত নামাজ",
+  "trackerBestStreakStats": "সর্বোচ্চ ধারাবাহিকতা: {best} — এই সপ্তাহে: {pct}%",
+  "trackerToday": "আজ",
+  "trackerYesterday": "গতকাল",
+  "trackerYourGarden": "আপনার বাগান 🌳",
+  "trackerGardenDesc": "প্রতিটি নামাজের একটি গাছ আছে যা আপনি নিয়মিত আদায় করলে বড় হয়",
+  "trackerDayUnit": "দিন",
+  "trackerTodayPrayers": "আজকের নামাজসমূহ",
+  "trackerPrayersOnDate": "{date}-এর নামাজসমূহ",
+  "trackerPrayedMark": "পড়েছি ✓",
+  "trackerNotMarked": "চিহ্নিত নয়",
+  "trackerThisWeek": "এই সপ্তাহ",
+  "trackerTotalPrayedCount": "মোট রেকর্ডকৃত: {count} ওয়াক্ত নামাজ",
+  "gardenTitle": "আমার বাগান",
+  "gardenHomeCardTitle": "আপনার নামাজের বাগান 🌳",
+  "gardenEnterFull": "আপনার সম্পূর্ণ বাগানে প্রবেশ করুন 🌿",
+  "gardenTooEarlySeed": "এখনো সময় হয়নি… বীজটি অপেক্ষা করছে 🌱",
+  "gardenChooseMonth": "মাস বেছে নিন",
+  "gardenOf": "বাগান —",
+  "gardenHijriSuffix": "হিজরি",
+  "gardenPerfectDaysCount": "{count}টি পূর্ণাঙ্গ দিন",
+  "gardenBestStreakCount": "সর্বোচ্চ ধারাবাহিকতা {count}",
+  "gardenBlessedForest": "একটি বরকতময় উদ্যান",
+  "gardenWeekNumber": "সপ্তাহ {num}",
+  "gardenMsgFlourishing": "মাশাআল্লাহ! একটি সমৃদ্ধ বাগান 🌳🌳🌳",
+  "gardenMsgKeepGoing": "একটি সুন্দর বাগান — চালিয়ে যান, এটি বিশাল উদ্যানে পরিণত হবে 🌿",
+  "gardenMsgWaterToday": "প্রতিটি নামাজ একটি গাছে পানি দেয়। আজই শুরু করুন 💧",
+  "gardenMsgWaitingFirst": "বাগানটি অপেক্ষা করছে… আপনার প্রথম নামাজ প্রথম গাছটি রোপণ করবে 🌱",
+  "plantStatusPrayedAt": "পড়েছি ✓ {time}-এ",
+  "plantStatusPrayed": "পড়েছি ✓",
+  "plantStatusPending": "ওয়াক্ত হয়েছে — এখনো রেকর্ড করা হয়নি 💧",
+  "plantStatusMissed": "রেকর্ড করা হয়নি — গাছটির পানি প্রয়োজন",
+  "plantStatusUpcoming": "এর ওয়াক্ত এখনো আসেনি 🌱",
+  "plantStreakFruit": "ফলবতী গাছ! {prayer}-এ টানা {streak} দিন 🍎",
+  "plantStreakWeekPlus": "{prayer}-এ টানা {streak} দিন 🔥",
+  "plantStreakDayNum": "{prayer}-এ আপনার ধারাবাহিকতার {streak}তম দিন",
+  "plantWaterConsistency": "প্রতিটি নামাজ গাছটিকে বড় করে — ধারাবাহিকতাই এর পানি 💧",
+  "plantUndo": "পূর্বাবস্থায় ফিরুন",
+  "plantWaterAction": "আমি নামাজ পড়েছি — গাছে পানি দিন 💧",
+  "plantStageSeed": "বীজ",
+  "plantStageSprout": "অঙ্কুর",
+  "plantStageSapling": "চারাগাছ",
+  "plantStageYoungTree": "তরুণ গাছ",
+  "plantStageTree": "গাছ",
+  "plantStageFruitTree": "ফলবতী গাছ",
+  "treeCherryBlossom": "চেরি ফুল",
+  "treeDatePalm": "খেজুর গাছ",
+  "treeOrangeTree": "কমলা গাছ",
+  "treePomegranate": "ডালিম গাছ",
+  "treeCypress": "সাইপ্রেস গাছ",
+  "weeklySummaryTitle": "সাপ্তাহিক সারসংক্ষেপ",
+  "weeklyShareAsImage": "ছবি হিসেবে শেয়ার করুন",
+  "weeklyNoPrayersLogged": "এই সপ্তাহে এখনো কোনো নামাজ রেকর্ড করা হয়নি। হোমের বাগান থেকে শুরু করুন 🌱",
+  "weeklyShareYourTree": "আপনার সাপ্তাহিক গাছ শেয়ার করুন",
+  "weeklyNotificationHint": "প্রতি শুক্রবার সন্ধ্যায় আপনি আপনার সাপ্তাহিক সারসংক্ষেপের নোটিফিকেশন পাবেন।",
+  "weeklyImageError": "ছবি তৈরি করা যায়নি, আবার চেষ্টা করুন",
+  "weeklyCardTitle": "আমার সাপ্তাহিক সারসংক্ষেপ",
+  "weeklyCardTreeSubtitle": "এই সপ্তাহে আমার নামাজের গাছ 🌳",
+  "weeklyCardPercentLogged": "আমার নামাজের {pct}% রেকর্ড করা হয়েছে",
+  "weeklyCardStrongest": "সবচেয়ে নিয়মিত: {prayer}",
+  "weeklyCardWeakest": "সবচেয়ে দুর্বল: {prayer}",
+  "weeklyCardStreak": "🔥 টানা {count} দিন, পাঁচ ওয়াক্ত নামাজ",
+  "weeklyCardAppBranding": "বুশরা — আজান, জিকির ও কুরআন",
+  "weeklySentencePrayed": "আপনি {max}-এর মধ্যে {total} ওয়াক্ত পড়েছেন",
+  "weeklySentenceStrongest": "সবচেয়ে নিয়মিত: {prayer}",
+  "weeklySentenceWeakest": "সবচেয়ে দুর্বল: {prayer}",
+  "amLabel": "পূর্বাহ্ণ",
+  "pmLabel": "অপরাহ্ণ",
+  "exactAlarmPermissionTitle": "সঠিক সময়ের অ্যালার্ম",
+  "exactAlarmPermissionDesc": "ডিভাইস নিষ্ক্রিয় বা স্ক্রিন লক থাকলেও ঠিক সেকেন্ডেই আজান বাজা নিশ্চিত করে",
+  "storagePermissionTitle": "ডিভাইস স্টোরেজ",
+  "storagePermissionDesc": "অফলাইনে শোনার জন্য ডাউনলোড করা কুরআন তিলাওয়াত সংরক্ষণ করতে",
+  "notificationsPermissionFullDesc": "সময়মতো আজানের সতর্কতা, নামাজ-পূর্ব সতর্কতা এবং দৈনিক জিকিরের রিমাইন্ডার পাঠাতে",
+  "noCommercialTrackingDesc": "বুশরা শতভাগ বিজ্ঞাপনমুক্ত; এতে কোনো বাণিজ্যিক ট্র্যাকার, লাভজনক অ্যানালিটিক্স বা ডেটা বিক্রি নেই; এটি সম্পূর্ণ সদকায়ে জারিয়া হিসেবে নিবেদিত।",
+  "quranRecitationsFeatureDesc": "তাফসীর, আয়াত পুনরাবৃত্তি এবং অফলাইন ডাউনলোডসহ প্রখ্যাত কারীদের হৃদয়গ্রাহী তিলাওয়াত",
+  "islamicRadiosFeatureTitle": "ইসলামিক রেডিও",
+  "islamicRadiosFeatureDesc": "২৪/৭ ১৬৫টিরও বেশি কুরআন ও ইসলামিক রেডিও স্টেশনের লাইভ স্ট্রিমিং",
+  "prayerTimesFeatureDesc": "৯ জন প্রখ্যাত মুয়াজ্জিনের কণ্ঠ, নামাজ-পূর্ব সতর্কতা এবং বন্ধযোগ্য ব্যানারসহ সঠিক নামাজের সময়সূচী",
+  "smartTasbeehFeatureTitle": "স্মার্ট তাসবিহ",
+  "smartTasbeehFeatureDesc": "হ্যাপটিক ফিডব্যাক, প্রিসেট এবং ইতিহাস সংরক্ষণসহ ইন্টারেক্টিভ ডিজিটাল তাসবিহ কাউন্টার",
+  "visitWebsite": "আমাদের ওয়েবসাইট দেখুন",
+  "visitWebsiteDesc": "ফিচারগুলো জানুন, তিলাওয়াত ডাউনলোড করুন এবং আরও অনেক কিছু",
+  "viewMoreOnWebsite": "আমাদের ওয়েবসাইটে আরও দেখুন",
+  "pressBackAgainToExit": "বের হতে আবার ব্যাক চাপুন",
+  "quickZakat": "যাকাত",
+  "quickMemorise": "হিফজ",
+  "quickGratitude": "শুকরিয়া",
+  "quickTheMoon": "চাঁদ",
+  "discoverTitle": "অন্বেষণ",
+  "prophetsCampaignsTitle": "রাসূল ﷺ-এর গাযওয়াহসমূহ",
+  "todaysFunTitle": "আজকের চ্যালেঞ্জ",
+  "guessCompanionTitle": "সাহাবী চিনুন",
+  "todaysQuestionReady": "আজকের প্রশ্ন",
+  "missedQuestionsCount": "{count}টি মিস হয়েছে",
+  "@missedQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "doneCheck": "সম্পন্ন ✓",
+  "nameOfTheDayTitle": "দিনের আসমাউল হুসনা",
+  "fridayChestTitle": "জুমার সিন্দুক",
+  "readyToOpen": "খোলার জন্য প্রস্তুত!",
+  "closedStatus": "বন্ধ",
+  "myQuranMarksTitle": "আমার কুরআন চিহ্নসমূহ",
+  "viewAll": "সব দেখুন",
+  "prayerModeIqamaTitle": "নামাজ মোড ও ইকামত",
+  "prayerModeIqamaSub": "আজানের পর স্বয়ংক্রিয় নীরবতা + আজানের নির্দিষ্ট মিনিট পর সতর্কতা",
+  "vibrationLightAlertsTitle": "ভাইব্রেশন ও লাইট সতর্কতা",
+  "vibrationLightAlertsSub": "ঐচ্ছিক — যারা শব্দের ওপর নির্ভর করতে চান না তাদের জন্য",
+  "willAdhanRingTitle": "আজান কি বাজবে?",
+  "willAdhanRingSub": "আজান নীরব করতে পারে এমন সবকিছুর সবুজ/লাল পরীক্ষা, এক ট্যাপেই সমাধান",
+  "smartTasbihTitle": "স্মার্ট তাসবিহ",
+  "smartTasbihSub": "হ্যাপটিকসহ বাস্তব দানা • নামাজের পরের তাসবিহ • দৈনিক লক্ষ্য ও পরিসংখ্যান",
+  "zakatCalcTitle": "যাকাত ক্যালকুলেটর",
+  "zakatCalcSub": "আপনার মুদ্রায় স্বর্ণ ও রূপার লাইভ দর + বার্ষিক রিমাইন্ডার",
+  "prayerTrackerTitle": "নামাজ ট্র্যাকার",
+  "prayerTrackerSub": "আপনার নামাজ রেকর্ড করুন এবং গাছ বড় করুন",
+  "myGardenTitle": "আমার বাগান",
+  "myGardenSub": "মাসিক হিজরি বাগান — প্রতিদিন প্রতিটি নামাজের জন্য একটি গাছ",
+  "weeklySummarySub": "এই সপ্তাহে আপনার নামাজ + শেয়ার করার জন্য আপনার গাছ",
+  "shukranLillahTitle": "শুকরান লিল্লাহ",
+  "shukranLillahSub": "প্রতি রাতের একটি প্রশ্ন: আজ কোন নিয়ামতটি আপনার চোখে পড়েছে?",
+  "letterToMyselfTitle": "নিজের কাছে চিঠি",
+  "letterToMyselfSub": "আপনার নির্বাচিত হিজরি তারিখ পর্যন্ত সিলমোহর করা",
+  "hijriDayStoryTitle": "হিজরি দিনের ইতিহাস",
+  "hijriDayStorySub": "প্রতিটি দিনের জন্য একটি ঐতিহাসিক ঘটনা বা উপকারিতা",
+  "campaignsBetaTitle": "রাসূল ﷺ-এর গাযওয়াহসমূহ",
+  "campaignsBetaSub": "অ্যানিমেটেড মানচিত্রের দৃশ্য — বদর দিয়ে শুরু",
+  "hijrahRoadBetaTitle": "হিজরতের পথে (বেটা)",
+  "hijrahRoadBetaSub": "কাল্পনিক সিমুলেশন: সাওর গুহার পথে যাত্রা",
+  "theMoonTitle": "চাঁদ",
+  "theMoonSub": "চাঁদের কলা এবং চাঁদ দেখার রাত",
+  "qiblaShadowTitle": "কিবলার ছায়া",
+  "qiblaShadowSub": "যেদিন সূর্য ঠিক কাবার মাথার ওপর থাকে",
+  "ongoingCharityTitle": "সদকায়ে জারিয়া",
+  "ongoingCharitySub": "আপনার আমন্ত্রণ কোড দিয়ে অ্যাপটি শেয়ার করুন",
+  "seasonThemeTitle": "বর্তমান মাসের আবহ",
+  "seasonThemeSub": "রজব মাসে: জোছনাভেজা হোম আকাশ, রজব → রমজান কার্ড এবং স্নিগ্ধ রঙ।",
+  "openRajabJourney": "রজবের যাত্রা খুলুন",
+  "replayRajabIntro": "“রজবের চাঁদ” দৃশ্যটি আবার দেখুন",
+  "livingThemeTitle": "জীবন্ত থিম",
+  "livingThemeSub": "ভোর, সূর্যোদয়, দুপুর, সূর্যাস্ত… আপনার শহরের আকাশে সূর্য ও চাঁদের বাস্তব অবস্থান।",
+  "azkarSearchHint": "জিকির খুঁজুন (যেমন: সফর, বৃষ্টি)...",
+  "azkarNoResults": "কোনো ফলাফল পাওয়া যায়নি",
+  "azkarEmptyCategory": "এই বিভাগে কোনো জিকির পাওয়া যায়নি।",
+  "storageAppData": "অ্যাপ ডেটা",
+  "storageBoshraLimit": "বুশরা স্টোরেজ সীমা",
+  "radioLiveBadge": "লাইভ",
+  "tafsirUnavailableNow": "দুঃখিত, এই মুহূর্তে তাফসীর উপলব্ধ নয়।",
+  "privacyStatusActive": "সক্রিয়",
+  "privacyStatusOff": "বন্ধ",
+  "privacyHeroTitle": "আপনার গোপনীয়তা আমাদের পবিত্র আমানত",
+  "privacyHeroBody": "বুশরা আল্লাহর সন্তুষ্টির জন্য শতভাগ বিনামূল্যে তৈরি; এতে কোনো বিজ্ঞাপন, ট্র্যাকিং বা ব্যক্তিগত ডেটা সংগ্রহ নেই। আপনি ঐচ্ছিক ‘বুশরা ডাক’ চালু না করলে সবকিছুই আপনার ডিভাইসে থাকে।",
+  "privacyBadgeNoAccount": "অ্যাকাউন্ট নেই",
+  "privacyBadgeLocalDefault": "ডিফল্টরূপে স্থানীয়",
+  "privacyBadgeZeroAds": "বিজ্ঞাপনমুক্ত",
+  "termsOfficialDoc": "অফিশিয়াল ব্যবহারের শর্তাবলী",
+  "termsUpdatedDec2026": "বুশরা • হালনাগাদ: ডিসেম্বর ২০২৬",
+  "termsKeyPrinciples": "মূল নীতিমালার সারসংক্ষেপ:",
+  "termsPillFree": "১০০% বিনামূল্যে ওয়াকফ",
+  "termsPillNoAds": "কখনোই বিজ্ঞাপন নেই",
+  "termsPillPrivacy": "সম্পূর্ণ গোপনীয়তা",
+  "termsPillVerified": "যাচাইকৃত কন্টেন্ট",
+  "termsPillPost": "ঐচ্ছিক বুশরা ডাক",
+  "termsPillVoice": "ঐচ্ছিক ভয়েস সার্চ",
+  "termsPostRulesSub": "ব্যবহার ও নিরাপদ কন্টেন্ট নির্দেশিকা",
+  "termsPostAutoModeration": "অশালীন ভাষা, ব্যক্তিগত তথ্য, লিংক এবং নাম আটকাতে চিঠিগুলো স্বয়ংক্রিয়ভাবে যাচাই করা হয়। প্রাপকরা যেকোনো চিঠি রিপোর্ট করলে তাৎক্ষণিক মুছে ফেলা হয়; পুনরাবৃত্তি করলে ব্লক করা হয়।",
+  "tafsirCachedOffline": "অফলাইনে সংরক্ষিত",
+  "tafsirTypeExegesis": "তাফসীর",
+  "tafsirTypeTranslation": "অর্থানুবাদ",
+  "tafsirSourceLabel": "উৎস: {source}",
+  "@tafsirSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "tafsirLoadError": "তাফসীর লোড করা যায়নি। আপনার ইন্টারনেট সংযোগ পরীক্ষা করে আবার চেষ্টা করুন।",
+  "tafsirRetry": "আবার চেষ্টা করুন",
+  "qiblaUnsupportedTitle": "কম্পাস সেন্সর উপলব্ধ নয়",
+  "qiblaUnsupportedDesc": "আপনার ডিভাইসে ম্যাগনেটোমিটার সেন্সর নেই। তবুও আপনি নিচের প্রকৃত উত্তর (True North) থেকে সঠিক কোণ ব্যবহার করে কিবলামুখী হতে পারেন।",
+  "qiblaBearingFromNorth": "প্রকৃত উত্তর থেকে {degrees}°",
+  "@qiblaBearingFromNorth": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaUsingCachedLocation": "সর্বশেষ সংরক্ষিত অবস্থান ব্যবহৃত হচ্ছে",
+  "radioSleepTitle": "স্লিপ টাইমার",
+  "radioSleepSubtitle": "আপনার নির্বাচিত সময়ের পর রেডিও স্বয়ংক্রিয়ভাবে বন্ধ হয়ে যাবে",
+  "radioSleepFade": "ধীরে ধীরে শব্দ কমানো",
+  "radioSleepFadeSub": "বন্ধ হওয়ার আগে শব্দ মৃদুভাবে কমে আসবে",
+  "radioSleepCancel": "টাইমার বাতিল করুন",
+  "radioSleepAdd15": "+১৫ মিনিট",
+  "radioSleepLeft": "{time} পর বন্ধ হবে",
+  "@radioSleepLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepMinutes": "{count} মিনিট",
+  "@radioSleepMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepOneHour": "১ ঘণ্টা",
+  "radioSleepTwoHours": "২ ঘণ্টা",
+  "radioSleepHours": "{count} ঘণ্টা",
+  "@radioSleepHours": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioAdhanPause": "আজানের সময় রেডিও বিরতি দিন",
+  "radioAdhanPauseSub": "সাময়িকভাবে থামবে এবং আজানের পর আবার চালু হবে",
+  "radioAdhanPaused": "আজানের জন্য বিরতিতে আছে",
+  "radioLiveStream": "লাইভ স্ট্রিম",
+  "radioStationsTitle": "স্টেশনসমূহ",
+  "radioSearchHint": "কারী বা স্টেশন খুঁজুন…",
+  "radioFilterAll": "সব",
+  "radioFilterFavorites": "পছন্দের",
+  "radioFilterRecent": "সাম্প্রতিক",
+  "radioNoResults": "কোনো ফলাফল নেই",
+  "radioNoFavorites": "পছন্দের তালিকায় যোগ করতে ♥-এ ট্যাপ করুন",
+  "radioNoRecent": "আপনি এখনো কোনো স্টেশন শোনেননি",
+  "radioAddFavorite": "পছন্দের তালিকায় যোগ করুন",
+  "radioRemoveFavorite": "পছন্দের তালিকা থেকে সরান",
+  "radioRiwayaLabel": "কিরাত",
+  "radioReconnecting": "পুনরায় সংযুক্ত হচ্ছে…",
+  "radioPlaybackFailed": "এই মুহূর্তে এই স্টেশনটি চালানো যায়নি",
+  "radioContinueListening": "শোনা চালিয়ে যান",
+  "radioTapToPlay": "চালাতে ট্যাপ করুন",
+  "radioKindQuran": "কুরআন",
+  "radioKindTafsir": "তাফসীর",
+  "radioKindLectures": "সীরাত ও বয়ান",
+  "radioKindHadith": "হাদিস ও ফিকহ",
+  "radioKindDhikr": "জিকির ও রুকইয়াহ",
+  "radioKindTranslation": "অনুবাদ",
+  "radioKindNasheed": "নাশিদ",
+  "radioRiwayaWarsh": "ওয়ারশ",
+  "radioRiwayaQalun": "কালূন",
+  "radioRiwayaDuri": "আদ-দূরী",
+  "radioRiwayaSusi": "আস-সূসী",
+  "radioRiwayaShuba": "শু'বাহ",
+  "radioRiwayaBazzi": "আল-বাযযী",
+  "radioRiwayaQunbul": "কুনবুল",
+  "homeRamadanLetterChip": "✉️ রমজানের চিঠি",
+  "homeAtYourAgeChip": "🎂 আপনার বয়সে",
+  "homeDuaJarChip": "🫙 দোয়ার পাত্র",
+  "homeDailyBlessingsChip": "🌴 প্রতিদিনের নিয়ামত",
+  "khatmaAcceptedTitle": "আল্লাহ আপনার খতম কবুল করুন 🎉",
+  "khatmaStartTitle": "আপনার খতম শুরু করুন",
+  "khatmaStartSub": "আপনার সময়ের সাথে মানানসই দৈনিক অজিফা — আমরা আপনার অগ্রগতি হিসাব রাখব।",
+  "khatmaTodayWirdTitle": "আজকের কুরআন অজিফা",
+  "khatmaStartsOn": "শুরু {date}",
+  "@khatmaStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayDone": "আজকের অজিফা সম্পন্ন ✓",
+  "khatmaPagesLeft": "{count} পৃষ্ঠা বাকি",
+  "@khatmaPagesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaContinueBtn": "পড়ুন",
+  "marksViewAllCount": "সব চিহ্ন দেখুন ({count})",
+  "@marksViewAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marksEmptyTitle": "আপনার পছন্দের আয়াত সংরক্ষণ করুন",
+  "marksEmptyDesc": "পড়ার সময় যেকোনো আয়াতে ট্যাপ করে বুকমার্ক, হাইলাইট বা নোট যোগ করুন এবং এখানে দ্রুত খুঁজে পান।",
+  "ayahLabel": "আয়াত",
+  "unknownLabel": "অজানা",
+  "termsQuestionsPrompt": "এই শর্তাবলী নিয়ে কোনো প্রশ্ন আছে?",
+  "emailAction": "ইমেইল",
+  "sadaqaTitle": "সদকায়ে জারিয়া",
+  "sadaqaNarratedMuslim": "সহীহ মুসলিম",
+  "sadaqaYourInviteCode": "আপনার আমন্ত্রণ কোড",
+  "sadaqaCodeCopied": "কোড কপি হয়েছে",
+  "sadaqaShareApp": "অ্যাপটি শেয়ার করুন",
+  "sadaqaShareWhatsApp": "হোয়াটসঅ্যাপে শেয়ার করুন",
+  "sadaqaFirstSharePrompt": "আপনার প্রথম শেয়ার করুন 🌱",
+  "sadaqaSharedCount": "আপনি {count} বার শেয়ার করেছেন — আল্লাহ কবুল করুন",
+  "@sadaqaSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sadaqaFriendCodePrompt": "বন্ধুর আমন্ত্রণ কোড আছে?",
+  "sadaqaInvalidCode": "ভুল কোড (যেমন: BSH-AB3K9)",
+  "sadaqaOwnCodeError": "এটি আপনার নিজের কোড",
+  "sadaqaRecordedInvite": "আমন্ত্রণ কোড {code} সংরক্ষিত হয়েছে — আল্লাহ তাকে উত্তম প্রতিদান দিন",
+  "@sadaqaRecordedInvite": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeTitle": "শুকরান লিল্লাহ",
+  "gratitudePrompt": "আজ কোন নিয়ামতটি আপনার চোখে পড়েছে? 🤍",
+  "gratitudeHint": "যেমন: এক কাপ শান্তির চা, মায়ের ফোন কল…",
+  "gratitudeSavedLabel": "সংরক্ষিত ✓ — আলহামদুলিল্লাহ",
+  "gratitudeNightlyTitle": "প্রতি রাতে একটি প্রশ্ন",
+  "gratitudeNightlySub": "এশার এক ঘণ্টা পর একটি শান্ত নোটিফিকেশন (আজ ইতিমধ্যে লিখে থাকলে পাঠানো হবে না)",
+  "gratitudeMonthCardTitle": "শুকরিয়া কার্ড — {month} {year} হিজরি",
+  "@gratitudeMonthCardTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeMonthEmpty": "এই মাসে এখনো কোনো নিয়ামত লেখা হয়নি। আজ রাতের প্রথম লাইনটি দিয়ে কার্ড শুরু করুন 🌱",
+  "gratitudeMonthCount": "এই মাসে {count}টি নিয়ামত — মাসের শেষে আপনার কার্ডটি শেয়ার করার জন্য প্রস্তুত হবে।",
+  "@gratitudeMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeShareCard": "মাসের কার্ড শেয়ার করুন",
+  "gratitudeHistoryTitle": "আপনার নিয়ামতসমূহ",
+  "gratitudeDeviceOnlyNote": "আপনি যা লেখেন তা শুধুমাত্র আপনার ডিভাইসেই থাকে।",
+  "gratitudeImageError": "ছবি তৈরি করা যায়নি",
+  "gratitudeCardHeader": "{month} {year} হিজরির নিয়ামতসমূহ",
+  "@gratitudeCardHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardSubtitle": "তিনি যা দান করেছেন তার জন্য আলহামদুলিল্লাহ 🤍",
+  "gratitudeCardMore": "এবং আরও {count}টি…",
+  "@gratitudeCardMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardFooter": "বুশরা অ্যাপ",
+  "treasureTitle": "জুমার সিন্দুক",
+  "treasureMyCollection": "🗂️ আমার সংগ্রহ ({opened}/{total})",
+  "@treasureMyCollection": {
+    "placeholders": {
+      "opened": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureReadyTitle": "আপনার জুমার সিন্দুক প্রস্তুত!",
+  "treasureClosedTitle": "সিন্দুকটি বন্ধ আছে",
+  "treasureReadySub": "ভেতরে একটি চমক: একটি দুর্লভ দোয়া, তথ্য বা ছোট গল্প",
+  "treasureNextInDays": "পরবর্তী সিন্দুক {days} দিন পর",
+  "@treasureNextInDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureOpenBtn": "সিন্দুক খুলুন",
+  "treasureLocked": "তালাবদ্ধ",
+  "treasureKindDua": "🤲 দোয়া",
+  "treasureKindFact": "💡 তথ্য",
+  "treasureKindStory": "📖 গল্প",
+  "treasureRarityRare": "দুর্লভ ⭐⭐⭐",
+  "treasureRaritySpecial": "বিশেষ ⭐⭐",
+  "treasureRarityCommon": "সাধারণ ⭐",
+  "treasureNewBanner": "🎉 নতুন রত্ন!",
+  "namesOfAllahTitle": "আল্লাহর ৯৯টি নাম",
+  "namesTestYourself": "নিজেকে যাচাই করুন",
+  "namesMemorizedProgress": "{total}-এর মধ্যে {done}টি মুখস্থ হয়েছে",
+  "@namesMemorizedProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesFilterMemorized": "মুখস্থ হয়েছে",
+  "namesFilterRemaining": "বাকি আছে",
+  "namesMemorizedCheck": "মুখস্থ ✓",
+  "namesMarkMemorized": "আমি মুখস্থ করেছি",
+  "namesLearnMore": "আরও জানুন",
+  "namesPracticeScore": "আপনার স্কোর: {score} / {total}",
+  "@namesPracticeScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesPracticeQuestion": "আল্লাহর কোন নামের অর্থ:",
+  "copiedToClipboard": "কপি হয়েছে",
+  "copy": "কপি",
+  "save": "সংরক্ষণ",
+  "back": "পেছনে",
+  "adhanChooseMuadhin": "মুয়াজ্জিন বেছে নিন",
+  "adhanMuadhinDesc": "নামাজের সময় হলে নির্বাচিত মুয়াজ্জিনের আজান বাজবে।",
+  "defaultLabel": "ডিফল্ট",
+  "placeSearchHint": "শহর, এলাকা বা ঠিকানা খুঁজুন…",
+  "placeLocateFailed": "স্থানটি খুঁজে পাওয়া যায়নি, অন্যটি চেষ্টা করুন",
+  "placeNoResults": "\"{query}\"-এর জন্য কোনো ফলাফল নেই",
+  "@placeNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "mapCurrentLocFailed": "আপনার বর্তমান অবস্থান পাওয়া যায়নি",
+  "mapPrayerLocationLabel": "নামাজের সময়সূচীর অবস্থান",
+  "mapFindingName": "নাম খোঁজা হচ্ছে…",
+  "mapPointOnMap": "মানচিত্রে চিহ্নিত করুন",
+  "mapConfirmLocation": "এই অবস্থানটি নিশ্চিত করুন",
+  "locHelpServiceOff": "অবস্থান সেবা (GPS) বন্ধ আছে",
+  "locHelpPermissionDenied": "অবস্থানের অনুমতি দেওয়া হয়নি",
+  "locHelpMockLocation": "ফোনটি মক লোকেশন ব্যবহার করছে",
+  "locHelpTzMismatch": "অবস্থানটি ডিভাইসের টাইম জোনের সাথে মিলছে না",
+  "locHelpInaccurate": "ফোনটি সঠিক অবস্থান নির্ণয় করতে পারেনি",
+  "locHelpIntro": "ক্রমানুসারে এই ধাপগুলো চেষ্টা করুন (~৯৫% সমস্যার সমাধান হয়):",
+  "locHelpStepCommon": "কুইক সেটিংস থেকে লোকেশন চালু আছে কি না নিশ্চিত করুন।",
+  "locHelpStepGoogleAccuracy": "সেটিংস → লোকেশন → Google Location Accuracy চালু করুন।",
+  "locHelpStepAppPerm": "সেটিংস → অ্যাপস → বুশরা → অনুমতিসমূহ → লোকেশন: ব্যবহারের সময় + সঠিক অবস্থান।",
+  "locHelpStepBattery": "সেটিংস → ব্যাটারি → বুশরা → অবাধ ব্যাকগ্রাউন্ড কার্যক্রমের অনুমতি দিন।",
+  "locHelpStepSamsungAccuracy": "সেটিংস → লোকেশন → লোকেশন সার্ভিস → সঠিকতা উন্নত করুন: Wi-Fi ও Bluetooth স্ক্যানিং চালু করুন।",
+  "locHelpStepPowerSaving": "সাময়িকভাবে পাওয়ার সেভিং বন্ধ করুন, এরপর পুনরায় চেষ্টা করুন-এ ট্যাপ করে জানালার পাশে ~২০ সেকেন্ড অপেক্ষা করুন।",
+  "locHelpStepMockOff": "ডেভেলপার অপশনে কোনো মক লোকেশন অ্যাপ চালু থাকলে তা বন্ধ করুন।",
+  "locHelpStepHuawei": "চালু করুন: সেটিংস → লোকেশন → অ্যাডভান্সড → লোকেশন অ্যাকুরেসি উন্নত করুন।",
+  "locHelpOpenAccuracy": "লোকেশন অ্যাকুরেসি সেটিংস খুলুন",
+  "locHelpOpenAppSettings": "অ্যাপ সেটিংস (অনুমতিসমূহ)",
+  "locHelpChooseCity": "ম্যানুয়ালি শহর বেছে নিন (১০০% নির্ভরযোগ্য)",
+  "ayahSajdaNote": "এই আয়াতটি সিজদায়ে তিলাওয়াতের স্থান।",
+  "ayahPlayFromHere": "এখান থেকে চালান (অনুসরণ করুন)",
+  "ayahMarkHighlightNote": "বুকমার্ক · হাইলাইট · নোট",
+  "surahInfoFetchFailed": "দুঃখিত, এই সূরার তথ্য আনা যায়নি।",
+  "surahInfoServerError": "সার্ভারের সাথে সংযোগ করতে একটি ত্রুটি ঘটেছে।",
+  "storageOf3Gb": "৩ জিবির মধ্যে",
+  "prayerLocUpdatedPrecisely": "অবস্থান সঠিকভাবে হালনাগাদ হয়েছে ✓",
+  "prayerLocManual": "ম্যানুয়ালি নির্বাচিত",
+  "prayerLocDefault": "ডিফল্ট অবস্থান (সঠিক নয়)",
+  "prayerLocNetwork": "আনুমানিক (নেটওয়ার্ক) — অনুগ্রহ করে আপনার শহর নিশ্চিত করুন",
+  "prayerLocCached": "সর্বশেষ সংরক্ষিত অবস্থান",
+  "prayerLocAutoGps": "স্বয়ংক্রিয় (GPS)",
+  "prayerAlertTypeTitle": "প্রতিটি নামাজের সতর্কতার ধরন",
+  "prayerAlertTypeSub": "পূর্ণ আজান / সংক্ষিপ্ত সতর্কতা / নীরব — লাইভ প্রিভিউসহ",
+  "openAction": "খুলুন",
+  "checkNowAction": "এখনই পরীক্ষা করুন",
+  "willAdhanWorkSub": "অনুমতি, ব্যাটারি, অবস্থান এবং সর্বশেষ সময়সূচী পরীক্ষা করুন",
+  "chooseYourCityAction": "আপনার শহর বেছে নিন",
+  "updateMyLocationAction": "আমার অবস্থান হালনাগাদ করুন",
+  "showOnMapAction": "মানচিত্রে দেখুন",
+  "changeCityAction": "শহর পরিবর্তন করুন",
+  "wrongLocationAction": "ভুল অবস্থান?",
+  "fridayRemindersTitle": "জুমার রিমাইন্ডার",
+  "fridayRemindersSub": "৫টি সতর্কতা: রাসূল ﷺ-এর ওপর দরুদ ও সূরা কাহফ (বৃহস্পতিবার রাত → আসর)",
+  "fridayRemindersTimes": "বৃহঃ এশার পর · ফজরের আগে · সূর্যোদয় · যোহরের পর · আসরের পর",
+  "aboutTitle": "বুশরা সম্পর্কে",
+  "aboutTagline": "আপনার দৈনন্দিন ইসলামিক সঙ্গী • ১০০% বিনামূল্যে ও বিজ্ঞাপনমুক্ত",
+  "aboutMissionTitle": "আমাদের লক্ষ্য",
+  "aboutMissionBody": "বুশরা তৈরি করা হয়েছে আপনার শান্তিপূর্ণ আধ্যাত্মিক আশ্রয় হিসেবে; যেখানে রয়েছে সঠিক নামাজের সময়সূচী ও আজান, কুরআন পাঠ ও তাদাব্বুর, নামাজের বাগান ও বুশরা পাখির মাধ্যমে নামাজের অভ্যাস গঠন, পাশাপাশি সাহাবী কুইজ ও আল্লাহর ৯৯ নামের মাধ্যমে ইসলামিক জ্ঞানার্জন — সবকিছুই সম্পূর্ণ বিজ্ঞাপনমুক্ত ও মনোযোগ-বান্ধব পরিবেশে।",
+  "aboutCoreFeatures": "মূল ফিচারসমূহ",
+  "aboutFeatQuranTitle": "পবিত্র কুরআন ও তাফসীর",
+  "aboutFeatQuranSub": "উসমানী লিপি, সহজ তাফসীর, সূরা সূচী এবং ব্যক্তিগত খতম পরিকল্পনা।",
+  "aboutFeatAudioTitle": "কুরআন অডিও ও অফলাইন ডাউনলোড",
+  "aboutFeatAudioSub": "সম্পূর্ণ অফলাইন সূরা ডাউনলোডসহ প্রখ্যাত কারীদের হৃদয়গ্রাহী তিলাওয়াত।",
+  "aboutFeatPrayerTitle": "সঠিক নামাজের সময়সূচী ও আজান",
+  "aboutFeatPrayerSub": "নিখুঁত গণনা, ৯ জন প্রখ্যাত মুয়াজ্জিনের কণ্ঠ, বন্ধযোগ্য আজান ব্যানার এবং নামাজ-পূর্ব সতর্কতা।",
+  "aboutFeatBirdTitle": "সঙ্গী পাখি বুশরা",
+  "aboutFeatBirdSub": "একটি ইন্টারেক্টিভ সঙ্গী যে আপনার নামাজে শরিক হয়, মসজিদে যায় এবং নবীজীর উপহার নিয়ে আসে।",
+  "aboutFeatGardenTitle": "নামাজের বাগান ও ধারাবাহিকতা",
+  "aboutFeatGardenSub": "প্রতিটি নামাজের জন্য আলাদা গাছসহ একটি ক্রমবর্ধমান আধ্যাত্মিক বাগান, যা আপনার দৈনিক ধারাবাহিকতায় বিকশিত হয়।",
+  "aboutFeatQuizTitle": "সাহাবী কুইজ (৩৬৫ দিন)",
+  "aboutFeatQuizSub": "কঠিনতার স্তর, পয়েন্ট এবং সম্মানসূচক পদকসহ সীরাত থেকে প্রতিদিন একটি প্রশ্ন।",
+  "aboutFeatNamesTitle": "আল্লাহর ৯৯টি নাম",
+  "aboutFeatNamesSub": "মহান আল্লাহর ৯৯টি পবিত্র নামের অর্থ, ব্যাখ্যা ও আধ্যাত্মিক ভাবনা অন্বেষণ করুন।",
+  "aboutFeatChestTitle": "জুমার সিন্দুক ও সাপ্তাহিক রত্ন",
+  "aboutFeatChestSub": "প্রতি শুক্রবারের উপহার, নববী সুন্নাহ এবং জুমার দিনের আধ্যাত্মিক রিমাইন্ডার।",
+  "aboutFeatTasbihTitle": "স্মার্ট তাসবিহ ও জিকির",
+  "aboutFeatTasbihSub": "সকাল-সন্ধ্যার জিকির, হিসনুল মুসলিম এবং হ্যাপটিকযুক্ত ডিজিটাল তাসবিহ।",
+  "aboutFeatQiblaTitle": "নিখুঁত কিবলা কম্পাস",
+  "aboutFeatQiblaSub": "রিয়েল-টাইম কম্পাস যা সঠিকভাবে পবিত্র কাবার দিক নির্দেশ করে।",
+  "aboutFeatRadioTitle": "১৬৫+ লাইভ ইসলামিক রেডিও",
+  "aboutFeatRadioSub": "আন্তর্জাতিক কুরআন স্টেশন, তাফসীর ও ইসলামিক সম্প্রচারের ২৪/৭ লাইভ স্ট্রিমিং।",
+  "aboutFeatBattlesTitle": "ইন্টারেক্টিভ যুদ্ধ সিমুলেটর",
+  "aboutFeatBattlesSub": "ইসলামের প্রাথমিক যুদ্ধগুলোর ইন্টারেক্টিভ অ্যানিমেটেড মানচিত্র ও কৌশলগত ঐতিহাসিক বিবরণ।",
+  "aboutFeatThemeTitle": "জীবন্ত আকাশ থিম",
+  "aboutFeatThemeSub": "ডায়নামিক সৌন্দর্য যা বাস্তব সময়ের সৌর পর্যায় ও আকাশের আবহের সাথে পরিবর্তিত হয়।",
+  "aboutConnectSection": "যোগাযোগ ও সহায়তা",
+  "aboutRateTitle": "গুগল প্লে-তে বুশরাকে রেটিং দিন",
+  "aboutRateSub": "আপনার ৫-তারকা রিভিউ আরও মুসলিমদের বুশরা খুঁজে পেতে সাহায্য করে",
+  "aboutShareTitle": "প্রিয়জনদের সাথে বুশরা শেয়ার করুন",
+  "aboutShareSub": "পরিবার ও বন্ধুদের মাঝে অ্যাপটি ছড়িয়ে দিয়ে সওয়াবের অংশীদার হোন",
+  "aboutShareMessage": "বুশরা: কুরআন, আজান, জিকির এবং ইবাদতের অভ্যাস গঠনের আপনার দৈনন্দিন ইসলামিক সঙ্গী — ১০০% বিনামূল্যে ও বিজ্ঞাপনমুক্ত:\nhttps://play.google.com/store/apps/details?id=com.app.boshra",
+  "aboutWhatsappTitle": "হোয়াটসঅ্যাপ সহায়তা",
+  "aboutWhatsappSub": "নতুন ফিচারের পরামর্শ দিন বা সরাসরি যেকোনো মতামত জানান",
+  "aboutEmailTitle": "ডেভেলপারকে ইমেইল করুন",
+  "aboutLicensesTitle": "ওপেন সোর্স লাইসেন্স",
+  "aboutLicensesSub": "তৃতীয় পক্ষের ওপেন সোর্স লাইব্রেরি যা বুশরাকে সম্ভব করেছে",
+  "aboutLegalese": "বুশরা আল্লাহর সন্তুষ্টির জন্য একটি বিনামূল্যের ওয়াকফ • উম্মাহর জন্য নিবেদিত",
+  "aboutDevelopedBy": "ডেভেলপার",
+  "aboutDeveloperName": "ইঞ্জি. মাহমুদ আশরাফ",
+  "aboutDedicationBadge": "সদকায়ে জারিয়া • স্নেহময় স্মরণে",
+  "aboutDedicationPerson": "অনুগ্রহ করে মরহুমা:\nবুশরা মোহাম্মদের মাগফিরাত ও রহমতের জন্য দোয়া করবেন",
+  "aboutDedicationDua": "“হে আল্লাহ, তাঁকে আপনার অসীম রহমত ও ক্ষমা দান করুন, তাঁর কবরকে আলোকিত করুন এবং বিনা হিসাবে তাঁকে জান্নাতুল ফিরদাউসে প্রবেশ করান।”",
+  "aboutClosingDua": "“হে আল্লাহ, এই কাজটিকে কেবল আপনার মহিমাময় সন্তুষ্টির জন্য কবুল করুন এবং এটিকে আমার, আমার পিতা-মাতার এবং এর উন্নয়ন ও প্রসারে অবদান রাখা প্রত্যেকের পক্ষ থেকে সদকায়ে জারিয়া হিসেবে কবুল করুন।”",
+  "aboutVersionLine": "সংস্করণ {version} (বিল্ড {build})",
+  "@aboutVersionLine": {
+    "placeholders": {
+      "build": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutFooterLove": "উম্মাহর জন্য ভালোবাসা ও নিষ্ঠার সাথে নির্মিত 🤍",
+  "privacyPermsSectionTitle": "অনুমতিসমূহ এবং কেন সেগুলো প্রয়োজন",
+  "privacyPermsSectionSub": "সঠিক ধর্মীয় ফিচার প্রদানের জন্য কেবল অপরিহার্য অনুমতিগুলোই আমরা চেয়ে থাকি:",
+  "privacyPermLocationTitle": "অবস্থান অ্যাক্সেস (ঐচ্ছিক)",
+  "privacyPermLocationReason": "ঐচ্ছিক — সঠিক নামাজের সময়সূচী, কিবলার দিক (স্থানীয়ভাবে) এবং নিকটবর্তী মসজিদ নির্ণয়ে ব্যবহৃত হয়। অনলাইনে থাকলে স্থানাঙ্ক কেবল প্রয়োজনীয় বাহ্যিক সেবায় পাঠানো হয় (AlAdhan, Open-Meteo, এবং কেবল মানচিত্র বা নিকটবর্তী মসজিদ খুললে Google Maps/Places বা OpenStreetMap)। আপনি অনুমতি প্রত্যাখ্যান করে ম্যানুয়ালি যেকোনো শহর বেছে নিতে পারেন।",
+  "privacyPermLocationStatus": "ঐচ্ছিক • ম্যানুয়াল শহর সমর্থিত",
+  "privacyPermNotifTitle": "নোটিফিকেশন অনুমতি",
+  "privacyPermNotifReason": "নামাজের সময় আজান শোনানো, নামাজ-পূর্ব সতর্কতা, দৈনিক সকাল-সন্ধ্যার জিকির এবং (চালু থাকলে) বুশরা ডাক থেকে চিঠি এলে জানানোর জন্য।",
+  "privacyPermNotifStatus": "আজানের সতর্কতা",
+  "privacyPermAlarmTitle": "সঠিক সময়ের অ্যালার্ম অনুমতি",
+  "privacyPermAlarmReason": "ডিভাইস ঘুমন্ত অবস্থাতেও ঠিক সেকেন্ডে আজান বাজাতে অ্যান্ড্রয়েডে এটি প্রয়োজন।",
+  "privacyPermAlarmStatus": "সঠিক সময়ানুবর্তিতা",
+  "privacyPermStorageTitle": "স্টোরেজ অ্যাক্সেস",
+  "privacyPermStorageReason": "ইন্টারনেট ছাড়াই অফলাইনে শোনার জন্য ডাউনলোড করা কুরআন তিলাওয়াত সংরক্ষণ করতে।",
+  "privacyPermStorageStatus": "অফলাইন অডিও",
+  "privacyPermMicTitle": "মাইক্রোফোন ও ভয়েস সার্চ",
+  "privacyPermMicReason": "কুরআনের আয়াত খুঁজতে আপনি যখন ভয়েস সার্চে ট্যাপ করেন, কেবল তখনই ঐচ্ছিকভাবে ব্যবহৃত হয়। আপনার কণ্ঠ কখনোই রেকর্ড, সংরক্ষণ বা আমাদের সার্ভারে পাঠানো হয় না।",
+  "privacyPermMicStatus": "ঐচ্ছিক • শুধু অনুসন্ধানের জন্য",
+  "privacyPermBatteryTitle": "ব্যাটারি সেভার থেকে অব্যাহতি",
+  "privacyPermBatteryReason": "অ্যান্ড্রয়েডের পাওয়ার ম্যানেজমেন্ট যেন ব্যাকগ্রাউন্ডের আজান অ্যালার্ম বন্ধ বা বিলম্বিত না করে।",
+  "privacyPermBatteryStatus": "ব্যাকগ্রাউন্ড সচল রাখা",
+  "privacyGuaranteesTitle": "ডেটা ও গোপনীয়তার নিশ্চয়তা",
+  "privacyGuaranteesSub": "যে নীতিগুলোতে আমরা কখনোই আপস করি না:",
+  "privacyGuarLocalTitle": "আপনার ডেটা আপনার ডিভাইসেই থাকে",
+  "privacyGuarLocalDesc": "আপনার নামাজ, বাগানের অগ্রগতি, সাহাবী কুইজের পয়েন্ট, খতম পরিকল্পনা এবং তাসবিহ গণনা সম্পূর্ণভাবে আপনার স্থানীয় ডিভাইসে সংরক্ষিত থাকে। একমাত্র ব্যতিক্রম হলো ঐচ্ছিক ‘বুশরা ডাক’, যা নিচে ব্যাখ্যা করা হয়েছে।",
+  "privacyGuarNoAdsTitle": "১০০% অবাণিজ্যিক ও বিজ্ঞাপনমুক্ত",
+  "privacyGuarNoAdsDesc": "কোনো বিজ্ঞাপন নেটওয়ার্ক, বাণিজ্যিক ট্র্যাকিং SDK বা মুনাফা অর্জন নেই। আল্লাহর সন্তুষ্টির জন্য একটি বিশুদ্ধ ওয়াকফ।",
+  "privacyGuarRadioTitle": "উন্মুক্ত ও অনুমোদিত সম্প্রচার",
+  "privacyGuarRadioDesc": "লাইভ ইসলামিক রেডিও এবং কুরআন অডিও সরাসরি বিশ্বস্ত ও সর্বজনীন ইসলামিক সম্প্রচার থেকে স্ট্রিম করা হয়।",
+  "privacyGuarExternalTitle": "বাহ্যিক সেবা এবং GPS বনাম IP",
+  "privacyGuarExternalDesc": "বুশরা আপনার অবস্থান সংরক্ষণ করে এমন কোনো সার্ভার চালায় না। প্রয়োজনে স্থানাঙ্ক সরাসরি AlAdhan (নামাজের সময়সূচী), Open-Meteo (আবহাওয়া ও টাইম জোন) এবং Google Maps/Places বা OpenStreetMap-এ (কেবল মানচিত্র বা নিকটবর্তী মসজিদ খুললে) পাঠানো হয়। GPS প্রত্যাখ্যান করলে আনুমানিক শহর জানতে শুধু IP ব্যবহৃত হতে পারে। যাকাতের ধাতু ও মুদ্রার দর কেবল খোলার সময় পাবলিক API থেকে আনা হয়।",
+  "privacyZeroServerTitle": "সম্মতির আগে শূন্য সার্ভার সংযোগ",
+  "privacyZeroServerDesc": "আপনি স্পষ্টভাবে বুশরা ডাকে সম্মতি না দেওয়া পর্যন্ত Firebase, অ্যানোনিমাস সাইন-ইন এবং পুশ নোটিফিকেশন টোকেন কখনোই চালু বা পাঠানো হয় না।",
+  "privacyManageTitle": "অনুমতি পরিচালনা",
+  "privacyOpenAppPermsTitle": "অ্যাপের অনুমতি সেটিংস খুলুন",
+  "privacyOpenAppPermsSub": "সিস্টেম সেটিংসে অবস্থান, মাইক্রোফোন, স্টোরেজ এবং নোটিফিকেশন অনুমতি পরিবর্তন করুন",
+  "privacySystemNotifTitle": "সিস্টেম নোটিফিকেশন সেটিংস",
+  "privacySystemNotifSub": "নোটিফিকেশন চ্যানেল, আজানের শব্দ এবং লক-স্ক্রিন ব্যানার কনফিগার করুন",
+  "privacyReadTermsTitle": "সম্পূর্ণ শর্তাবলী পড়ুন",
+  "privacyReadTermsSub": "অফিশিয়াল ব্যবহারের নির্দেশিকা ও ধর্মীয় কন্টেন্টের শর্তাবলী",
+  "privacyFooterNote": "আমরা আপনার গোপনীয়তা ও নিরাপত্তাকে আমাদের নিজের মতোই গুরুত্ব দিই। আল্লাহ আমাদের সবার নেক আমল কবুল করুন।",
+  "tasbihTitle": "স্মার্ট তাসবিহ",
+  "tasbihGoalReached": "মাশাআল্লাহ! দৈনিক {goal}-এর লক্ষ্য পূর্ণ হয়েছে 🎯",
+  "@tasbihGoalReached": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihNewBadge": "নতুন ব্যাজ",
+  "tasbihYourGift": "আপনার উপহার",
+  "tasbihMayAllahAccept": "আল্লাহ কবুল করুন 🤍",
+  "tasbihSeqComplete": "তাসবিহ সম্পন্ন — আল্লাহ কবুল করুন।\n১০০ পূর্ণ করতে পড়ুন: “লা ইলাহা ইল্লাল্লাহু ওয়াহদাহু লা শারীকা লাহু, লাহুল মুলকু ওয়া লাহুল হামদু ওয়া হুয়া আলা কুল্লি শাইয়িন ক্বাদীর”",
+  "tasbihNextLabel": "পরবর্তী",
+  "tasbihRestartTitle": "শূন্য থেকে গণনা শুরু করবেন?",
+  "tasbihRestartBody": "আপনার সর্বমোট গণনা পরিসংখ্যানে সংরক্ষিত থাকবে।",
+  "tasbihRestartAction": "পুনরায় শুরু",
+  "tasbihSeqFixedToast": "নামাজের পরের তাসবিহে চক্রের সংখ্যা নির্ধারিত থাকে",
+  "tasbihEyesFreeToast": "চোখ-মুক্ত মোড — যেকোনো জায়গায় ট্যাপ করুন",
+  "tasbihEyesFreeTip": "চোখ-মুক্ত মোড",
+  "tasbihStatsTip": "পরিসংখ্যান",
+  "tasbihSugFriday": "আজ শুক্রবার — রাসূল ﷺ-এর ওপর বেশি বেশি দরুদ পাঠ করুন",
+  "tasbihSugMorning": "সকালের অজিফা: সুবহানাল্লাহি ওয়া বিহামদিহি ×১০০",
+  "tasbihSugEvening": "সন্ধ্যার অজিফা: সুবহানাল্লাহি ওয়া বিহামদিহি ×১০০",
+  "tasbihSugNight": "ইস্তিগফার দিয়ে আপনার দিন শেষ করুন",
+  "tasbihSugTahlil": "শ্রেষ্ঠ জিকির: লা ইলাহা ইল্লাল্লাহ",
+  "tasbihEndSetTip": "অজিফা শেষ করুন",
+  "tasbihGoalRaised": "দৈনিক লক্ষ্য {goal}-এ উন্নীত হয়েছে 💪",
+  "@tasbihGoalRaised": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihRoundsDoneCount": "{count}টি চক্র সম্পন্ন",
+  "@tasbihRoundsDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihUndoTip": "একটি দানা কমান",
+  "tasbihRoundPill": "চক্র: {count}",
+  "@tasbihRoundPill": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihOpenCount": "উন্মুক্ত গণনা",
+  "tasbihResetTip": "পুনরায় শুরু",
+  "tasbihGestureHint": "যেকোনো জায়গায় ট্যাপ করুন · অথবা দানা টানার মতো উপরে সোয়াইপ করুন",
+  "tasbihExitTip": "বের হন",
+  "tasbihTodayWord": "আজ",
+  "tasbihMyOwnDhikr": "আমার নিজস্ব জিকির",
+  "tasbihTypeDhikrHint": "আপনার জিকির বা দোয়া লিখুন",
+  "addAction": "যোগ করুন",
+  "tasbihCustomCountTitle": "কাস্টম সংখ্যা",
+  "tasbihCustomCountHint": "যেমন: ৭০০",
+  "doneAction": "সম্পন্ন",
+  "tasbihChooseDhikr": "আপনার জিকির বেছে নিন",
+  "tasbihAfterPrayerSet": "নামাজের পরের তাসবিহ",
+  "tasbihTodayAndAllTime": "আজ {today} · সর্বমোট {total}",
+  "@tasbihTodayAndAllTime": {
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihDeleteDhikrTitle": "এই জিকিরটি মুছে ফেলবেন?",
+  "tasbihRoundSizeTitle": "চক্রের সংখ্যা",
+  "tasbihOpenInfinity": "উন্মুক্ত ∞",
+  "tasbihCustomLabel": "কাস্টম",
+  "tasbihSettingsTitle": "তাসবিহ সেটিংস",
+  "tasbihHapticsLabel": "প্রতি দানায় হ্যাপটিক ভাইব্রেশন",
+  "tasbihHapticOff": "বন্ধ",
+  "tasbihHapticSoft": "মৃদু",
+  "tasbihHapticStrong": "শক্তিশালী",
+  "tasbihClickSound": "মৃদু ক্লিক শব্দ",
+  "tasbihDailyGoalLabel": "দৈনিক লক্ষ্য",
+  "tasbihBeadMaterialLabel": "দানার উপাদান — লক্ষ্য ও ব্যাজ অর্জনে আনলক হয়",
+  "tasbihNewTag": "নতুন",
+  "tasbihBadgeEarned": "অভিনন্দন — ব্যাজ অর্জিত হয়েছে ✓",
+  "tasbihBadgeGiftsTitle": "এই ব্যাজের উপহারসমূহ",
+  "tasbihUseItAction": "ব্যবহার করুন",
+  "tasbihStatsTitle": "তাসবিহ পরিসংখ্যান",
+  "tasbihLast7Days": "গত ৭ দিন",
+  "tasbihLast12Weeks": "গত ১২ সপ্তাহ",
+  "tasbihByDhikr": "জিকির অনুযায়ী",
+  "tasbihYourBadges": "আপনার ব্যাজসমূহ",
+  "tasbihAllTimeTitle": "আপনার সর্বমোট তাসবিহ",
+  "tasbihTitlePrefix": "উপাধি",
+  "tasbihAllMilestonesPassed": "আপনি সব মাইলফলক অতিক্রম করেছেন — আল্লাহ আপনাকে বরকত দিন 🤍",
+  "tasbihToReachNext": "{target}-এ পৌঁছাতে আরও {left} বাকি",
+  "@tasbihToReachNext": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihThisWeek": "এই সপ্তাহ",
+  "tasbihDayStreak": "দিনের ধারাবাহিকতা",
+  "tasbihBestStreak": "সর্বোচ্চ ধারাবাহিকতা",
+  "tasbihRoundsLabel": "সম্পন্ন চক্র",
+  "tasbihBestDay": "সেরা দিন",
+  "tasbihGoalsReached": "অর্জিত লক্ষ্য",
+  "tasbihSalawatLabel": "দরুদ",
+  "tasbihBadgesLabel": "ব্যাজ",
+  "tasbihLessLabel": "কম",
+  "tasbihMoreLabel": "বেশি",
+  "tasbihEmptyStats": "আপনার প্রথম তাসবিহ গণনা করুন, প্রতিটি জিকির এখানে দেখা যাবে 🌱",
+  "tasbihOtherAdhkar": "অন্যান্য জিকির",
+  "tasbihNextReward": "আপনার পরবর্তী পুরস্কার",
+  "tasbihLeftWord": "বাকি",
+  "tasbihShareCardTitle": "বুশরায় আমার তাসবিহ",
+  "tasbihShareTodaySub": "আজকের তাসবিহ",
+  "deleteAction": "মুছুন",
+  "settingsLabel": "সেটিংস",
+  "todayLabel": "আজ",
+  "shareAchievementTip": "শেয়ার",
+  "loadingEllipsis": "লোড হচ্ছে…",
+  "stopAction": "থামান",
+  "readerFollowAlongTip": "সাথে সাথে অনুসরণ করুন",
+  "readerRepeatTip": "পুনরাবৃত্তি",
+  "readerRepeatEachAyah": "প্রতিটি আয়াত পুনরাবৃত্তি করুন",
+  "readerRepeatEachSub": "হিফজ ও পুনরাবৃত্তির জন্য দারুণ।",
+  "readerRepeatOff": "বন্ধ",
+  "readerRepeatEndless": "অবিরাম ∞",
+  "readerLoopSurah": "সূরাটি পুনরাবৃত্তি করুন",
+  "readerAutoNextSurah": "পরবর্তী সূরায় চালিয়ে যান",
+  "readerSleepChip": "স্লিপ",
+  "readerEndOfSurah": "সূরার শেষ",
+  "readerAtEndOfSurah": "সূরার শেষে",
+  "readerBgLabel": "পটভূমি",
+  "readerThemeAuto": "স্বয়ংক্রিয়",
+  "readerThemePaper": "উষ্ণ কাগজ",
+  "readerThemeWarmNight": "স্নিগ্ধ রাত",
+  "readerThemeBlack": "কালো",
+  "readerThemeSky": "আকাশ অনুসরণ করুন",
+  "readerThemeSkyHint": "আপনার অবস্থান অনুযায়ী মাগরিবের পর থেকে ফজর পর্যন্ত স্নিগ্ধ রাতের পৃষ্ঠায় পরিবর্তিত হয়।",
+  "readerFontLabel": "ফন্ট",
+  "readerFontSizeLabel": "ফন্টের আকার",
+  "readerLineSpacingLabel": "লাইনের ব্যবধান",
+  "readerTajweedTitle": "তাজবীদ রঙ",
+  "readerTajweedSub": "রঙগুলো যাচাইকৃত তাজবীদ পাঠ্য থেকে নেওয়া।",
+  "readerTajweedMissingTitle": "তাজবীদ ডেটা ইনস্টল করা নেই",
+  "readerTajweedMissingBody": "তাজবীদ রঙের ডেটা এখনো যুক্ত করা হয়নি; বিশুদ্ধতা বজায় রাখতে নিয়মগুলো কখনোই স্বয়ংক্রিয়ভাবে অনুমান করা হয় না।",
+  "readerAutoScrollTitle": "অটো-স্ক্রল",
+  "readerFocusModeTitle": "ফোকাস মোড",
+  "readerFocusModeSub": "উপরের ও নিচের বার লুকিয়ে রাখে। ফিরে আসতে চোখের বোতামে ট্যাপ করুন।",
+  "okAction": "ঠিক আছে",
+  "marksScreenTitle": "আমার চিহ্নসমূহ",
+  "marksNewCollection": "নতুন সংগ্রহ",
+  "marksCollectionNameHint": "নাম",
+  "marksCollectionLabel": "সংগ্রহ",
+  "marksHighlightColorLabel": "হাইলাইট রঙ",
+  "marksNoteOptionalLabel": "নোট (ঐচ্ছিক)",
+  "marksDeleteCollectionTitle": "সংগ্রহ মুছে ফেলবেন?",
+  "marksDeleteCollectionBody": "এর চিহ্নগুলো “বুকমার্ক”-এ স্থানান্তরিত হবে।",
+  "marksEmptyScreenHint": "এখনো কোনো চিহ্ন নেই।\nপড়ার সময় যেকোনো আয়াতে ট্যাপ করে “বুকমার্ক · হাইলাইট · নোট” বেছে নিন।",
+  "editAction": "সম্পাদনা",
+  "marksListenAndFollow": "শুনুন ও অনুসরণ করুন",
+  "moodAyahTitle": "মনের অবস্থার আয়াত",
+  "moodHowDoYouFeel": "আপনি এখন কেমন অনুভব করছেন?",
+  "moodChooseSub": "বেছে নিন, আমরা আপনার অনুভূতির সাথে মানানসই আয়াত দেখাব।",
+  "moodWriteGratitude": "আজকের শুকরিয়া লিখুন",
+  "moodShuffle": "অন্যটি দেখুন",
+  "moodAudioError": "অডিও চালানো যায়নি",
+  "readingStatsTitle": "আমার পরিসংখ্যান",
+  "readingStatsTodayTime": "আজ",
+  "readingStatsAyahsRead": "পঠিত/শ্রুত আয়াত",
+  "readingStatsCalendar": "পাঠের ক্যালেন্ডার",
+  "readingStatsYourYear": "কুরআনের সাথে আপনার {year}",
+  "@readingStatsYourYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsShareSummary": "আপনার সারসংক্ষেপ শেয়ার করুন",
+  "readingStatsShareFailed": "শেয়ার করা যায়নি",
+  "readingStatsMyYear": "কুরআনের সাথে আমার {year}",
+  "@readingStatsMyYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsWithQuran": "কুরআনের সাথে",
+  "readingStatsAyahsWord": "আয়াত",
+  "readingStatsActiveDays": "সক্রিয় দিন",
+  "readingStatsMostVisited": "সবচেয়ে বেশি পড়া সূরা",
+  "readingStatsCompletedKhatmas": "সম্পন্ন খতম: {count}",
+  "@readingStatsCompletedKhatmas": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPlanTitle": "খতম পরিকল্পনা",
+  "khatmaSetupHeadline": "আপনার উপযোগী খতম শুরু করুন",
+  "khatmaSetupSub": "আমরা মুসহাফ (৬০৪ পৃষ্ঠা) দিনগুলোতে ভাগ করে দিই এবং আপনার পড়ার অগ্রগতি হিসাব রাখি।",
+  "khatmaPreset30Days": "৩০ দিনের খতম",
+  "khatmaPresetRamadan": "রমজানের খতম",
+  "khatmaPreset3Months": "৩ মাসের খতম",
+  "khatmaPresetCustom": "কাস্টম সময়কাল",
+  "khatmaDaysCount": "{days} দিন",
+  "@khatmaDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDailyWirdApprox": "আপনার দৈনিক অজিফা ≈ {pages} পৃষ্ঠা",
+  "@khatmaDailyWirdApprox": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaStartDate": "শুরুর তারিখ",
+  "khatmaStartFromLast": "যেখান থেকে থেমেছিলাম সেখান থেকে শুরু করুন",
+  "khatmaStartFromLastSub": "অন্যথায় আমরা শুরু থেকে আরম্ভ করব।",
+  "khatmaRemindAfterFajr": "ফজরের পর আমাকে মনে করিয়ে দিন",
+  "khatmaAfterFajrBy": "ফজরের পর",
+  "khatmaStartBtn": "খতম শুরু করুন",
+  "khatmaAheadBy": "পরিকল্পনার চেয়ে {pages} পৃষ্ঠা এগিয়ে",
+  "@khatmaAheadBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaBehindBy": "{pages} পৃষ্ঠা পিছিয়ে",
+  "@khatmaBehindBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDayOfTotal": "{total} দিনের মধ্যে {day}তম দিন",
+  "@khatmaDayOfTotal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPagesProgress": "{read} / {target} পৃষ্ঠা",
+  "@khatmaPagesProgress": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayWirdShort": "আজকের অজিফা",
+  "khatmaCatchUpNotice": "আপনার {behind} পৃষ্ঠা বাদ পড়েছে। সমতা আনতে আজ {remaining} পৃষ্ঠা পড়ুন, অথবা বাকি দিনগুলোতে ভাগ করে নিন (প্রতিদিন {perDay} পৃষ্ঠা)।",
+  "@khatmaCatchUpNotice": {
+    "placeholders": {
+      "behind": {
+        "type": "String"
+      },
+      "perDay": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaRespawnPlan": "পরিকল্পনা পুনরায় বিন্যাস করুন",
+  "khatmaOverdueNotice": "কিছু পৃষ্ঠা বাকি থাকতেই পরিকল্পনার সময় শেষ হয়েছে। নতুন ৭ দিনের পরিকল্পনায় চালিয়ে যাবেন?",
+  "yesAction": "হ্যাঁ",
+  "khatmasWord": "খতম",
+  "khatmaLast10NightsTitle": "রমজানের শেষ দশ রাতের রিমাইন্ডার",
+  "khatmaLast10NightsSub": "বিজোড় রাতগুলোকে গুরুত্ব দিয়ে প্রতি রাতে এশার পর একটি নোটিফিকেশন।",
+  "khatmaFinishedBtn": "আমি শেষ করেছি",
+  "khatmaDeletePlan": "পরিকল্পনা মুছুন",
+  "khatmaDeletePlanBody": "এই পরিকল্পনায় আপনার অগ্রগতি মুছে ফেলা হবে।",
+  "khatmaDuaText": "হে আল্লাহ, কুরআনের মাধ্যমে আমার ওপর রহম করুন এবং একে আমার জন্য পথনির্দেশক, নূর ও রহমত বানিয়ে দিন।",
+  "khatmaStartNewBtn": "নতুন খতম শুরু করুন",
+  "quranSajdaToast": "۩ সিজদার স্থান — এটি শুনলে সিজদা করা মুস্তাহাব।",
+  "quranCloseSurahTip": "সূরা বন্ধ করুন",
+  "quranSearchTip": "কুরআনে অনুসন্ধান করুন",
+  "quranSurahsListTip": "সূরার তালিকা",
+  "quranShowBarsTip": "বার দেখান",
+  "quranSearchBarPlaceholder": "শব্দ, আয়াত, বিষয় বা ভয়েস দিয়ে খুঁজুন…",
+  "quranCardKhatmaSub": "আপনার উপযোগী দৈনিক অজিফা",
+  "quranCardMarksSub": "বুকমার্ক, হাইলাইট, নোট",
+  "quranCardMoodSub": "আপনার অনুভূতির সাথে মানানসই আয়াত",
+  "quranCardStatsSub": "কুরআনের সাথে আপনার বছর",
+  "recitationBgEnabled": "ব্যাকগ্রাউন্ড প্লেব্যাক চালু আছে, আপনি এখন স্ক্রিন লক করতে পারেন",
+  "recitationCurrentAyah": "বর্তমান আয়াত",
+  "recitationSelectReciter": "কারী নির্বাচন করুন",
+  "searchRecitationFailed": "তিলাওয়াত চালানো যায়নি",
+  "searchPickSecondCompare": "দ্বিতীয় একটি আয়াত বেছে নিন এবং “তুলনা করুন”-এ ট্যাপ করুন",
+  "searchFilterResults": "ফলাফল ফিল্টার করুন",
+  "searchSurahLabel": "সূরা",
+  "searchAllSurahs": "সকল সূরা",
+  "searchJuzLabel": "পারা",
+  "searchAllJuz": "সকল পারা",
+  "searchMakki": "মাক্কী",
+  "searchMadani": "মাদানী",
+  "clearAction": "মুছুন",
+  "applyAction": "প্রয়োগ করুন",
+  "searchBoxHint": "খুঁজুন: শব্দ, আয়াত, সূরা, বিষয়…",
+  "searchVoiceTip": "ভয়েস সার্চ",
+  "searchFilterTip": "ফিল্টার",
+  "searchPreparingIndex": "কুরআন সূচী প্রস্তুত করা হচ্ছে…",
+  "searchModeAnywhere": "যেকোনো স্থানে",
+  "searchModeStartsWith": "শুরু হয়",
+  "searchModeEndsWith": "শেষ হয়",
+  "searchScopeWholeQuran": "সম্পূর্ণ কুরআন",
+  "searchScopeSharedByMe": "আমার শেয়ারকৃত",
+  "searchCompareBanner": "{surah} {ayah}-এর সাথে তুলনা হচ্ছে — আরেকটি আয়াত বেছে নিন",
+  "@searchCompareBanner": {
+    "placeholders": {
+      "ayah": {
+        "type": "String"
+      },
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoMarksYet": "এখনো কোনো চিহ্ন নেই",
+  "searchNoSharedYet": "আপনি এখনো কোনো আয়াত শেয়ার করেননি",
+  "searchScopeEmptySub": "সেগুলো এখানে দেখাবে এবং আপনি তার ভেতরে অনুসন্ধান করতে পারবেন।",
+  "searchVoiceClosest": "আপনার বলা কথার সবচেয়ে কাছাকাছি আয়াত: “{query}”",
+  "@searchVoiceClosest": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDidYouMean": "আপনি কি এটি বোঝাতে চেয়েছেন: {suggestion}?",
+  "@searchDidYouMean": {
+    "placeholders": {
+      "suggestion": {
+        "type": "String"
+      }
+    }
+  },
+  "searchForMoodPrefix": "আপনার অনুভূতি যখন: {mood}",
+  "@searchForMoodPrefix": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDirectResult": "সরাসরি ফলাফল",
+  "searchFromMarksNotes": "আপনার চিহ্ন ও নোট থেকে",
+  "searchPartialResults": "কোনো আয়াতে সব শব্দ নেই — সবচেয়ে কাছাকাছি {count}টি",
+  "@searchPartialResults": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchResultsCount": "{count}টি ফলাফল",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsSub": "ছোট শব্দ, হরকত ছাড়া, অথবা মোড/ফিল্টার শিথিল করে চেষ্টা করুন।",
+  "searchShowMore": "আরও দেখুন ({count})",
+  "@searchShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSurahWordsTip": "সূরার শব্দসমূহ",
+  "searchCuratedAyahsCount": "{count}টি নির্বাচিত আয়াত",
+  "@searchCuratedAyahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecentTitle": "সাম্প্রতিক অনুসন্ধান",
+  "searchTryTyping": "লিখে চেষ্টা করুন…",
+  "searchByMoodTitle": "আপনার অনুভূতি অনুযায়ী",
+  "searchTopicsTitle": "বিষয়সমূহ",
+  "searchVoiceTileTitle": "আয়াতের কোনো অংশ মনে আছে? তিলাওয়াত করুন",
+  "searchVoiceTileSub": "আমরা সবচেয়ে কাছাকাছি আয়াতগুলো প্রস্তাব করব",
+  "micConsentTitle": "কুরআনে ভয়েস সার্চ",
+  "micConsentSub": "মনে থাকা আয়াতের অংশ তিলাওয়াত করুন এবং মুহূর্তেই খুঁজে পান",
+  "micPillNoRecord": "রেকর্ডিং নেই",
+  "micPillInstant": "তাৎক্ষণিক",
+  "micPillOptional": "ঐচ্ছিক",
+  "micRow1Title": "কেবল অনুসন্ধানের জন্য স্পিচ-টু-টেক্সট",
+  "micRow1Sub": "আপনি ভয়েস সার্চে ট্যাপ করলেই কেবল মাইক্রোফোন সক্রিয় হয়।",
+  "micRow2Title": "আপনার গোপনীয়তা সুরক্ষিত থাকে",
+  "micRow2Sub": "আপনার কণ্ঠ কখনোই রেকর্ড, সংরক্ষণ বা বুশরার সার্ভারে পাঠানো হয় না।",
+  "micRow3Title": "সর্বদা আপনার নিয়ন্ত্রণে",
+  "micRow3Sub": "ডিভাইসের সেটিংস থেকে যেকোনো সময় মাইক্রোফোনের অনুমতি বাতিল করতে পারবেন।",
+  "micPermDeniedBanner": "মাইক্রোফোনের অনুমতি পূর্বে প্রত্যাখ্যাত হয়েছিল। অ্যাপ সেটিংস থেকে এটি চালু করুন।",
+  "micDeniedOnceNote": "অনুমতি দেওয়া হয়নি। আপনি আবার চেষ্টা করতে পারেন বা টেক্সট সার্চ ব্যবহার করতে পারেন।",
+  "micAllowBtn": "ভয়েস সার্চের অনুমতি দিন",
+  "micOpenSettingsBtn": "অ্যাপ সেটিংস খুলুন",
+  "notNowAction": "এখন নয়",
+  "voiceUnavailableErr": "স্পিচ রিকগনিশন উপলব্ধ নয় অথবা মাইক্রোফোনের অনুমতি প্রত্যাখ্যাত হয়েছে।",
+  "voiceRecitePrompt": "মনে থাকা আয়াতটি তিলাওয়াত করুন",
+  "voiceListening": "শুনছি…",
+  "searchContextTip": "প্রসঙ্গ",
+  "searchSimilarAyahsTip": "অনুরূপ আয়াতসমূহ",
+  "searchCompareAction": "তুলনা করুন",
+  "searchWordStatsSummary": "{surahs}টি সূরার {ayahs}টি আয়াতে মোট {occurrences} বার এসেছে (সকল রূপসহ)",
+  "@searchWordStatsSummary": {
+    "placeholders": {
+      "ayahs": {
+        "type": "String"
+      },
+      "occurrences": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMakkiMadaniStats": "মাক্কী: {makki} · মাদানী: {madani}",
+  "@searchMakkiMadaniStats": {
+    "placeholders": {
+      "madani": {
+        "type": "String"
+      },
+      "makki": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMoreSurahsCount": "+আরও {count}টি সূরা",
+  "@searchMoreSurahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCompareTwoTitle": "দুটি আয়াতের তুলনা",
+  "searchCompareDiffHint": "ভিন্ন শব্দগুলো লাল রঙে চিহ্নিত",
+  "searchSimilarSheetTitle": "এই আয়াতের অনুরূপ আয়াতসমূহ",
+  "searchNoSimilarFound": "কাছাকাছি কোনো মিল পাওয়া যায়নি।",
+  "searchTopWordsTitle": "{surah}-এ সর্বাধিক পুনরাবৃত্ত শব্দসমূহ",
+  "@searchTopWordsTitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTopWordsSub": "একই মূল থেকে উদ্ভূত শব্দগুলো একত্রিত · সূরার ভেতরে খুঁজতে শব্দে ট্যাপ করুন",
+  "hifzSystemBtn": "হিফজ ব্যবস্থা",
+  "hifzSettingsTitle": "হিফজ সেটিংস",
+  "hifzDailyTargets": "দৈনিক লক্ষ্যমাত্রা",
+  "hifzTimeLabel": "সময়",
+  "hifzDailyNewLabel": "নতুন হিফজ (লক্ষ্য ছাড়া): প্রতিদিন {count} আয়াত",
+  "@hifzDailyNewLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewPerSession": "প্রতি রিভিশন সেশনে অংশ: {count}",
+  "@hifzReviewPerSession": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMaxInterval": "রিভিশনের মধ্যে সর্বোচ্চ ব্যবধান: {days} দিন",
+  "@hifzMaxInterval": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzWhileLearning": "শেখার সময়",
+  "hifzRepeatListen": "প্রতিটি আয়াত পুনরাবৃত্তির সংখ্যা: {count}",
+  "@hifzRepeatListen": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHintInReviews": "রিভিশনে ইঙ্গিত",
+  "hifzHintInReviewsSub": "মুখস্থ পড়ার আগে অংশটির প্রথম কয়েকটি শব্দ দেখান।",
+  "hifzRemindersSection": "রিমাইন্ডার ও উৎসাহ",
+  "hifzDailyNewReminder": "দৈনিক নতুন অংশের রিমাইন্ডার",
+  "hifzReviewReminder": "রিভিশন রিমাইন্ডার",
+  "hifzStreakProtection": "ধারাবাহিকতা সুরক্ষা (অনুশীলন না করে থাকলে)",
+  "hifzComebackTitle": "বিরতির পর “আমরা আপনাকে মিস করছি”",
+  "hifzComebackSub": "রিভিশন ছাড়া ২, ৪, ৭, ১৪ দিন পর একটি মৃদু স্মরণবার্তা।",
+  "hifzReminderFootnote": "প্রতিটি রিমাইন্ডারে উৎসাহমূলক হাদিস বা আয়াত থাকে এবং কাজটি সম্পন্ন হলেই তা স্বয়ংক্রিয়ভাবে বাতিল হয়ে যায়।",
+  "hifzStatsTitle": "পরিসংখ্যান ও অর্জন",
+  "hifzAyahsMemorised": "মুখস্থকৃত আয়াত",
+  "hifzStrengthLabel": "দৃঢ়তা",
+  "hifzReviewsDone": "সম্পন্ন রিভিশন",
+  "hifzNewThisWeek": "এই সপ্তাহে নতুন আয়াত",
+  "hifzTotalTime": "মোট সময়",
+  "hifzExamAverage": "পরীক্ষার গড়",
+  "hifzLast30Days": "গত ৩০ দিন",
+  "hifzLegendNew": "নতুন",
+  "hifzLegendReview": "রিভিশন",
+  "hifzExamsSection": "পরীক্ষাসমূহ",
+  "hifzExamOral": "মৌখিক",
+  "hifzExamQuiz": "কুইজ",
+  "hifzAchievementsSection": "অর্জনসমূহ",
+  "hifzSearchSurahHint": "সূরা খুঁজুন…",
+  "hifzNewAchievementTitle": "নতুন অর্জন!",
+  "alhamdulillahAction": "আলহামদুলিল্লাহ",
+  "hifzToReviewLabel": "রিভিশন বাকি",
+  "hifzTodaySummary": "আজ: {newAyahs}টি নতুন · {reviews}টি রিভিশন",
+  "@hifzTodaySummary": {
+    "placeholders": {
+      "newAyahs": {
+        "type": "String"
+      },
+      "reviews": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBeginJourney": "প্রথম অংশ দিয়ে আপনার হিফজ যাত্রা শুরু করুন 🌱",
+  "hifzReviewNowPrompt": "ভুলে যাওয়ার আগেই এখন রিভিশন দিন",
+  "hifzReviewsDoneMsg": "রিভিশন সম্পন্ন — বারাকাল্লাহু ফীক 🌟",
+  "hifzStartReview": "রিভিশন শুরু করুন",
+  "hifzLearnNewBtn": "নতুন শিখুন",
+  "hifzYourGoalSection": "আপনার লক্ষ্য",
+  "hifzSetGoalTitle": "একটি হিফজ লক্ষ্য নির্ধারণ করুন",
+  "hifzSetGoalSub": "কী এবং কবে নাগাদ মুখস্থ করতে চান তা বেছে নিন — আমরা দৈনিক পরিমাণ হিসাব করে মনে করিয়ে দেব।",
+  "hifzToolsSection": "টুলস",
+  "hifzQuizTitle": "কুইজ",
+  "hifzQuizSub": "নিজেকে যাচাই করুন",
+  "hifzOralSub": "শিক্ষক / অভিভাবকের জন্য",
+  "hifzMyMapTitle": "আমার হিফজ",
+  "hifzMyMapSub": "সূরা ও পারা",
+  "hifzLast14Days": "গত ১৪ দিন",
+  "hifzWeakestPortions": "আপনার সবচেয়ে দুর্বল অংশসমূহ",
+  "hifzReviewThem": "এগুলো রিভিশন দিন",
+  "hifzGoalComplete": "লক্ষ্য পূর্ণ হয়েছে — আলহামদুলিল্লাহ 🎉",
+  "hifzGoalOverdue": "সময়সীমা পার হয়েছে — লক্ষ্য সমন্বয় বা বর্ধিত করুন",
+  "hifzGoalAhead": "সঠিক পথে আছেন — {amount} এগিয়ে",
+  "@hifzGoalAhead": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGoalBehind": "{amount} পিছিয়ে — গতি একটু বাড়ান",
+  "@hifzGoalBehind": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStudyDaysLeft": "{days}টি অনুশীলনের দিন বাকি",
+  "@hifzStudyDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAtYourPace": "আপনার গতিতে {date}",
+  "@hifzAtYourPace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDayToday": "আজ বিশ্রামের দিন 🌿",
+  "hifzTodayGoalProgress": "আজ: {perDay} · সম্পন্ন {done}",
+  "@hifzTodayGoalProgress": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzEditGoal": "লক্ষ্য সম্পাদনা",
+  "hifzGoalScreenTitle": "হিফজ লক্ষ্য",
+  "hifzWhatToMemorise": "আপনি কী মুখস্থ করতে চান?",
+  "hifzRangeAmma": "পারা আম্মা (৩০তম পারা)",
+  "hifzRangeJuz2930": "২৯ ও ৩০তম পারা",
+  "hifzRangeWholeQuran": "সম্পূর্ণ কুরআন",
+  "hifzRangeJuzRange": "পারা পরিসর",
+  "hifzRangeSurahRange": "সূরা পরিসর",
+  "hifzFromJuz": "শুরুর পারা",
+  "hifzToJuz": "শেষ পারা",
+  "hifzStartFromEnd": "পরিসরের শেষ দিক থেকে শুরু করুন",
+  "hifzStartFromEndSub": "নতুনদের জন্য প্রচলিত পথ: সূরা নাস থেকে সূরা নাবা পর্যন্ত (ছোট সূরা আগে)।",
+  "hifzTimeframeSection": "আপনার সময়সীমা",
+  "hifzPickDateMode": "আমি তারিখ বেছে নেব",
+  "hifzPickPaceMode": "আমি দৈনিক গতি বেছে নেব",
+  "hifzFinishByLabel": "আমি শেষ করতে চাই",
+  "hifzMyPacePerDay": "আমার গতি: প্রতিদিন {amount}",
+  "@hifzMyPacePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDaysLabel": "বিশ্রামের দিন (নতুন হিফজ নেই)",
+  "hifzDaySat": "শনি",
+  "hifzDaySun": "রবি",
+  "hifzDayMon": "সোম",
+  "hifzDayTue": "মঙ্গল",
+  "hifzDayWed": "বুধ",
+  "hifzDayThu": "বৃহঃ",
+  "hifzDayFri": "শুক্র",
+  "hifzYourPlanSection": "আপনার পরিকল্পনা",
+  "hifzAlreadyMemorisedRange": "আপনি ইতিমধ্যে এই সম্পূর্ণ পরিসর মুখস্থ করে ফেলেছেন 🎉 অন্যটি বেছে নিন।",
+  "hifzPlanTotalLabel": "মোট",
+  "hifzPlanDoneLabel": "সম্পন্ন",
+  "hifzPlanRemainingLabel": "বাকি",
+  "hifzPlanNewEachDay": "প্রতিদিন নতুন",
+  "hifzPageUnit": "পৃষ্ঠা",
+  "hifzPlanFinishLabel": "সমাপ্তি",
+  "hifzStudyDaysCount": "{days}টি অনুশীলনের দিন",
+  "@hifzStudyDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzDailyTimeLabel": "দৈনিক সময়",
+  "hifzMinEstimate": "≈ {minutes} মিনিট (আনুমানিক)",
+  "@hifzMinEstimate": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHeavyPaceWarn": "⚠ এটি বেশ দ্রুত গতি — আমরা প্রতিদিন ১২ আয়াতের কম রাখার পরামর্শ দিই। আরও দীর্ঘ সময়সীমা বিবেচনা করুন।",
+  "hifzSetGoalBtn": "লক্ষ্য নির্ধারণ করুন",
+  "hifzUpdateGoalBtn": "লক্ষ্য হালনাগাদ করুন",
+  "hifzGoalSavedSnack": "লক্ষ্য নির্ধারিত হয়েছে — আমরা প্রতিদিন মনে করিয়ে দেব 💚",
+  "hifzRemoveGoalBtn": "লক্ষ্য সরান",
+  "hifzAlsoSection": "আরও",
+  "hifzCurrentGoalLabel": "আপনার বর্তমান লক্ষ্য",
+  "hifzCompleteTag": "সম্পন্ন 🎉",
+  "hifzAheadByShort": "{amount} এগিয়ে",
+  "@hifzAheadByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBehindByShort": "{amount} পিছিয়ে",
+  "@hifzBehindByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAddWhatIKnow": "আমার মুখস্থ অংশ যোগ করুন",
+  "hifzFullJuzSurahs": "{juz}টি পূর্ণ পারা  ·  {surahs}টি পূর্ণ সূরা",
+  "@hifzFullJuzSurahs": {
+    "placeholders": {
+      "juz": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzJuzPlural": "পারা",
+  "hifzSurahsPlural": "সূরা",
+  "hifzTapSurahHint": "একটি সূরায় ট্যাপ করুন",
+  "hifzAyahsMemorisedRatio": "{done} / {total} আয়াত মুখস্থ",
+  "@hifzAyahsMemorisedRatio": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNothingInSurahYet": "এই সূরায় এখনো কিছু মুখস্থ করা হয়নি।",
+  "hifzAyahsRangeLabel": "আয়াত {from}–{to}",
+  "@hifzAyahsRangeLabel": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNextReviewLabel": "পরবর্তী",
+  "hifzNowLabel": "এখন",
+  "hifzReviewAction": "রিভিশন",
+  "hifzRemovePortionTitle": "মুখস্থ তালিকা থেকে সরাবেন?",
+  "hifzRemovePortionBody": "এই অংশটি রিভিশন ব্যবস্থা থেকে বাদ যাবে।",
+  "hifzImportTitle": "আপনার পূর্বে মুখস্থ অংশ যোগ করুন",
+  "hifzImportSub": "আমরা এটিকে ছোট অংশে ভাগ করে আগামী দিনগুলোতে প্রথম রিভিশন ছড়িয়ে দিই যাতে চাপ না জমে।",
+  "hifzJuzNum": "পারা {num}",
+  "@hifzJuzNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzFromPrefix": "থেকে",
+  "hifzToPrefix": "পর্যন্ত",
+  "hifzHowWellKnow": "এটি কতটা ভালোভাবে মুখস্থ আছে?",
+  "hifzLevelWeak": "দুর্বল",
+  "hifzLevelMedium": "মাঝারি",
+  "hifzLevelStrong": "দৃঢ়",
+  "hifzAlreadyAddedRange": "এই পরিসরটি ইতিমধ্যে যোগ করা হয়েছে।",
+  "hifzPortionsAddedSnack": "{count}টি অংশ আপনার রিভিশনে যোগ হয়েছে 💚",
+  "@hifzPortionsAddedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewTitle": "রিভিশন",
+  "hifzAudioPlayError": "অডিও চালানো যায়নি",
+  "hifzAudioConnError": "অডিও চালানো যায়নি — আপনার সংযোগ পরীক্ষা করুন",
+  "hifzNothingToReview": "আজ রিভিশন দেওয়ার কিছু নেই 🎉",
+  "hifzNothingToReviewSub": "আপনার হিফজ নিরাপদ আছে। নতুন কিছু শিখুন অথবা পরীক্ষা দিন।",
+  "hifzPracticeAgain": "আবার অনুশীলন করুন",
+  "hifzReciteThenShow": "সম্পূর্ণ অংশটি মুখস্থ পড়ুন, তারপর “দেখান”-এ ট্যাপ করুন",
+  "hifzHintLabel": "ইঙ্গিত",
+  "hifzShowBtn": "দেখান",
+  "hifzRepeatedNext": "পুনরাবৃত্তি করেছি — পরবর্তী",
+  "hifzHowWellRecalled": "কতটা ভালোভাবে মনে করতে পারলেন?",
+  "hifzGradeForgot": "ভুলে গেছি",
+  "hifzGradeHard": "কঠিন",
+  "hifzGradeGood": "ভালো",
+  "hifzGradeEasy": "সহজ",
+  "hifzSolidLabel": "দৃঢ়",
+  "hifzSessionTime": "সেশনের সময়",
+  "hifzLeftKeepGoing": "{count}টি বাকি — চালিয়ে যান",
+  "@hifzLeftKeepGoing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnTitle": "নতুন শিখুন",
+  "hifzLearnIntro": "আমরা ধাপে ধাপে সাহায্য করি: শুনুন, পড়ুন, তারপর ক্রমশ কম ইঙ্গিত নিয়ে মুখস্থ বলুন।",
+  "hifzSuggestedToday": "আজকের জন্য প্রস্তাবিত",
+  "hifzGoalShortLabel": "লক্ষ্য",
+  "hifzDayUnit": "দিন",
+  "hifzFromAyah": "শুরুর আয়াত",
+  "hifzToAyah": "শেষ আয়াত",
+  "hifzLongPortionWarn": "এটি বেশ বড় — ১৫ আয়াত পর্যন্ত আয়ত্ত করা সহজ।",
+  "hifzOverlapWarn": "এই পরিসরের কিছু অংশ ইতিমধ্যে মুখস্থ করা আছে। অন্য পরিসর বেছে নিন।",
+  "hifzStartMemorising": "হিফজ শুরু করুন",
+  "hifzStep1Listen": "১) শুনুন",
+  "hifzStep1Hint": "লেখা অনুসরণ করে মনোযোগ দিয়ে শুনুন। এটি {times} বার পুনরাবৃত্তি হবে।",
+  "@hifzStep1Hint": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep2Read": "২) সরবে পড়ুন",
+  "hifzStep2Hint": "আয়াতটি ৩ বার সরবে পড়ুন এবং প্রতিবার “আমি পড়েছি”-এ ট্যাপ করুন।",
+  "hifzStep3Recall": "৩) স্মরণ করুন — স্তর ৪-এর মধ্যে {level}",
+  "@hifzStep3Recall": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep3FullHidden": "সম্পূর্ণ লুকানো। মুখস্থ পড়ুন, তারপর যাচাই করুন।",
+  "hifzStep3PartialHidden": "কিছু শব্দ লুকানো আছে। মুখস্থ আয়াতটি সম্পূর্ণ করুন, তারপর যাচাই করুন।",
+  "hifzStep4Chain": "৪) আয়াতগুলো যুক্ত করুন",
+  "hifzStep4Hint": "আয়াত {from} থেকে {to} একটানা মুখস্থ পড়ুন, তারপর যাচাই করুন।",
+  "@hifzStep4Hint": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzKnowItTestMe": "এটা আমার জানা — আমাকে পরীক্ষা করুন",
+  "hifzPlayBtn": "চালান",
+  "hifzIListenedNext": "শুনেছি — পরবর্তী",
+  "hifzSkipAudio": "অডিও এড়িয়ে যান",
+  "hifzIReadItCount": "আমি পড়েছি ({count}/৩)",
+  "@hifzIReadItCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGreatNext": "দারুণ — পরবর্তী",
+  "hifzCheckBtn": "যাচাই করুন",
+  "hifzTryAgainBtn": "আবার চেষ্টা করুন",
+  "hifzGotItBtn": "বুঝেছি",
+  "hifzOverlapSaveErr": "সংরক্ষণ করা যায়নি: এটি ইতিমধ্যে মুখস্থ অংশের সাথে মিলে গেছে।",
+  "hifzMemorisedDoneTitle": "মাশাআল্লাহ! আপনি মুখস্থ করে ফেলেছেন",
+  "hifzSrsReminderInfo": "ইনশাআল্লাহ দৃঢ় না হওয়া পর্যন্ত আমরা আপনাকে আগামীকাল, তারপর ৩ দিন পর, এক সপ্তাহ পর… রিভিশন দিতে মনে করিয়ে দেব।",
+  "hifzTodayGoalDoneLine": "আজ: {todayNew} · লক্ষ্যের অগ্রগতি {pct}",
+  "@hifzTodayGoalDoneLine": {
+    "placeholders": {
+      "todayNew": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnNextPortion": "পরবর্তী অংশ শিখুন",
+  "hifzExamTitle": "পরীক্ষা",
+  "hifzScopeMine": "আমার হিফজ",
+  "hifzScopeWeakest": "আমার দুর্বল অংশ",
+  "hifzExamTooLittle": "উপকরণ খুবই কম। আরও মুখস্থ করুন অথবা একটি সূরা/পারা বেছে নিন।",
+  "hifzExamPrepError": "এই পরিসরের জন্য প্রশ্ন তৈরি করা যায়নি।",
+  "hifzExamTestHeading": "আপনার হিফজ যাচাই করুন",
+  "hifzOralExaminerTab": "মৌখিক (পরীক্ষক)",
+  "hifzOralDesc": "শিক্ষক বা অভিভাবকের জন্য: শিক্ষার্থী তিলাওয়াত করবে, পরীক্ষক মিলিয়ে ১০০-এর মধ্যে নম্বর দেবেন।",
+  "hifzQuizDesc": "প্রকৃত মুখস্থ যাচাই করতে সচেতনভাবে কাছাকাছি বিকল্পসহ বিচিত্র প্রশ্ন।",
+  "hifzScopeSection": "পরিসর",
+  "hifzNumPrompts": "প্রশ্নের সংখ্যা",
+  "hifzNumQuestions": "প্রশ্নের সংখ্যা",
+  "hifzOralAyahsPrompt": "প্রতি প্রশ্নের পর পড়ার আয়াত সংখ্যা",
+  "hifzQuestionTypes": "প্রশ্নের ধরন",
+  "hifzTimedLabel": "সময়বদ্ধ (প্রতি প্রশ্নে ৩০ সেকেন্ড)",
+  "hifzStartExamBtn": "পরীক্ষা শুরু করুন",
+  "hifzRecentExams": "সাম্প্রতিক পরীক্ষাসমূহ",
+  "hifzPlayAgain": "আবার খেলুন",
+  "hifzCorrectFeedback": "সঠিক! ✓",
+  "hifzTimeUpFeedback": "সময় শেষ ⏱",
+  "hifzRightAnswerLabel": "সঠিক উত্তর:",
+  "hifzSeeResultBtn": "ফলাফল দেখুন",
+  "hifzNextBtn": "পরবর্তী",
+  "hifzReadToStudent": "শিক্ষার্থীকে এই আয়াতটি পড়ে শোনান:",
+  "hifzAskStudentContinue": "শিক্ষার্থীকে মুখস্থ আয়াত {from} থেকে {to} পর্যন্ত চালিয়ে যেতে বলুন।",
+  "@hifzAskStudentContinue": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzShowAnswerExaminer": "পরীক্ষকের জন্য উত্তর দেখান",
+  "hifzScoreStudent": "শিক্ষার্থীর তিলাওয়াতে নম্বর দিন:",
+  "hifzOralFlawless": "নিখুঁত",
+  "hifzOralHesitant": "দ্বিধান্বিত",
+  "hifzOralMistakes": "ভুল হয়েছে",
+  "hifzOralFailed": "অকৃতকার্য",
+  "hifzOralScoreOf": "{total} পয়েন্টের মধ্যে {score}",
+  "@hifzOralScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzQuizScoreOf": "{total}-এর মধ্যে {score}টি সঠিক",
+  "@hifzQuizScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzResultExcellent": "মাশাআল্লাহ, চমৎকার দৃঢ় হিফজ 🌟",
+  "hifzResultGood": "ভালো — দুর্বল জায়গাগুলো রিভিশন দিয়ে পাকাপোক্ত করুন।",
+  "hifzResultNeedsWork": "সমস্যা নেই — এই পরীক্ষা দেখিয়ে দিল কোথায় কাজ করতে হবে। এটি শীঘ্রই আবার আসবে।",
+  "hifzYourAverage": "আপনার গড়",
+  "hifzYourMistakesCount": "আপনার ভুলসমূহ ({count})",
+  "@hifzYourMistakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMissedAddedNote": "যে অংশগুলো ভুল হয়েছে তা স্বয়ংক্রিয়ভাবে আজকের রিভিশনে যোগ করা হয়েছে।",
+  "hifzSpotsToRevise": "রিভিশন করার জায়গা",
+  "hifzNewExamBtn": "নতুন পরীক্ষা",
+  "hifzReviewNowCount": "এখনই রিভিশন দিন ({count})",
+  "@hifzReviewNowCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTitle": "সাহাবী চিনুন",
+  "sahabaDiffEasy": "সহজ",
+  "sahabaDiffMedium": "মাঝারি",
+  "sahabaDiffHard": "কঠিন",
+  "sahabaTodayDate": "আজ • {date}",
+  "@sahabaTodayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYesterdayDate": "গতকাল • {date}",
+  "@sahabaYesterdayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTwoDaysAgoDate": "২ দিন আগে • {date}",
+  "@sahabaTwoDaysAgoDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDaysAgoDate": "{days} দিন আগে • {date}",
+  "@sahabaDaysAgoDate": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGreetMorning": "সুপ্রভাত",
+  "sahabaGreetAfternoon": "শুভ অপরাহ্ণ",
+  "sahabaGreetEvening": "শুভ সন্ধ্যা",
+  "sahabaJourneyBeginsTitle": "আপনার যাত্রা এখনই শুরু",
+  "sahabaJourneyBeginsBody": "আপনার প্রথম পদক অর্জন করতে আজকের প্রশ্নের উত্তর দিন।",
+  "sahabaStreakWaitingTitle": "আপনার {days} দিনের ধারাবাহিকতা অপেক্ষা করছে",
+  "@sahabaStreakWaitingTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStreakWaitingBody": "ধারাবাহিকতা ধরে রাখতে এবং +৫ বোনাস পয়েন্ট পেতে মধ্যরাতের আগে উত্তর দিন।",
+  "sahabaTodayReadyBody": "আজকের প্রশ্ন প্রস্তুত। কয়েক মিনিটই বড় পার্থক্য গড়ে দেয়।",
+  "sahabaChestReadyTitle": "আপনার সিন্দুক প্রস্তুত!",
+  "sahabaChestReadyBody": "দৈনিক মিশন সম্পন্ন। বিনামূল্যে লাইফলাইন পেতে অ্যারেনায় সিন্দুক খুলুন।",
+  "sahabaAlmostRankTitle": "নতুন পদমর্যাদার খুব কাছাকাছি",
+  "sahabaAlmostRankBody": "“{rank}”-এ পৌঁছাতে মাত্র {pts} পয়েন্ট বাকি।",
+  "@sahabaAlmostRankBody": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountTitle": "আপনার {count}টি প্রশ্ন মিস হয়েছে",
+  "@sahabaMissedCountTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountBody": "পুরনো হলেও প্রতিটি সঠিক উত্তর নতুন পদক আনলক করে।",
+  "sahabaOutstandingTitle": "অসাধারণ",
+  "sahabaOutstandingBody": "এখন পর্যন্ত আপনার সঠিকতার হার {pct}%। এভাবেই চালিয়ে যান!",
+  "@sahabaOutstandingBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDoneTodayTitle": "আজ চমৎকার করেছেন",
+  "sahabaWellDoneTodayBody": "প্রতিটি প্রশ্ন আপনাকে সাহাবীদের জীবনী আরও কাছাকাছি নিয়ে যায়। ইনশাআল্লাহ আগামীকাল আবার দেখা হবে।",
+  "sahabaSeerahRanks": "সীরাত পদমর্যাদা",
+  "sahabaSeerahRanksSub": "প্রতিটি সঠিক উত্তর আপনাকে পরবর্তী পদমর্যাদার কাছাকাছি নিয়ে যায়",
+  "sahabaYourRankUpper": "আপনার পদমর্যাদা",
+  "sahabaPointsUnit": "পয়েন্ট",
+  "sahabaPtsShort": "পয়েন্ট",
+  "sahabaHighestRankReached": "👑 আপনি সর্বোচ্চ পদমর্যাদায় পৌঁছেছেন",
+  "sahabaPtsToRank": "{rank}-এ যেতে {pts} পয়েন্ট বাকি",
+  "@sahabaPtsToRank": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStatAnswered": "উত্তর দেওয়া",
+  "sahabaStatAccuracy": "সঠিকতা",
+  "sahabaStatMedals": "পদক",
+  "sahabaArenaTitle": "চ্যালেঞ্জ অ্যারেনা",
+  "sahabaArenaDefaultSub": "দৈনিক ১০ • সার্ভাইভাল • মিশন ও পুরস্কার",
+  "sahabaArenaChestSub": "🎁 আপনার সিন্দুক প্রস্তুত! এখনই খুলুন",
+  "sahabaArenaDailyWaiting": "আপনার দৈনিক ১০ অপেক্ষা করছে",
+  "sahabaArenaDailyLeft": "দৈনিক ১০ শেষ করুন • {left}টি বাকি",
+  "@sahabaArenaDailyLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaArenaSurvivalBest": "আপনার সার্ভাইভাল সেরা: {best}",
+  "@sahabaArenaSurvivalBest": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionOfDay": "🎯 দিনের প্রশ্ন",
+  "sahabaPlusPts": "+{pts} পয়েন্ট",
+  "@sahabaPlusPts": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDone": "চমৎকার!",
+  "sahabaNotThisTime": "এবার হয়নি",
+  "sahabaAnswerPrefix": "উত্তর: {answer}",
+  "@sahabaAnswerPrefix": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDidYouKnow": "আপনি কি জানতেন?",
+  "sahabaNiceTry": "ভালো চেষ্টা! প্রতিটি দিনই নতুন সুযোগ 🌿",
+  "sahabaMissedBtnLeft": "মিস হওয়া প্রশ্ন ({count}টি বাকি)",
+  "@sahabaMissedBtnLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaFinishedAll": "🎉 উপলব্ধ সবগুলো সম্পন্ন করেছেন",
+  "sahabaNewQuestionIn": "নতুন প্রশ্ন আসবে ",
+  "sahabaAcedToday": "আপনি আজকের চ্যালেঞ্জ জয় করেছেন!",
+  "sahabaAttemptDone": "আজকের চেষ্টা সম্পন্ন",
+  "sahabaKeepStreakTomorrow": "ধারাবাহিকতা ধরে রাখতে আগামীকাল আবার আসুন 🔥",
+  "sahabaTomorrowNewChance": "ইনশাআল্লাহ আগামীকাল নতুন সুযোগ",
+  "sahabaTomorrowQuestionIn": "আগামীকালের প্রশ্ন আসবে ",
+  "sahabaAnswerMissedBtn": "মিস হওয়া প্রশ্নের উত্তর দিন ({count})",
+  "@sahabaAnswerMissedBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYourJourney": "আপনার যাত্রা",
+  "sahabaJourneySub": "গত {days} দিন • {ok}টি সঠিক",
+  "@sahabaJourneySub": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionTitle": "📅 মিস হওয়া প্রশ্নসমূহ ({count})",
+  "@sahabaMissedSectionTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionSub": "যেকোনো সময় উত্তর দিয়ে অর্ধেক পয়েন্ট পান এবং পদক আনলক করুন",
+  "sahabaStartBtn": "শুরু",
+  "sahabaShowMoreBtn": "আরও দেখুন",
+  "sahabaMedalsTitle": "🏅 পদক ও উপহার",
+  "sahabaAllMedalsCollected": "👑 মাশাআল্লাহ, আপনি সব পদক সংগ্রহ করেছেন!",
+  "sahabaNextMedalHint": "আরেকটি সঠিক উত্তরে পরবর্তী পদক আনলক হবে",
+  "sahabaLockedMedalSnack": "🔒 এই পদক আনলক করতে আরও {count}টি সঠিক উত্তর প্রয়োজন",
+  "@sahabaLockedMedalSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCorrectExcl": "সঠিক!",
+  "sahabaNewMedal": "নতুন পদক",
+  "sahabaNewRankUnlocked": "নতুন পদমর্যাদা আনলক হয়েছে!",
+  "sahabaThanksBtn": "ধন্যবাদ!",
+  "sahabaMedalWord": "পদক",
+  "sahabaYouBadge": "আপনি",
+  "sahabaStartingRank": "প্রাথমিক পদমর্যাদা",
+  "sahabaPointsToGo": "আরও {pts} পয়েন্ট বাকি",
+  "@sahabaPointsToGo": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGotItBadge": "সঠিক হয়েছে",
+  "sahabaMissedBadge": "মিস হয়েছে",
+  "sahabaDiffUpToast": "কঠিনতা বেড়েছে: {level}",
+  "@sahabaDiffUpToast": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCombo5Toast": "কম্বো! টানা ৫টি সঠিক",
+  "sahabaOnFire3Toast": "দুর্দান্ত! টানা ৩টি সঠিক",
+  "sahabaInARowToast": "টানা {count}টি, অসাধারণ!",
+  "@sahabaInARowToast": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaLeaveTitle": "চ্যালেঞ্জ ছেড়ে যাবেন?",
+  "sahabaLeaveDailyBody": "বর্তমান প্রশ্নটি ভুল হিসেবে গণ্য হবে। বাকিগুলো আজ পরে চালিয়ে যেতে পারবেন। ঘড়ি চলতেই থাকবে।",
+  "sahabaLeaveSurvivalBody": "আপনার বর্তমান রাউন্ড শেষ হবে; আপনার সেরা স্কোর ইতিমধ্যে সংরক্ষিত আছে। ঘড়ি চলতেই থাকবে।",
+  "sahabaKeepPlaying": "খেলা চালিয়ে যান",
+  "sahabaLeaveBtn": "ছেড়ে যান",
+  "sahabaArenaSubtitle": "সময়ের চাপে সাহাবীদের সম্পর্কে আপনার জ্ঞান যাচাই করুন",
+  "sahabaBestLabel": "সেরা {best}",
+  "@sahabaBestLabel": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSkipWord": "এড়িয়ে যান",
+  "sahabaDaily10Title": "দৈনিক ১০",
+  "sahabaDaily10Sub": "সবার জন্য একই প্রশ্ন • একটি চেষ্টা",
+  "sahabaContinueChallenge": "চালিয়ে যান • {done}/{total}",
+  "@sahabaContinueChallenge": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStartChallengeBtn": "চ্যালেঞ্জ শুরু করুন",
+  "sahabaDaily10Rule": "প্রতি প্রশ্নে ২০ সেকেন্ড। মাঝপথে ছেড়ে গেলে প্রশ্নটি ভুল বলে গণ্য হবে।",
+  "sahabaNextChallengeIn": "পরবর্তী চ্যালেঞ্জ ",
+  "sahabaCopyChallengeFriends": "ফলাফল কপি করে বন্ধুদের চ্যালেঞ্জ দিন",
+  "sahabaSurvivalTitle": "সার্ভাইভাল",
+  "sahabaSurvivalDesc": "৩টি প্রাণ এবং ক্রমশ কঠিন প্রশ্ন: সহজ, মাঝারি, তারপর কঠিন। আপনি কতদূর যেতে পারবেন?",
+  "sahabaStartSurvivalBtn": "সার্ভাইভাল শুরু করুন",
+  "sahabaDailyQuestsTitle": "দৈনিক মিশন",
+  "sahabaDailyQuestsSub": "সিন্দুক খুলতে সবগুলো সম্পন্ন করুন",
+  "sahabaQuestAnswerToday": "আজকের প্রশ্নের উত্তর দিন",
+  "sahabaQuestFinishDaily10": "দৈনিক ১০ শেষ করুন",
+  "sahabaQuest5InRow": "টানা ৫টি সঠিক উত্তর",
+  "sahabaChestStreak": "🔥 সিন্দুকের ধারাবাহিকতা",
+  "sahabaChestWeekHint": "{progress}/৭ • ৭ম দিনে বড় সিন্দুক",
+  "@sahabaChestWeekHint": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaChestOpenedToday": "আজ সিন্দুক খোলা হয়েছে",
+  "sahabaOpenChestBtn": "সিন্দুক খুলুন (বিনামূল্যে লাইফলাইন)",
+  "sahabaFinishQuestsChest": "সিন্দুক খুলতে মিশনগুলো সম্পন্ন করুন",
+  "sahabaGetReady": "প্রস্তুত হোন…",
+  "sahabaSecondsShort": "{sec} সে.",
+  "@sahabaSecondsShort": {
+    "placeholders": {
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNumOf": "{total}-এর মধ্যে {num} নং প্রশ্ন",
+  "@sahabaQuestionNumOf": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNum": "প্রশ্ন {num}",
+  "@sahabaQuestionNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTimeIsUpExcl": "সময় শেষ!",
+  "sahabaWrongAnswer": "ভুল উত্তর",
+  "sahabaResultsBtn": "ফলাফল",
+  "sahabaGradePerfect": "নিখুঁত!",
+  "sahabaGradeExcellent": "চমৎকার!",
+  "sahabaGradeGood": "ভালো করেছেন",
+  "sahabaGradeTomorrow": "আগামীকাল আরও ভালো হবে",
+  "sahabaGradeNewRecord": "নতুন রেকর্ড!",
+  "sahabaGradeChampion": "সীরাত চ্যাম্পিয়ন",
+  "sahabaGradeWarrior": "সাহসী যোদ্ধা",
+  "sahabaGradeGoodStart": "ভালো শুরু",
+  "sahabaDaily10ResultTitle": "দৈনিক ১০ ফলাফল",
+  "sahabaSurvivalOverTitle": "সার্ভাইভাল রাউন্ড শেষ",
+  "sahabaPersonalBestBadge": "ব্যক্তিগত সেরা",
+  "sahabaCombo5TodayBadge": "আজকের কম্বো ×৫",
+  "sahabaStatCorrect": "সঠিক",
+  "sahabaStatWrong": "ভুল",
+  "sahabaStatYourBest": "আপনার সেরা",
+  "sahabaStatTopStage": "সর্বোচ্চ স্তর",
+  "sahabaPlayAgainBtn": "আবার খেলুন",
+  "sahabaBackToArena": "অ্যারেনায় ফিরে যান",
+  "sahabaGrandChest": "মহাসিন্দুক!",
+  "sahabaChestOpened": "সিন্দুক খোলা হয়েছে!",
+  "sahabaChestStreakDays": "🔥 সিন্দুকের ধারাবাহিকতা: {days} দিন",
+  "@sahabaChestStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaAwesomeBtn": "দারুণ!",
+  "lifeUndoAction": "পূর্বাবস্থায় ফিরুন",
+  "lifeRamadanTitle": "রমজানের নিয়তসমূহ",
+  "lifeRamadanCompletedToday": "🌙 মাশাআল্লাহ! আপনি আজকের নিয়তগুলো পূর্ণ করেছেন",
+  "lifeIntentionRemoved": "নিয়ত মুছে ফেলা হয়েছে",
+  "lifeSealTitle": "আপনার নিয়তগুলো সিলমোহর করুন 🔒",
+  "lifeSealBody": "সিলমোহর করা নিয়তগুলো ১ রমজান পর্যন্ত লুকানো ও তালাবদ্ধ থাকবে, তারপর খুলবে যাতে আপনি প্রতিদিন অনুসরণ করতে পারেন। সিলমোহর করার পরও নতুন নিয়ত যোগ করা যাবে।",
+  "lifeNotYetBtn": "এখনো নয়",
+  "lifeSealBtn": "সিলমোহর করুন",
+  "lifeNextRamadanTitle": "আগামী রমজান 🌙",
+  "lifeRollOverBody": "আপনার ফলাফল ({pct}%) ইতিহাসে সংরক্ষিত থাকবে। অসমাপ্ত {count}টি নিয়ত কি পরবর্তী রমজানে নিয়ে যাবেন?",
+  "@lifeRollOverBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeStartFreshBtn": "নতুন করে শুরু",
+  "lifeCarryOverBtn": "নিয়ে যান",
+  "lifeNewIntention": "নতুন নিয়ত",
+  "lifeEditIntention": "নিয়ত সম্পাদনা",
+  "lifeIntentionHint": "যেমন: দুইবার কুরআন খতম করা",
+  "lifeTrackDailyTitle": "রমজানের প্রতিদিন এটি অনুসরণ করুন",
+  "lifeTrackDailySub": "৩০টি ঘর, প্রতিদিন একটিতে টিক দিন",
+  "lifeOneTimeGoalSub": "একবারের লক্ষ্য",
+  "lifeQuickIdeas": "দ্রুত ধারণা",
+  "lifeWriteFirstIntention": "আপনার প্রথম নিয়ত লিখুন।\nপ্রতিটিই আপনি অনুসরণ ও সম্পাদনা করতে পারবেন।",
+  "lifeAddOneTap": "এক ট্যাপে যোগ করুন",
+  "lifeUntilRamadan": "রমজান {year} হিজরি পর্যন্ত বাকি",
+  "@lifeUntilRamadan": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeDaysWord": "দিন",
+  "lifePrepareRamadanSub": "এখন থেকেই প্রস্তুতি নিন; যে রমজানের পরিকল্পনা করে, সে পরিচ্ছন্ন হৃদয় ও স্পষ্ট নিয়ত নিয়ে রমজানকে বরণ করে।",
+  "lifeSealedWaiting": "🔒 {count}টি সিলমোহরকৃত নিয়ত ১ রমজানের অপেক্ষায়",
+  "@lifeSealedWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealWrittenBtn": "লিখিত নিয়তগুলো সিলমোহর করুন",
+  "lifeRamadanKareem": "রমজান কারীম 🌙",
+  "lifeDayOf30": "৩০ দিনের মধ্যে {day}তম দিন",
+  "@lifeDayOf30": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeLastTenBanner": "🌟 শেষ দশক: চেষ্টা করুন এবং এর বিজোড় রাতগুলোতে লাইলাতুল কদর অন্বেষণ করুন।",
+  "lifeSmallDeedToday": "আজকের ছোট নেক আমল",
+  "lifeEidMubarakHeading": "🌙 ঈদ মোবারক। কেমন কাটল আপনার রমজান?",
+  "lifeAfterMsgGreat": "মাশাআল্লাহ! একটি ফলপ্রসূ রমজান। আল্লাহ এর পরও আপনাকে অবিচল রাখুন।",
+  "lifeAfterMsgGood": "ভালো পদক্ষেপ। যা বাদ পড়েছে তা ধারাবাহিকতার মাধ্যমে পুষিয়ে নেওয়া যাবে।",
+  "lifeAfterMsgGentle": "মন খারাপ করবেন না; আল্লাহ ছোট অথচ নিয়মিত আমল ভালোবাসেন। আগামী রমজানে আবার শুরু করুন।",
+  "lifeWriteNextRamadan": "আগামী রমজানের জন্য লিখুন",
+  "lifeNoIntentionsThisYear": "এই বছর কোনো নিয়ত ছিল না। আগামী রমজানের জন্য এখনই শুরু করুন।",
+  "lifePastRamadans": "আপনার বিগত রমজানসমূহ",
+  "lifeIntentionsCount": "{count}টি নিয়ত",
+  "@lifeIntentionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealedIntention": "সিলমোহরকৃত নিয়ত",
+  "lifeDailyFreq": "দৈনিক",
+  "lifeOnceFreq": "একবার",
+  "lifeYourAgeTitle": "আপনার বয়সে",
+  "lifeGoalAtAge": "{age} বছর বয়সে আমার লক্ষ্য",
+  "@lifeGoalAtAge": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeGoalYearHint": "এই বছর আপনি কী অর্জন করতে চান?",
+  "lifeChangeBirthDate": "জন্মতারিখ পরিবর্তন করুন",
+  "lifeGridTitle": "আপনার জীবনের ছক",
+  "lifeGridSub": "প্রতিটি বৃত্ত একটি বছর। সোনালি বিন্দুযুক্ত বছরগুলোতে গল্প রয়েছে। যেকোনো বছরে ট্যাপ করুন।",
+  "lifeDuaFortyTitle": "চল্লিশ বছরে পদার্পণের দোয়া",
+  "lifeHadithLifespan": "“আমার উম্মতের আয়ুষ্কাল ষাট থেকে সত্তরের মাঝে, খুব কম মানুষই তা অতিক্রম করে।” — তিরমিযী",
+  "lifeAgesApproxNote": "বয়সগুলো আনুমানিক; কিছু ক্ষেত্রে ঐতিহাসিকদের মধ্যে মতভেদ রয়েছে।",
+  "lifeAgeIntro": "আপনার বয়সে সাহাবী ও আলেমরা কী করেছিলেন তা জানুন",
+  "lifePickBirthDate": "আপনার জন্মতারিখ বেছে নিন",
+  "lifeChirp1": "প্রতিটি দিনই একটি সুযোগ। নিজেকে জিজ্ঞাসা করুন: এটি দিয়ে আমি কী করলাম?",
+  "lifeChirp2": "সাহাবীরাও আপনার মতোই মানুষ ছিলেন; তাঁরা কেবল তাড়াতাড়ি শুরু করেছিলেন।",
+  "lifeChirp3": "বার্ধক্যের আগে আপনার যৌবনকে কাজে লাগান।",
+  "lifeHappyBirthday": "🎂 শুভ জন্মদিন! নতুন বছর, নতুন লক্ষ্য",
+  "lifeYouAreLabel": "আপনার বয়স",
+  "lifeYearsUnit": "বছর",
+  "lifeDaysLived": "দিন বেঁচে আছেন",
+  "lifePrayersPassed": "ওয়াক্ত নামাজ পেরিয়েছে",
+  "lifeRamadansPassed": "রমজান",
+  "lifeDaysToBirthday": "আপনার জন্মদিনের {days} দিন বাকি",
+  "@lifeDaysToBirthday": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeRoleModelOfDay": "দিনের আদর্শ · বয়স {age}",
+  "@lifeRoleModelOfDay": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSavedFilter": "সংরক্ষিত",
+  "lifeSavedStoriesTitle": "⭐ আপনার সংরক্ষিত গল্পসমূহ",
+  "lifeAtAgeHeading": "{age} বছর বয়সে",
+  "@lifeAtAgeHeading": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeYourAgeTag": " (আপনি)",
+  "lifeNothingSavedYet": "এখনো কিছু সংরক্ষিত নেই। যেকোনো গল্পে ⭐ ট্যাপ করুন।",
+  "lifeNoStoryAtAge": "এই বয়সে কোনো লিপিবদ্ধ গল্প নেই, তবে সবচেয়ে কাছাকাছিগুলো নিচে দেওয়া হলো:",
+  "lifeAgeTagShort": "বয়স {age}",
+  "@lifeAgeTagShort": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeWhatLiesAhead": "সামনে কী অপেক্ষা করছে",
+  "lifeGoalThisYear": "এই বছরের জন্য আমার লক্ষ্য",
+  "lifeWriteOneGoalHint": "এই বয়সে আপনি অঙ্গীকারবদ্ধ এমন একটি লক্ষ্য লিখুন",
+  "lifeGoalYearPassed": "এক বছর পেরিয়ে গেছে। আপনি কি পেরেছেন? নতুন লক্ষ্য লিখতে ট্যাপ করুন",
+  "lifeDuaJarTitle": "দোয়ার পাত্র",
+  "lifeJarFullSnack": "🫙 আজকের জন্য আপনার পাত্র পূর্ণ। আল্লাহ কবুল করুন",
+  "lifeWhoPrayFor": "আপনি কার জন্য দোয়া করতে চান?",
+  "lifeNameOrDescHint": "নাম বা পরিচয়",
+  "lifeAddToJarBtn": "পাত্রে যোগ করুন",
+  "lifeRemovedFromJar": "পাত্র থেকে সরানো হয়েছে",
+  "lifeAddSomeoneBtn": "কাউকে যোগ করুন",
+  "lifeJarEmptyTitle": "আপনার পাত্র খালি",
+  "lifePrayedForCount": "{total} জনের মধ্যে {done} জনের জন্য দোয়া করেছেন",
+  "@lifePrayedForCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBestStreakColon": "সর্বোচ্চ ধারাবাহিকতা: {best}",
+  "@lifeBestStreakColon": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "lifePrayedForAllBtn": "সবার জন্য দোয়া করেছি 🤲",
+  "lifeTodayJarComplete": "✨ আজকের পাত্র সম্পন্ন",
+  "lifeSuggestedDuaTap": "প্রস্তাবিত দোয়া · অন্যটির জন্য ট্যাপ করুন",
+  "lifeJarEmptyBody": "আপনার প্রিয় মানুষদের যোগ করুন এবং প্রতিদিন ফিরে এসে তাদের জন্য দোয়া করুন। কোনো মুসলিম তার ভাইয়ের অনুপস্থিতিতে দোয়া করলে তা কবুল হয় এবং ফেরেশতা বলেন: “আমীন, আর তোমার জন্যও অনুরূপ।”",
+  "lifePrayedTimes": "{count} বার দোয়া করা হয়েছে",
+  "@lifePrayedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsTitle": "প্রতিদিনের নিয়ামত",
+  "lifeBlessingsCompleteSnack": "🌴 আলহামদুলিল্লাহ, আজকের ৩টি নিয়ামত সম্পন্ন",
+  "lifeNoOldBlessings": "এখনো কোনো পুরনো নিয়ামত নেই। স্মৃতির জন্য আগামীকাল ফিরে আসুন।",
+  "lifeStageSeed": "কৃতজ্ঞতার বীজ",
+  "lifeStageSprout": "কৃতজ্ঞতার অঙ্কুর",
+  "lifeStageTree": "কৃতজ্ঞতার বৃক্ষ",
+  "lifeStagePalm": "কৃতজ্ঞতার খেজুর গাছ",
+  "lifeBlessingsCounted": "{count}টি নিয়ামত গণনা করা হয়েছে",
+  "@lifeBlessingsCounted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeTodayBlessingsHeading": "আজকের নিয়ামত ({count}/{max})",
+  "@lifeTodayBlessingsHeading": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsVerseNote": "“যদি তোমরা আল্লাহর নিয়ামত গণনা করতে চাও, তবে তা গুনে শেষ করতে পারবে না।” (১৬:১৮)\nআমাদের ওপর আল্লাহর নিয়ামত অগণিত; আমরা কেবল হৃদয়কে স্মরণ করিয়ে দিতে ও তাঁর অনুগ্রহ অনুভব করতে প্রতিদিন তিনটিতে থামি।",
+  "lifeAlhamdulillahForHint": "আলহামদুলিল্লাহ, কারণ…",
+  "lifeBlessingsDoneBanner": "আলহামদুলিল্লাহ, আপনি আজ ৩টি নিয়ামত লিখেছেন — আর আল্লাহর নিয়ামতের কোনো শেষ নেই। আগামীকাল আবার কৃতজ্ঞ হৃদয় নিয়ে দেখা হবে।",
+  "lifeRemindOldBlessing": "💌 আমাকে একটি পুরনো নিয়ামত মনে করিয়ে দিন",
+  "lifePreviousDays": "বিগত দিনসমূহ",
+  "ghazawatTitle": "রাসূল ﷺ-এর গাযওয়াহসমূহ",
+  "ghazawatExperimentalBadge": "পরীক্ষামূলক",
+  "ghazawatSoonBadge": "শীঘ্রই আসছে",
+  "ghazawatIntroBanner": "পরীক্ষামূলক: অ্যানিমেটেড দৃশ্য যা মানচিত্রে প্রতিটি গাযওয়াহ উপস্থাপন করে। এটি একটি কাল্পনিক সিমুলেশন — রাসূল ﷺ, সাহাবীগণ এবং ফেরেশতাদের কখনোই চিত্রিত করা হয়নি।",
+  "ghazwaBadrName": "বদরের যুদ্ধ",
+  "ghazwaUhudName": "উহুদের যুদ্ধ",
+  "ghazwaKhandaqName": "খন্দকের যুদ্ধ",
+  "ghazwaFathName": "মক্কা বিজয়",
+  "ghazwaHunaynName": "হুনাইনের যুদ্ধ",
+  "ghazwaMuslimsSide": "মুসলিম বাহিনী",
+  "ghazwaQurayshSide": "কুরাইশ",
+  "ghazwaConfederatesSide": "সম্মিলিত বাহিনী (আহযাব)",
+  "ghazwaIdolsSide": "মূর্তি",
+  "ghazwaMartyrsLabel": "শহীদ",
+  "ghazwaSlainLabel": "নিহত",
+  "ghazwaCaptivesLabel": "বন্দি",
+  "ghazwaSlainKhandama": "খান্দামায় নিহত",
+  "ghazwaSceneNum": "দৃশ্য {num}",
+  "@ghazwaSceneNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "ghazwaDisclaimer1": "একটি কাল্পনিক সিমুলেশন — রাসূল ﷺ, সাহাবীগণ এবং ফেরেশতাদের কখনোই চিত্রিত করা হয়নি: সৈন্যরা বিন্দু, আলো একটি প্রতীক।",
+  "ghazwaDisclaimer2": "একটি কাল্পনিক সিমুলেশন — রাসূল ﷺ, সাহাবীগণ এবং ফেরেশতাদের কখনোই চিত্রিত করা হয়নি: সৈন্যরা বিন্দু (প্রতিটি বিন্দু = দুজন যোদ্ধা), আলো একটি প্রতীক।",
+  "ghazwaBadrEndTitle": "১৭ রমজানের বিজয়",
+  "ghazwaBadrEndNote": "উবাইদা ইবনে হারিস (রা.) চৌদ্দজন শহীদের অন্তর্ভুক্ত: তিনি যুদ্ধের পর ক্ষতের কারণে শাহাদাত বরণ করেন।",
+  "ghazwaUhudEndTitle": "অবিস্মরণীয় এক শিক্ষা",
+  "ghazwaUhudArchersStat": "তীরন্দাজ অবস্থান ছেড়েছিলেন",
+  "ghazwaUhudEndNote": "নির্দেশ মেনে চলা বিজয় এনে দেয়; তা ত্যাগ করা — এমনকি গনিমতের জন্য হলেও — পরিস্থিতি পাল্টে দেয়। উহুদ ধৈর্য ও নিষ্ঠার চিরন্তন শিক্ষা হয়ে আছে।",
+  "ghazwaKhandaqEndTitle": "ধৈর্য ও কৌশলের বিজয়",
+  "ghazwaKhandaqSiegeStat": "রাতের অবরোধ",
+  "ghazwaKhandaqEndNote": "তাঁদের খনন করা পরিখা, অবিচল ধৈর্য, জোট ভেঙে দেওয়া কৌশল এবং অবরোধের অবসান ঘটানো প্রবল ঝড়।",
+  "ghazwaFathEndTitle": "সর্বশ্রেষ্ঠ বিজয়",
+  "ghazwaFathIdolsStat": "মূর্তি অপসারণ করা হয়",
+  "ghazwaFathDaysStat": "দিন মক্কায় অবস্থান",
+  "ghazwaFathEndNote": "প্রায় বিনা যুদ্ধেই তাঁরা মক্কায় প্রবেশ করলেন — আর তিনি মক্কাবাসীকে বললেন: “যাও — তোমরা সবাই মুক্ত।”",
+  "weeklyShareTooltip": "ছবি হিসেবে শেয়ার করুন",
+  "weeklyEmptyPrompt": "এই সপ্তাহে এখনো কোনো নামাজ রেকর্ড করা হয়নি। হোমের বাগান থেকে শুরু করুন 🌱",
+  "weeklyShareTreeBtn": "আপনার সাপ্তাহিক গাছ শেয়ার করুন",
+  "weeklyFridayNote": "প্রতি শুক্রবার সন্ধ্যায় আপনি আপনার সাপ্তাহিক সারসংক্ষেপের নোটিফিকেশন পাবেন।",
+  "ornamentScreenTitle": "মাসের নকশা",
+  "ornamentShareHeader": "{month} {year} হিজরির নকশা",
+  "@ornamentShareHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentLitPrayers": "এই মাসে আপনি {possible} ওয়াক্তের মধ্যে {prayed} ওয়াক্ত নামাজ আলোকিত করেছেন",
+  "@ornamentLitPrayers": {
+    "placeholders": {
+      "prayed": {
+        "type": "String"
+      },
+      "possible": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentDesc": "প্রতিটি বলয় একটি নামাজ, প্রতিটি পাপড়ি একটি দিন। যত বেশি আদায় করবেন, এটি তত উজ্জ্বল হবে — আর প্রতি মাসে এর রূপ ভিন্ন হয়। শেয়ার করুন বা ফোনের ওয়ালপেপার হিসেবে সংরক্ষণ করুন।",
+  "ornamentShareSaveBtn": "ছবি হিসেবে শেয়ার / সংরক্ষণ করুন",
+  "hijriEraSuffix": "হিজরি"
+}

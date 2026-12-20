@@ -5,6 +5,8 @@ import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
 import '../../../../core/services/telemetry.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../../sadaqa/presentation/screens/sadaqa_jariya_screen.dart';
 import '../../data/tasbih_data.dart';
 import '../../data/tasbih_store.dart';
@@ -20,7 +22,12 @@ class TasbihShareCard extends StatelessWidget {
   final int streak;
   final int lifetime;
   final String dhikr; // the dhikr counted the most today (display text)
-  final bool ar;
+  final bool isRtl;
+  final String lang;
+  final String titleText;
+  final String todaySubText;
+  final String streakLabel;
+  final String allTimeLabel;
 
   const TasbihShareCard({
     super.key,
@@ -29,15 +36,21 @@ class TasbihShareCard extends StatelessWidget {
     required this.streak,
     required this.lifetime,
     required this.dhikr,
-    required this.ar,
+    required this.isRtl,
+    required this.lang,
+    required this.titleText,
+    required this.todaySubText,
+    required this.streakLabel,
+    required this.allTimeLabel,
   });
 
   @override
   Widget build(BuildContext context) {
     final still = const AlwaysStoppedAnimation<double>(0);
     final spin = AlwaysStoppedAnimation<double>(today % TsbBeadPainter.n + 0.0);
+    final arFont = isRtl ? 'IBMPlexSansArabic' : null;
     return Directionality(
-      textDirection: ar ? TextDirection.rtl : TextDirection.ltr,
+      textDirection: isRtl ? TextDirection.rtl : TextDirection.ltr,
       child: SizedBox(
         width: width,
         height: height,
@@ -50,8 +63,8 @@ class TasbihShareCard extends StatelessWidget {
             child: Column(
               children: [
                 Text(
-                  ar ? 'مسبحتي في بُشرى' : 'My tasbih on Boshra',
-                  style: TextStyle(color: theme.glow, fontSize: 52, fontWeight: FontWeight.bold, decoration: TextDecoration.none, fontFamily: ar ? 'IBMPlexSansArabic' : null),
+                  titleText,
+                  style: TextStyle(color: theme.glow, fontSize: 52, fontWeight: FontWeight.bold, decoration: TextDecoration.none, fontFamily: arFont),
                 ),
                 const SizedBox(height: 30),
                 SizedBox(
@@ -76,12 +89,12 @@ class TasbihShareCard extends StatelessWidget {
                         mainAxisSize: MainAxisSize.min,
                         children: [
                           Text(
-                            tsbNum(today, ar),
-                            style: TextStyle(color: theme.ink, fontSize: 150, fontWeight: FontWeight.bold, decoration: TextDecoration.none, fontFamily: ar ? 'IBMPlexSansArabic' : null),
+                            AppLocaleUtils.formatDigits(today, lang),
+                            style: TextStyle(color: theme.ink, fontSize: 150, fontWeight: FontWeight.bold, decoration: TextDecoration.none, fontFamily: arFont),
                           ),
                           Text(
-                            ar ? 'تسبيحة اليوم' : 'tasbih today',
-                            style: TextStyle(color: theme.ink.withValues(alpha: 0.75), fontSize: 40, decoration: TextDecoration.none, fontFamily: ar ? 'IBMPlexSansArabic' : null),
+                            todaySubText,
+                            style: TextStyle(color: theme.ink.withValues(alpha: 0.75), fontSize: 40, decoration: TextDecoration.none, fontFamily: arFont),
                           ),
                         ],
                       ),
@@ -100,9 +113,9 @@ class TasbihShareCard extends StatelessWidget {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    _Stat(value: tsbNum(streak, ar), label: ar ? 'أيام متتالية' : 'day streak', theme: theme, ar: ar),
+                    _Stat(value: AppLocaleUtils.formatDigits(streak, lang), label: streakLabel, theme: theme, isRtl: isRtl),
                     const SizedBox(width: 90),
-                    _Stat(value: tsbNum(lifetime, ar), label: ar ? 'إجمالي التسبيح' : 'all-time', theme: theme, ar: ar),
+                    _Stat(value: AppLocaleUtils.formatDigits(lifetime, lang), label: allTimeLabel, theme: theme, isRtl: isRtl),
                   ],
                 ),
                 const SizedBox(height: 40),
@@ -122,15 +135,16 @@ class TasbihShareCard extends StatelessWidget {
 class _Stat extends StatelessWidget {
   final String value, label;
   final TsbTheme theme;
-  final bool ar;
-  const _Stat({required this.value, required this.label, required this.theme, required this.ar});
+  final bool isRtl;
+  const _Stat({required this.value, required this.label, required this.theme, required this.isRtl});
 
   @override
   Widget build(BuildContext context) {
+    final font = isRtl ? 'IBMPlexSansArabic' : null;
     return Column(
       children: [
-        Text(value, style: TextStyle(color: theme.glow, fontSize: 66, fontWeight: FontWeight.bold, decoration: TextDecoration.none, fontFamily: ar ? 'IBMPlexSansArabic' : null)),
-        Text(label, style: TextStyle(color: theme.ink.withValues(alpha: 0.7), fontSize: 30, decoration: TextDecoration.none, fontFamily: ar ? 'IBMPlexSansArabic' : null)),
+        Text(value, style: TextStyle(color: theme.glow, fontSize: 66, fontWeight: FontWeight.bold, decoration: TextDecoration.none, fontFamily: font)),
+        Text(label, style: TextStyle(color: theme.ink.withValues(alpha: 0.7), fontSize: 30, decoration: TextDecoration.none, fontFamily: font)),
       ],
     );
   }
@@ -142,6 +156,9 @@ class TasbihShare {
   TasbihShare._();
 
   static Future<void> today(BuildContext context, {required bool ar}) async {
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final isRtl = AppLocaleUtils.isRtlCode(lang);
     final s = TasbihStore.I;
     if (!s.loaded) await s.load();
     if (!context.mounted) return;
@@ -172,7 +189,12 @@ class TasbihShare {
                   streak: s.streak,
                   lifetime: s.lifetimeTotal,
                   dhikr: d.ar,
-                  ar: ar,
+                  isRtl: isRtl,
+                  lang: lang,
+                  titleText: l10n.tasbihShareCardTitle,
+                  todaySubText: l10n.tasbihShareTodaySub,
+                  streakLabel: l10n.tasbihDayStreak,
+                  allTimeLabel: l10n.tasbihAllTimeTitle,
                 ),
               ),
             ),
@@ -195,7 +217,7 @@ class TasbihShare {
     } catch (_) {
       if (context.mounted) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(content: Text(ar ? 'تعذّر إنشاء الصورة' : 'Could not create the image')),
+          SnackBar(content: Text(l10n.gratitudeImageError)),
         );
       }
     }

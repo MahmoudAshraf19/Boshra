@@ -14,6 +14,8 @@ class AdhanBannerData {
   final String? verse;
   final String stopLabel;
   final DateTime shownAt;
+  /// 0..4, or -1 when unknown.
+  final int prayerIndex;
   const AdhanBannerData({
     required this.notificationId,
     required this.title,
@@ -21,6 +23,7 @@ class AdhanBannerData {
     required this.stopLabel,
     required this.shownAt,
     this.verse,
+    this.prayerIndex = -1,
   });
 }
 
@@ -60,8 +63,21 @@ class AdhanBannerController extends ValueNotifier<AdhanBannerData?> {
     dismiss();
   }
 
+  /// Upcoming Adhan moments (real prayers that play the Adhan sound). Other features listen to
+  /// this, e.g. the Radio pauses itself while the Adhan is heard. Independent of the banner UI.
+  static final ValueNotifier<List<DateTime>> adhanTimes = ValueNotifier<List<DateTime>>(const []);
+
   /// Receives the full notification plan (after it was applied to the OS).
   void schedule(List<NotificationPlan> plans) {
+    final now = DateTime.now();
+    adhanTimes.value = [
+      for (final p in plans)
+        if (p.sound == NotificationSound.adhan &&
+            p.prayerIndex != null &&
+            p.repeat == null &&
+            p.when.isAfter(now))
+          p.when,
+    ]..sort();
     _plans = plans.where((p) => p.stopLabel != null && p.showBanner && p.repeat == null).toList()
       ..sort((a, b) => a.when.compareTo(b.when));
     _arm();
@@ -92,6 +108,7 @@ class AdhanBannerController extends ValueNotifier<AdhanBannerData?> {
         verse: p.verse,
         stopLabel: p.stopLabel!,
         shownAt: DateTime.now(),
+        prayerIndex: p.prayerIndex ?? -1,
       ));
     }
     _plans = _plans.where((x) => x.when.isAfter(p.when)).toList();

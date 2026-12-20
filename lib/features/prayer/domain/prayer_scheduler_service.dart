@@ -577,8 +577,10 @@ class PrayerSchedulerService {
           id: NotificationIds.prayer(date, i),
           title: l10n.prayerNotifTitle(names[i]),
           // One notification with the Adhan AND the right dhikr for this time (tap → opens it).
-          body: dhikr ? '${l10n.prayerNotifBody}\n${_dhikrHint(i, arabic)}' : l10n.prayerNotifBody,
-          route: dhikr ? _dhikrRoute(i) : null,
+          // Adhan notification: tap → the Adhan scene (it has a button for the right dhikr).
+          // Any other sound (short / silent): same as before, tap → the dhikr for this time.
+          body: (dhikr && !adhan) ? '${l10n.prayerNotifBody}\n${_dhikrHint(i, arabic)}' : l10n.prayerNotifBody,
+          route: adhan ? 'adhan:$i' : (dhikr ? _dhikrRoute(i) : null),
           prayerIndex: i,
           when: time,
           sound: sound,

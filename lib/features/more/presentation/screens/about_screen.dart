@@ -4,7 +4,6 @@ import 'package:flutter/material.dart';
 import 'package:package_info_plus/package_info_plus.dart';
 import 'package:share_plus/share_plus.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:boshra/features/quran/data/quran_i18n.dart';
 
 /// Professional, highly visual and localizable "About Boshra" screen.
 class AboutScreen extends StatefulWidget {
@@ -55,7 +54,7 @@ class _AboutScreenState extends State<AboutScreen> {
     final cs = Theme.of(context).colorScheme;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final bgColor = isDark ? const Color(0xFF141A14) : cs.surface;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
 
     return Scaffold(
       backgroundColor: bgColor,
@@ -64,7 +63,7 @@ class _AboutScreenState extends State<AboutScreen> {
         elevation: 0,
         centerTitle: true,
         title: Text(
-          context.qt('عن تطبيق بُشرى', 'About Boshra'),
+          l10n.aboutTitle,
           style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 19),
         ),
       ),
@@ -91,7 +90,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 ),
                 const SizedBox(height: 18),
                 Text(
-                  AppLocalizations.of(context)!.appTitle,
+                  l10n.appTitle,
                   style: TextStyle(
                     fontSize: 28,
                     fontWeight: FontWeight.bold,
@@ -104,10 +103,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  context.qt(
-                    'رفيقك الإسلامي اليومي • خالصٌ لوجه الله تعالى',
-                    'Your Daily Islamic Companion • 100% Free & Ad-Free',
-                  ),
+                  l10n.aboutTagline,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 14.5,
@@ -160,17 +156,14 @@ class _AboutScreenState extends State<AboutScreen> {
                     Icon(Icons.auto_awesome_rounded, color: cs.primary, size: 22),
                     const SizedBox(width: 8),
                     Text(
-                      context.qt('رسالة تطبيق بُشرى', 'Our Mission'),
+                      l10n.aboutMissionTitle,
                       style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                     ),
                   ],
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  context.qt(
-                    'صُمّم تطبيق بُشرى ليكون واحتك الإيمانية الهادئة؛ يجمع بين دقة مواقيت الصلاة والأذان، وحلاوة تلاوة القرآن الكريم وتدبره، وبناء عادات الصلاة من خلال حديقة صلواتك ورفيقك طائر بُشرى، مع إثراء معرفتك بالسيرة النبوية ومسابقة الصحابة وأسماء الله الحسنى، في تجربة راقية خالية تماماً من الإعلانات والتشتيت.',
-                    'Boshra was crafted to be your peaceful spiritual sanctuary; combining accurate prayer times and Adhan, Quran reading and contemplation, prayer habit tracking through your prayer garden and Bushra bird, alongside Islamic knowledge with the Sahaba quiz and the 99 Names of Allah — all in an ad-free, distraction-free environment.',
-                  ),
+                  l10n.aboutMissionBody,
                   style: TextStyle(
                     fontSize: 14,
                     height: 1.65,
@@ -186,126 +179,87 @@ class _AboutScreenState extends State<AboutScreen> {
           // CORE FEATURES LIST
           _SectionTitle(
             icon: Icons.stars_rounded,
-            title: context.qt('أبرز مميزات بُشرى', 'Core Features'),
+            title: l10n.aboutCoreFeatures,
           ),
           const SizedBox(height: 12),
           _CardContainer(
             children: [
               _FeatureTile(
                 icon: Icons.menu_book_rounded,
-                title: context.qt('القرآن الكريم والتفاسير', 'The Holy Quran & Tafsir'),
-                subtitle: context.qt(
-                  'المصحف الشريف بالرسم العثماني الموثوق، التفسير الميسر، الفهارس، ومتابعة الختمات.',
-                  'Uthmanic script, easy Tafsir, Surah index, and personalized Khatma plans.',
-                ),
+                title: l10n.aboutFeatQuranTitle,
+                subtitle: l10n.aboutFeatQuranSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.headset_rounded,
-                title: context.qt('تلاوات كبار القراء وتنزيل الأوفلاين', 'Quran Audio & Offline Downloads'),
-                subtitle: context.qt(
-                  'استماع خاشع بأصوات كبار المشايخ مع إمكانية تحميل السور كاملة للاستماع دون إنترنت.',
-                  'Soulful recitations by renowned reciters with complete offline Surah downloads.',
-                ),
+                title: l10n.aboutFeatAudioTitle,
+                subtitle: l10n.aboutFeatAudioSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.access_time_filled_rounded,
-                title: context.qt('مواقيت الصلاة والأذان بصوت 9 مؤذنين', 'Accurate Prayer Times & Adhan'),
-                subtitle: context.qt(
-                  'حساب دقيق لمدينتك، أصوات أذان عذبة لكبار المؤذنين، بانر الإيقاف الذكي، وتنبيهات مسبقة.',
-                  'Precise calculation, 9 iconic Muadhin voices, dismissible Adhan banner, and pre-prayer alerts.',
-                ),
+                title: l10n.aboutFeatPrayerTitle,
+                subtitle: l10n.aboutFeatPrayerSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.flutter_dash_rounded,
-                title: context.qt('طائر بُشرى الرفيق التفاعلي', 'Bushra Companion Bird'),
-                subtitle: context.qt(
-                  'رفيق تفاعلي يشاركك صلواتك، يذهب للمسجد بعد صلاتك، ويعود بهدايا نبوية وأحاديث شريفة.',
-                  'An interactive companion that shares your prayers, visits the mosque, and brings prophetic gifts.',
-                ),
+                title: l10n.aboutFeatBirdTitle,
+                subtitle: l10n.aboutFeatBirdSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.park_rounded,
-                title: context.qt('حديقة صلواتك وتتابع الصلوات', 'Prayer Garden & Streaks'),
-                subtitle: context.qt(
-                  'شجرة خاصة لكل صلاة تنمو وتزهر مع التزامك اليومي، محفزة لك على أداء الفروض في وقتها.',
-                  'A growing spiritual garden with species per prayer, flourishing with your daily streak.',
-                ),
+                title: l10n.aboutFeatGardenTitle,
+                subtitle: l10n.aboutFeatGardenSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.quiz_rounded,
-                title: context.qt('مسابقة «اعرف الصحابي» (365 سؤال)', 'Sahaba Quiz (365 Days)'),
-                subtitle: context.qt(
-                  'سؤال يومي متجدد من السيرة النبوية مع نظام النقاط والأوسمة التكريمية الفاخرة.',
-                  'A daily question from the Seerah with difficulty levels, points, and honorary medals.',
-                ),
+                title: l10n.aboutFeatQuizTitle,
+                subtitle: l10n.aboutFeatQuizSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.light_mode_rounded,
-                title: context.qt('أسماء الله الحسنى ومعانيها', '99 Names of Allah'),
-                subtitle: context.qt(
-                  'شرح معاني أسماء الله الحسنى وتدبرها وفضائل الدعاء بها.',
-                  'Explore meanings, explanations, and spiritual reflections of the 99 Divine Names.',
-                ),
+                title: l10n.aboutFeatNamesTitle,
+                subtitle: l10n.aboutFeatNamesSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.card_giftcard_rounded,
-                title: context.qt('صندوق الجمعة والكنوز الأسبوعية', 'Friday Chest & Weekly Treasures'),
-                subtitle: context.qt(
-                  'كنوز وسنن نبوية متجددة في كل جمعة لتذكيرك بسنن وبركات يوم الجمعة المبارك.',
-                  'Weekly Friday gifts, prophetic Sunnahs, and spiritual reminders for Jumu‘ah.',
-                ),
+                title: l10n.aboutFeatChestTitle,
+                subtitle: l10n.aboutFeatChestSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.fingerprint_rounded,
-                title: context.qt('المسبحة الذكية وحصن المسلم', 'Smart Tasbih & Azkar'),
-                subtitle: context.qt(
-                  'أذكار الصباح والمساء، أذكار النوم والصلاة، مع مسبحة إلكترونية تفاعلية باهتزاز لمسي.',
-                  'Morning/evening Azkar, Fortress of the Muslim, with haptic-enabled digital tasbih.',
-                ),
+                title: l10n.aboutFeatTasbihTitle,
+                subtitle: l10n.aboutFeatTasbihSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.explore_rounded,
-                title: context.qt('بوصلة اتجاه القبلة الدقيقة', 'Precise Qibla Compass'),
-                subtitle: context.qt(
-                  'تحديد اتجاه الكعبة المشرفة بدقة عالية بالاعتماد على مستشعرات جهازك.',
-                  'Real-time compass pointing accurately towards the Holy Kaaba.',
-                ),
+                title: l10n.aboutFeatQiblaTitle,
+                subtitle: l10n.aboutFeatQiblaSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.radio_rounded,
-                title: context.qt('165+ إذاعة إسلامية وقرآنية', '165+ Live Islamic Radios'),
-                subtitle: context.qt(
-                  'بث مباشر على مدار 24 ساعة لإذاعات القرآن الكريم والتفسير والرقية الشرعية.',
-                  '24/7 streaming for international Quran stations, Tafsir, and Islamic relays.',
-                ),
+                title: l10n.aboutFeatRadioTitle,
+                subtitle: l10n.aboutFeatRadioSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.shield_moon_rounded,
-                title: context.qt('غزوتا بدر وأُحد التفاعليتان', 'Badr & Uhud Battle Simulators'),
-                subtitle: context.qt(
-                  'محاكاة مرئية وتفاصيل تاريخية مشوقة لأعظم معارك صدر الإسلام.',
-                  'Interactive animated canvas and strategic historical recap of Badr and Uhud.',
-                ),
+                title: l10n.aboutFeatBattlesTitle,
+                subtitle: l10n.aboutFeatBattlesSub,
               ),
               const Divider(height: 1),
               _FeatureTile(
                 icon: Icons.wb_twilight_rounded,
-                title: context.qt('المظهر الحي التفاعلي مع السماء', 'Living Sky Theme'),
-                subtitle: context.qt(
-                  'تدرجات لونية تتناغم تلقائياً مع أوقات الشروق والغروب وحالة سماء مدينتك.',
-                  'Dynamic aesthetic that breathes with real-time solar phases and sky ambiance.',
-                ),
+                title: l10n.aboutFeatThemeTitle,
+                subtitle: l10n.aboutFeatThemeSub,
               ),
             ],
           ),
@@ -315,48 +269,45 @@ class _AboutScreenState extends State<AboutScreen> {
           // ACTION CARDS (RATE, SHARE, CONTACT, LICENSES)
           _SectionTitle(
             icon: Icons.favorite_outline_rounded,
-            title: context.qt('المشاركة والتواصل', 'Connect & Support'),
+            title: l10n.aboutConnectSection,
           ),
           const SizedBox(height: 12),
           _CardContainer(
             children: [
               _ActionTile(
                 icon: Icons.star_rate_rounded,
-                title: context.qt('تقييم تطبيق بُشرى على جوجل بلاي', 'Rate Boshra on Google Play'),
-                subtitle: context.qt('دعمك بالتقييم الطيب يسهم في وصول التطبيق للمزيد من المسلمين', 'Your 5-star review helps more Muslims discover Boshra'),
+                title: l10n.aboutRateTitle,
+                subtitle: l10n.aboutRateSub,
                 onTap: () => _launchUrl('https://play.google.com/store/apps/details?id=com.app.boshra', mode: LaunchMode.externalApplication),
               ),
               const Divider(height: 1),
               _ActionTile(
                 icon: Icons.share_rounded,
-                title: context.qt('مشاركة التطبيق (الدال على الخير كفاعله)', 'Share Boshra with Loved Ones'),
-                subtitle: context.qt('شارك الأجر وانشر التطبيق مع عائلتك وأصدقائك', 'Share the reward by spreading the app to family and friends'),
+                title: l10n.aboutShareTitle,
+                subtitle: l10n.aboutShareSub,
                 onTap: () {
-                  final text = ar
-                      ? 'تطبيق «بُشرى» رفيقك الإسلامي اليومي: قرآن، أذكار، مواقيت صلاة، أذان، وحديقة صلواتك بدون أي إعلانات لوجه الله تعالى:\nhttps://play.google.com/store/apps/details?id=com.app.boshra'
-                      : 'Boshra: Your daily Islamic companion with Quran, Adhan, Azkar, and habit tracking — 100% free and ad-free:\nhttps://play.google.com/store/apps/details?id=com.app.boshra';
-                  Share.share(text);
+                  Share.share(l10n.aboutShareMessage);
                 },
               ),
               const Divider(height: 1),
               _ActionTile(
                 icon: Icons.chat_rounded,
-                title: context.qt('تواصل معنا عبر واتساب', 'WhatsApp Support'),
-                subtitle: context.qt('لاقتراح ميزات جديدة أو الإبلاغ عن أي ملاحظة', 'Suggest new features or report any feedback directly'),
+                title: l10n.aboutWhatsappTitle,
+                subtitle: l10n.aboutWhatsappSub,
                 onTap: () => _launchUrl('https://wa.me/201150125129', mode: LaunchMode.externalApplication),
               ),
               const Divider(height: 1),
               _ActionTile(
                 icon: Icons.mail_outline_rounded,
-                title: context.qt('مراسلة المطور عبر البريد الإلكتروني', 'Email the Developer'),
-                subtitle: context.qt('mahmoudashraf.eng19@gmail.com', 'mahmoudashraf.eng19@gmail.com'),
+                title: l10n.aboutEmailTitle,
+                subtitle: 'mahmoudashraf.eng19@gmail.com',
                 onTap: () => _launchUrl('mailto:mahmoudashraf.eng19@gmail.com?subject=Boshra%20Feedback'),
               ),
               const Divider(height: 1),
               _ActionTile(
                 icon: Icons.code_rounded,
-                title: context.qt('تراخيص المصادر المفتوحة', 'Open Source Licenses'),
-                subtitle: context.qt('المكتبات والبرمجيات مفتوحة المصدر المستخدمة في التطبيق', 'Third-party open-source libraries that make Boshra possible'),
+                title: l10n.aboutLicensesTitle,
+                subtitle: l10n.aboutLicensesSub,
                 onTap: () {
                   showLicensePage(
                     context: context,
@@ -370,9 +321,7 @@ class _AboutScreenState extends State<AboutScreen> {
                         errorBuilder: (c, e, s) => Icon(Icons.mosque_rounded, size: 64, color: cs.primary),
                       ),
                     ),
-                    applicationLegalese: ar
-                        ? 'تطبيق بُشرى وقف لوجه الله تعالى • جميع الحقوق محفوظة لخدمة المسلمين'
-                        : 'Boshra is a free waqf for the sake of Allah • Dedicated to the Ummah',
+                    applicationLegalese: l10n.aboutLegalese,
                   );
                 },
               ),
@@ -407,12 +356,12 @@ class _AboutScreenState extends State<AboutScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           Text(
-                            context.qt('تطوير وبرمجة', 'Developed By'),
+                            l10n.aboutDevelopedBy,
                             style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant),
                           ),
                           const SizedBox(height: 2),
                           Text(
-                            context.qt('المهندس / محمود أشرف', 'Eng. Mahmoud Ashraf'),
+                            l10n.aboutDeveloperName,
                             style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
                           ),
                         ],
@@ -441,7 +390,7 @@ class _AboutScreenState extends State<AboutScreen> {
                           Icon(Icons.favorite_rounded, color: cs.primary, size: 18),
                           const SizedBox(width: 8),
                           Text(
-                            context.qt('صدقة جارية • إهداء ودعاء', 'Sadaqah Jariyah • In Loving Memory'),
+                            l10n.aboutDedicationBadge,
                             style: TextStyle(
                               fontSize: 13.5,
                               fontWeight: FontWeight.bold,
@@ -454,10 +403,7 @@ class _AboutScreenState extends State<AboutScreen> {
                       ),
                       const SizedBox(height: 10),
                       Text(
-                        context.qt(
-                          'برجاء الدعاء بالرحمة والمغفرة للمرحومة بإذن الله:\nبُشرى محمد',
-                          'Please pray for the mercy and forgiveness of the late:\nBoshra Mohamed',
-                        ),
+                        l10n.aboutDedicationPerson,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 15.5,
@@ -468,10 +414,7 @@ class _AboutScreenState extends State<AboutScreen> {
                       ),
                       const SizedBox(height: 8),
                       Text(
-                        context.qt(
-                          '«اللهم اغفر لها وارحمها، وعافها واعفُ عنها، واجعل قبرها روضةً من رياض الجنة، وأسكنها الفردوس الأعلى بغير حساب ولا سابقة عذاب.»',
-                          '“May Allah grant her His vast mercy and forgiveness, illuminate her resting place, and admit her into the Highest Paradise (Al-Firdaws) without reckoning.”',
-                        ),
+                        l10n.aboutDedicationDua,
                         textAlign: TextAlign.center,
                         style: TextStyle(
                           fontSize: 13,
@@ -486,10 +429,7 @@ class _AboutScreenState extends State<AboutScreen> {
 
                 const SizedBox(height: 14),
                 Text(
-                  context.qt(
-                    '«اللهم اجعل هذا العمل خالصاً لوجهك الكريم، وصدقةً جارية عني وعن والديّ وعن كل من ساهم في نشره واستخدامه.»',
-                    '“O Allah, make this work purely for Your Noble Face, and an ongoing charity on behalf of myself, my parents, and everyone who contributed to its development and spread.”',
-                  ),
+                  l10n.aboutClosingDua,
                   textAlign: TextAlign.center,
                   style: TextStyle(
                     fontSize: 13,
@@ -509,7 +449,7 @@ class _AboutScreenState extends State<AboutScreen> {
             child: Column(
               children: [
                 Text(
-                  '${context.qt('الإصدار', 'Version')} $_version (${context.qt('البناء', 'Build')} $_buildNumber)',
+                  l10n.aboutVersionLine(_version, _buildNumber),
                   style: TextStyle(
                     color: cs.onSurfaceVariant.withValues(alpha: 0.8),
                     fontSize: 13,
@@ -518,7 +458,7 @@ class _AboutScreenState extends State<AboutScreen> {
                 ),
                 const SizedBox(height: 6),
                 Text(
-                  context.qt('صُنِع بحب وإتقان لخدمة أمة الإسلام 🤍', 'Crafted with devotion for the Ummah 🤍'),
+                  l10n.aboutFooterLove,
                   style: TextStyle(
                     color: cs.onSurfaceVariant.withValues(alpha: 0.6),
                     fontSize: 12,

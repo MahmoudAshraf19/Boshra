@@ -1808,7 +1808,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get prayerModeIqamaSub =>
-      'Silenzioso automatico dopo l’Adhan e avviso Iqama';
+      'Silenzioso automatico dopo l’Adhan + avviso Iqama';
 
   @override
   String get vibrationLightAlertsTitle => 'Avvisi con vibrazione e luce';
@@ -1818,11 +1818,11 @@ class AppLocalizationsIt extends AppLocalizations {
       'Facoltativo — per chi preferisce non affidarsi al suono';
 
   @override
-  String get willAdhanRingTitle => 'Suonerà l’Adhan?';
+  String get willAdhanRingTitle => 'L’Adhan suonerà?';
 
   @override
   String get willAdhanRingSub =>
-      'Controlla permessi, batteria, posizione e programmazione';
+      'Controllo completo di tutto ciò che può bloccare l’Adhan con soluzioni rapide';
 
   @override
   String get smartTasbihTitle => 'Tasbih intelligente';
@@ -2043,4 +2043,3560 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get qiblaUsingCachedLocation => 'Uso dell’ultima posizione salvata';
+
+  @override
+  String get radioSleepTitle => 'Timer di spegnimento';
+
+  @override
+  String get radioSleepSubtitle =>
+      'La radio si ferma automaticamente dopo il tempo scelto';
+
+  @override
+  String get radioSleepFade => 'Dissolvenza graduale';
+
+  @override
+  String get radioSleepFadeSub =>
+      'Il volume si abbassa dolcemente prima di fermarsi';
+
+  @override
+  String get radioSleepCancel => 'Annulla timer';
+
+  @override
+  String get radioSleepAdd15 => '+15 min';
+
+  @override
+  String radioSleepLeft(String time) {
+    return 'Si ferma tra $time';
+  }
+
+  @override
+  String radioSleepMinutes(String count) {
+    return '$count min';
+  }
+
+  @override
+  String get radioSleepOneHour => '1 ora';
+
+  @override
+  String get radioSleepTwoHours => '2 ore';
+
+  @override
+  String radioSleepHours(String count) {
+    return '$count ore';
+  }
+
+  @override
+  String get radioAdhanPause => 'Metti in pausa durante l’Adhan';
+
+  @override
+  String get radioAdhanPauseSub => 'Si mette in pausa e riprende dopo l’Adhan';
+
+  @override
+  String get radioAdhanPaused => 'In pausa per l’Adhan';
+
+  @override
+  String get radioLiveStream => 'Diretta streaming';
+
+  @override
+  String get radioStationsTitle => 'Stazioni';
+
+  @override
+  String get radioSearchHint => 'Cerca un recitatore o una stazione…';
+
+  @override
+  String get radioFilterAll => 'Tutte';
+
+  @override
+  String get radioFilterFavorites => 'Preferite';
+
+  @override
+  String get radioFilterRecent => 'Recenti';
+
+  @override
+  String get radioNoResults => 'Nessun risultato';
+
+  @override
+  String get radioNoFavorites =>
+      'Tocca ♥ per aggiungere una stazione ai preferiti';
+
+  @override
+  String get radioNoRecent => 'Non hai ancora ascoltato alcuna stazione';
+
+  @override
+  String get radioAddFavorite => 'Aggiungi ai preferiti';
+
+  @override
+  String get radioRemoveFavorite => 'Rimuovi dai preferiti';
+
+  @override
+  String get radioRiwayaLabel => 'Lettura';
+
+  @override
+  String get radioReconnecting => 'Riconnessione…';
+
+  @override
+  String get radioPlaybackFailed =>
+      'Impossibile riprodurre questa stazione ora';
+
+  @override
+  String get radioContinueListening => 'Continua ad ascoltare';
+
+  @override
+  String get radioTapToPlay => 'Tocca per riprodurre';
+
+  @override
+  String get radioKindQuran => 'Corano';
+
+  @override
+  String get radioKindTafsir => 'Tafsir';
+
+  @override
+  String get radioKindLectures => 'Sira e lezioni';
+
+  @override
+  String get radioKindHadith => 'Hadith e fiqh';
+
+  @override
+  String get radioKindDhikr => 'Dhikr e ruqyah';
+
+  @override
+  String get radioKindTranslation => 'Traduzioni';
+
+  @override
+  String get radioKindNasheed => 'Nasheed';
+
+  @override
+  String get radioRiwayaWarsh => 'Warsh';
+
+  @override
+  String get radioRiwayaQalun => 'Qalun';
+
+  @override
+  String get radioRiwayaDuri => 'Al-Duri';
+
+  @override
+  String get radioRiwayaSusi => 'Al-Susi';
+
+  @override
+  String get radioRiwayaShuba => 'Shu\'ba';
+
+  @override
+  String get radioRiwayaBazzi => 'Al-Bazzi';
+
+  @override
+  String get radioRiwayaQunbul => 'Qunbul';
+
+  @override
+  String get homeRamadanLetterChip => '✉️ Lettera al Ramadan';
+
+  @override
+  String get homeAtYourAgeChip => '🎂 Alla tua età';
+
+  @override
+  String get homeDuaJarChip => '🫙 Barattolo delle du‘a';
+
+  @override
+  String get homeDailyBlessingsChip => '🌴 Benedizioni del giorno';
+
+  @override
+  String get khatmaAcceptedTitle => 'Che Allah accetti la tua khatma 🎉';
+
+  @override
+  String get khatmaStartTitle => 'Inizia la tua khatma';
+
+  @override
+  String get khatmaStartSub =>
+      'Un wird quotidiano adatto al tuo tempo, con monitoraggio dei progressi.';
+
+  @override
+  String get khatmaTodayWirdTitle => 'Wird del Corano di oggi';
+
+  @override
+  String khatmaStartsOn(String date) {
+    return 'Inizia il $date';
+  }
+
+  @override
+  String get khatmaTodayDone => 'Wird di oggi completato ✓';
+
+  @override
+  String khatmaPagesLeft(String count) {
+    return '$count pagine rimanenti';
+  }
+
+  @override
+  String get khatmaContinueBtn => 'Leggi';
+
+  @override
+  String marksViewAllCount(String count) {
+    return 'Vedi tutti i segnalibri ($count)';
+  }
+
+  @override
+  String get marksEmptyTitle => 'Salva i tuoi versetti preferiti';
+
+  @override
+  String get marksEmptyDesc =>
+      'Tocca qualsiasi versetto durante la lettura per aggiungere un segnalibro, un’evidenziazione o una nota.';
+
+  @override
+  String get ayahLabel => 'Versetto';
+
+  @override
+  String get unknownLabel => 'Sconosciuto';
+
+  @override
+  String get termsQuestionsPrompt => 'Hai domande su questi termini?';
+
+  @override
+  String get emailAction => 'Email';
+
+  @override
+  String get sadaqaTitle => 'Carità continua';
+
+  @override
+  String get sadaqaNarratedMuslim => 'Riportato da Muslim';
+
+  @override
+  String get sadaqaYourInviteCode => 'Il tuo codice di invito';
+
+  @override
+  String get sadaqaCodeCopied => 'Codice copiato';
+
+  @override
+  String get sadaqaShareApp => 'Condividi l’app';
+
+  @override
+  String get sadaqaShareWhatsApp => 'Condividi su WhatsApp';
+
+  @override
+  String get sadaqaFirstSharePrompt => 'Fai la tua prima condivisione 🌱';
+
+  @override
+  String sadaqaSharedCount(String count) {
+    return 'Hai condiviso $count volta/e — che Allah lo accetti';
+  }
+
+  @override
+  String get sadaqaFriendCodePrompt => 'Hai il codice di invito di un amico?';
+
+  @override
+  String get sadaqaInvalidCode => 'Codice non valido (es. BSH-AB3K9)';
+
+  @override
+  String get sadaqaOwnCodeError => 'Questo è il tuo stesso codice';
+
+  @override
+  String sadaqaRecordedInvite(String code) {
+    return 'Invito $code registrato — che Allah lo ricompensi';
+  }
+
+  @override
+  String get gratitudeTitle => 'Grazie ad Allah';
+
+  @override
+  String get gratitudePrompt => 'Quale benedizione hai notato oggi? 🤍';
+
+  @override
+  String get gratitudeHint =>
+      'es. una tazza di tè in tranquillità, una chiamata di mia madre…';
+
+  @override
+  String get gratitudeSavedLabel => 'Salvato ✓ — Alhamdulillah';
+
+  @override
+  String get gratitudeNightlyTitle => 'Una domanda ogni sera';
+
+  @override
+  String get gratitudeNightlySub =>
+      'Una notifica tranquilla un’ora dopo Isha (saltata se hai già scritto oggi)';
+
+  @override
+  String gratitudeMonthCardTitle(String month, String year) {
+    return 'Scheda di gratitudine — $month $year H';
+  }
+
+  @override
+  String get gratitudeMonthEmpty =>
+      'Nessuna benedizione scritta questo mese. La prima riga di stasera avvia la scheda 🌱';
+
+  @override
+  String gratitudeMonthCount(String count) {
+    return '$count benedizioni questo mese — a fine mese la tua scheda è pronta da condividere.';
+  }
+
+  @override
+  String get gratitudeShareCard => 'Condividi la scheda del mese';
+
+  @override
+  String get gratitudeHistoryTitle => 'Le tue benedizioni';
+
+  @override
+  String get gratitudeDeviceOnlyNote =>
+      'Tutto ciò che scrivi resta solo sul tuo dispositivo.';
+
+  @override
+  String get gratitudeImageError => 'Impossibile creare l’immagine';
+
+  @override
+  String gratitudeCardHeader(String month, String year) {
+    return 'Benedizioni di $month $year H';
+  }
+
+  @override
+  String get gratitudeCardSubtitle => 'Alhamdulillah per ciò che ha donato 🤍';
+
+  @override
+  String gratitudeCardMore(String count) {
+    return 'e altre $count…';
+  }
+
+  @override
+  String get gratitudeCardFooter => 'App Boshra';
+
+  @override
+  String get treasureTitle => 'Forziere del tesoro';
+
+  @override
+  String treasureMyCollection(String opened, String total) {
+    return '🗂️ La mia raccolta ($opened/$total)';
+  }
+
+  @override
+  String get treasureReadyTitle => 'Il tuo forziere del venerdì è pronto!';
+
+  @override
+  String get treasureClosedTitle => 'Il forziere è chiuso';
+
+  @override
+  String get treasureReadySub =>
+      'Una sorpresa dentro: una du‘a rara, un fatto o un breve racconto';
+
+  @override
+  String treasureNextInDays(String days) {
+    return 'Prossimo forziere tra $days giorno/i';
+  }
+
+  @override
+  String get treasureOpenBtn => 'Apri il forziere';
+
+  @override
+  String get treasureLocked => 'Bloccato';
+
+  @override
+  String get treasureKindDua => '🤲 Du‘a';
+
+  @override
+  String get treasureKindFact => '💡 Curiosità';
+
+  @override
+  String get treasureKindStory => '📖 Racconto';
+
+  @override
+  String get treasureRarityRare => 'Raro ⭐⭐⭐';
+
+  @override
+  String get treasureRaritySpecial => 'Speciale ⭐⭐';
+
+  @override
+  String get treasureRarityCommon => 'Comune ⭐';
+
+  @override
+  String get treasureNewBanner => '🎉 Nuovo tesoro!';
+
+  @override
+  String get namesOfAllahTitle => 'I Nomi di Allah';
+
+  @override
+  String get namesTestYourself => 'Mettiti alla prova';
+
+  @override
+  String namesMemorizedProgress(String done, String total) {
+    return 'Memorizzati $done su $total';
+  }
+
+  @override
+  String get namesFilterMemorized => 'Memorizzati';
+
+  @override
+  String get namesFilterRemaining => 'Rimanenti';
+
+  @override
+  String get namesMemorizedCheck => 'Memorizzato ✓';
+
+  @override
+  String get namesMarkMemorized => 'L’ho memorizzato';
+
+  @override
+  String get namesLearnMore => 'Scopri di più';
+
+  @override
+  String namesPracticeScore(String score, String total) {
+    return 'Il tuo punteggio: $score / $total';
+  }
+
+  @override
+  String get namesPracticeQuestion => 'Quale Nome di Allah significa:';
+
+  @override
+  String get copiedToClipboard => 'Copiato';
+
+  @override
+  String get copy => 'Copia';
+
+  @override
+  String get save => 'Salva';
+
+  @override
+  String get back => 'Indietro';
+
+  @override
+  String get adhanChooseMuadhin => 'Scegli il muezzin';
+
+  @override
+  String get adhanMuadhinDesc =>
+      'Il muezzin selezionato suonerà all’ora della preghiera.';
+
+  @override
+  String get defaultLabel => 'Predefinito';
+
+  @override
+  String get placeSearchHint => 'Cerca una città, un quartiere o un indirizzo…';
+
+  @override
+  String get placeLocateFailed =>
+      'Impossibile trovare questo luogo, provane un altro';
+
+  @override
+  String placeNoResults(String query) {
+    return 'Nessun risultato per «$query»';
+  }
+
+  @override
+  String get mapCurrentLocFailed =>
+      'Impossibile ottenere la tua posizione attuale';
+
+  @override
+  String get mapPrayerLocationLabel => 'Posizione per gli orari di preghiera';
+
+  @override
+  String get mapFindingName => 'Ricerca del nome…';
+
+  @override
+  String get mapPointOnMap => 'Punto sulla mappa';
+
+  @override
+  String get mapConfirmLocation => 'Conferma questa posizione';
+
+  @override
+  String get locHelpServiceOff =>
+      'Il servizio di localizzazione (GPS) è disattivato';
+
+  @override
+  String get locHelpPermissionDenied =>
+      'Il permesso di localizzazione non è concesso';
+
+  @override
+  String get locHelpMockLocation =>
+      'Il telefono sta usando una posizione fittizia';
+
+  @override
+  String get locHelpTzMismatch =>
+      'La posizione non corrisponde al fuso orario del dispositivo';
+
+  @override
+  String get locHelpInaccurate => 'Impossibile ottenere una posizione precisa';
+
+  @override
+  String get locHelpIntro =>
+      'Prova questi passaggi in ordine (risolve ~95% dei casi):';
+
+  @override
+  String get locHelpStepCommon =>
+      'Assicurati che la Posizione sia attiva nelle impostazioni rapide.';
+
+  @override
+  String get locHelpStepGoogleAccuracy =>
+      'Impostazioni → Posizione → attiva Precisione della posizione di Google.';
+
+  @override
+  String get locHelpStepAppPerm =>
+      'Impostazioni → App → Boshra → Autorizzazioni → Posizione: Mentre in uso + Posizione precisa.';
+
+  @override
+  String get locHelpStepBattery =>
+      'Impostazioni → Batteria → Boshra → consenti attività in background senza restrizioni.';
+
+  @override
+  String get locHelpStepSamsungAccuracy =>
+      'Impostazioni → Posizione → Servizi di localizzazione → Migliora precisione: attiva Wi-Fi e Bluetooth.';
+
+  @override
+  String get locHelpStepPowerSaving =>
+      'Disattiva temporaneamente il risparmio energetico, tocca Riprova e attendi ~20 s vicino a una finestra.';
+
+  @override
+  String get locHelpStepMockOff =>
+      'Se è attiva un’app di posizione fittizia nelle opzioni sviluppatore, disattivala.';
+
+  @override
+  String get locHelpStepHuawei =>
+      'Attiva: Impostazioni → Posizione → Avanzate → Migliora precisione posizione.';
+
+  @override
+  String get locHelpOpenAccuracy => 'Apri impostazioni precisione posizione';
+
+  @override
+  String get locHelpOpenAppSettings => 'Impostazioni app (autorizzazioni)';
+
+  @override
+  String get locHelpChooseCity => 'Scegli città manualmente (100% affidabile)';
+
+  @override
+  String get ayahSajdaNote =>
+      'Questo versetto è un luogo di prostrazione (sajdat al-tilawah).';
+
+  @override
+  String get ayahPlayFromHere => 'Riproduci da qui (segui la recitazione)';
+
+  @override
+  String get ayahMarkHighlightNote => 'Segnalibro · evidenziazione · nota';
+
+  @override
+  String get surahInfoFetchFailed =>
+      'Spiacenti, impossibile recuperare le informazioni per questa sura.';
+
+  @override
+  String get surahInfoServerError =>
+      'Si è verificato un errore durante la connessione al server.';
+
+  @override
+  String get storageOf3Gb => 'su 3 GB';
+
+  @override
+  String get prayerLocUpdatedPrecisely =>
+      'Posizione aggiornata con precisione ✓';
+
+  @override
+  String get prayerLocManual => 'Scelta manualmente';
+
+  @override
+  String get prayerLocDefault => 'Posizione predefinita (non precisa)';
+
+  @override
+  String get prayerLocNetwork =>
+      'Approssimativa (rete) — conferma la tua città';
+
+  @override
+  String get prayerLocCached => 'Ultima posizione salvata';
+
+  @override
+  String get prayerLocAutoGps => 'Automatica (GPS)';
+
+  @override
+  String get prayerAlertTypeTitle => 'Tipo di avviso per preghiera';
+
+  @override
+  String get prayerAlertTypeSub =>
+      'Adhan completo / avviso breve / silenzioso — con anteprima';
+
+  @override
+  String get openAction => 'Apri';
+
+  @override
+  String get checkNowAction => 'Controlla ora';
+
+  @override
+  String get willAdhanWorkSub =>
+      'Controlla autorizzazioni, batteria, posizione e ultima pianificazione';
+
+  @override
+  String get chooseYourCityAction => 'Scegli la tua città';
+
+  @override
+  String get updateMyLocationAction => 'Aggiorna la mia posizione';
+
+  @override
+  String get showOnMapAction => 'Mostra sulla mappa';
+
+  @override
+  String get changeCityAction => 'Cambia città';
+
+  @override
+  String get wrongLocationAction => 'Posizione errata?';
+
+  @override
+  String get fridayRemindersTitle => 'Promemoria del venerdì';
+
+  @override
+  String get fridayRemindersSub =>
+      '5 avvisi: benedizioni sul Profeta ﷺ e Sura Al-Kahf (giovedì sera → Asr)';
+
+  @override
+  String get fridayRemindersTimes =>
+      'Gio dopo Isha · prima del Fajr · alba · dopo Dhuhr · dopo Asr';
+
+  @override
+  String get aboutTitle => 'Informazioni su Boshra';
+
+  @override
+  String get aboutTagline =>
+      'Il tuo compagno islamico quotidiano • 100% gratuito e senza pubblicità';
+
+  @override
+  String get aboutMissionTitle => 'La nostra missione';
+
+  @override
+  String get aboutMissionBody =>
+      'Boshra è stato creato come il tuo rifugio spirituale sereno: orari di preghiera e Adhan precisi, lettura e riflessione sul Corano, giardino delle preghiere con l’uccellino Bushra, quiz sui Compagni e i 99 Nomi di Allah — tutto senza pubblicità né distrazioni.';
+
+  @override
+  String get aboutCoreFeatures => 'Funzionalità principali';
+
+  @override
+  String get aboutFeatQuranTitle => 'Sacro Corano e Tafsir';
+
+  @override
+  String get aboutFeatQuranSub =>
+      'Scrittura othmanica, Tafsir semplice, indice delle sure e piani di khatma.';
+
+  @override
+  String get aboutFeatAudioTitle => 'Recitazioni audio e download offline';
+
+  @override
+  String get aboutFeatAudioSub =>
+      'Recitazioni toccanti di grandi recitatori con download completo delle sure offline.';
+
+  @override
+  String get aboutFeatPrayerTitle => 'Orari di preghiera precisi e Adhan';
+
+  @override
+  String get aboutFeatPrayerSub =>
+      'Calcolo preciso, 9 voci di muezzin, banner interattivo e avvisi prima della preghiera.';
+
+  @override
+  String get aboutFeatBirdTitle => 'L’uccellino compagno Bushra';
+
+  @override
+  String get aboutFeatBirdSub =>
+      'Un compagno interattivo che condivide le tue preghiere, visita la moschea e porta hadith.';
+
+  @override
+  String get aboutFeatGardenTitle => 'Giardino delle preghiere e serie';
+
+  @override
+  String get aboutFeatGardenSub =>
+      'Un giardino spirituale con un albero per ogni preghiera che fiorisce con la tua costanza.';
+
+  @override
+  String get aboutFeatQuizTitle => 'Quiz sui Compagni (365 giorni)';
+
+  @override
+  String get aboutFeatQuizSub =>
+      'Una domanda quotidiana dalla Sira con livelli di difficoltà, punti e medaglie.';
+
+  @override
+  String get aboutFeatNamesTitle => 'I 99 Nomi di Allah';
+
+  @override
+  String get aboutFeatNamesSub =>
+      'Scopri i significati, le spiegazioni e le riflessioni sui 99 Nomi Divini.';
+
+  @override
+  String get aboutFeatChestTitle => 'Forziere del venerdì e tesori settimanali';
+
+  @override
+  String get aboutFeatChestSub =>
+      'Doni settimanali del venerdì, Sunnah profetiche e promemoria spirituali.';
+
+  @override
+  String get aboutFeatTasbihTitle => 'Tasbih intelligente e Azkar';
+
+  @override
+  String get aboutFeatTasbihSub =>
+      'Azkar del mattino e della sera, Fortezza del Musulmano e tasbih digitale aptico.';
+
+  @override
+  String get aboutFeatQiblaTitle => 'Bussola precisa della Qibla';
+
+  @override
+  String get aboutFeatQiblaSub =>
+      'Bussola in tempo reale che punta con precisione verso la Sacra Kaaba.';
+
+  @override
+  String get aboutFeatRadioTitle => '165+ radio islamiche in diretta';
+
+  @override
+  String get aboutFeatRadioSub =>
+      'Streaming 24/7 di stazioni internazionali del Corano, Tafsir e trasmissioni islamiche.';
+
+  @override
+  String get aboutFeatBattlesTitle => 'Simulatori interattivi delle battaglie';
+
+  @override
+  String get aboutFeatBattlesSub =>
+      'Visualizzazione animata e racconto storico delle grandi battaglie islamiche.';
+
+  @override
+  String get aboutFeatThemeTitle => 'Tema cielo vivente';
+
+  @override
+  String get aboutFeatThemeSub =>
+      'Sfumature dinamiche che si armonizzano con alba, tramonto e cielo della tua città.';
+
+  @override
+  String get aboutConnectSection => 'Condividi e contatta';
+
+  @override
+  String get aboutRateTitle => 'Valuta Boshra su Google Play';
+
+  @override
+  String get aboutRateSub =>
+      'La tua recensione a 5 stelle aiuta altri musulmani a scoprire Boshra';
+
+  @override
+  String get aboutShareTitle => 'Condividi Boshra con i tuoi cari';
+
+  @override
+  String get aboutShareSub =>
+      'Condividi la ricompensa facendo conoscere l’app a familiari e amici';
+
+  @override
+  String get aboutShareMessage =>
+      'Boshra: il tuo compagno islamico quotidiano con Corano, Adhan e Azkar — 100% gratuito e senza pubblicità:\nhttps://play.google.com/store/apps/details?id=com.app.boshra';
+
+  @override
+  String get aboutWhatsappTitle => 'Supporto WhatsApp';
+
+  @override
+  String get aboutWhatsappSub =>
+      'Suggerisci nuove funzioni o invia il tuo feedback';
+
+  @override
+  String get aboutEmailTitle => 'Scrivi allo sviluppatore';
+
+  @override
+  String get aboutLicensesTitle => 'Licenze open source';
+
+  @override
+  String get aboutLicensesSub => 'Librerie open source utilizzate in Boshra';
+
+  @override
+  String get aboutLegalese =>
+      'Boshra è un waqf gratuito per Allah • Dedicato alla Umma';
+
+  @override
+  String get aboutDevelopedBy => 'Sviluppato da';
+
+  @override
+  String get aboutDeveloperName => 'Ing. Mahmoud Ashraf';
+
+  @override
+  String get aboutDedicationBadge => 'Sadaqah Jariyah • In caro ricordo';
+
+  @override
+  String get aboutDedicationPerson =>
+      'Per favore prega per la misericordia e il perdono della defunta:\nBoshra Mohamed';
+
+  @override
+  String get aboutDedicationDua =>
+      '«Che Allah le conceda la Sua vasta misericordia e il Suo perdono, illumini la sua dimora e l’ammetta nel Paradiso più alto (Al-Firdaws) senza giudizio.»';
+
+  @override
+  String get aboutClosingDua =>
+      '«O Allah, rendi quest’opera puramente per il Tuo Nobile Volto e una carità continua per me, i miei genitori e tutti coloro che contribuiscono a diffonderla.»';
+
+  @override
+  String aboutVersionLine(String build, String version) {
+    return 'Versione $version (Build $build)';
+  }
+
+  @override
+  String get aboutFooterLove => 'Realizzato con devozione per la Umma 🤍';
+
+  @override
+  String get privacyPermsSectionTitle =>
+      'Autorizzazioni e motivo del loro utilizzo';
+
+  @override
+  String get privacyPermsSectionSub =>
+      'Richiediamo solo le autorizzazioni essenziali per le funzioni religiose:';
+
+  @override
+  String get privacyPermLocationTitle => 'Accesso alla posizione (Opzionale)';
+
+  @override
+  String get privacyPermLocationReason =>
+      'Opzionale — usato per orari di preghiera precisi, Qibla (localmente) e moschee vicine. Puoi negarlo e scegliere la città manualmente in qualsiasi momento.';
+
+  @override
+  String get privacyPermLocationStatus => 'Opzionale • Città manuale';
+
+  @override
+  String get privacyPermNotifTitle => 'Permesso notifiche';
+
+  @override
+  String get privacyPermNotifReason =>
+      'Per riprodurre l’Adhan, avvisi pre-preghiera, Azkar quotidiani e notifiche della Posta di Boshra se attivata.';
+
+  @override
+  String get privacyPermNotifStatus => 'Avvisi Adhan';
+
+  @override
+  String get privacyPermAlarmTitle => 'Permesso sveglie esatte';
+
+  @override
+  String get privacyPermAlarmReason =>
+      'Necessario su Android per attivare l’Adhan al secondo esatto, anche in standby.';
+
+  @override
+  String get privacyPermAlarmStatus => 'Orario esatto';
+
+  @override
+  String get privacyPermStorageTitle => 'Accesso all’archiviazione';
+
+  @override
+  String get privacyPermStorageReason =>
+      'Per salvare le recitazioni del Corano scaricate per l’ascolto offline.';
+
+  @override
+  String get privacyPermStorageStatus => 'Audio offline';
+
+  @override
+  String get privacyPermMicTitle => 'Microfono e ricerca vocale';
+
+  @override
+  String get privacyPermMicReason =>
+      'Opzionale, solo per la ricerca vocale nei versetti del Corano. La tua voce non viene mai registrata né salvata.';
+
+  @override
+  String get privacyPermMicStatus => 'Opzionale • Solo ricerca';
+
+  @override
+  String get privacyPermBatteryTitle => 'Esclusione risparmio batteria';
+
+  @override
+  String get privacyPermBatteryReason =>
+      'Impedisce ad Android di ritardare o bloccare le sveglie dell’Adhan in background.';
+
+  @override
+  String get privacyPermBatteryStatus => 'Attivo in background';
+
+  @override
+  String get privacyGuaranteesTitle => 'Garanzie su dati e privacy';
+
+  @override
+  String get privacyGuaranteesSub =>
+      'Principi su cui non scendiamo mai a compromessi:';
+
+  @override
+  String get privacyGuarLocalTitle => 'I tuoi dati restano sul tuo dispositivo';
+
+  @override
+  String get privacyGuarLocalDesc =>
+      'Le tue preghiere, il giardino, i punti del quiz, i piani di khatma e il tasbih restano solo sul dispositivo, tranne la Posta di Boshra opzionale.';
+
+  @override
+  String get privacyGuarNoAdsTitle => '100% non commerciale e senza pubblicità';
+
+  @override
+  String get privacyGuarNoAdsDesc =>
+      'Nessuna rete pubblicitaria, nessun tracker commerciale e nessuna monetizzazione. Un puro waqf per Allah.';
+
+  @override
+  String get privacyGuarRadioTitle => 'Streaming pubblici e autorizzati';
+
+  @override
+  String get privacyGuarRadioDesc =>
+      'Le radio islamiche e l’audio del Corano provengono da fonti pubbliche e affidabili senza pubblicità.';
+
+  @override
+  String get privacyGuarExternalTitle => 'Servizi esterni e GPS rispetto a IP';
+
+  @override
+  String get privacyGuarExternalDesc =>
+      'Boshra non memorizza la tua posizione su alcun server. Le coordinate vengono inviate solo ad AlAdhan, Open-Meteo o Google Maps/OpenStreetMap quando usi tali funzioni.';
+
+  @override
+  String get privacyZeroServerTitle =>
+      'Nessun contatto col server prima del consenso';
+
+  @override
+  String get privacyZeroServerDesc =>
+      'Firebase e i token di notifica non vengono mai inizializzati né inviati senza il tuo consenso esplicito alla Posta di Boshra.';
+
+  @override
+  String get privacyManageTitle => 'Gestisci autorizzazioni';
+
+  @override
+  String get privacyOpenAppPermsTitle => 'Apri impostazioni autorizzazioni app';
+
+  @override
+  String get privacyOpenAppPermsSub =>
+      'Modifica posizione, microfono, archiviazione e notifiche nelle impostazioni di sistema';
+
+  @override
+  String get privacySystemNotifTitle => 'Impostazioni notifiche di sistema';
+
+  @override
+  String get privacySystemNotifSub =>
+      'Configura canali di notifica, suoni Adhan e banner su schermata di blocco';
+
+  @override
+  String get privacyReadTermsTitle => 'Leggi i termini e condizioni completi';
+
+  @override
+  String get privacyReadTermsSub =>
+      'Linee guida ufficiali d’uso e termini sui contenuti religiosi';
+
+  @override
+  String get privacyFooterNote =>
+      'Tuteliamo la tua privacy e sicurezza come la nostra. Che Allah accetti le nostre buone azioni.';
+
+  @override
+  String get tasbihTitle => 'Tasbih intelligente';
+
+  @override
+  String tasbihGoalReached(String goal) {
+    return 'Masha Allah! Obiettivo giornaliero di $goal raggiunto 🎯';
+  }
+
+  @override
+  String get tasbihNewBadge => 'Nuovo distintivo';
+
+  @override
+  String get tasbihYourGift => 'Il tuo dono';
+
+  @override
+  String get tasbihMayAllahAccept => 'Che Allah lo accetti 🤍';
+
+  @override
+  String get tasbihSeqComplete =>
+      'Serie completata — che Allah la accetti.\nPer arrivare a 100: «La ilaha illallah wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay’in qadir»';
+
+  @override
+  String get tasbihNextLabel => 'Successivo';
+
+  @override
+  String get tasbihRestartTitle => 'Ricominciare il conteggio da zero?';
+
+  @override
+  String get tasbihRestartBody =>
+      'Il tuo totale complessivo rimane nelle statistiche.';
+
+  @override
+  String get tasbihRestartAction => 'Ricomincia';
+
+  @override
+  String get tasbihSeqFixedToast =>
+      'La dimensione del giro è fissa nella serie dopo la preghiera';
+
+  @override
+  String get tasbihEyesFreeToast => 'Modalità senza guardare — tocca ovunque';
+
+  @override
+  String get tasbihEyesFreeTip => 'Modalità senza guardare';
+
+  @override
+  String get tasbihStatsTip => 'Statistiche';
+
+  @override
+  String get tasbihSugFriday =>
+      'È venerdì — invia molte benedizioni sul Profeta ﷺ';
+
+  @override
+  String get tasbihSugMorning => 'Mattino: Subhan Allah wa bihamdih ×100';
+
+  @override
+  String get tasbihSugEvening => 'Sera: Subhan Allah wa bihamdih ×100';
+
+  @override
+  String get tasbihSugNight => 'Chiudi la giornata con l’istighfar';
+
+  @override
+  String get tasbihSugTahlil => 'Il miglior dhikr: La ilaha illallah';
+
+  @override
+  String get tasbihEndSetTip => 'Termina la serie';
+
+  @override
+  String tasbihGoalRaised(String goal) {
+    return 'Obiettivo giornaliero aumentato a $goal 💪';
+  }
+
+  @override
+  String tasbihRoundsDoneCount(String count) {
+    return '$count giri completati';
+  }
+
+  @override
+  String get tasbihUndoTip => 'Annulla un grano';
+
+  @override
+  String tasbihRoundPill(String count) {
+    return 'Giro: $count';
+  }
+
+  @override
+  String get tasbihOpenCount => 'Conteggio libero';
+
+  @override
+  String get tasbihResetTip => 'Azzera';
+
+  @override
+  String get tasbihGestureHint =>
+      'Tocca ovunque · o scorri verso l’alto come un grano';
+
+  @override
+  String get tasbihExitTip => 'Esci';
+
+  @override
+  String get tasbihTodayWord => 'oggi';
+
+  @override
+  String get tasbihMyOwnDhikr => 'Il mio dhikr';
+
+  @override
+  String get tasbihTypeDhikrHint => 'Scrivi il tuo dhikr o du‘a';
+
+  @override
+  String get addAction => 'Aggiungi';
+
+  @override
+  String get tasbihCustomCountTitle => 'Conteggio personalizzato';
+
+  @override
+  String get tasbihCustomCountHint => 'es. 700';
+
+  @override
+  String get doneAction => 'Fatto';
+
+  @override
+  String get tasbihChooseDhikr => 'Scegli il tuo dhikr';
+
+  @override
+  String get tasbihAfterPrayerSet => 'Serie dopo la preghiera';
+
+  @override
+  String tasbihTodayAndAllTime(String today, String total) {
+    return 'Oggi $today · Totale $total';
+  }
+
+  @override
+  String get tasbihDeleteDhikrTitle => 'Eliminare questo dhikr?';
+
+  @override
+  String get tasbihRoundSizeTitle => 'Dimensione del giro';
+
+  @override
+  String get tasbihOpenInfinity => 'Libero ∞';
+
+  @override
+  String get tasbihCustomLabel => 'Personalizzato';
+
+  @override
+  String get tasbihSettingsTitle => 'Impostazioni tasbih';
+
+  @override
+  String get tasbihHapticsLabel => 'Vibrazione ad ogni grano';
+
+  @override
+  String get tasbihHapticOff => 'Spento';
+
+  @override
+  String get tasbihHapticSoft => 'Leggera';
+
+  @override
+  String get tasbihHapticStrong => 'Forte';
+
+  @override
+  String get tasbihClickSound => 'Suono clic leggero';
+
+  @override
+  String get tasbihDailyGoalLabel => 'Obiettivo giornaliero';
+
+  @override
+  String get tasbihBeadMaterialLabel =>
+      'Materiale dei grani — sbloccato con obiettivi e distintivi';
+
+  @override
+  String get tasbihNewTag => 'Nuovo';
+
+  @override
+  String get tasbihBadgeEarned => 'Complimenti — distintivo ottenuto ✓';
+
+  @override
+  String get tasbihBadgeGiftsTitle => 'Premi di questo distintivo';
+
+  @override
+  String get tasbihUseItAction => 'Usa';
+
+  @override
+  String get tasbihStatsTitle => 'Statistiche tasbih';
+
+  @override
+  String get tasbihLast7Days => 'Ultimi 7 giorni';
+
+  @override
+  String get tasbihLast12Weeks => 'Ultime 12 settimane';
+
+  @override
+  String get tasbihByDhikr => 'Per dhikr';
+
+  @override
+  String get tasbihYourBadges => 'I tuoi distintivi';
+
+  @override
+  String get tasbihAllTimeTitle => 'Il tuo tasbih totale';
+
+  @override
+  String get tasbihTitlePrefix => 'Titolo';
+
+  @override
+  String get tasbihAllMilestonesPassed =>
+      'Hai superato ogni traguardo — che Allah ti benedica 🤍';
+
+  @override
+  String tasbihToReachNext(String left, String target) {
+    return '$left per raggiungere $target';
+  }
+
+  @override
+  String get tasbihThisWeek => 'Questa settimana';
+
+  @override
+  String get tasbihDayStreak => 'Giorni di fila';
+
+  @override
+  String get tasbihBestStreak => 'Miglior serie';
+
+  @override
+  String get tasbihRoundsLabel => 'Giri fatti';
+
+  @override
+  String get tasbihBestDay => 'Giorno migliore';
+
+  @override
+  String get tasbihGoalsReached => 'Obiettivi raggiunti';
+
+  @override
+  String get tasbihSalawatLabel => 'Salawat';
+
+  @override
+  String get tasbihBadgesLabel => 'Distintivi';
+
+  @override
+  String get tasbihLessLabel => 'Meno';
+
+  @override
+  String get tasbihMoreLabel => 'Più';
+
+  @override
+  String get tasbihEmptyStats =>
+      'Conta il tuo primo tasbih e ogni dhikr apparirà qui 🌱';
+
+  @override
+  String get tasbihOtherAdhkar => 'Altri adhkar';
+
+  @override
+  String get tasbihNextReward => 'Il tuo prossimo premio';
+
+  @override
+  String get tasbihLeftWord => 'Mancano';
+
+  @override
+  String get tasbihShareCardTitle => 'Il mio tasbih su Boshra';
+
+  @override
+  String get tasbihShareTodaySub => 'tasbih oggi';
+
+  @override
+  String get deleteAction => 'Elimina';
+
+  @override
+  String get settingsLabel => 'Impostazioni';
+
+  @override
+  String get todayLabel => 'Oggi';
+
+  @override
+  String get shareAchievementTip => 'Condividi';
+
+  @override
+  String get loadingEllipsis => 'Caricamento…';
+
+  @override
+  String get stopAction => 'Ferma';
+
+  @override
+  String get readerFollowAlongTip => 'Segui la recitazione';
+
+  @override
+  String get readerRepeatTip => 'Ripeti';
+
+  @override
+  String get readerRepeatEachAyah => 'Ripeti ogni versetto';
+
+  @override
+  String get readerRepeatEachSub => 'Ottimo per memorizzare e ripassare.';
+
+  @override
+  String get readerRepeatOff => 'No';
+
+  @override
+  String get readerRepeatEndless => 'Continuo ∞';
+
+  @override
+  String get readerLoopSurah => 'Ripeti la sura';
+
+  @override
+  String get readerAutoNextSurah =>
+      'Passa automaticamente alla sura successiva';
+
+  @override
+  String get readerSleepChip => 'Timer';
+
+  @override
+  String get readerEndOfSurah => 'Fine della sura';
+
+  @override
+  String get readerAtEndOfSurah => 'Alla fine della sura';
+
+  @override
+  String get readerBgLabel => 'Sfondo';
+
+  @override
+  String get readerThemeAuto => 'Auto';
+
+  @override
+  String get readerThemePaper => 'Carta calda';
+
+  @override
+  String get readerThemeWarmNight => 'Notte calda';
+
+  @override
+  String get readerThemeBlack => 'Nero';
+
+  @override
+  String get readerThemeSky => 'Segui il cielo';
+
+  @override
+  String get readerThemeSkyHint =>
+      'Passa automaticamente a uno sfondo notturno caldo dal Maghrib al Fajr in base alla tua posizione.';
+
+  @override
+  String get readerFontLabel => 'Carattere';
+
+  @override
+  String get readerFontSizeLabel => 'Dimensione testo';
+
+  @override
+  String get readerLineSpacingLabel => 'Interlinea';
+
+  @override
+  String get readerTajweedTitle => 'Colori Tajweed';
+
+  @override
+  String get readerTajweedSub =>
+      'I colori provengono da un testo Tajweed verificato.';
+
+  @override
+  String get readerTajweedMissingTitle => 'Dati Tajweed non installati';
+
+  @override
+  String get readerTajweedMissingBody =>
+      'I dati Tajweed non sono ancora inclusi per preservare l’accuratezza.';
+
+  @override
+  String get readerAutoScrollTitle => 'Scorrimento automatico';
+
+  @override
+  String get readerFocusModeTitle => 'Modalità concentrazione';
+
+  @override
+  String get readerFocusModeSub =>
+      'Nasconde le barre superiore e inferiore. Tocca l’icona dell’occhio per tornare.';
+
+  @override
+  String get okAction => 'OK';
+
+  @override
+  String get marksScreenTitle => 'I miei segnalibri';
+
+  @override
+  String get marksNewCollection => 'Nuova raccolta';
+
+  @override
+  String get marksCollectionNameHint => 'Nome';
+
+  @override
+  String get marksCollectionLabel => 'Raccolta';
+
+  @override
+  String get marksHighlightColorLabel => 'Colore evidenziazione';
+
+  @override
+  String get marksNoteOptionalLabel => 'Nota (opzionale)';
+
+  @override
+  String get marksDeleteCollectionTitle => 'Eliminare la raccolta?';
+
+  @override
+  String get marksDeleteCollectionBody =>
+      'I suoi segnalibri verranno spostati in «Segnalibri».';
+
+  @override
+  String get marksEmptyScreenHint =>
+      'Nessun segnalibro ancora.\nTocca qualsiasi versetto durante la lettura e scegli «Segnalibro · evidenziazione · nota».';
+
+  @override
+  String get editAction => 'Modifica';
+
+  @override
+  String get marksListenAndFollow => 'Ascolta e segui';
+
+  @override
+  String get moodAyahTitle => 'Versetto per il tuo stato';
+
+  @override
+  String get moodHowDoYouFeel => 'Come ti senti adesso?';
+
+  @override
+  String get moodChooseSub =>
+      'Scegli e ti mostreremo versetti adatti al momento.';
+
+  @override
+  String get moodWriteGratitude => 'Scrivi la gratitudine di oggi';
+
+  @override
+  String get moodShuffle => 'Mescola';
+
+  @override
+  String get moodAudioError => 'Impossibile riprodurre l’audio';
+
+  @override
+  String get readingStatsTitle => 'Le mie statistiche';
+
+  @override
+  String get readingStatsTodayTime => 'Oggi';
+
+  @override
+  String get readingStatsAyahsRead => 'Versetti letti/ascoltati';
+
+  @override
+  String get readingStatsCalendar => 'Calendario di lettura';
+
+  @override
+  String readingStatsYourYear(String year) {
+    return 'Il tuo $year con il Corano';
+  }
+
+  @override
+  String get readingStatsShareSummary => 'Condividi il riepilogo';
+
+  @override
+  String get readingStatsShareFailed => 'Condivisione non riuscita';
+
+  @override
+  String readingStatsMyYear(String year) {
+    return 'Il mio $year con il Corano';
+  }
+
+  @override
+  String get readingStatsWithQuran => 'con il Corano';
+
+  @override
+  String get readingStatsAyahsWord => 'versetti';
+
+  @override
+  String get readingStatsActiveDays => 'giorni attivi';
+
+  @override
+  String get readingStatsMostVisited => 'Sura più letta';
+
+  @override
+  String readingStatsCompletedKhatmas(String count) {
+    return 'Khatma completate: $count';
+  }
+
+  @override
+  String get khatmaPlanTitle => 'Piano di khatma';
+
+  @override
+  String get khatmaSetupHeadline => 'Inizia una khatma adatta al tuo ritmo';
+
+  @override
+  String get khatmaSetupSub =>
+      'Distribuiamo le 604 pagine del Mushaf sui giorni e seguiamo i tuoi progressi.';
+
+  @override
+  String get khatmaPreset30Days => 'Khatma in 30 giorni';
+
+  @override
+  String get khatmaPresetRamadan => 'Khatma del Ramadan';
+
+  @override
+  String get khatmaPreset3Months => 'Khatma in 3 mesi';
+
+  @override
+  String get khatmaPresetCustom => 'Durata personalizzata';
+
+  @override
+  String khatmaDaysCount(String days) {
+    return '$days giorni';
+  }
+
+  @override
+  String khatmaDailyWirdApprox(String pages) {
+    return 'Il tuo wird quotidiano ≈ $pages pagine';
+  }
+
+  @override
+  String get khatmaStartDate => 'Data di inizio';
+
+  @override
+  String get khatmaStartFromLast => 'Inizia da dove mi ero fermato';
+
+  @override
+  String get khatmaStartFromLastSub => 'Altrimenti si inizia dall’inizio.';
+
+  @override
+  String get khatmaRemindAfterFajr => 'Ricordamelo dopo il Fajr';
+
+  @override
+  String get khatmaAfterFajrBy => 'Dopo il Fajr di';
+
+  @override
+  String get khatmaStartBtn => 'Avvia khatma';
+
+  @override
+  String khatmaAheadBy(String pages) {
+    return 'In anticipo di $pages pagine';
+  }
+
+  @override
+  String khatmaBehindBy(String pages) {
+    return 'In ritardo di $pages pagine';
+  }
+
+  @override
+  String khatmaDayOfTotal(String day, String total) {
+    return 'Giorno $day di $total';
+  }
+
+  @override
+  String khatmaPagesProgress(String read, String target) {
+    return '$read / $target pagine';
+  }
+
+  @override
+  String get khatmaTodayWirdShort => 'Wird di oggi';
+
+  @override
+  String khatmaCatchUpNotice(String behind, String perDay, String remaining) {
+    return 'Hai saltato $behind pagine. Leggine $remaining oggi o distribuiscile ($perDay pagine al giorno).';
+  }
+
+  @override
+  String get khatmaRespawnPlan => 'Ricalcola il piano';
+
+  @override
+  String get khatmaOverdueNotice =>
+      'Il periodo è terminato con pagine rimaste. Continuare con un piano di 7 giorni?';
+
+  @override
+  String get yesAction => 'Sì';
+
+  @override
+  String get khatmasWord => 'Khatma';
+
+  @override
+  String get khatmaLast10NightsTitle => 'Promemoria ultime 10 notti di Ramadan';
+
+  @override
+  String get khatmaLast10NightsSub =>
+      'Notifica ogni sera dopo Isha evidenziando le notti dispari.';
+
+  @override
+  String get khatmaFinishedBtn => 'Ho finito';
+
+  @override
+  String get khatmaDeletePlan => 'Elimina piano';
+
+  @override
+  String get khatmaDeletePlanBody =>
+      'I tuoi progressi in questo piano verranno rimossi.';
+
+  @override
+  String get khatmaDuaText =>
+      'O Allah, abbi misericordia di me attraverso il Corano e rendilo guida, luce e misericordia per me.';
+
+  @override
+  String get khatmaStartNewBtn => 'Inizia una nuova khatma';
+
+  @override
+  String get quranSajdaToast =>
+      '۩ Luogo di prostrazione — è raccomandato prostrarsi ascoltandolo.';
+
+  @override
+  String get quranCloseSurahTip => 'Chiudi sura';
+
+  @override
+  String get quranSearchTip => 'Cerca nel Corano';
+
+  @override
+  String get quranSurahsListTip => 'Elenco delle sure';
+
+  @override
+  String get quranShowBarsTip => 'Mostra barre';
+
+  @override
+  String get quranSearchBarPlaceholder =>
+      'Cerca per parola, versetto, tema o voce…';
+
+  @override
+  String get quranCardKhatmaSub => 'Un wird quotidiano su misura';
+
+  @override
+  String get quranCardMarksSub => 'Segnalibri, evidenziazioni e note';
+
+  @override
+  String get quranCardMoodSub => 'Versetti adatti a come ti senti';
+
+  @override
+  String get quranCardStatsSub => 'Il tuo anno con il Corano';
+
+  @override
+  String get recitationBgEnabled =>
+      'Riproduzione in background attiva, ora puoi bloccare lo schermo';
+
+  @override
+  String get recitationCurrentAyah => 'Versetto attuale';
+
+  @override
+  String get recitationSelectReciter => 'Seleziona recitatore';
+
+  @override
+  String get searchRecitationFailed => 'Impossibile riprodurre la recitazione';
+
+  @override
+  String get searchPickSecondCompare =>
+      'Scegli un secondo versetto e tocca «Confronta»';
+
+  @override
+  String get searchFilterResults => 'Filtra risultati';
+
+  @override
+  String get searchSurahLabel => 'Sura';
+
+  @override
+  String get searchAllSurahs => 'Tutte le sure';
+
+  @override
+  String get searchJuzLabel => 'Juz';
+
+  @override
+  String get searchAllJuz => 'Tutti i juz';
+
+  @override
+  String get searchMakki => 'Meccana';
+
+  @override
+  String get searchMadani => 'Medinese';
+
+  @override
+  String get clearAction => 'Cancella';
+
+  @override
+  String get applyAction => 'Applica';
+
+  @override
+  String get searchBoxHint => 'Cerca: parola, versetto, sura, tema…';
+
+  @override
+  String get searchVoiceTip => 'Ricerca vocale';
+
+  @override
+  String get searchFilterTip => 'Filtra';
+
+  @override
+  String get searchPreparingIndex => 'Preparazione dell’indice del Corano…';
+
+  @override
+  String get searchModeAnywhere => 'Ovunque';
+
+  @override
+  String get searchModeStartsWith => 'Inizia con';
+
+  @override
+  String get searchModeEndsWith => 'Finisce con';
+
+  @override
+  String get searchScopeWholeQuran => 'Tutto il Corano';
+
+  @override
+  String get searchScopeSharedByMe => 'Condivisi da me';
+
+  @override
+  String searchCompareBanner(String ayah, String surah) {
+    return 'Confronto con $surah $ayah — scegli un altro versetto';
+  }
+
+  @override
+  String get searchNoMarksYet => 'Nessun segnalibro ancora';
+
+  @override
+  String get searchNoSharedYet => 'Non hai ancora condiviso alcun versetto';
+
+  @override
+  String get searchScopeEmptySub => 'Appariranno qui e potrai cercarci dentro.';
+
+  @override
+  String searchVoiceClosest(String query) {
+    return 'Versetti più vicini a ciò che hai detto: «$query»';
+  }
+
+  @override
+  String searchDidYouMean(String suggestion) {
+    return 'Intendevi: $suggestion?';
+  }
+
+  @override
+  String searchForMoodPrefix(String mood) {
+    return 'Per quando ti senti: $mood';
+  }
+
+  @override
+  String get searchDirectResult => 'Risultato diretto';
+
+  @override
+  String get searchFromMarksNotes => 'Dai tuoi segnalibri e note';
+
+  @override
+  String searchPartialResults(String count) {
+    return 'Nessun versetto ha tutte le parole — $count più vicini';
+  }
+
+  @override
+  String searchResultsCount(String count) {
+    return '$count risultati';
+  }
+
+  @override
+  String get searchNoResultsSub =>
+      'Prova una parola più breve, senza diacritici, o modifica i filtri.';
+
+  @override
+  String searchShowMore(String count) {
+    return 'Mostra altro ($count)';
+  }
+
+  @override
+  String get searchSurahWordsTip => 'Parole della sura';
+
+  @override
+  String searchCuratedAyahsCount(String count) {
+    return '$count versetti selezionati';
+  }
+
+  @override
+  String get searchRecentTitle => 'Ricerche recenti';
+
+  @override
+  String get searchTryTyping => 'Prova a scrivere…';
+
+  @override
+  String get searchByMoodTitle => 'In base a come ti senti';
+
+  @override
+  String get searchTopicsTitle => 'Argomenti';
+
+  @override
+  String get searchVoiceTileTitle => 'Ricordi parte di un versetto? Recitalo';
+
+  @override
+  String get searchVoiceTileSub => 'Ti suggeriamo i versetti più vicini';
+
+  @override
+  String get micConsentTitle => 'Ricerca vocale nel Corano';
+
+  @override
+  String get micConsentSub =>
+      'Recita parte di un versetto che ricordi e trovalo subito';
+
+  @override
+  String get micPillNoRecord => 'Nessuna registrazione';
+
+  @override
+  String get micPillInstant => 'Istantanea';
+
+  @override
+  String get micPillOptional => '100% opzionale';
+
+  @override
+  String get micRow1Title => 'Voce in testo solo per la ricerca';
+
+  @override
+  String get micRow1Sub =>
+      'Il microfono si attiva solo quando tocchi la ricerca vocale.';
+
+  @override
+  String get micRow2Title => 'La tua privacy è protetta';
+
+  @override
+  String get micRow2Sub =>
+      'La tua voce non viene mai registrata, salvata né inviata ai server di Boshra.';
+
+  @override
+  String get micRow3Title => 'Sempre sotto il tuo controllo';
+
+  @override
+  String get micRow3Sub =>
+      'Puoi revocare l’accesso al microfono in qualsiasi momento dalle impostazioni.';
+
+  @override
+  String get micPermDeniedBanner =>
+      'L’accesso al microfono è stato negato. Attivalo nelle impostazioni dell’app.';
+
+  @override
+  String get micDeniedOnceNote =>
+      'Permesso non concesso. Puoi riprovare o usare la ricerca testuale.';
+
+  @override
+  String get micAllowBtn => 'Consenti ricerca vocale';
+
+  @override
+  String get micOpenSettingsBtn => 'Apri impostazioni app';
+
+  @override
+  String get notNowAction => 'Non ora';
+
+  @override
+  String get voiceUnavailableErr =>
+      'Il riconoscimento vocale non è disponibile o il microfono è stato negato.';
+
+  @override
+  String get voiceRecitePrompt => 'Recita il versetto che ricordi';
+
+  @override
+  String get voiceListening => 'In ascolto…';
+
+  @override
+  String get searchContextTip => 'Contesto';
+
+  @override
+  String get searchSimilarAyahsTip => 'Versetti simili';
+
+  @override
+  String get searchCompareAction => 'Confronta';
+
+  @override
+  String searchWordStatsSummary(
+    String ayahs,
+    String occurrences,
+    String surahs,
+  ) {
+    return 'Compare $occurrences volte in $ayahs versetti di $surahs sure';
+  }
+
+  @override
+  String searchMakkiMadaniStats(String madani, String makki) {
+    return 'Meccana: $makki · Medinese: $madani';
+  }
+
+  @override
+  String searchMoreSurahsCount(String count) {
+    return '+$count altre sure';
+  }
+
+  @override
+  String get searchCompareTwoTitle => 'Confronta due versetti';
+
+  @override
+  String get searchCompareDiffHint =>
+      'Le parole diverse sono evidenziate in rosso';
+
+  @override
+  String get searchSimilarSheetTitle => 'Versetti simili a questo';
+
+  @override
+  String get searchNoSimilarFound => 'Nessuna corrispondenza vicina trovata.';
+
+  @override
+  String searchTopWordsTitle(String surah) {
+    return 'Parole più ripetute in $surah';
+  }
+
+  @override
+  String get searchTopWordsSub =>
+      'Forme derivate raggruppate · tocca una parola per cercarla nella sura';
+
+  @override
+  String get hifzSystemBtn => 'Sistema di memorizzazione';
+
+  @override
+  String get hifzSettingsTitle => 'Impostazioni memorizzazione';
+
+  @override
+  String get hifzDailyTargets => 'Obiettivi giornalieri';
+
+  @override
+  String get hifzTimeLabel => 'Tempo';
+
+  @override
+  String hifzDailyNewLabel(String count) {
+    return 'Nuova memorizzazione (senza obiettivo): $count versetti/giorno';
+  }
+
+  @override
+  String hifzReviewPerSession(String count) {
+    return 'Porzioni per sessione di ripasso: $count';
+  }
+
+  @override
+  String hifzMaxInterval(String days) {
+    return 'Intervallo massimo tra i ripassi: $days giorni';
+  }
+
+  @override
+  String get hifzWhileLearning => 'Durante lo studio';
+
+  @override
+  String hifzRepeatListen(String count) {
+    return 'Ripetizioni per versetto: $count';
+  }
+
+  @override
+  String get hifzHintInReviews => 'Suggerimento nei ripassi';
+
+  @override
+  String get hifzHintInReviewsSub =>
+      'Mostra le prime parole prima di recitare.';
+
+  @override
+  String get hifzRemindersSection => 'Promemoria e incoraggiamento';
+
+  @override
+  String get hifzDailyNewReminder => 'Promemoria quotidiano nuova porzione';
+
+  @override
+  String get hifzReviewReminder => 'Promemoria di ripasso';
+
+  @override
+  String get hifzStreakProtection => 'Protezione serie (se non hai praticato)';
+
+  @override
+  String get hifzComebackTitle => 'Messaggi «Ci manchi» dopo una pausa';
+
+  @override
+  String get hifzComebackSub =>
+      'Un gentile promemoria dopo 2, 4, 7 e 14 giorni senza ripasso.';
+
+  @override
+  String get hifzReminderFootnote =>
+      'Ogni promemoria include un hadith o versetto incoraggiante e si annulla appena completato.';
+
+  @override
+  String get hifzStatsTitle => 'Statistiche e traguardi';
+
+  @override
+  String get hifzAyahsMemorised => 'Versetti memorizzati';
+
+  @override
+  String get hifzStrengthLabel => 'Solidità';
+
+  @override
+  String get hifzReviewsDone => 'Ripassi fatti';
+
+  @override
+  String get hifzNewThisWeek => 'Nuovi questa settimana';
+
+  @override
+  String get hifzTotalTime => 'Tempo totale';
+
+  @override
+  String get hifzExamAverage => 'Media esami';
+
+  @override
+  String get hifzLast30Days => 'Ultimi 30 giorni';
+
+  @override
+  String get hifzLegendNew => 'Nuovo';
+
+  @override
+  String get hifzLegendReview => 'Ripasso';
+
+  @override
+  String get hifzExamsSection => 'Esami';
+
+  @override
+  String get hifzExamOral => 'Orale';
+
+  @override
+  String get hifzExamQuiz => 'Quiz';
+
+  @override
+  String get hifzAchievementsSection => 'Traguardi';
+
+  @override
+  String get hifzSearchSurahHint => 'Cerca una sura…';
+
+  @override
+  String get hifzNewAchievementTitle => 'Nuovo traguardo!';
+
+  @override
+  String get alhamdulillahAction => 'Alhamdulillah';
+
+  @override
+  String get hifzToReviewLabel => 'da ripassare';
+
+  @override
+  String hifzTodaySummary(String newAyahs, String reviews) {
+    return 'Oggi: $newAyahs nuovi · $reviews ripassi';
+  }
+
+  @override
+  String get hifzBeginJourney =>
+      'Inizia il tuo percorso con una prima porzione 🌱';
+
+  @override
+  String get hifzReviewNowPrompt => 'Ripassa ora prima che sfugga';
+
+  @override
+  String get hifzReviewsDoneMsg => 'Ripassi completati — barakallahu fik 🌟';
+
+  @override
+  String get hifzStartReview => 'Inizia ripasso';
+
+  @override
+  String get hifzLearnNewBtn => 'Impara nuovo';
+
+  @override
+  String get hifzYourGoalSection => 'Il tuo obiettivo';
+
+  @override
+  String get hifzSetGoalTitle => 'Imposta un obiettivo di memorizzazione';
+
+  @override
+  String get hifzSetGoalSub =>
+      'Scegli cosa e entro quando: calcoliamo la quota giornaliera e te la ricordiamo.';
+
+  @override
+  String get hifzToolsSection => 'Strumenti';
+
+  @override
+  String get hifzQuizTitle => 'Quiz';
+
+  @override
+  String get hifzQuizSub => 'Mettiti alla prova';
+
+  @override
+  String get hifzOralSub => 'Per insegnante o genitore';
+
+  @override
+  String get hifzMyMapTitle => 'La mia memorizzazione';
+
+  @override
+  String get hifzMyMapSub => 'Sure e juz';
+
+  @override
+  String get hifzLast14Days => 'Ultimi 14 giorni';
+
+  @override
+  String get hifzWeakestPortions => 'Le tue porzioni più deboli';
+
+  @override
+  String get hifzReviewThem => 'Ripassale';
+
+  @override
+  String get hifzGoalComplete => 'Obiettivo completato — alhamdulillah 🎉';
+
+  @override
+  String get hifzGoalOverdue =>
+      'Scadenza superata — modifica o proroga l\'obiettivo';
+
+  @override
+  String hifzGoalAhead(String amount) {
+    return 'In linea — avanti di $amount';
+  }
+
+  @override
+  String hifzGoalBehind(String amount) {
+    return 'Indietro di $amount — aumenta un po\' il ritmo';
+  }
+
+  @override
+  String hifzStudyDaysLeft(String days) {
+    return '$days giorni di studio rimasti';
+  }
+
+  @override
+  String hifzAtYourPace(String date) {
+    return 'al tuo ritmo $date';
+  }
+
+  @override
+  String get hifzRestDayToday => 'Oggi giorno di riposo 🌿';
+
+  @override
+  String hifzTodayGoalProgress(String perDay, String done) {
+    return 'Oggi: $perDay · fatti $done';
+  }
+
+  @override
+  String get hifzEditGoal => 'Modifica obiettivo';
+
+  @override
+  String get hifzGoalScreenTitle => 'Obiettivo di memorizzazione';
+
+  @override
+  String get hifzWhatToMemorise => 'Cosa vuoi memorizzare?';
+
+  @override
+  String get hifzRangeAmma => 'Juz Amma';
+
+  @override
+  String get hifzRangeJuz2930 => 'Juz 29 e 30';
+
+  @override
+  String get hifzRangeWholeQuran => 'Tutto il Corano';
+
+  @override
+  String get hifzRangeJuzRange => 'Intervallo di juz';
+
+  @override
+  String get hifzRangeSurahRange => 'Intervallo di sure';
+
+  @override
+  String get hifzFromJuz => 'Dal juz';
+
+  @override
+  String get hifzToJuz => 'Al juz';
+
+  @override
+  String get hifzStartFromEnd => 'Inizia dalla fine dell\'intervallo';
+
+  @override
+  String get hifzStartFromEndSub =>
+      'Percorso comune per principianti: da An-Nas ad An-Naba (prima le sure brevi).';
+
+  @override
+  String get hifzTimeframeSection => 'Le tue tempistiche';
+
+  @override
+  String get hifzPickDateMode => 'Scelgo una data';
+
+  @override
+  String get hifzPickPaceMode => 'Scelgo il ritmo giornaliero';
+
+  @override
+  String get hifzFinishByLabel => 'Voglio finire entro';
+
+  @override
+  String hifzMyPacePerDay(String amount) {
+    return 'Il mio ritmo: $amount al giorno';
+  }
+
+  @override
+  String get hifzRestDaysLabel =>
+      'Giorni di riposo (nessuna nuova memorizzazione)';
+
+  @override
+  String get hifzDaySat => 'Sab';
+
+  @override
+  String get hifzDaySun => 'Dom';
+
+  @override
+  String get hifzDayMon => 'Lun';
+
+  @override
+  String get hifzDayTue => 'Mar';
+
+  @override
+  String get hifzDayWed => 'Mer';
+
+  @override
+  String get hifzDayThu => 'Gio';
+
+  @override
+  String get hifzDayFri => 'Ven';
+
+  @override
+  String get hifzYourPlanSection => 'Il tuo piano';
+
+  @override
+  String get hifzAlreadyMemorisedRange =>
+      'Hai già memorizzato tutto questo intervallo 🎉 Scegline un altro.';
+
+  @override
+  String get hifzPlanTotalLabel => 'Totale';
+
+  @override
+  String get hifzPlanDoneLabel => 'fatto';
+
+  @override
+  String get hifzPlanRemainingLabel => 'Rimanente';
+
+  @override
+  String get hifzPlanNewEachDay => 'Nuovo ogni giorno';
+
+  @override
+  String get hifzPageUnit => 'pagina';
+
+  @override
+  String get hifzPlanFinishLabel => 'Fine';
+
+  @override
+  String hifzStudyDaysCount(String days) {
+    return '$days giorni di studio';
+  }
+
+  @override
+  String get hifzDailyTimeLabel => 'Tempo giornaliero';
+
+  @override
+  String hifzMinEstimate(String minutes) {
+    return '≈ $minutes min (stima)';
+  }
+
+  @override
+  String get hifzHeavyPaceWarn =>
+      '⚠ Ritmo impegnativo — consigliamo meno di 12 versetti al giorno. Valuta un periodo più lungo.';
+
+  @override
+  String get hifzSetGoalBtn => 'Imposta obiettivo';
+
+  @override
+  String get hifzUpdateGoalBtn => 'Aggiorna obiettivo';
+
+  @override
+  String get hifzGoalSavedSnack =>
+      'Obiettivo salvato — te lo ricorderemo ogni giorno 💚';
+
+  @override
+  String get hifzRemoveGoalBtn => 'Rimuovi obiettivo';
+
+  @override
+  String get hifzAlsoSection => 'Inoltre';
+
+  @override
+  String get hifzCurrentGoalLabel => 'Il tuo obiettivo attuale';
+
+  @override
+  String get hifzCompleteTag => 'Completato 🎉';
+
+  @override
+  String hifzAheadByShort(String amount) {
+    return 'Avanti di $amount';
+  }
+
+  @override
+  String hifzBehindByShort(String amount) {
+    return 'Indietro di $amount';
+  }
+
+  @override
+  String get hifzAddWhatIKnow => 'Aggiungi ciò che so';
+
+  @override
+  String hifzFullJuzSurahs(String juz, String surahs) {
+    return '$juz juz completi  ·  $surahs sure complete';
+  }
+
+  @override
+  String get hifzJuzPlural => 'Juz';
+
+  @override
+  String get hifzSurahsPlural => 'Sure';
+
+  @override
+  String get hifzTapSurahHint => 'Tocca una sura';
+
+  @override
+  String hifzAyahsMemorisedRatio(String done, String total) {
+    return '$done / $total versetti memorizzati';
+  }
+
+  @override
+  String get hifzNothingInSurahYet => 'Nulla di memorizzato in questa sura.';
+
+  @override
+  String hifzAyahsRangeLabel(String from, String to) {
+    return 'Versetti $from–$to';
+  }
+
+  @override
+  String get hifzNextReviewLabel => 'prossimo';
+
+  @override
+  String get hifzNowLabel => 'ora';
+
+  @override
+  String get hifzReviewAction => 'Ripassa';
+
+  @override
+  String get hifzRemovePortionTitle => 'Rimuovere dai memorizzati?';
+
+  @override
+  String get hifzRemovePortionBody =>
+      'Questa porzione uscirà dal sistema di ripasso.';
+
+  @override
+  String get hifzImportTitle => 'Aggiungi ciò che sai già';
+
+  @override
+  String get hifzImportSub =>
+      'Lo dividiamo in porzioni e distribuiamo i primi ripassi nei giorni successivi per non accumularli.';
+
+  @override
+  String hifzJuzNum(String num) {
+    return 'Juz $num';
+  }
+
+  @override
+  String get hifzFromPrefix => 'Da';
+
+  @override
+  String get hifzToPrefix => 'A';
+
+  @override
+  String get hifzHowWellKnow => 'Quanto bene la conosci?';
+
+  @override
+  String get hifzLevelWeak => 'Debole';
+
+  @override
+  String get hifzLevelMedium => 'Medio';
+
+  @override
+  String get hifzLevelStrong => 'Forte';
+
+  @override
+  String get hifzAlreadyAddedRange =>
+      'Questo intervallo era già stato aggiunto.';
+
+  @override
+  String hifzPortionsAddedSnack(String count) {
+    return '$count porzioni aggiunte ai tuoi ripassi 💚';
+  }
+
+  @override
+  String get hifzReviewTitle => 'Ripasso';
+
+  @override
+  String get hifzAudioPlayError => 'Impossibile riprodurre l\'audio';
+
+  @override
+  String get hifzAudioConnError =>
+      'Impossibile riprodurre l\'audio — controlla la connessione';
+
+  @override
+  String get hifzNothingToReview => 'Niente da ripassare oggi 🎉';
+
+  @override
+  String get hifzNothingToReviewSub =>
+      'La tua memorizzazione è al sicuro. Impara qualcosa di nuovo o fai un esame.';
+
+  @override
+  String get hifzPracticeAgain => 'Ripeti pratica';
+
+  @override
+  String get hifzReciteThenShow =>
+      'Recita l\'intera porzione a memoria, poi tocca «Mostra»';
+
+  @override
+  String get hifzHintLabel => 'Suggerimento';
+
+  @override
+  String get hifzShowBtn => 'Mostra';
+
+  @override
+  String get hifzRepeatedNext => 'Ripetuto — avanti';
+
+  @override
+  String get hifzHowWellRecalled => 'Quanto bene l\'hai ricordato?';
+
+  @override
+  String get hifzGradeForgot => 'Dimenticato';
+
+  @override
+  String get hifzGradeHard => 'Difficile';
+
+  @override
+  String get hifzGradeGood => 'Bene';
+
+  @override
+  String get hifzGradeEasy => 'Facile';
+
+  @override
+  String get hifzSolidLabel => 'Solide';
+
+  @override
+  String get hifzSessionTime => 'Durata';
+
+  @override
+  String hifzLeftKeepGoing(String count) {
+    return '$count rimasti — continua';
+  }
+
+  @override
+  String get hifzLearnTitle => 'Nuova memorizzazione';
+
+  @override
+  String get hifzLearnIntro =>
+      'Ti guidiamo passo dopo passo: ascolta, leggi e poi ripeti con sempre meno indizi.';
+
+  @override
+  String get hifzSuggestedToday => 'Consigliato per oggi';
+
+  @override
+  String get hifzGoalShortLabel => 'obiettivo';
+
+  @override
+  String get hifzDayUnit => 'giorno';
+
+  @override
+  String get hifzFromAyah => 'Dal versetto';
+
+  @override
+  String get hifzToAyah => 'Al versetto';
+
+  @override
+  String get hifzLongPortionWarn =>
+      'È lungo — fino a 15 versetti è più facile da padroneggiare.';
+
+  @override
+  String get hifzOverlapWarn =>
+      'Parte di questo intervallo è già memorizzata. Scegline un altro.';
+
+  @override
+  String get hifzStartMemorising => 'Inizia a memorizzare';
+
+  @override
+  String get hifzStep1Listen => '1) Ascolta';
+
+  @override
+  String hifzStep1Hint(String times) {
+    return 'Ascolta attentamente seguendo il testo. Si ripete $times volte.';
+  }
+
+  @override
+  String get hifzStep2Read => '2) Leggi ad alta voce';
+
+  @override
+  String get hifzStep2Hint =>
+      'Leggi il versetto ad alta voce 3 volte, toccando «L\'ho letto» ogni volta.';
+
+  @override
+  String hifzStep3Recall(String level) {
+    return '3) Ripetizione — livello $level di 4';
+  }
+
+  @override
+  String get hifzStep3FullHidden =>
+      'Completamente nascosto. Recitalo a memoria, poi controlla.';
+
+  @override
+  String get hifzStep3PartialHidden =>
+      'Alcune parole sono nascoste. Completa il versetto a memoria, poi controlla.';
+
+  @override
+  String get hifzStep4Chain => '4) Collega i versetti';
+
+  @override
+  String hifzStep4Hint(String from, String to) {
+    return 'Recita dal versetto $from al $to di seguito a memoria, poi controlla.';
+  }
+
+  @override
+  String get hifzKnowItTestMe => 'La so — mettimi alla prova';
+
+  @override
+  String get hifzPlayBtn => 'Riproduci';
+
+  @override
+  String get hifzIListenedNext => 'Ascoltato — avanti';
+
+  @override
+  String get hifzSkipAudio => 'Salta audio';
+
+  @override
+  String hifzIReadItCount(String count) {
+    return 'L\'ho letto ($count/3)';
+  }
+
+  @override
+  String get hifzGreatNext => 'Ottimo — avanti';
+
+  @override
+  String get hifzCheckBtn => 'Controlla';
+
+  @override
+  String get hifzTryAgainBtn => 'Riprova';
+
+  @override
+  String get hifzGotItBtn => 'Preso';
+
+  @override
+  String get hifzOverlapSaveErr =>
+      'Impossibile salvare: si sovrappone a ciò che è già memorizzato.';
+
+  @override
+  String get hifzMemorisedDoneTitle => 'Masha’Allah! L\'hai memorizzato';
+
+  @override
+  String get hifzSrsReminderInfo =>
+      'Te lo ricorderemo domani, poi dopo 3 giorni, una settimana… finché non sarà saldo, in sha Allah.';
+
+  @override
+  String hifzTodayGoalDoneLine(String todayNew, String pct) {
+    return 'Oggi: $todayNew · progresso obiettivo $pct';
+  }
+
+  @override
+  String get hifzLearnNextPortion => 'Impara la porzione successiva';
+
+  @override
+  String get hifzExamTitle => 'Esame';
+
+  @override
+  String get hifzScopeMine => 'I miei acquisiti';
+
+  @override
+  String get hifzScopeWeakest => 'I più deboli';
+
+  @override
+  String get hifzExamTooLittle =>
+      'Troppo poco materiale. Memorizza di più o scegli una sura/juz.';
+
+  @override
+  String get hifzExamPrepError =>
+      'Impossibile preparare domande per questo intervallo.';
+
+  @override
+  String get hifzExamTestHeading => 'Metti alla prova la tua memorizzazione';
+
+  @override
+  String get hifzOralExaminerTab => 'Orale (esaminatore)';
+
+  @override
+  String get hifzOralDesc =>
+      'Per insegnante o genitore: lo studente recita, l\'esaminatore segue e valuta su 100.';
+
+  @override
+  String get hifzQuizDesc =>
+      'Domande varie con opzioni volutamente simili per rivelare la vera memorizzazione.';
+
+  @override
+  String get hifzScopeSection => 'Ambito';
+
+  @override
+  String get hifzNumPrompts => 'Numero di brani';
+
+  @override
+  String get hifzNumQuestions => 'Numero di domande';
+
+  @override
+  String get hifzOralAyahsPrompt => 'Versetti da recitare dopo ogni spunto';
+
+  @override
+  String get hifzQuestionTypes => 'Tipi di domande';
+
+  @override
+  String get hifzTimedLabel => 'A tempo (30 s per domanda)';
+
+  @override
+  String get hifzStartExamBtn => 'Inizia esame';
+
+  @override
+  String get hifzRecentExams => 'Esami recenti';
+
+  @override
+  String get hifzPlayAgain => 'Riascolta';
+
+  @override
+  String get hifzCorrectFeedback => 'Corretto! ✓';
+
+  @override
+  String get hifzTimeUpFeedback => 'Tempo scaduto ⏱';
+
+  @override
+  String get hifzRightAnswerLabel => 'Risposta corretta:';
+
+  @override
+  String get hifzSeeResultBtn => 'Vedi risultato';
+
+  @override
+  String get hifzNextBtn => 'Avanti';
+
+  @override
+  String get hifzReadToStudent => 'Leggi questo versetto allo studente:';
+
+  @override
+  String hifzAskStudentContinue(String from, String to) {
+    return 'Chiedi allo studente di continuare dal versetto $from al $to a memoria.';
+  }
+
+  @override
+  String get hifzShowAnswerExaminer => 'Mostra la risposta all\'esaminatore';
+
+  @override
+  String get hifzScoreStudent => 'Valuta la recitazione dello studente:';
+
+  @override
+  String get hifzOralFlawless => 'Impeccabile';
+
+  @override
+  String get hifzOralHesitant => 'Esitante';
+
+  @override
+  String get hifzOralMistakes => 'Errori';
+
+  @override
+  String get hifzOralFailed => 'Fallito';
+
+  @override
+  String hifzOralScoreOf(String score, String total) {
+    return '$score su $total punti';
+  }
+
+  @override
+  String hifzQuizScoreOf(String score, String total) {
+    return '$score corrette su $total';
+  }
+
+  @override
+  String get hifzResultExcellent => 'Masha’Allah, memorizzazione solida 🌟';
+
+  @override
+  String get hifzResultGood => 'Bene — ripassa i punti deboli per fissarli.';
+
+  @override
+  String get hifzResultNeedsWork =>
+      'Va bene così — questo esame mostra cosa rinforzare. Tornerà presto.';
+
+  @override
+  String get hifzYourAverage => 'La tua media';
+
+  @override
+  String hifzYourMistakesCount(String count) {
+    return 'I tuoi errori ($count)';
+  }
+
+  @override
+  String get hifzMissedAddedNote =>
+      'Le porzioni sbagliate sono state aggiunte automaticamente al ripasso di oggi.';
+
+  @override
+  String get hifzSpotsToRevise => 'Punti da ripassare';
+
+  @override
+  String get hifzNewExamBtn => 'Nuovo esame';
+
+  @override
+  String hifzReviewNowCount(String count) {
+    return 'Ripassa ora ($count)';
+  }
+
+  @override
+  String get sahabaTitle => 'Indovina il Compagno';
+
+  @override
+  String get sahabaDiffEasy => 'Facile';
+
+  @override
+  String get sahabaDiffMedium => 'Medio';
+
+  @override
+  String get sahabaDiffHard => 'Difficile';
+
+  @override
+  String sahabaTodayDate(String date) {
+    return 'Oggi • $date';
+  }
+
+  @override
+  String sahabaYesterdayDate(String date) {
+    return 'Ieri • $date';
+  }
+
+  @override
+  String sahabaTwoDaysAgoDate(String date) {
+    return '2 giorni fa • $date';
+  }
+
+  @override
+  String sahabaDaysAgoDate(String days, String date) {
+    return '$days giorni fa • $date';
+  }
+
+  @override
+  String get sahabaGreetMorning => 'Buongiorno';
+
+  @override
+  String get sahabaGreetAfternoon => 'Buon pomeriggio';
+
+  @override
+  String get sahabaGreetEvening => 'Buonasera';
+
+  @override
+  String get sahabaJourneyBeginsTitle => 'Il tuo percorso inizia ora';
+
+  @override
+  String get sahabaJourneyBeginsBody =>
+      'Rispondi alla domanda di oggi per vincere la tua prima medaglia.';
+
+  @override
+  String sahabaStreakWaitingTitle(String days) {
+    return 'La tua serie di $days giorni ti aspetta';
+  }
+
+  @override
+  String get sahabaStreakWaitingBody =>
+      'Rispondi prima di mezzanotte per mantenerla e ottenere +5 punti bonus.';
+
+  @override
+  String get sahabaTodayReadyBody =>
+      'La domanda di oggi è pronta. Pochi minuti fanno la differenza.';
+
+  @override
+  String get sahabaChestReadyTitle => 'Il tuo forziere è pronto!';
+
+  @override
+  String get sahabaChestReadyBody =>
+      'Missioni giornaliere complete. Apri il forziere nell\'Arena per aiuti gratis.';
+
+  @override
+  String get sahabaAlmostRankTitle => 'Quasi un nuovo grado';
+
+  @override
+  String sahabaAlmostRankBody(String pts, String rank) {
+    return 'Solo $pts punti per raggiungere «$rank».';
+  }
+
+  @override
+  String sahabaMissedCountTitle(String count) {
+    return 'Hai $count domande perse';
+  }
+
+  @override
+  String get sahabaMissedCountBody =>
+      'Ogni risposta corretta, anche vecchia, sblocca una nuova medaglia.';
+
+  @override
+  String get sahabaOutstandingTitle => 'Eccellente';
+
+  @override
+  String sahabaOutstandingBody(String pct) {
+    return 'La tua precisione è del $pct% finora. Continua così!';
+  }
+
+  @override
+  String get sahabaWellDoneTodayTitle => 'Ben fatto oggi';
+
+  @override
+  String get sahabaWellDoneTodayBody =>
+      'Ogni domanda ti avvicina alle storie dei Compagni. A domani, insha’Allah.';
+
+  @override
+  String get sahabaSeerahRanks => 'Gradi della Sira';
+
+  @override
+  String get sahabaSeerahRanksSub =>
+      'Ogni risposta corretta ti avvicina al grado successivo';
+
+  @override
+  String get sahabaYourRankUpper => 'IL TUO GRADO';
+
+  @override
+  String get sahabaPointsUnit => 'punti';
+
+  @override
+  String get sahabaPtsShort => 'pt';
+
+  @override
+  String get sahabaHighestRankReached => '👑 Hai raggiunto il grado più alto';
+
+  @override
+  String sahabaPtsToRank(String pts, String rank) {
+    return '$pts pt per $rank';
+  }
+
+  @override
+  String get sahabaStatAnswered => 'Risposte';
+
+  @override
+  String get sahabaStatAccuracy => 'Precisione';
+
+  @override
+  String get sahabaStatMedals => 'Medaglie';
+
+  @override
+  String get sahabaArenaTitle => 'Arena delle Sfide';
+
+  @override
+  String get sahabaArenaDefaultSub =>
+      'Sfida dei 10 • Sopravvivenza • missioni e premi';
+
+  @override
+  String get sahabaArenaChestSub => '🎁 Il tuo forziere è pronto! Aprilo ora';
+
+  @override
+  String get sahabaArenaDailyWaiting => 'La tua Sfida dei 10 ti aspetta';
+
+  @override
+  String sahabaArenaDailyLeft(String left) {
+    return 'Completa la Sfida dei 10 • $left rimasti';
+  }
+
+  @override
+  String sahabaArenaSurvivalBest(String best) {
+    return 'Il tuo record sopravvivenza: $best';
+  }
+
+  @override
+  String get sahabaQuestionOfDay => '🎯 Domanda del giorno';
+
+  @override
+  String sahabaPlusPts(String pts) {
+    return '+$pts pt';
+  }
+
+  @override
+  String get sahabaWellDone => 'Ben fatto!';
+
+  @override
+  String get sahabaNotThisTime => 'Non questa volta';
+
+  @override
+  String sahabaAnswerPrefix(String answer) {
+    return 'Risposta: $answer';
+  }
+
+  @override
+  String get sahabaDidYouKnow => 'Lo sapevi?';
+
+  @override
+  String get sahabaNiceTry =>
+      'Bel tentativo! Ogni giorno è una nuova occasione 🌿';
+
+  @override
+  String sahabaMissedBtnLeft(String count) {
+    return 'Domanda persa ($count rimaste)';
+  }
+
+  @override
+  String get sahabaFinishedAll =>
+      '🎉 Hai completato tutto ciò che è disponibile';
+
+  @override
+  String get sahabaNewQuestionIn => 'Nuova domanda tra ';
+
+  @override
+  String get sahabaAcedToday => 'Hai superato la sfida di oggi!';
+
+  @override
+  String get sahabaAttemptDone => 'Tentativo di oggi terminato';
+
+  @override
+  String get sahabaKeepStreakTomorrow =>
+      'Torna domani per mantenere la serie 🔥';
+
+  @override
+  String get sahabaTomorrowNewChance =>
+      'Domani è una nuova occasione, insha’Allah';
+
+  @override
+  String get sahabaTomorrowQuestionIn => 'Domanda di domani tra ';
+
+  @override
+  String sahabaAnswerMissedBtn(String count) {
+    return 'Rispondi a una domanda persa ($count)';
+  }
+
+  @override
+  String get sahabaYourJourney => 'Il tuo percorso';
+
+  @override
+  String sahabaJourneySub(String days, String ok) {
+    return 'Ultimi $days giorni • $ok corrette';
+  }
+
+  @override
+  String sahabaMissedSectionTitle(String count) {
+    return '📅 Domande perse ($count)';
+  }
+
+  @override
+  String get sahabaMissedSectionSub =>
+      'Rispondi quando vuoi per metà punti e sblocca medaglie';
+
+  @override
+  String get sahabaStartBtn => 'Inizia';
+
+  @override
+  String get sahabaShowMoreBtn => 'Mostra altro';
+
+  @override
+  String get sahabaMedalsTitle => '🏅 Medaglie e premi';
+
+  @override
+  String get sahabaAllMedalsCollected =>
+      '👑 Hai raccolto tutte le medaglie, masha’Allah!';
+
+  @override
+  String get sahabaNextMedalHint =>
+      'Una risposta corretta sblocca la prossima medaglia';
+
+  @override
+  String sahabaLockedMedalSnack(String count) {
+    return '🔒 Ancora $count risposte corrette per sbloccare questa medaglia';
+  }
+
+  @override
+  String get sahabaCorrectExcl => 'Corretto!';
+
+  @override
+  String get sahabaNewMedal => 'Nuova medaglia';
+
+  @override
+  String get sahabaNewRankUnlocked => 'Nuovo grado sbloccato!';
+
+  @override
+  String get sahabaThanksBtn => 'Grazie!';
+
+  @override
+  String get sahabaMedalWord => 'Medaglia';
+
+  @override
+  String get sahabaYouBadge => 'Tu';
+
+  @override
+  String get sahabaStartingRank => 'Grado iniziale';
+
+  @override
+  String sahabaPointsToGo(String pts) {
+    return '$pts punti mancanti';
+  }
+
+  @override
+  String get sahabaGotItBadge => 'Indovinato';
+
+  @override
+  String get sahabaMissedBadge => 'Sbagliato';
+
+  @override
+  String sahabaDiffUpToast(String level) {
+    return 'Difficoltà aumentata: $level';
+  }
+
+  @override
+  String get sahabaCombo5Toast => 'COMBO! 5 di fila';
+
+  @override
+  String get sahabaOnFire3Toast => 'In fiamme! 3 di fila';
+
+  @override
+  String sahabaInARowToast(String count) {
+    return '$count di fila, fantastico!';
+  }
+
+  @override
+  String get sahabaLeaveTitle => 'Uscire dalla sfida?';
+
+  @override
+  String get sahabaLeaveDailyBody =>
+      'La domanda attuale conterà come sbagliata. Puoi continuare più tardi oggi. Il timer non si ferma.';
+
+  @override
+  String get sahabaLeaveSurvivalBody =>
+      'La partita attuale terminerà; il tuo record è già salvato. Il timer non si ferma.';
+
+  @override
+  String get sahabaKeepPlaying => 'Continua';
+
+  @override
+  String get sahabaLeaveBtn => 'Esci';
+
+  @override
+  String get sahabaArenaSubtitle =>
+      'Metti alla prova la tua conoscenza dei Compagni sotto pressione';
+
+  @override
+  String sahabaBestLabel(String best) {
+    return 'Record $best';
+  }
+
+  @override
+  String get sahabaSkipWord => 'Salta';
+
+  @override
+  String get sahabaDaily10Title => 'Sfida dei 10';
+
+  @override
+  String get sahabaDaily10Sub => 'Stesse domande per tutti • un tentativo';
+
+  @override
+  String sahabaContinueChallenge(String done, String total) {
+    return 'Continua • $done/$total';
+  }
+
+  @override
+  String get sahabaStartChallengeBtn => 'Inizia la sfida';
+
+  @override
+  String get sahabaDaily10Rule =>
+      '20 secondi a domanda. Uscire a metà conta come errore.';
+
+  @override
+  String get sahabaNextChallengeIn => 'Prossima sfida tra ';
+
+  @override
+  String get sahabaCopyChallengeFriends =>
+      'Copia il risultato e sfida gli amici';
+
+  @override
+  String get sahabaSurvivalTitle => 'Sopravvivenza';
+
+  @override
+  String get sahabaSurvivalDesc =>
+      '3 vite e domande sempre più difficili. Fin dove arriverai?';
+
+  @override
+  String get sahabaStartSurvivalBtn => 'Inizia sopravvivenza';
+
+  @override
+  String get sahabaDailyQuestsTitle => 'Missioni giornaliere';
+
+  @override
+  String get sahabaDailyQuestsSub => 'Completale tutte per aprire il forziere';
+
+  @override
+  String get sahabaQuestAnswerToday => 'Rispondi alla domanda di oggi';
+
+  @override
+  String get sahabaQuestFinishDaily10 => 'Completa la Sfida dei 10';
+
+  @override
+  String get sahabaQuest5InRow => '5 risposte giuste di fila';
+
+  @override
+  String get sahabaChestStreak => '🔥 Serie forzieri';
+
+  @override
+  String sahabaChestWeekHint(String progress) {
+    return '$progress/7 • grande forziere al giorno 7';
+  }
+
+  @override
+  String get sahabaChestOpenedToday => 'Forziere aperto oggi';
+
+  @override
+  String get sahabaOpenChestBtn => 'Apri forziere (aiuti gratis)';
+
+  @override
+  String get sahabaFinishQuestsChest => 'Completa le missioni per sbloccare';
+
+  @override
+  String get sahabaGetReady => 'Preparati…';
+
+  @override
+  String sahabaSecondsShort(String sec) {
+    return '$sec s';
+  }
+
+  @override
+  String sahabaQuestionNumOf(String num, String total) {
+    return 'Domanda $num di $total';
+  }
+
+  @override
+  String sahabaQuestionNum(String num) {
+    return 'Domanda $num';
+  }
+
+  @override
+  String get sahabaTimeIsUpExcl => 'Tempo scaduto!';
+
+  @override
+  String get sahabaWrongAnswer => 'Risposta sbagliata';
+
+  @override
+  String get sahabaResultsBtn => 'Risultati';
+
+  @override
+  String get sahabaGradePerfect => 'Perfetto!';
+
+  @override
+  String get sahabaGradeExcellent => 'Eccellente!';
+
+  @override
+  String get sahabaGradeGood => 'Ottimo lavoro';
+
+  @override
+  String get sahabaGradeTomorrow => 'Domani andrà meglio';
+
+  @override
+  String get sahabaGradeNewRecord => 'Nuovo record!';
+
+  @override
+  String get sahabaGradeChampion => 'Campione della Sira';
+
+  @override
+  String get sahabaGradeWarrior => 'Valoroso guerriero';
+
+  @override
+  String get sahabaGradeGoodStart => 'Un buon inizio';
+
+  @override
+  String get sahabaDaily10ResultTitle => 'Risultato Sfida dei 10';
+
+  @override
+  String get sahabaSurvivalOverTitle => 'Sopravvivenza terminata';
+
+  @override
+  String get sahabaPersonalBestBadge => 'Record personale';
+
+  @override
+  String get sahabaCombo5TodayBadge => 'Combo ×5 oggi';
+
+  @override
+  String get sahabaStatCorrect => 'Corrette';
+
+  @override
+  String get sahabaStatWrong => 'Sbagliate';
+
+  @override
+  String get sahabaStatYourBest => 'Il tuo record';
+
+  @override
+  String get sahabaStatTopStage => 'Livello max';
+
+  @override
+  String get sahabaPlayAgainBtn => 'Gioca ancora';
+
+  @override
+  String get sahabaBackToArena => 'Torna all\'Arena';
+
+  @override
+  String get sahabaGrandChest => 'Grande forziere!';
+
+  @override
+  String get sahabaChestOpened => 'Forziere aperto!';
+
+  @override
+  String sahabaChestStreakDays(String days) {
+    return '🔥 Serie forzieri: $days giorni';
+  }
+
+  @override
+  String get sahabaAwesomeBtn => 'Fantastico!';
+
+  @override
+  String get lifeUndoAction => 'Annulla';
+
+  @override
+  String get lifeRamadanTitle => 'Intenzioni di Ramadan';
+
+  @override
+  String get lifeRamadanCompletedToday =>
+      '🌙 MashaAllah! Hai completato le intenzioni di oggi';
+
+  @override
+  String get lifeIntentionRemoved => 'Intenzione rimossa';
+
+  @override
+  String get lifeSealTitle => 'Sigilla le tue intenzioni 🔒';
+
+  @override
+  String get lifeSealBody =>
+      'Le intenzioni sigillate restano nascoste fino al 1° Ramadan, poi si aprono per seguirle ogni giorno. Puoi sempre aggiungerne di nuove.';
+
+  @override
+  String get lifeNotYetBtn => 'Non ancora';
+
+  @override
+  String get lifeSealBtn => 'Sigilla';
+
+  @override
+  String get lifeNextRamadanTitle => 'Prossimo Ramadan 🌙';
+
+  @override
+  String lifeRollOverBody(String pct, String count) {
+    return 'Il tuo risultato ($pct%) sarà salvato. Riportare le $count intenzioni non completate al prossimo anno?';
+  }
+
+  @override
+  String get lifeStartFreshBtn => 'Ricomincia da zero';
+
+  @override
+  String get lifeCarryOverBtn => 'Riporta';
+
+  @override
+  String get lifeNewIntention => 'Nuova intenzione';
+
+  @override
+  String get lifeEditIntention => 'Modifica intenzione';
+
+  @override
+  String get lifeIntentionHint => 'es. Completare il Corano due volte';
+
+  @override
+  String get lifeTrackDailyTitle => 'Seguila ogni giorno di Ramadan';
+
+  @override
+  String get lifeTrackDailySub => '30 caselle, una al giorno';
+
+  @override
+  String get lifeOneTimeGoalSub => 'Obiettivo singolo';
+
+  @override
+  String get lifeQuickIdeas => 'Idee rapide';
+
+  @override
+  String get lifeWriteFirstIntention =>
+      'Scrivi la tua prima intenzione.\nOgnuna è un punto da seguire e modificare.';
+
+  @override
+  String get lifeAddOneTap => 'Aggiungi con un tocco';
+
+  @override
+  String lifeUntilRamadan(String year) {
+    return 'Al Ramadan $year E';
+  }
+
+  @override
+  String get lifeDaysWord => 'giorni';
+
+  @override
+  String get lifePrepareRamadanSub =>
+      'Preparati ora; chi pianifica il Ramadan lo accoglie con cuore sereno e intenzioni chiare.';
+
+  @override
+  String lifeSealedWaiting(String count) {
+    return '🔒 $count intenzioni sigillate attendono il 1° Ramadan';
+  }
+
+  @override
+  String get lifeSealWrittenBtn => 'Sigilla intenzioni scritte';
+
+  @override
+  String get lifeRamadanKareem => 'Ramadan Kareem 🌙';
+
+  @override
+  String lifeDayOf30(String day) {
+    return 'Giorno $day di 30';
+  }
+
+  @override
+  String get lifeLastTenBanner =>
+      '🌟 Le ultime dieci notti: impegnati e cerca Laylat al-Qadr nelle notti dispari.';
+
+  @override
+  String get lifeSmallDeedToday => 'Piccola buona azione oggi';
+
+  @override
+  String get lifeEidMubarakHeading => '🌙 Eid Mubarak. Com\'è andata?';
+
+  @override
+  String get lifeAfterMsgGreat =>
+      'MashaAllah! Un Ramadan fruttuoso. Che Allah ti mantenga saldo dopo.';
+
+  @override
+  String get lifeAfterMsgGood =>
+      'Buoni passi. Ciò che manca si recupera con la costanza dopo il Ramadan.';
+
+  @override
+  String get lifeAfterMsgGentle =>
+      'Non rattristarti; Allah ama le azioni piccole e costanti. Ricomincia al prossimo Ramadan.';
+
+  @override
+  String get lifeWriteNextRamadan => 'Scrivi per il prossimo Ramadan';
+
+  @override
+  String get lifeNoIntentionsThisYear =>
+      'Nessuna intenzione quest\'anno. Inizia ora per il prossimo Ramadan.';
+
+  @override
+  String get lifePastRamadans => 'I tuoi Ramadan passati';
+
+  @override
+  String lifeIntentionsCount(String count) {
+    return '$count intenzioni';
+  }
+
+  @override
+  String get lifeSealedIntention => 'Intenzione sigillata';
+
+  @override
+  String get lifeDailyFreq => 'Giornaliera';
+
+  @override
+  String get lifeOnceFreq => 'Una volta';
+
+  @override
+  String get lifeYourAgeTitle => 'Alla tua età';
+
+  @override
+  String lifeGoalAtAge(String age) {
+    return 'Il mio obiettivo a $age anni';
+  }
+
+  @override
+  String get lifeGoalYearHint => 'Cosa vuoi realizzare quest\'anno?';
+
+  @override
+  String get lifeChangeBirthDate => 'Cambia data di nascita';
+
+  @override
+  String get lifeGridTitle => 'La griglia della tua vita';
+
+  @override
+  String get lifeGridSub =>
+      'Ogni cerchio è un anno. Quelli dorati custodiscono storie. Tocca un anno.';
+
+  @override
+  String get lifeDuaFortyTitle => 'Invocazione dei quarant\'anni';
+
+  @override
+  String get lifeHadithLifespan =>
+      '«L\'età della mia Ummah è tra sessanta e settanta anni, pochi la superano.» — al-Tirmidhi';
+
+  @override
+  String get lifeAgesApproxNote =>
+      'Le età sono approssimative; gli storici divergono su alcune.';
+
+  @override
+  String get lifeAgeIntro =>
+      'Scopri cosa fecero i Compagni e gli studiosi alla tua età';
+
+  @override
+  String get lifePickBirthDate => 'Scegli la data di nascita';
+
+  @override
+  String get lifeChirp1 =>
+      'Ogni giorno è un\'opportunità. Chiediti: cosa ne ho fatto?';
+
+  @override
+  String get lifeChirp2 =>
+      'I Compagni erano umani come te; hanno solo iniziato presto.';
+
+  @override
+  String get lifeChirp3 => 'Cogli la tua giovinezza prima della vecchiaia.';
+
+  @override
+  String get lifeHappyBirthday =>
+      '🎂 Buon compleanno! Nuovo anno, nuovo obiettivo';
+
+  @override
+  String get lifeYouAreLabel => 'Hai';
+
+  @override
+  String get lifeYearsUnit => 'anni';
+
+  @override
+  String get lifeDaysLived => 'giorni vissuti';
+
+  @override
+  String get lifePrayersPassed => 'preghiere';
+
+  @override
+  String get lifeRamadansPassed => 'Ramadan';
+
+  @override
+  String lifeDaysToBirthday(String days) {
+    return '$days giorni al tuo compleanno';
+  }
+
+  @override
+  String lifeRoleModelOfDay(String age) {
+    return 'Modello del giorno · $age anni';
+  }
+
+  @override
+  String get lifeSavedFilter => 'Salvati';
+
+  @override
+  String get lifeSavedStoriesTitle => '⭐ Le tue storie salvate';
+
+  @override
+  String lifeAtAgeHeading(String age) {
+    return 'A $age anni';
+  }
+
+  @override
+  String get lifeYourAgeTag => ' (tu)';
+
+  @override
+  String get lifeNothingSavedYet =>
+      'Nulla di salvato. Tocca ⭐ su qualsiasi storia.';
+
+  @override
+  String get lifeNoStoryAtAge =>
+      'Nessuna storia a questa età, ma ecco le più vicine:';
+
+  @override
+  String lifeAgeTagShort(String age) {
+    return '$age anni';
+  }
+
+  @override
+  String get lifeWhatLiesAhead => 'Cosa ti aspetta';
+
+  @override
+  String get lifeGoalThisYear => 'Il mio obiettivo per quest\'anno';
+
+  @override
+  String get lifeWriteOneGoalHint =>
+      'Scrivi un obiettivo a cui impegnarti a questa età';
+
+  @override
+  String get lifeGoalYearPassed =>
+      'È passato un anno. Ce l\'hai fatta? Tocca per un nuovo obiettivo';
+
+  @override
+  String get lifeDuaJarTitle => 'Barattolo delle Suppliche';
+
+  @override
+  String get lifeJarFullSnack =>
+      '🫙 Il tuo barattolo è pieno oggi. Che Allah accetti';
+
+  @override
+  String get lifeWhoPrayFor => 'Per chi vorresti pregare?';
+
+  @override
+  String get lifeNameOrDescHint => 'Un nome o descrizione';
+
+  @override
+  String get lifeAddToJarBtn => 'Aggiungi al barattolo';
+
+  @override
+  String get lifeRemovedFromJar => 'Rimosso dal barattolo';
+
+  @override
+  String get lifeAddSomeoneBtn => 'Aggiungi qualcuno';
+
+  @override
+  String get lifeJarEmptyTitle => 'Il tuo barattolo è vuoto';
+
+  @override
+  String lifePrayedForCount(String done, String total) {
+    return 'Pregato per $done di $total';
+  }
+
+  @override
+  String lifeBestStreakColon(String best) {
+    return 'Miglior serie: $best';
+  }
+
+  @override
+  String get lifePrayedForAllBtn => 'Pregato per tutti 🤲';
+
+  @override
+  String get lifeTodayJarComplete => '✨ Barattolo di oggi completo';
+
+  @override
+  String get lifeSuggestedDuaTap => 'Supplica suggerita · tocca per un\'altra';
+
+  @override
+  String get lifeJarEmptyBody =>
+      'Aggiungi le persone care e torna ogni giorno a pregare per loro. La supplica in assenza è esaudita e un angelo dice: «Amin, e altrettanto per te.»';
+
+  @override
+  String lifePrayedTimes(String count) {
+    return 'Pregato $count volte';
+  }
+
+  @override
+  String get lifeBlessingsTitle => 'Benedizioni quotidiane';
+
+  @override
+  String get lifeBlessingsCompleteSnack =>
+      '🌴 Alhamdulillah, le 3 benedizioni di oggi sono complete';
+
+  @override
+  String get lifeNoOldBlessings =>
+      'Nessuna benedizione passata ancora. Torna domani per i ricordi.';
+
+  @override
+  String get lifeStageSeed => 'Seme di gratitudine';
+
+  @override
+  String get lifeStageSprout => 'Germoglio di gratitudine';
+
+  @override
+  String get lifeStageTree => 'Albero di gratitudine';
+
+  @override
+  String get lifeStagePalm => 'Palma di gratitudine';
+
+  @override
+  String lifeBlessingsCounted(String count) {
+    return '$count benedizioni contate';
+  }
+
+  @override
+  String lifeTodayBlessingsHeading(String count, String max) {
+    return 'Benedizioni di oggi ($count/$max)';
+  }
+
+  @override
+  String get lifeBlessingsVerseNote =>
+      '«Se voleste contare le grazie di Allah, non potreste enumerarle.» (16:18)\nLe sue benedizioni sono infinite; ne annotiamo tre al giorno solo per ricordare la Sua grazia.';
+
+  @override
+  String get lifeAlhamdulillahForHint => 'Alhamdulillah per…';
+
+  @override
+  String get lifeBlessingsDoneBanner =>
+      'Alhamdulillah, hai annotato 3 benedizioni oggi — e le grazie di Allah non finiscono mai. A domani con cuore grato.';
+
+  @override
+  String get lifeRemindOldBlessing => '💌 Ricordami una benedizione passata';
+
+  @override
+  String get lifePreviousDays => 'Giorni precedenti';
+
+  @override
+  String get ghazawatTitle => 'Campagne del Profeta ﷺ';
+
+  @override
+  String get ghazawatExperimentalBadge => 'Sperimentale';
+
+  @override
+  String get ghazawatSoonBadge => 'Presto';
+
+  @override
+  String get ghazawatIntroBanner =>
+      'Sperimentale: scene animate sulla mappa. Simulazione immaginaria; il Profeta ﷺ, i Compagni e gli angeli non sono mai raffigurati.';
+
+  @override
+  String get ghazwaBadrName => 'La Battaglia di Badr';
+
+  @override
+  String get ghazwaUhudName => 'La Battaglia di Uhud';
+
+  @override
+  String get ghazwaKhandaqName => 'La Battaglia del Fossato';
+
+  @override
+  String get ghazwaFathName => 'La Conquista della Mecca';
+
+  @override
+  String get ghazwaHunaynName => 'La Battaglia di Hunayn';
+
+  @override
+  String get ghazwaMuslimsSide => 'Musulmani';
+
+  @override
+  String get ghazwaQurayshSide => 'Quraysh';
+
+  @override
+  String get ghazwaConfederatesSide => 'Confederati';
+
+  @override
+  String get ghazwaIdolsSide => 'Idoli';
+
+  @override
+  String get ghazwaMartyrsLabel => 'Martiri';
+
+  @override
+  String get ghazwaSlainLabel => 'Caduti';
+
+  @override
+  String get ghazwaCaptivesLabel => 'Prigionieri';
+
+  @override
+  String get ghazwaSlainKhandama => 'Caduti a Khandama';
+
+  @override
+  String ghazwaSceneNum(String num) {
+    return 'SCENA $num';
+  }
+
+  @override
+  String get ghazwaDisclaimer1 =>
+      'Simulazione immaginaria: il Profeta ﷺ, i Compagni e gli angeli non sono mai raffigurati; i soldati sono punti, la luce è un simbolo.';
+
+  @override
+  String get ghazwaDisclaimer2 =>
+      'Simulazione immaginaria: i soldati sono punti (ogni punto = due combattenti), la luce è un simbolo.';
+
+  @override
+  String get ghazwaBadrEndTitle => 'Vittoria il 17 Ramadan';
+
+  @override
+  String get ghazwaBadrEndNote =>
+      '‘Ubayda ibn al-Harith è contato tra i quattordici: morì per le ferite dopo la battaglia.';
+
+  @override
+  String get ghazwaUhudEndTitle => 'Una lezione indimenticabile';
+
+  @override
+  String get ghazwaUhudArchersStat => 'arcieri lasciarono la postazione';
+
+  @override
+  String get ghazwaUhudEndNote =>
+      'Seguire gli ordini porta vittoria; abbandonarli ribalta le sorti. Uhud resta una lezione di pazienza e devozione.';
+
+  @override
+  String get ghazwaKhandaqEndTitle => 'Vittoria con pazienza e strategia';
+
+  @override
+  String get ghazwaKhandaqSiegeStat => 'notti d\'assedio';
+
+  @override
+  String get ghazwaKhandaqEndNote =>
+      'Un fossato scavato, la pazienza che li sostenne, l\'astuzia che divise i coalizzati e un vento che pose fine all\'assedio.';
+
+  @override
+  String get ghazwaFathEndTitle => 'La Grande Conquista';
+
+  @override
+  String get ghazwaFathIdolsStat => 'idoli abbattuti';
+
+  @override
+  String get ghazwaFathDaysStat => 'giorni alla Mecca';
+
+  @override
+  String get ghazwaFathEndNote =>
+      'Entrarono alla Mecca quasi senza combattere, ed egli disse agli abitanti: «Andate, siete liberi.»';
+
+  @override
+  String get weeklyShareTooltip => 'Condividi come immagine';
+
+  @override
+  String get weeklyEmptyPrompt =>
+      'Nessuna preghiera registrata questa settimana. Inizia dal tuo giardino nella Home 🌱';
+
+  @override
+  String get weeklyShareTreeBtn => 'Condividi il tuo albero settimanale';
+
+  @override
+  String get weeklyFridayNote =>
+      'Ogni venerdì sera ricevi una notifica con il tuo riepilogo settimanale.';
+
+  @override
+  String get ornamentScreenTitle => 'Ornamento del mese';
+
+  @override
+  String ornamentShareHeader(String month, String year) {
+    return 'Ornamento di $month $year E';
+  }
+
+  @override
+  String ornamentLitPrayers(String prayed, String possible) {
+    return 'Hai illuminato $prayed su $possible preghiere questo mese';
+  }
+
+  @override
+  String get ornamentDesc =>
+      'Ogni anello è una preghiera, ogni petalo un giorno. Più sei costante, più risplende. Condividilo o usalo come sfondo.';
+
+  @override
+  String get ornamentShareSaveBtn => 'Condividi / salva immagine';
+
+  @override
+  String get hijriEraSuffix => 'E';
 }

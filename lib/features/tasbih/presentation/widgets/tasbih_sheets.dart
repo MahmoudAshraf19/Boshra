@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/tasbih_data.dart';
 import '../../data/tasbih_haptics.dart';
 import '../../data/tasbih_store.dart';
@@ -95,22 +97,23 @@ class _BeadSwatch extends StatelessWidget {
 }
 
 Future<String?> _askText(BuildContext context, {required bool ar}) async {
+  final l10n = AppLocalizations.of(context)!;
   var text = '';
   final r = await showDialog<String>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(ar ? 'ذكر خاص بي' : 'My own dhikr'),
+      title: Text(l10n.tasbihMyOwnDhikr),
       content: TextField(
         autofocus: true,
         maxLength: 120,
         minLines: 1,
         maxLines: 3,
         onChanged: (v) => text = v,
-        decoration: InputDecoration(hintText: ar ? 'اكتب الذكر أو الدعاء' : 'Type your dhikr or dua'),
+        decoration: InputDecoration(hintText: l10n.tasbihTypeDhikrHint),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ar ? 'إلغاء' : 'Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, text.trim()), child: Text(ar ? 'إضافة' : 'Add')),
+        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, text.trim()), child: Text(l10n.addAction)),
       ],
     ),
   );
@@ -119,21 +122,22 @@ Future<String?> _askText(BuildContext context, {required bool ar}) async {
 }
 
 Future<int?> _askNumber(BuildContext context, {required bool ar}) async {
+  final l10n = AppLocalizations.of(context)!;
   var text = '';
   final r = await showDialog<int>(
     context: context,
     builder: (ctx) => AlertDialog(
-      title: Text(ar ? 'عدد مخصص' : 'Custom count'),
+      title: Text(l10n.tasbihCustomCountTitle),
       content: TextField(
         autofocus: true,
         keyboardType: TextInputType.number,
         maxLength: 6,
         onChanged: (v) => text = v,
-        decoration: InputDecoration(hintText: ar ? 'مثلًا ٧٠٠' : 'e.g. 700'),
+        decoration: InputDecoration(hintText: l10n.tasbihCustomCountHint),
       ),
       actions: [
-        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ar ? 'إلغاء' : 'Cancel')),
-        FilledButton(onPressed: () => Navigator.pop(ctx, int.tryParse(text.trim())), child: Text(ar ? 'تم' : 'Done')),
+        TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.cancel)),
+        FilledButton(onPressed: () => Navigator.pop(ctx, int.tryParse(text.trim())), child: Text(l10n.doneAction)),
       ],
     ),
   );
@@ -168,9 +172,11 @@ class _DhikrSheetState extends State<_DhikrSheet> {
   @override
   Widget build(BuildContext context) {
     final th = tsbThemeById(_s.themeId);
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     return _Frame(
       theme: th,
-      title: ar ? 'اختر الذكر' : 'Choose your dhikr',
+      title: l10n.tasbihChooseDhikr,
       child: ListView(
         padding: const EdgeInsets.fromLTRB(16, 4, 16, 20),
         shrinkWrap: true,
@@ -191,7 +197,7 @@ class _DhikrSheetState extends State<_DhikrSheet> {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    Text(ar ? 'ورد ما بعد الصلاة' : 'After-prayer set',
+                    Text(l10n.tasbihAfterPrayerSet,
                         style: TextStyle(color: th.ink, fontWeight: FontWeight.bold, fontSize: 16.5)),
                     const SizedBox(height: 3),
                     Text(
@@ -204,7 +210,7 @@ class _DhikrSheetState extends State<_DhikrSheet> {
               ]),
             ),
           ),
-          for (final d in _s.all) _tile(d, th),
+          for (final d in _s.all) _tile(d, th, l10n, lang),
           const SizedBox(height: 4),
           GestureDetector(
             onTap: () async {
@@ -222,7 +228,7 @@ class _DhikrSheetState extends State<_DhikrSheet> {
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(Icons.add_rounded, color: th.glow),
                 const SizedBox(width: 8),
-                Text(ar ? 'ذكر خاص بي' : 'My own dhikr', style: TextStyle(color: th.glow, fontWeight: FontWeight.w700)),
+                Text(l10n.tasbihMyOwnDhikr, style: TextStyle(color: th.glow, fontWeight: FontWeight.w700)),
               ]),
             ),
           ),
@@ -231,7 +237,7 @@ class _DhikrSheetState extends State<_DhikrSheet> {
     );
   }
 
-  Widget _tile(TsbDhikr d, TsbTheme th) {
+  Widget _tile(TsbDhikr d, TsbTheme th, AppLocalizations l10n, String lang) {
     final selected = d.id == _s.dhikrId;
     final today = _s.todayBy[d.id] ?? 0;
     final total = _s.lifetime[d.id] ?? 0;
@@ -253,9 +259,10 @@ class _DhikrSheetState extends State<_DhikrSheet> {
               if (!ar && !d.custom) Text(d.en, style: TextStyle(color: th.ink.withValues(alpha: 0.65), fontSize: 12.5)),
               const SizedBox(height: 4),
               Text(
-                ar
-                    ? 'اليوم ${tsbNum(today, true)} · الإجمالي ${tsbNum(total, true)}'
-                    : 'Today ${tsbNum(today, false)} · All-time ${tsbNum(total, false)}',
+                l10n.tasbihTodayAndAllTime(
+                  AppLocaleUtils.formatDigits(today, lang),
+                  AppLocaleUtils.formatDigits(total, lang),
+                ),
                 style: TextStyle(color: th.glow.withValues(alpha: 0.85), fontSize: 12),
               ),
               if (selected && d.fadlAr.isNotEmpty) ...[
@@ -274,11 +281,11 @@ class _DhikrSheetState extends State<_DhikrSheet> {
                 final ok = await showDialog<bool>(
                   context: context,
                   builder: (ctx) => AlertDialog(
-                    title: Text(ar ? 'حذف هذا الذكر؟' : 'Delete this dhikr?'),
-                    content: Text(ar ? 'سيبقى إجمالي تسبيحك محفوظًا في الإحصائيات.' : 'Your all-time total stays in the statistics.'),
+                    title: Text(l10n.tasbihDeleteDhikrTitle),
+                    content: Text(l10n.tasbihRestartBody),
                     actions: [
-                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(ar ? 'إلغاء' : 'Cancel')),
-                      FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(ar ? 'حذف' : 'Delete')),
+                      TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(l10n.cancel)),
+                      FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(l10n.deleteAction)),
                     ],
                   ),
                 );
@@ -302,11 +309,13 @@ Future<int?> showTsbTargetSheet(BuildContext context, {required bool ar, require
   return showModalBottomSheet<int>(
     context: context,
     backgroundColor: Colors.transparent,
-    builder: (_) {
+    builder: (sheetCtx) {
       final th = tsbThemeById(TasbihStore.I.themeId);
+      final l10n = AppLocalizations.of(sheetCtx)!;
+      final lang = Localizations.localeOf(sheetCtx).languageCode;
       return _Frame(
         theme: th,
-        title: ar ? 'كم مرة في الجولة؟' : 'Round size',
+        title: l10n.tasbihRoundSizeTitle,
         child: SingleChildScrollView(
           padding: const EdgeInsets.fromLTRB(16, 6, 16, 22),
           child: Builder(builder: (ctx) {
@@ -316,14 +325,14 @@ Future<int?> showTsbTargetSheet(BuildContext context, {required bool ar, require
                 TsbPill(
                   theme: th,
                   selected: t == current,
-                  label: t == 0 ? (ar ? 'مفتوح ∞' : 'Open ∞') : tsbNum(t, ar),
+                  label: t == 0 ? l10n.tasbihOpenInfinity : AppLocaleUtils.formatDigits(t, lang),
                   onTap: () => Navigator.pop(ctx, t),
                 ),
               TsbPill(
                 theme: th,
                 icon: Icons.edit_rounded,
                 selected: custom,
-                label: custom ? tsbNum(current, ar) : (ar ? 'مخصص' : 'Custom'),
+                label: custom ? AppLocaleUtils.formatDigits(current, lang) : l10n.tasbihCustomLabel,
                 onTap: () async {
                   final n = await _askNumber(ctx, ar: ar);
                   if (n != null && ctx.mounted) Navigator.pop(ctx, n);
@@ -389,16 +398,18 @@ class _SettingsSheetState extends State<_SettingsSheet> {
   @override
   Widget build(BuildContext context) {
     final th = tsbThemeById(_s.themeId);
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     final life = _s.lifetimeTotal;
     return _Frame(
       theme: th,
-      title: ar ? 'إعدادات المسبحة' : 'Tasbih settings',
+      title: l10n.tasbihSettingsTitle,
       child: SingleChildScrollView(
         padding: const EdgeInsets.fromLTRB(18, 0, 18, 24),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          _label(th, ar ? 'الاهتزاز مع كل حبّة' : 'Haptics on every bead'),
+          _label(th, l10n.tasbihHapticsLabel),
           Wrap(spacing: 10, runSpacing: 10, children: [
-            for (final (i, l) in [(0, ar ? 'إيقاف' : 'Off'), (1, ar ? 'خفيف' : 'Soft'), (2, ar ? 'قوي' : 'Strong')])
+            for (final (i, l) in [(0, l10n.tasbihHapticOff), (1, l10n.tasbihHapticSoft), (2, l10n.tasbihHapticStrong)])
               TsbPill(
                 theme: th,
                 selected: _s.haptic == i,
@@ -412,7 +423,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
           ]),
           const SizedBox(height: 6),
           Row(children: [
-            Expanded(child: Text(ar ? 'صوت نقرة خفيف' : 'Soft click sound', style: TextStyle(color: th.ink, fontSize: 15))),
+            Expanded(child: Text(l10n.tasbihClickSound, style: TextStyle(color: th.ink, fontSize: 15))),
             Switch(
               value: _s.tick,
               thumbColor: WidgetStatePropertyAll(th.ink),
@@ -423,20 +434,20 @@ class _SettingsSheetState extends State<_SettingsSheet> {
               },
             ),
           ]),
-          _label(th, ar ? 'هدفك اليومي' : 'Daily goal'),
+          _label(th, l10n.tasbihDailyGoalLabel),
           Wrap(spacing: 10, runSpacing: 10, children: [
             for (final g in kTsbGoals)
               TsbPill(
                 theme: th,
                 selected: _s.goal == g,
-                label: tsbNum(g, ar),
+                label: AppLocaleUtils.formatDigits(g, lang),
                 onTap: () {
                   _s.setGoal(g);
                   _changed();
                 },
               ),
           ]),
-          _label(th, ar ? 'خامة الخرز — تُفتح بالأهداف والأوسمة' : 'Bead material — unlocked by goals & badges'),
+          _label(th, l10n.tasbihBeadMaterialLabel),
           SizedBox(
             height: 100,
             child: ListView.separated(
@@ -473,7 +484,7 @@ class _SettingsSheetState extends State<_SettingsSheet> {
                               child: Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 5, vertical: 1),
                                 decoration: BoxDecoration(color: th.glow, borderRadius: BorderRadius.circular(8)),
-                                child: Text(ar ? 'جديد' : 'New', style: TextStyle(color: th.bg2, fontSize: 9.5, fontWeight: FontWeight.bold)),
+                                child: Text(l10n.tasbihNewTag, style: TextStyle(color: th.bg2, fontSize: 9.5, fontWeight: FontWeight.bold)),
                               ),
                             ),
                         ]),
@@ -527,6 +538,7 @@ class _BadgeSheetState extends State<_BadgeSheet> {
   @override
   Widget build(BuildContext context) {
     final th = tsbThemeById(_s.themeId);
+    final l10n = AppLocalizations.of(context)!;
     final b = widget.badge;
     final got = _s.earned(b);
     final prog = _s.progress(b);
@@ -563,7 +575,7 @@ class _BadgeSheetState extends State<_BadgeSheet> {
           const SizedBox(height: 6),
           Text(
             got
-                ? (ar ? 'مبروك — وسام مكتمل ✓' : 'Congratulations — badge earned ✓')
+                ? l10n.tasbihBadgeEarned
                 : '${tsbNum(prog, ar)} / ${tsbNum(b.target, ar)} ${tsbMetricUnit(b.metric, ar)}',
             style: TextStyle(color: th.ink.withValues(alpha: 0.75), fontSize: 13),
           ),
@@ -571,7 +583,7 @@ class _BadgeSheetState extends State<_BadgeSheet> {
             const SizedBox(height: 18),
             Align(
               alignment: AlignmentDirectional.centerStart,
-              child: Text(ar ? 'جوائز هذا الوسام' : 'Gifts of this badge', style: TextStyle(color: th.ink.withValues(alpha: 0.7), fontWeight: FontWeight.w700, fontSize: 13.5)),
+              child: Text(l10n.tasbihBadgeGiftsTitle, style: TextStyle(color: th.ink.withValues(alpha: 0.7), fontWeight: FontWeight.w700, fontSize: 13.5)),
             ),
             const SizedBox(height: 8),
             if (reward != null)
@@ -592,7 +604,7 @@ class _BadgeSheetState extends State<_BadgeSheet> {
                               widget.onChanged();
                               Navigator.pop(context);
                             },
-                            child: Text(ar ? 'استخدمها' : 'Use it', style: TextStyle(color: th.glow, fontWeight: FontWeight.bold)),
+                            child: Text(l10n.tasbihUseItAction, style: TextStyle(color: th.glow, fontWeight: FontWeight.bold)),
                           )
                   else
                     Icon(Icons.lock_rounded, size: 18, color: th.ink.withValues(alpha: 0.5)),

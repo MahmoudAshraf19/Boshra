@@ -86,7 +86,7 @@ class PL {
       'ur': 'تخیلی منظر',
     },
     'imagined_note': {
-      'ar': 'كل المشاهد تخيّلية للتوضيح فقط. لا تُصوَّر ملامح الأنبياء؛ يظهر نبيّ الله نوح ﵇ جسدَ نورٍ بلا ملامح.',
+      'ar': 'كل المشاهد تخيّلية للتوضيح فقط. لا تُصوَّر ملامح الأنبياء؛ يظهر نبيّ الله نوح عليه السلام جسدَ نورٍ بلا ملامح.',
       'en': 'All scenes are imaginary illustrations. Prophets are never depicted with faces — Noah (peace be upon him) appears only as a body of light.',
       'es': 'Todas las escenas son ilustraciones imaginarias. Los profetas no se representan con rostro: Noé (la paz sea con él) aparece solo como un cuerpo de luz.',
       'fa': 'همهٔ صحنه‌ها تصویرسازی خیالی‌اند. پیامبران بدون چهره نشان داده می‌شوند؛ نوح (ع) فقط پیکری از نور است.',
@@ -335,7 +335,7 @@ class PL {
       'it': 'Ciò che si sa e ciò che non è precisato', 'ur': 'کیا معلوم ہے اور کیا نہیں',
     },
     'story_done': {
-      'ar': 'أتممتَ قصة نوح ﵇', 'en': 'You completed the story of Noah',
+      'ar': 'أتممتَ قصة نوح عليه السلام', 'en': 'You completed the story of Noah',
       'es': 'Completaste la historia de Noé', 'fa': 'داستان نوح را تمام کردید',
       'fr': 'Vous avez terminé le récit de Noé', 'hi': 'आपने नूह की कहानी पूरी की',
       'it': 'Hai completato la storia di Noè', 'ur': 'آپ نے نوح علیہ السلام کا قصہ مکمل کیا',
@@ -358,6 +358,12 @@ class PL {
     'sources_note': {
       'ar': 'المصادر: القرآن الكريم وصحيح البخاري، مع الاستئناس بتفسير ابن كثير والطبري. ما لم يثبت لم نذكره كحقيقة.',
       'en': 'Sources: the Qur’an and Sahih al-Bukhari, with Ibn Kathir and al-Tabari for context. Unverified details are not presented as fact.',
+      'es': 'Fuentes: el Corán y Sahih al-Bujari, con Ibn Kazir y al-Tabari como contexto. Los detalles no verificados no se presentan como hechos.',
+      'fa': 'منابع: قرآن کریم و صحیح بخاری، با بهره از تفسیر ابن کثیر و طبری. جزئیات ثابت‌نشده به‌عنوان حقیقت ذکر نشده‌اند.',
+      'fr': 'Sources : le Coran et Sahih al-Boukhari, avec Ibn Kathir et al-Tabari pour le contexte. Les détails non vérifiés ne sont pas présentés comme des faits.',
+      'hi': 'स्रोत: क़ुरआन और सहीह बुख़ारी, संदर्भ के लिए इब्न कसीर और तबरी। अप्रमाणित विवरण तथ्य के रूप में नहीं दिए गए हैं।',
+      'it': 'Fonti: il Corano e Sahih al-Bukhari, con Ibn Kathir e al-Tabari per il contesto. I dettagli non verificati non sono presentati come fatti.',
+      'ur': 'مآخذ: قرآنِ کریم اور صحیح بخاری، سیاق کے لیے تفسیر ابنِ کثیر اور طبری۔ غیر ثابت شدہ تفصیلات کو حقیقت کے طور پر بیان نہیں کیا گیا۔',
     },
     'quizzes': {
       'ar': 'الاختبارات', 'en': 'Quizzes', 'es': 'Cuestionarios', 'fa': 'آزمون‌ها',

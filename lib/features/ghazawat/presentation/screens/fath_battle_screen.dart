@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import 'package:boshra/core/utils/app_locale_utils.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../data/badr_content.dart' show CaptionKind;
 import '../../data/fath_content.dart';
 import '../../engine/badr_painter.dart' show BadrColors;
@@ -106,7 +108,9 @@ class _FathBattleScreenState extends State<FathBattleScreen> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
+    final rtl = AppLocaleUtils.isRtlCode(lang);
     final mq = MediaQuery.of(context);
     final top = mq.padding.top + 112;
     final bottom = mq.padding.bottom + 236;
@@ -114,7 +118,7 @@ class _FathBattleScreenState extends State<FathBattleScreen> with SingleTickerPr
     return Scaffold(
       backgroundColor: BadrColors.bg0,
       body: Directionality(
-        textDirection: ar ? TextDirection.rtl : TextDirection.ltr,
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
         child: Stack(
           children: [
             Positioned.fill(
@@ -182,6 +186,8 @@ class _TopHud extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final sim = FathSim.instance;
     return Container(
       padding: EdgeInsets.fromLTRB(8, MediaQuery.of(context).padding.top + 4, 12, 10),
@@ -199,11 +205,11 @@ class _TopHud extends StatelessWidget {
             children: [
               IconButton(
                 onPressed: onBack,
-                icon: Icon(ar ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, color: Colors.white),
+                icon: Icon(rtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, color: Colors.white),
               ),
               Expanded(
                 child: Text(
-                  ar ? 'فتح مكة' : 'The Conquest of Makkah',
+                  l10n.ghazwaFathName,
                   style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -215,7 +221,7 @@ class _TopHud extends StatelessWidget {
                   border: Border.all(color: BadrColors.gold.withAlpha(150)),
                 ),
                 child: Text(
-                  ar ? 'تجريبي' : 'Experimental',
+                  l10n.ghazawatExperimentalBadge,
                   style: const TextStyle(color: BadrColors.gold, fontSize: 11, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -237,12 +243,12 @@ class _TopHud extends StatelessWidget {
                     Expanded(
                       child: _Side(
                         color: BadrColors.muslim,
-                        title: ar ? 'المسلمون' : 'Muslims',
+                        title: l10n.ghazwaMuslimsSide,
                         now: mNow,
                         total: 10000,
                         chips: [
-                          if (mDead > 0) _chip(ar ? 'شهداء' : 'Martyrs', mDead, BadrColors.muslim),
-                          if (qDead > 0) _chip(ar ? 'قتلى الخندمة' : 'Slain at Khandama', qDead, BadrColors.quraysh),
+                          if (mDead > 0) _chip(l10n.ghazwaMartyrsLabel, mDead, BadrColors.muslim),
+                          if (qDead > 0) _chip(l10n.ghazwaSlainKhandama, qDead, BadrColors.quraysh),
                         ],
                         visible: showM,
                       ),
@@ -251,7 +257,7 @@ class _TopHud extends StatelessWidget {
                     Expanded(
                       child: _Side(
                         color: BadrColors.gold,
-                        title: ar ? 'الأصنام' : 'Idols',
+                        title: l10n.ghazwaIdolsSide,
                         now: qNow,
                         total: 360,
                         chips: const [],
@@ -357,6 +363,7 @@ class _Cards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final ch = FathContent.chapterAt(t);
     final into = t - ch.start;
     // title card for the first ~3.2 s of each chapter (and the intro title)
@@ -380,7 +387,7 @@ class _Cards extends StatelessWidget {
                 children: [
                   if (ch.index > 0)
                     Text(
-                      ar ? 'المشهد ${ch.index}' : 'SCENE ${ch.index}',
+                      l10n.ghazwaSceneNum('${ch.index}'),
                       style: const TextStyle(color: BadrColors.gold, fontSize: 12, letterSpacing: 2, fontWeight: FontWeight.w700),
                     ),
                   const SizedBox(height: 4),
@@ -402,9 +409,7 @@ class _Cards extends StatelessWidget {
                   if (ch.index == 0) ...[
                     const SizedBox(height: 14),
                     Text(
-                      ar
-                          ? 'محاكاة تخيّلية — لا تُصوَّر فيها الذات الشريفة ولا الصحابة ولا الملائكة؛ الجنود نقاط (كل نقطة = مقاتلان)، والنور رمز.'
-                          : 'An imaginary simulation — the Prophet ﷺ, the Companions and the angels are never depicted: soldiers are dots (each dot = two fighters), light is a symbol.',
+                      l10n.ghazwaDisclaimer2,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white54, fontSize: 11.5, height: 1.5),
                     ),
@@ -427,29 +432,27 @@ class _Cards extends StatelessWidget {
                     const Icon(Icons.auto_awesome_rounded, color: BadrColors.gold, size: 30),
                     const SizedBox(height: 8),
                     Text(
-                      ar ? 'الفتح الأعظم' : 'The Greatest Conquest',
+                      l10n.ghazwaFathEndTitle,
                       style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 18),
                     Row(
                       children: [
-                        Expanded(child: _stat('10000', ar ? 'مسلم' : 'Muslims', BadrColors.muslim)),
-                        Expanded(child: _stat('360', ar ? 'صنمًا هُدمت' : 'idols brought down', BadrColors.captive)),
+                        Expanded(child: _stat('10000', l10n.ghazwaMuslimsSide, BadrColors.muslim)),
+                        Expanded(child: _stat('360', l10n.ghazwaFathIdolsStat, BadrColors.captive)),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Row(
                       children: [
-                        Expanded(child: _stat('2', ar ? 'شهيدان' : 'martyrs', BadrColors.muslim)),
-                        Expanded(child: _stat('12', ar ? 'قتلى (الخندمة)' : 'slain (Khandama)', BadrColors.quraysh)),
-                        Expanded(child: _stat('19', ar ? 'يومًا في مكة' : 'days in Makkah', BadrColors.captive)),
+                        Expanded(child: _stat('2', l10n.ghazwaMartyrsLabel, BadrColors.muslim)),
+                        Expanded(child: _stat('12', l10n.ghazwaSlainKhandama, BadrColors.quraysh)),
+                        Expanded(child: _stat('19', l10n.ghazwaFathDaysStat, BadrColors.captive)),
                       ],
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      ar
-                          ? 'دخلوا مكة بلا حرب تُذكر، وقالها النبي ﷺ لأهلها: «اذهبوا فأنتم الطلقاء».'
-                          : 'They entered Makkah with almost no fighting — and he said to its people: “Go — you are free.”',
+                      l10n.ghazwaFathEndNote,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white54, fontSize: 12, height: 1.5),
                     ),

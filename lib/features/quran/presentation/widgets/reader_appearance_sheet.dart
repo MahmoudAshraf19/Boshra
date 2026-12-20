@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../data/quran_i18n.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/quran_text_source.dart';
 import '../../data/reader_settings.dart';
 import '../../data/tajweed/tajweed_source.dart';
@@ -19,25 +19,19 @@ Future<void> showReaderAppearanceSheet(BuildContext host) {
 class _AppearanceSheet extends StatelessWidget {
   const _AppearanceSheet();
 
-  static String _themeAr(ReaderTheme t) => switch (t) {
-        ReaderTheme.auto => 'تلقائي',
-        ReaderTheme.paper => 'ورقي دافئ',
-        ReaderTheme.warmNight => 'ليل دافئ',
-        ReaderTheme.black => 'أسود',
-        ReaderTheme.sky => 'مع السماء',
-      };
-  static String _themeEn(ReaderTheme t) => switch (t) {
-        ReaderTheme.auto => 'Auto',
-        ReaderTheme.paper => 'Warm paper',
-        ReaderTheme.warmNight => 'Warm night',
-        ReaderTheme.black => 'Black',
-        ReaderTheme.sky => 'Follow the sky',
+  static String _themeLabel(AppLocalizations l10n, ReaderTheme t) => switch (t) {
+        ReaderTheme.auto => l10n.readerThemeAuto,
+        ReaderTheme.paper => l10n.readerThemePaper,
+        ReaderTheme.warmNight => l10n.readerThemeWarmNight,
+        ReaderTheme.black => l10n.readerThemeBlack,
+        ReaderTheme.sky => l10n.readerThemeSky,
       };
 
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
     final sample = QuranTextSource.surah(1).ayahs[1].text;
 
     Widget title(String t) => Padding(
@@ -70,11 +64,11 @@ class _AppearanceSheet extends StatelessWidget {
                         color: p.fg)),
               ),
 
-              title(context.qt('الخلفية', 'Background')),
+              title(l10n.readerBgLabel),
               Wrap(spacing: 8, runSpacing: 4, children: [
                 for (final t in ReaderTheme.values)
                   ChoiceChip(
-                    label: Text(ar ? _themeAr(t) : _themeEn(t)),
+                    label: Text(_themeLabel(l10n, t)),
                     selected: ReaderSettings.theme.value == t,
                     onSelected: (_) => ReaderSettings.setTheme(t),
                   ),
@@ -83,12 +77,11 @@ class _AppearanceSheet extends StatelessWidget {
                 Padding(
                   padding: const EdgeInsets.only(top: 6),
                   child: Text(
-                      context.qt('يتحوّل تلقائيًا لخلفية ليلية دافئة بعد المغرب وحتى الفجر حسب موقعك.',
-                          'Switches to a warm night page after Maghrib until Fajr, based on your location.'),
+                      l10n.readerThemeSkyHint,
                       style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
                 ),
 
-              title(context.qt('الخط', 'Font')),
+              title(l10n.readerFontLabel),
               Wrap(spacing: 8, children: [
                 for (final f in ReaderSettings.fonts)
                   ChoiceChip(
@@ -98,7 +91,7 @@ class _AppearanceSheet extends StatelessWidget {
                   ),
               ]),
 
-              title(context.qt('حجم الخط', 'Font size')),
+              title(l10n.readerFontSizeLabel),
               Slider(
                 value: ReaderSettings.fontSize.value,
                 min: ReaderSettings.minFont,
@@ -107,7 +100,7 @@ class _AppearanceSheet extends StatelessWidget {
                 label: ReaderSettings.fontSize.value.round().toString(),
                 onChanged: ReaderSettings.setFontSize,
               ),
-              title(context.qt('تباعد الأسطر', 'Line spacing')),
+              title(l10n.readerLineSpacingLabel),
               Slider(
                 value: ReaderSettings.lineHeight.value,
                 min: ReaderSettings.minLine,
@@ -120,9 +113,8 @@ class _AppearanceSheet extends StatelessWidget {
               const Divider(height: 28),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.qt('تلوين أحكام التجويد', 'Tajweed colours')),
-                subtitle: Text(context.qt('الألوان من نص تجويد موثوق (انظر الإعداد في ملاحظات التحديث).',
-                    'Colours come from a vetted tajweed text (see the setup note).')),
+                title: Text(l10n.readerTajweedTitle),
+                subtitle: Text(l10n.readerTajweedSub),
                 value: ReaderSettings.tajweed.value,
                 onChanged: (v) async {
                   if (!v) {
@@ -137,13 +129,9 @@ class _AppearanceSheet extends StatelessWidget {
                     showDialog<void>(
                       context: context,
                       builder: (ctx) => AlertDialog(
-                        title: Text(ctx.qt('بيانات التجويد غير مضافة', 'Tajweed data not installed')),
-                        content: Text(ctx.qt(
-                            'لتفعيل الميزة أضف الملف assets/quran/quran-tajweed.json (نسخة quran-tajweed من AlQuran.cloud) '
-                                'وسجّله في pubspec.yaml. لا يتم تخمين أحكام التجويد برمجيًا حفاظًا على الدقة.',
-                            'To enable it, add assets/quran/quran-tajweed.json (the quran-tajweed edition from AlQuran.cloud) '
-                                'and list it in pubspec.yaml. Tajweed rules are never guessed by code, to keep them accurate.')),
-                        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ctx.qt('حسنًا', 'OK')))],
+                        title: Text(l10n.readerTajweedMissingTitle),
+                        content: Text(l10n.readerTajweedMissingBody),
+                        actions: [TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.okAction))],
                       ),
                     );
                   }
@@ -165,7 +153,7 @@ class _AppearanceSheet extends StatelessWidget {
               const Divider(height: 28),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.qt('قراءة تلقائية (سكرول)', 'Auto-scroll')),
+                title: Text(l10n.readerAutoScrollTitle),
                 value: ReaderSettings.autoScroll.value > 0,
                 onChanged: (v) => ReaderSettings.setAutoScroll(v ? ReaderSettings.lastAutoSpeed : 0),
               ),
@@ -185,9 +173,8 @@ class _AppearanceSheet extends StatelessWidget {
                 ]),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(context.qt('وضع التركيز', 'Focus mode')),
-                subtitle: Text(context.qt('يخفي الشريط العلوي والسفلي. اضغط زر العين للعودة.',
-                    'Hides the top and bottom bars. Tap the eye button to return.')),
+                title: Text(l10n.readerFocusModeTitle),
+                subtitle: Text(l10n.readerFocusModeSub),
                 value: ReaderSettings.focus.value,
                 onChanged: (v) {
                   ReaderSettings.focus.value = v;

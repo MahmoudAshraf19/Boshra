@@ -1,0 +1,2736 @@
+{
+  "@@locale": "tr",
+  "appTitle": "Boshra",
+  "onboarding1Title": "Boshra... İyilik yolundaki yol arkadaşınız",
+  "onboarding1Desc": "Her an yanınızda olan basit adımlar ve ibadetlerle gününüzü Allah'a daha yakın kılın.",
+  "onboarding2Title": "İbadetleriniz için ihtiyacınız olan her şey tek yerde",
+  "onboarding2Desc": "Kur'an-ı Kerim, namaz vakitleri, zikirler, kıble ve dualar... sade bir deneyimde.",
+  "onboarding3Title": "Her gün küçük bir adım... büyük bir etki oluşturur",
+  "onboarding3Desc": "İman alışkanlıklarınızı geliştirin ve gününüzün anlarını değerlendirin.",
+  "startJourney": "Yolculuğunuza başlayın",
+  "next": "İleri",
+  "skip": "Atla",
+  "navHome": "Ana Sayfa",
+  "navQuran": "Kur'an",
+  "navAzkar": "Zikirler",
+  "navQibla": "Kıble",
+  "navRadio": "Radyo",
+  "navMore": "Daha Fazla",
+  "nextPrayerTitle": "{prayerName}",
+  "@nextPrayerTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "untilNextPrayer": "{prayerName} vaktine kalan",
+  "@untilNextPrayer": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "greeting": "Esselamü Aleyküm👋",
+  "surahs": "Sureler",
+  "juzs": "Cüzler",
+  "prayerSettingsTitle": "Namaz ve Ezan Ayarları",
+  "prePrayerAlertTitle": "Namaz Öncesi Uyarı (Ezandan Önce)",
+  "minutesBeforeAdhan": "Ezandan {minutes} dakika önce",
+  "@minutesBeforeAdhan": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "enablePrayerAlertsTitle": "Namaz Uyarılarını Etkinleştir",
+  "fajr": "Sabah",
+  "dhuhr": "Öğle",
+  "asr": "İkindi",
+  "maghrib": "Akşam",
+  "isha": "Yatsı",
+  "ayahOfTheDay": "Günün Ayeti",
+  "listen": "Dinle",
+  "tafseer": "Tefsir",
+  "surahAndVerse": "{surahName} • {verseNumber}. Ayet",
+  "@surahAndVerse": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "verseNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyWird": "Günlük Virdinizi Tamamlayın",
+  "morningAzkar": "Sabah Zikirleri",
+  "eveningAzkar": "Akşam Zikirleri",
+  "continueReading": "Devam Et",
+  "morningAzkarNotificationTitle": "Sabah Zikirleri 🌅",
+  "morningAzkarNotificationBody": "Güne Allah'ı zikrederek başlayın",
+  "eveningAzkarNotificationTitle": "Akşam Zikirleri 🌙",
+  "eveningAzkarNotificationBody": "Günü Allah'ı zikrederek tamamlayın",
+  "quickAccess": "Hızlı Erişim",
+  "qibla": "Kıble",
+  "recitation": "Tilavet",
+  "quran": "Kur'an",
+  "quranRadio": "Kur'an Radyosu",
+  "azkar": "Zikirler",
+  "continueReadingCardTitle": "Okumaya Devam Et",
+  "surahName": "{surahName} Suresi",
+  "@surahName": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahNumber": "{number}. Ayet",
+  "@ayahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedRecitationTitle": "Seçilen Tilavet",
+  "live": "Canlı",
+  "quranScreenTitle": "Kur'an-ı Kerim",
+  "startQuranJourney": "Kur'an yolculuğunuza başlayın",
+  "openSurahAndRead": "Bir sure açın ve okumaya başlayın",
+  "browseSurahs": "Surelere Göz At",
+  "searchSurah": "Sure ara...",
+  "tabSurahs": "Sureler",
+  "tabJuzs": "Cüzler",
+  "tabHizbs": "Hizipler",
+  "meccan": "Mekki",
+  "medinan": "Medeni",
+  "ayahsCount": "{count} Ayet",
+  "tafsirOption": "Tefsir",
+  "recitationOption": "Tilavet",
+  "downloadOption": "İndir",
+  "shareOption": "Paylaş",
+  "infoOption": "Bilgi",
+  "copyOption": "Kopyala",
+  "copiedSuccessfully": "Ayet panoya kopyalandı",
+  "azkarScreenTitle": "Zikirler",
+  "azkarScreenSubtitle": "Her an... Allah'a yakın",
+  "azkarCategoryMorning": "Sabah Zikirleri",
+  "azkarCategoryMorningSub": "Sabah okunacak zikirler",
+  "azkarCategoryEvening": "Akşam Zikirleri",
+  "azkarCategoryEveningSub": "Akşam okunacak zikirler",
+  "azkarCategoryPrayer": "Namaz Sonrası",
+  "azkarCategoryPrayerSub": "Namazdan sonra okunacak zikirler",
+  "azkarCategorySleep": "Uyku Zikirleri",
+  "azkarCategorySleepSub": "Uyumadan önce okunacak zikirler",
+  "azkarCategoryProtection": "Korunma Zikirleri",
+  "azkarCategoryProtectionSub": "Korunma ve huzur için",
+  "azkarCategoryDaily": "Günlük Zikirler",
+  "azkarCategoryDailySub": "Gün içi çeşitli zikirler",
+  "azkarAllCategories": "Tüm Kategoriler",
+  "quranMessageNotificationTitle": "Kur'an'dan Mesaj 🌿",
+  "saveBookmark": "Yer İmi Kaydet",
+  "bookmarkSavedSuccessfully": "Yer imi {surahName} Suresi {ayahNumber}. ayete kaydedildi",
+  "@bookmarkSavedSuccessfully": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "ayahNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDirection": "Kıble Yönü",
+  "qiblaAccurate": "Kıble Doğru",
+  "youAreFacingQibla": "Şu an Kıbleye dönüksünüz",
+  "qiblaCalibration": "Kıble Kalibrasyonu",
+  "qiblaCalibrationDesc": "Pusula kalibre olana kadar telefonunuzu yavaşça 8 rakamı çizecek şekilde hareket ettirin.",
+  "findingLocation": "Konum bulunuyor...",
+  "locationPermissionError": "Konuma erişilemiyor. Lütfen GPS'i etkinleştirin.",
+  "locationPermissionTitle": "Konum Erişimine İzin Ver",
+  "locationPermissionDesc": "Mevcut konumunuza göre Kıble yönünü doğru hesaplamak için konumunuza ihtiyacımız var.",
+  "preciseQibla": "Hassas Kıble",
+  "exactLocation": "Tam Konumunuz",
+  "alwaysUpToDate": "Her Zaman Güncel",
+  "allowLocationBtn": "Konum Erişimine İzin Ver",
+  "notNow": "Şimdi Değil",
+  "startupLocationTitle": "Konum Erişimi",
+  "startupLocationDescSaved": "Doğru namaz vakitleri ve Kıble yönü için konumunuza ihtiyacımız var.\n\nİzin vermezseniz son kaydedilen konumunuz kullanılacaktır: {locationName}.",
+  "@startupLocationDescSaved": {
+    "placeholders": {
+      "locationName": {
+        "type": "String"
+      }
+    }
+  },
+  "startupLocationDescDefault": "Doğru namaz vakitleri ve Kıble yönü için konumunuza ihtiyacımız var.\n\nİzin vermezseniz varsayılan konum kullanılacaktır: Mekke, Suudi Arabistan.",
+  "moreScreenTitle": "Daha Fazla",
+  "generalSettings": "Genel",
+  "appearance": "Görünüm",
+  "systemDefault": "Sistem Varsayılanı",
+  "appLanguage": "Uygulama Dili",
+  "alertsSettings": "Uyarılar",
+  "notifications": "Bildirimler",
+  "adhanAndReminders": "Ezan ve namaz hatırlatıcıları",
+  "dataAndStorage": "Veri ve Depolama",
+  "storage": "Depolama",
+  "storageDesc": "İndirilen sureleri yönet",
+  "infoAndSupport": "Bilgi ve Destek",
+  "privacyAndPermissions": "Gizlilik ve İzinler",
+  "aboutBoshra": "Boshra Hakkında",
+  "downloadedOption": "İndirildi",
+  "totalUsed": "Toplam Kullanılan",
+  "systemApp": "Sistem (Uygulama Boyutu)",
+  "downloadedSurahs": "İndirilen Sureler",
+  "cache": "Önbellek",
+  "manageDownloads": "İndirmeleri Yönet",
+  "clearCache": "Önbelleği Temizle",
+  "clearAllDownloads": "Tüm İndirmeleri Sil",
+  "clearWarning": "Bu işlem indirilen tüm içerikleri kaldırır ve geri alınamaz.",
+  "notEnoughSpace": "Yeterli depolama alanı yok (3 GB sınırı doldu).",
+  "clearCacheWarning": "Emin misiniz? Bu işlem kayıtlı konumunuz gibi bazı geçici verileri silecektir.",
+  "clearAllData": "Tüm Verileri Temizle",
+  "clearDataWarning": "Emin misiniz? Bu işlem tüm verilerinizi, ayarlarınızı ve indirmelerinizi silecektir. Uygulama ilk haline dönecektir.",
+  "yesClear": "Evet, Temizle",
+  "cancel": "İptal",
+  "yourPrivacyMatters": "Gizliliğiniz bizim için önemlidir.",
+  "privacyRequestsDesc": "Boshra yalnızca özelliklerini sunmak için gerekli izinleri ister.",
+  "permissions": "İzinler",
+  "locationPermDesc": "Konumunuza göre doğru namaz vakitlerini hesaplamak ve Kıble yönünü belirlemek için kullanılır.",
+  "statusAllowed": "İzin Verildi",
+  "statusDenied": "Reddedildi",
+  "notificationsPermDesc": "Namaz vakitleri, ezan uyarıları ve zikir hatırlatıcıları göndermek için kullanılır.",
+  "yourData": "Verileriniz",
+  "yourDataDesc1": "Boshra hesap veya oturum açma gerektirmez.",
+  "yourDataDesc2": "Tercihleriniz, indirilen içerikler ve yerel uygulama ayarları, uygulamanın özelliklerini sunmak için cihazınızda saklanabilir.",
+  "privacy": "Gizlilik",
+  "privacyPolicyDesc": "Boshra'nın bilgileri nasıl topladığını, kullandığını, sakladığını ve koruduğunu öğrenin.",
+  "termsAndConditions": "Kullanım Koşulları",
+  "termsDesc": "Boshra kullanımınızı düzenleyen koşulları okuyun.",
+  "dataAndPrivacy": "Veri ve Gizlilik",
+  "dataPrivacyDesc": "Boshra tarafından işlenen bilgiler ve gizlilik tercihleriniz hakkında bilgi edinin.",
+  "permissionManagement": "İzin Yönetimi",
+  "manageLocationPerm": "Konum İznini Yönet",
+  "manageLocationDesc": "Konum erişimini değiştirmek için cihaz ayarlarınızı açın.",
+  "manageNotificationsPerm": "Bildirim İznini Yönet",
+  "manageNotificationsDesc": "Bildirim erişimini değiştirmek için cihaz ayarlarınızı açın.",
+  "localData": "Yerel Veriler",
+  "clearLocalDataDesc": "Bu cihazda yerel olarak saklanan Boshra verilerini kaldırın.",
+  "clearDownloadsDesc": "İndirilen Kur'an ses dosyalarını ve diğer çevrimdışı içerikleri kaldırın.",
+  "privacyNote": "Gizlilik Notu",
+  "privacyNoteDesc": "Boshra konumu yalnızca namaz vakitleri ve Kıble yönü gibi konum gerektiren özellikler için kullanır.",
+  "boshraTagline": "Kur'an, namaz ve zikir için günlük yol arkadaşınız.",
+  "boshraAboutDesc": "Boshra, günlük ibadetleri daha kolay, huzurlu ve erişilebilir kılmak için tasarlanmış bir İslami yol arkadaşıdır.",
+  "whatYouCanDo": "Boshra ile neler yapabilirsiniz",
+  "quranDesc": "Sade ve rahat bir okuma deneyimiyle Kur'an-ı Kerim okuyun.",
+  "quranRecitation": "Kur'an Tilaveti",
+  "quranRecitationDesc": "Tercih ettiğiniz hafızdan Kur'an tilavetlerini dinleyin.",
+  "azkarDesc": "Düzenli ve kolay kullanımlı zikirlerle günlük zikrinizi her an yanınızda tutun.",
+  "prayerTimesDesc": "Konumunuza göre doğru namaz vakitlerini öğrenin.",
+  "qiblaDesc": "Cihazınızın konumu ve pusulasını kullanarak Kâbe yönünü bulun.",
+  "reminders": "Hatırlatıcılar",
+  "remindersDesc": "Gün boyunca bağlı kalmanıza yardımcı olacak zamanında hatırlatıcılar alın.",
+  "appInfo": "Uygulama Bilgisi",
+  "version": "Sürüm",
+  "buildNumber": "Derleme",
+  "moreOptions": "Daha Fazla",
+  "rateBoshra": "Boshra'yı Değerlendir",
+  "rateBoshraDesc": "Yorum yazarak Boshra'ya destek olun.",
+  "shareBoshra": "Boshra'yı Paylaş",
+  "shareBoshraDesc": "Boshra'yı aileniz ve arkadaşlarınızla paylaşın.",
+  "contactUs": "Bize Ulaşın",
+  "contactUsDesc": "Mahmoud Ashraf ile iletişime geçin.",
+  "openSourceLicenses": "Açık Kaynak Lisansları",
+  "openSourceDesc": "Boshra tarafından kullanılan üçüncü taraf açık kaynak yazılımların lisanslarını görüntüleyin.",
+  "madeWithCare": "Kur'an ve zikirle daha yakın bir bağ kurmak isteyen herkes için özenle hazırlandı.",
+  "locationText": "Konum",
+  "privacyPolicyText": "Gizlilik Politikası",
+  "clearLocalDataText": "Yerel Verileri Temizle",
+  "prayerTimesText": "Namaz Vakitleri",
+  "themeLight": "Açık",
+  "themeLightDesc": "Sade sıcak krem arayüz",
+  "themeDark": "Koyu",
+  "themeDarkDesc": "Derin zeytin yeşili koyu arayüz",
+  "themeSystem": "Sistem",
+  "themeSystemDesc": "Cihaz ayarlarını takip et",
+  "soundType": "Bildirim Türü",
+  "soundSilent": "Sessiz (Ses yok)",
+  "soundShort": "Kısa Uyarı Sesi",
+  "soundAdhan": "Tam Ezan",
+  "prePrayerAlertDesc": "Ezandan şu kadar önce uyar",
+  "prayerNotifTitle": "{prayerName} namazı vakti girdi",
+  "@prayerNotifTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerNotifBody": "Haydi namaza",
+  "prePrayerNotifTitle": "{prayerName} namazı yaklaşıyor",
+  "@prePrayerNotifTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "prePrayerNotifBody": "Ezana {minutes} dakika kaldı",
+  "@prePrayerNotifBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDisabledTitle": "Bildirimler kapalı",
+  "notifDisabledDesc": "Ezan ve hatırlatıcıların size zamanında ulaşması için bildirimleri açın.",
+  "exactAlarmTitle": "Tam zamanlı alarmlar kapalı",
+  "exactAlarmDesc": "Ezanın tam vaktinde çalması için “Alarmlar ve hatırlatıcılar” iznini verin.",
+  "openSettings": "Ayarları Aç",
+  "retry": "Tekrar Dene",
+  "errorGeneric": "Bir şeyler ters gitti. Lütfen tekrar deneyin.",
+  "errorNoInternet": "İnternet bağlantısı yok. Bağlantınızı kontrol edip tekrar deneyin.",
+  "errorLoadFailed": "İçerik yüklenemedi.",
+  "downloadingProgress": "İndiriliyor…",
+  "downloadSuccess": "Başarıyla indirildi",
+  "downloadFailed": "İndirme başarısız oldu. Lütfen tekrar deneyin.",
+  "shareFailed": "Görsel oluşturulamadı. Lütfen tekrar deneyin.",
+  "audioLoadFailed": "Ses oynatılamadı. Bağlantınızı kontrol edin.",
+  "radioLoadFailed": "Radyo istasyonları yüklenemedi",
+  "continueReadingBtn": "Okumaya Devam Et",
+  "permSetupTitle": "Hiçbir namazı kaçırmayın",
+  "permSetupSubtitle": "Uygulama kapalıyken bile ezan ve hatırlatıcıların her zaman vaktinde gelmesi için birkaç izne tek seferliğine izin verin.",
+  "permNotifTitle": "Bildirimler",
+  "permNotifDesc": "Ezan, namaz hatırlatıcıları, zikirler ve Kur'an mesajlarını göstermek için.",
+  "permExactTitle": "Alarmlar ve hatırlatıcılar",
+  "permExactDesc": "Android'in ezanı tam dakikasında iletmesini sağlar.",
+  "permBatteryTitle": "Kısıtlamasız pil",
+  "permBatteryDesc": "Sistemin uygulamayı uykuya almasını ve bildirimleri engellemesini önler.",
+  "permAutostartTitle": "Otomatik başlatma ve arka plan",
+  "permAutostartDesc": "Telefon markanız ({brand}) arka plan uygulamalarını engelleyebilir. Boshra'nın otomatik başlamasına ve arka planda çalışmasına izin verin.",
+  "@permAutostartDesc": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "permChannelsTitle": "Bildirim kategorileri ve ses",
+  "permChannelsDesc": "Bazı bildirim kategorileri kapalı. Ezanı duymak için bunları açın.",
+  "permAllowAll": "Tümüne izin ver",
+  "permAllow": "İzin ver",
+  "permGranted": "İzin verildi",
+  "permContinue": "Devam et",
+  "permLater": "Daha sonra",
+  "permAllSet": "Her şey hazır! Bildirimler güvenilir şekilde ulaşacak.",
+  "permMissingNote": "Bazı izinler hâlâ kapalı. Bildirimler gecikebilir veya gelmeyebilir.",
+  "permFix": "Şimdi düzelt",
+  "adhanStopAction": "Ezanı Durdur",
+  "adhanBannerTitle": "Ezan başlığı",
+  "adhanBannerDesc": "Ezan vaktinde ekranın üstünde ve kilit ekranında durdurma düğmesiyle birlikte görünür.",
+  "adhanBannerPreview": "Başlık önizlemesi",
+  "adhanBannerVerse": "Şüphesiz namaz, müminler üzerine vakitleri belirlenmiş bir farzdır.",
+  "notifSettingsTitle": "Bildirimler ve Ezan",
+  "modeSilent": "Sessiz",
+  "modeShort": "Kısa uyarı",
+  "modeAdhan": "Tam Ezan",
+  "modeSilentDesc": "Sessiz bildirim",
+  "modeShortDesc": "Standart bildirim sesi",
+  "modeAdhanDesc": "Durdur düğmeli tam ezan",
+  "minutesShort": "{minutes} dk",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersSection": "Günlük hatırlatıcılar",
+  "afterFajrDesc": "Sabahtan {minutes} dk sonra",
+  "@afterFajrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "afterAsrDesc": "İkindiden {minutes} dk sonra (gün batımından önce)",
+  "@afterAsrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahReminderTitle": "Günün ayeti",
+  "ayahReminderDesc": "Seçtiğiniz saatte her gün yeni bir ayet",
+  "reminderTime": "Saat",
+  "muadhinTitle": "Müezzin",
+  "atAdhanTime": "Ezan vaktinde",
+  "advancedSection": "Doğruluk ve hesaplama",
+  "calcMethodTitle": "Hesaplama yöntemi",
+  "calcMethodAuto": "Otomatik (konumunuza göre)",
+  "asrSchoolTitle": "İkindi hesaplaması",
+  "asrStandard": "Cumhur (Şâfiî, Mâlikî, Hanbelî)",
+  "asrHanafi": "Hanefî",
+  "adjustTimesTitle": "Vakitleri ince ayarla (dakika)",
+  "testAdhanButton": "Ezanı şimdi test et",
+  "locationFallbackWarning": "Konumunuz alınamadığı için vakitler Mekke'ye göre hesaplandı. Doğru vakitler için konumu açın.",
+  "sadaqaJariyaTitle": "Sadaka-i Cariye",
+  "sadaqaHadith": "“Kim bir hayra vesile olursa, ona o hayrı yapanın sevabı kadar sevap vardır.”",
+  "narratedByMuslim": "Müslim rivayet etmiştir",
+  "yourInviteCode": "Davet kodunuz",
+  "codeCopied": "Kod kopyalandı",
+  "shareAppButton": "Uygulamayı paylaş",
+  "shareViaWhatsApp": "WhatsApp ile paylaş",
+  "startFirstShare": "İlk paylaşımınızı yapın 🌱",
+  "sharedTimesCount": "Uygulamayı {count} kez paylaştınız — Allah kabul etsin",
+  "haveFriendCode": "Bir arkadaşınızın davet kodu var mı?",
+  "recordedInviteFrom": "{code} daveti kaydedildi — Allah hayırla mükâfatlandırsın",
+  "invalidInviteCode": "Geçersiz kod (örn. BSH-AB3K9)",
+  "ownInviteCodeError": "Bu sizin kendi kodunuz 🙂",
+  "inviteShareMessage": "Ezan, Kur'an ve Zikir için \"Boshra\" kullanıyorum — tavsiye ederim 🌙\nSadaka-i cariye olarak paylaşın — “Kim bir hayra vesile olursa, ona o hayrı yapanın sevabı kadar sevap vardır.”\n\n{link}\nDavet kodu: {code}",
+  "diagTitle": "Ezan çalacak mı?",
+  "diagAllGood": "Her şey yolunda — ezan inşallah vaktinde çalacak",
+  "diagCanImprove": "Ezan çalacaktır, ancak {count} öğe iyileştirilebilir",
+  "diagProblemsFound": "{count} sorun ezanı engelleyebilir — aşağıdaki düğmelerle düzeltin",
+  "diagFix": "Düzelt",
+  "diagTestAdhanNow": "Ezanı şimdi test et",
+  "diagReschedule": "Yeniden planla",
+  "diagRecentEvents": "Son olaylar",
+  "diagNoEvents": "Henüz olay yok",
+  "diagCopyReport": "Destek için raporu kopyala",
+  "diagReportCopied": "Destek raporu kopyalandı",
+  "diagNotifications": "Bildirimler",
+  "diagNotifEnabled": "Etkin",
+  "diagNotifBlocked": "Engellendi — ezan gösterilemez",
+  "diagEnable": "Etkinleştir",
+  "diagChannels": "Bildirim kanalları",
+  "diagChannelsAllEnabled": "Tümü etkin",
+  "diagChannelMuted": "Sistem ayarlarında bir kanal sessize alınmış",
+  "diagOpenSettings": "Ayarları aç",
+  "diagExactAlarms": "Tam zamanlı alarmlar",
+  "diagExactAlarmsAllowed": "İzin verildi — ezan tam saniyesinde çalar",
+  "diagExactAlarmsNotAllowed": "İzin verilmedi — ezan gecikebilir",
+  "diagAllow": "İzin ver",
+  "diagBattery": "Pil optimizasyonu",
+  "diagBatteryExempt": "Uygulama muaf",
+  "diagBatteryMayKill": "Sistem uygulamayı arka planda kapatabilir",
+  "diagExempt": "Muaf tut",
+  "diagPrayerMode": "Namaz modu",
+  "diagPrayerModeFullSilence": "Tam sessizlik hazır (Rahatsız Etmeyin izni verildi)",
+  "diagPrayerModeVibrateOnly": "\"Rahatsız Etmeyin erişimi\" olmadan yalnızca titreşime geçilebilir",
+  "diagGrantPermission": "Erişim izni ver",
+  "diagAutostart": "Otomatik başlatma",
+  "diagAutostartConfigured": "Yapılandırıldı ({brand})",
+  "diagAutostartNeeds": "{brand} arka plan uygulamalarını kapatır — otomatik başlatmayı etkinleştirin",
+  "diagOpen": "Aç",
+  "diagLocation": "Konum",
+  "diagLocationManual": "Manuel şehir: {city}",
+  "diagLocationApprox": "Yaklaşık",
+  "diagLocationUnknown": "Bilinmiyor — varsayılan şehir kullanılıyor",
+  "diagLocationGpsOff": "Konum servisi (GPS) kapalı",
+  "diagLocationDenied": "Konum izni reddedildi",
+  "diagLocationPermanentlyDenied": "İzin kalıcı olarak reddedildi — ayarları açın",
+  "diagLocationNoFix": "Cihaz konum alamadı (zayıf sinyal / Konum doğruluğu kapalı)",
+  "diagLocationMock": "Cihazda sahte konum etkin — yoksayıldı",
+  "diagLocationTzMismatch": "Konum, cihaz saat dilimiyle çelişiyor (sahte konum?)",
+  "diagFixLocation": "Konumu düzelt",
+  "diagSetLocation": "Ayarla",
+  "diagLastScheduling": "Son planlama",
+  "diagNeverScheduled": "Henüz hiç planlanmadı",
+  "diagScheduleNow": "Şimdi planla",
+  "diagScheduleAlertsCount": "{count} uyarı",
+  "diagScheduleIncomplete": "eksik (çevrimdışı hesaplama)",
+  "diagScheduleError": "hata",
+  "diagNextAdhan": "Sonraki Ezan",
+  "diagAllPrayersSilent": "Tüm namazlar kısa/sessiz olarak ayarlı (tam ezan yok)",
+  "diagArmedAdhansCount": "Sistemde {count} ezan kurulu",
+  "diagNoAdhanArmed": "Alarm sisteminde kurulu ezan yok! Planla'ya dokunun",
+  "diagOfflineMode": "Çevrimdışı mod",
+  "diagOfflineMonthsCached": "{count} ay önbelleğe alındı — internetsiz çalışır",
+  "diagOfflineMonthsOnly": "Yalnızca {count} ay önbelleğe alındı (çevrimiçi otomatik tamamlanır)",
+  "diagInternet": "İnternet",
+  "diagInternetConnected": "Namaz vakitleri sunucusuna erişiliyor",
+  "diagInternetUnavailable": "Şu an erişilemiyor — önbellekteki vakitler yeterli",
+  "diagTestAdhanTitle": "Ezan testi",
+  "diagTestAdhanBody": "Bunu duyuyorsanız her şey çalışıyor demektir",
+  "diagStop": "Durdur",
+  "diagAgoJustNow": "az önce",
+  "diagAgoMinutes": "{m} dk önce",
+  "diagAgoHours": "{h} sa önce",
+  "diagAgoDays": "{d} g önce",
+  "zakatCalculatorTitle": "Zekât Hesaplayıcı",
+  "zakatCurrency": "Para Birimi",
+  "zakatTodayPricesGram": "Bugünkü fiyatlar (gram başına)",
+  "zakatRefresh": "Yenile",
+  "zakatEditManually": "Manuel düzenle",
+  "zakatCouldNotLoadPrices": "Fiyatlar yüklenemedi (çevrimdışı). Gram fiyatını girmek için ✏️ simgesine dokunun.",
+  "zakatGold24": "24 Ayar Altın",
+  "zakatGold21": "21 Ayar Altın",
+  "zakatGold18": "18 Ayar Altın",
+  "zakatSilver": "Gümüş",
+  "zakatGram": "g",
+  "zakatUsingManualPrices": "✏️ Manuel fiyatlarınız kullanılıyor",
+  "zakatWorldPriceStamp": "Dünya fiyatı × döviz kuru — güncelleme: {date}",
+  "zakatPriceOld": " (eski)",
+  "zakatNisab": "Nisap",
+  "zakatGoldNisab": "Altın (85 g)",
+  "zakatSilverNisab": "Gümüş (595 g)",
+  "zakatNisabExplanation": "Güvendiğiniz fıkıh otoritesinin esas aldığı nisabı kullanın. Gümüş nisabı değerce daha düşüktür, bu nedenle daha fazla kişiyi kapsar.",
+  "zakatYourWealth": "Mal varlığınız",
+  "zakatCashSavings": "Nakit, birikimler ve banka hesapları",
+  "zakatSharesInvestments": "Hisse senetleri ve yatırımlar",
+  "zakatTradeGoods": "Ticaret malları (piyasa değeri)",
+  "zakatMoneyOwedToYou": "Alacaklarınız (tahsil edilebilir)",
+  "zakatDebtsDue": "Vadesi gelmiş borçlarınız (düşülür)",
+  "zakatJewelleryNote": "Âlimler kullanılan ziynet eşyalarının zekâtında ihtilaf etmiştir; burada dahil edilmiştir — diğer görüşü benimsiyorsanız altın alanlarını boş bırakın.",
+  "zakatTotalZakatableWealth": "Zekâta tabi toplam mal varlığı",
+  "zakatEnterPriceForNisab": "Nisabı hesaplamak için altın/gümüş fiyatını girin",
+  "zakatNisabValue": "Nisap: {amount} {cur}",
+  "zakatDue25": "Ödenecek zekât (%2,5)",
+  "zakatHawlCondition": "Üzerinden tam bir kamerî yıl geçmiş olması şartıyla.",
+  "zakatNotEligibleShort": "Nisap miktarının altında ({amount} {cur} eksik) — şu an zekât gerekmiyor.",
+  "zakatCopyResult": "Sonucu kopyala",
+  "zakatResultCopied": "Sonuç kopyalandı",
+  "zakatYearlyReminder": "Yıllık zekât hatırlatıcısı",
+  "zakatReminderExplanation": "Mal varlığınızın nisaba ulaştığı tarihi seçin. Her kamerî yıl (≈354 gün) dolmadan bir hafta önce ve tam gününde size hatırlatırız.",
+  "zakatSetDate": "Tarih seç",
+  "zakatNextDue": "Sonraki tarih: {date}",
+  "zakatScholarsDisclaimer": "Not: Yalnızca genel rehberlik amaçlıdır. Özel durumlar (hisse senetleri, şirketler, borçlar, ticari mülkler…) için bir ilim ehline danışın.",
+  "zakatManualPricesTitle": "Manuel yerel fiyatlar ({cur})",
+  "zakatManualPricesDesc": "Yerel kuyumcu fiyatı dünya fiyatından farklı olabilir. Kendi gram fiyatınızı girin veya otomatik fiyatı kullanmak için boş bırakın.",
+  "zakatGold24PerGram": "24 ayar altın gram fiyatı",
+  "zakatSilverPerGram": "Gümüş gram fiyatı",
+  "zakatPickHawlHelp": "Mal varlığınızın nisaba ulaştığı tarih",
+  "zakatSummaryShare": "Zekât — Boshra\nZekâta tabi mal: {total} {cur}\nNisap ({nisabType}): {nisabVal} {cur}\nÖdenecek zekât (%2,5): {due} {cur}",
+  "trackerTitle": "Namaz takibi",
+  "trackerTimeNotStarted": "Vakti henüz girmedi 🌙",
+  "trackerLearningHabits": "🧠 Alışkanlıklarınız öğreniliyor",
+  "trackerLearningDesc": "Namazlarınızı en az 5 gün boyunca kaydedin; size özel iyileştirme önerileri sunalım (yalnızca cihazınızda analiz edilir).",
+  "trackerFajrSlips": "🌅 Sabah namazı kaçıyor: son {days} günün {missed} gününde",
+  "trackerSleepReminderActive": "Erken uyuma hatırlatıcınız her gece {time} saatinde açık 🌿",
+  "trackerSleepReminderSuggest": "Sabah namazını kaçırmak genellikle geç uyumaktan kaynaklanır. Erken uyumak için her gece hatırlatıcı ister misiniz?",
+  "trackerTurnOnTime": "Aç ({time})",
+  "trackerNotNow": "Şimdi değil",
+  "trackerChangeTime": "Saati değiştir",
+  "trackerTurnOff": "Kapat",
+  "trackerPickAnotherTime": "Başka bir saat seç",
+  "trackerPrayerNearEnd": "⏰ {prayer} namazı genellikle vaktinin sonuna kalıyor",
+  "trackerPrayerNearEndDesc": "{prayer} için nazik hatırlatıcınız artık daha erken (vaktin sonuna yakın yerine ortasında) gelecek.",
+  "trackerGreatConsistency": "✨ Harika bir istikrar",
+  "trackerWeakestPrayer": "🌿 En çok aksayan namazınız: {prayer}",
+  "trackerNoPrayerSlipping": "Hiçbir namazınız düzenli olarak aksamıyor. Böyle devam edin!",
+  "trackerPrayerMissedCount": "Son {days} günde {missed} kez kaçırıldı. Nazik hatırlatıcı yardımcı olur.",
+  "trackerTurnOffNudge": "Nazik hatırlatıcıyı kapat",
+  "trackerTurnOnNudge": "Nazik hatırlatıcıyı aç",
+  "trackerStopLearning": "Alışkanlıklarımı öğrenmeyi durdur",
+  "trackerStartLearning": "Alışkanlıklarımı öğren",
+  "trackerStartStreakToday": "Serinize bugün başlayın",
+  "trackerStreakDays": "{count} günlük seri, beş vakit namaz",
+  "trackerBestStreakStats": "En iyi seri: {best} — bu hafta: %{pct}",
+  "trackerToday": "Bugün",
+  "trackerYesterday": "Dün",
+  "trackerYourGarden": "Bahçeniz 🌳",
+  "trackerGardenDesc": "Her namazın, kıldığınız her gün büyüyen bir ağacı vardır",
+  "trackerDayUnit": "g",
+  "trackerTodayPrayers": "Bugünün namazları",
+  "trackerPrayersOnDate": "{date} namazları",
+  "trackerPrayedMark": "Kılındı ✓",
+  "trackerNotMarked": "İşaretlenmedi",
+  "trackerThisWeek": "Bu hafta",
+  "trackerTotalPrayedCount": "Toplam kayıtlı: {count} namaz",
+  "gardenTitle": "Bahçem",
+  "gardenHomeCardTitle": "Namaz bahçeniz 🌳",
+  "gardenEnterFull": "Bahçenizin tamamına girin 🌿",
+  "gardenTooEarlySeed": "Henüz çok erken… tohum bekliyor 🌱",
+  "gardenChooseMonth": "Ay seçin",
+  "gardenOf": "Bahçesi:",
+  "gardenHijriSuffix": "H.",
+  "gardenPerfectDaysCount": "{count} tam gün",
+  "gardenBestStreakCount": "En iyi seri {count}",
+  "gardenBlessedForest": "Bereketli bir orman",
+  "gardenWeekNumber": "{num}. Hafta",
+  "gardenMsgFlourishing": "Maşallah! Yemyeşil bir bahçe 🌳🌳🌳",
+  "gardenMsgKeepGoing": "Güzel bir bahçe — devam edin, bir ormana dönüşsün 🌿",
+  "gardenMsgWaterToday": "Her namaz bir ağacı sular. Bugün başlayın 💧",
+  "gardenMsgWaitingFirst": "Bahçe bekliyor… ilk namazınız ilk ağacı diker 🌱",
+  "plantStatusPrayedAt": "{time} saatinde kılındı ✓",
+  "plantStatusPrayed": "Kılındı ✓",
+  "plantStatusPending": "Vakti girdi — henüz işaretlenmedi 💧",
+  "plantStatusMissed": "İşaretlenmedi — ağacın suya ihtiyacı var",
+  "plantStatusUpcoming": "Vakti henüz girmedi 🌱",
+  "plantStreakFruit": "Meyve veren bir ağaç! {prayer} namazında üst üste {streak} gün 🍎",
+  "plantStreakWeekPlus": "{prayer} namazında üst üste {streak} gün 🔥",
+  "plantStreakDayNum": "{prayer} namazı serinizin {streak}. günü",
+  "plantWaterConsistency": "Her namaz ağacı büyütür — istikrar onun suyudur 💧",
+  "plantUndo": "Geri al",
+  "plantWaterAction": "Kıldım — ağacı sula 💧",
+  "plantStageSeed": "Tohum",
+  "plantStageSprout": "Filiz",
+  "plantStageSapling": "Fidan",
+  "plantStageYoungTree": "Genç ağaç",
+  "plantStageTree": "Ağaç",
+  "plantStageFruitTree": "Meyve ağacı",
+  "treeCherryBlossom": "Kiraz çiçeği",
+  "treeDatePalm": "Hurma ağacı",
+  "treeOrangeTree": "Portakal ağacı",
+  "treePomegranate": "Nar ağacı",
+  "treeCypress": "Selvi",
+  "weeklySummaryTitle": "Haftalık özet",
+  "weeklyShareAsImage": "Görsel olarak paylaş",
+  "weeklyNoPrayersLogged": "Bu hafta henüz kayıtlı namaz yok. Ana Sayfa'daki bahçenizden başlayın 🌱",
+  "weeklyShareYourTree": "Haftalık ağacınızı paylaşın",
+  "weeklyNotificationHint": "Her cuma akşamı haftalık özetinizi içeren bir bildirim alırsınız.",
+  "weeklyImageError": "Görsel oluşturulamadı, tekrar deneyin",
+  "weeklyCardTitle": "Haftalık özetim",
+  "weeklyCardTreeSubtitle": "Bu haftaki namaz ağacım 🌳",
+  "weeklyCardPercentLogged": "Namazlarımın %{pct} kadarı kaydedildi",
+  "weeklyCardStrongest": "En güçlü: {prayer}",
+  "weeklyCardWeakest": "En zayıf: {prayer}",
+  "weeklyCardStreak": "🔥 {count} günlük seri, beş vakit namaz",
+  "weeklyCardAppBranding": "Boshra — Ezan, Zikir ve Kur'an",
+  "weeklySentencePrayed": "{max} namazdan {total} tanesini kıldınız",
+  "weeklySentenceStrongest": "en güçlü: {prayer}",
+  "weeklySentenceWeakest": "en zayıf: {prayer}",
+  "amLabel": "ÖÖ",
+  "pmLabel": "ÖS",
+  "exactAlarmPermissionTitle": "Tam Zamanlı Alarmlar",
+  "exactAlarmPermissionDesc": "Cihaz boşta veya ekran kilitli olsa bile ezanın tam saniyesinde çalmasını sağlar",
+  "storagePermissionTitle": "Cihaz Depolama Alanı",
+  "storagePermissionDesc": "İndirilen Kur'an tilavetlerini çevrimdışı dinlemek için yerel olarak saklar",
+  "notificationsPermissionFullDesc": "Zamanında ezan uyarıları, namaz öncesi uyarılar ve günlük zikir hatırlatıcıları göndermek için",
+  "noCommercialTrackingDesc": "Boshra %100 reklamsızdır; hiçbir ticari izleyici, kâr amaçlı analiz veya veri satışı içermez; tamamen sadaka-i cariye olarak sunulur.",
+  "quranRecitationsFeatureDesc": "Ünlü hafızlardan gönüllere dokunan tilavetler; tefsir, ayet tekrarı ve çevrimdışı indirme desteğiyle",
+  "islamicRadiosFeatureTitle": "İslami Radyolar",
+  "islamicRadiosFeatureDesc": "7/24 canlı yayın yapan 165'ten fazla Kur'an ve İslami radyo istasyonu",
+  "prayerTimesFeatureDesc": "9 ünlü müezzin sesi, namaz öncesi uyarılar ve kapatılabilir bildirim başlıklarıyla doğru namaz vakitleri",
+  "smartTasbeehFeatureTitle": "Akıllı Tesbih",
+  "smartTasbeehFeatureDesc": "Dokunsal geri bildirim, hazır zikirler ve geçmiş takibiyle etkileşimli dijital tesbih",
+  "visitWebsite": "Web Sitemizi Ziyaret Edin",
+  "visitWebsiteDesc": "Özellikleri keşfedin, tilavet indirin ve daha fazlası",
+  "viewMoreOnWebsite": "Web sitemizde daha fazlasını görün",
+  "pressBackAgainToExit": "Çıkmak için tekrar geri tuşuna basın",
+  "quickZakat": "Zekât",
+  "quickMemorise": "Ezber",
+  "quickGratitude": "Şükür",
+  "quickTheMoon": "Ay",
+  "discoverTitle": "Keşfet",
+  "prophetsCampaignsTitle": "Peygamberimizin Gazveleri ﷺ",
+  "todaysFunTitle": "Günün Meydan Okumaları",
+  "guessCompanionTitle": "Sahabeyi Tahmin Et",
+  "todaysQuestionReady": "Günün sorusu",
+  "missedQuestionsCount": "{count} kaçırılan",
+  "@missedQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "doneCheck": "Tamamlandı ✓",
+  "nameOfTheDayTitle": "Günün Esması",
+  "fridayChestTitle": "Cuma Sandığı",
+  "readyToOpen": "Açılmaya hazır!",
+  "closedStatus": "Kapalı",
+  "myQuranMarksTitle": "Kur'an İşaretlerim",
+  "viewAll": "Tümünü gör",
+  "prayerModeIqamaTitle": "Namaz modu ve Kâmet",
+  "prayerModeIqamaSub": "Ezandan sonra otomatik sessize alma + ezandan X dakika sonra uyarı",
+  "vibrationLightAlertsTitle": "Titreşim ve Işık Uyarıları",
+  "vibrationLightAlertsSub": "İsteğe bağlı — sese bağlı kalmak istemeyenler için",
+  "willAdhanRingTitle": "Ezan çalacak mı?",
+  "willAdhanRingSub": "Ezanı susturabilecek her şeyin yeşil/kırmızı kontrolü ve tek dokunuşla düzeltme",
+  "smartTasbihTitle": "Akıllı Tesbih",
+  "smartTasbihSub": "Titreşimli gerçek taneler • namaz sonrası tesbihatı • günlük hedef ve istatistikler",
+  "zakatCalcTitle": "Zekât Hesaplayıcı",
+  "zakatCalcSub": "Para biriminizde canlı altın ve gümüş fiyatları + yıllık hatırlatıcı",
+  "prayerTrackerTitle": "Namaz Takibi",
+  "prayerTrackerSub": "Namazlarınızı kaydedin ve ağaçlarınızı büyütün",
+  "myGardenTitle": "Bahçem",
+  "myGardenSub": "Aylık Hicri bahçe — her gün her namaz için bir ağaç",
+  "weeklySummarySub": "Bu haftaki namazlarınız + paylaşabileceğiniz ağacınız",
+  "shukranLillahTitle": "Şükran Lillah",
+  "shukranLillahSub": "Her gece bir soru: bugün hangi nimeti fark ettin?",
+  "letterToMyselfTitle": "Kendime Mektup",
+  "letterToMyselfSub": "Seçtiğiniz Hicri tarihe kadar mühürlü kalır",
+  "hijriDayStoryTitle": "Hicri Günün Hikâyesi",
+  "hijriDayStorySub": "Her gün için tarihi bir olay veya faydalı bir bilgi",
+  "campaignsBetaTitle": "Peygamberimizin Gazveleri ﷺ",
+  "campaignsBetaSub": "Hareketli harita sahneleri — Bedir ile başlıyor",
+  "hijrahRoadBetaTitle": "Hicret Yolunda (beta)",
+  "hijrahRoadBetaSub": "Temsili canlandırma: Sevr Mağarası'na yolculuk",
+  "theMoonTitle": "Ay",
+  "theMoonSub": "Ayın evreleri ve hilal gözetleme gecesi",
+  "qiblaShadowTitle": "Kıble Gölgesi",
+  "qiblaShadowSub": "Güneşin tam Kâbe'nin üzerinde olduğu gün",
+  "ongoingCharityTitle": "Sadaka-i Cariye",
+  "ongoingCharitySub": "Uygulamayı davet kodunuzla paylaşın",
+  "seasonThemeTitle": "İçinde Bulunduğumuz Ay",
+  "seasonThemeSub": "Recep ayında: ay ışıklı ana sayfa gökyüzü, Recep → Ramazan kartı ve daha sakin renkler.",
+  "openRajabJourney": "Recep yolculuğunu aç",
+  "replayRajabIntro": "“Recep hilali” sahnesini tekrar oynat",
+  "livingThemeTitle": "Canlı Tema",
+  "livingThemeSub": "Fecir, gün doğumu, öğle, gün batımı… şehrinizdeki gerçek konumlarıyla güneş ve ay.",
+  "azkarSearchHint": "Zikir ara (örn. Yolculuk, Yağmur)...",
+  "azkarNoResults": "Sonuç bulunamadı",
+  "azkarEmptyCategory": "Bu kategoride zikir bulunamadı.",
+  "storageAppData": "Uygulama Verileri",
+  "storageBoshraLimit": "Boshra Depolama Sınırı",
+  "radioLiveBadge": "Canlı",
+  "tafsirUnavailableNow": "Üzgünüz, tefsir şu an kullanılamıyor.",
+  "privacyStatusActive": "Etkin",
+  "privacyStatusOff": "Kapalı",
+  "privacyHeroTitle": "Gizliliğiniz Bizim İçin Emanettir",
+  "privacyHeroBody": "Boshra Allah rızası için %100 ücretsizdir; sıfır reklam, sıfır takip ve kişisel veri toplamama ilkesiyle tasarlanmıştır. İsteğe bağlı Boshra Postası'nı açmadığınız sürece her şey cihazınızda kalır.",
+  "privacyBadgeNoAccount": "Hesap Yok",
+  "privacyBadgeLocalDefault": "Varsayılan Olarak Yerel",
+  "privacyBadgeZeroAds": "Sıfır Reklam",
+  "termsOfficialDoc": "Resmi Kullanım Koşulları",
+  "termsUpdatedDec2026": "Boshra • Güncelleme: Aralık 2026",
+  "termsKeyPrinciples": "Temel İlkeler Özeti:",
+  "termsPillFree": "%100 Ücretsiz Vakıf",
+  "termsPillNoAds": "Asla Reklam Yok",
+  "termsPillPrivacy": "Tam Gizlilik",
+  "termsPillVerified": "Doğrulanmış İçerik",
+  "termsPillPost": "İsteğe Bağlı Boshra Postası",
+  "termsPillVoice": "İsteğe Bağlı Sesli Arama",
+  "termsPostRulesSub": "Kullanım ve Güvenli İçerik Kuralları",
+  "termsPostAutoModeration": "Mektuplar; kırıcı dil, kişisel bilgi, bağlantı ve isimleri engellemek için otomatik olarak denetlenir. Alıcılar herhangi bir mektubu anında kaldırılması için bildirebilir; tekrarı halinde gönderen engellenir.",
+  "tafsirCachedOffline": "Çevrimdışı kaydedildi",
+  "tafsirTypeExegesis": "Tefsir",
+  "tafsirTypeTranslation": "Meal",
+  "tafsirSourceLabel": "Kaynak: {source}",
+  "@tafsirSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "tafsirLoadError": "Tefsir yüklenemedi. İnternet bağlantınızı kontrol edip tekrar deneyin.",
+  "tafsirRetry": "Tekrar Dene",
+  "qiblaUnsupportedTitle": "Pusula Sensörü Kullanılamıyor",
+  "qiblaUnsupportedDesc": "Cihazınız manyetometre verisi sağlamıyor. Aşağıdaki gerçek kuzeye göre tam açıyı kullanarak yine de Kıbleye dönebilirsiniz.",
+  "qiblaBearingFromNorth": "Gerçek Kuzeyden {degrees}°",
+  "@qiblaBearingFromNorth": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaUsingCachedLocation": "Son kaydedilen konum kullanılıyor",
+  "radioSleepTitle": "Uyku zamanlayıcısı",
+  "radioSleepSubtitle": "Radyo seçtiğiniz süreden sonra otomatik olarak durur",
+  "radioSleepFade": "Kademeli ses kısma",
+  "radioSleepFadeSub": "Durmadan önce ses yavaşça azalır",
+  "radioSleepCancel": "Zamanlayıcıyı iptal et",
+  "radioSleepAdd15": "+15 dk",
+  "radioSleepLeft": "{time} sonra duracak",
+  "@radioSleepLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepMinutes": "{count} dk",
+  "@radioSleepMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepOneHour": "1 sa",
+  "radioSleepTwoHours": "2 sa",
+  "radioSleepHours": "{count} sa",
+  "@radioSleepHours": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioAdhanPause": "Ezanda radyoyu duraklat",
+  "radioAdhanPauseSub": "Geçici olarak duraklatır ve ezandan sonra devam eder",
+  "radioAdhanPaused": "Ezan için duraklatıldı",
+  "radioLiveStream": "Canlı yayın",
+  "radioStationsTitle": "İstasyonlar",
+  "radioSearchHint": "Hafız veya istasyon ara…",
+  "radioFilterAll": "Tümü",
+  "radioFilterFavorites": "Favoriler",
+  "radioFilterRecent": "Son Dinlenenler",
+  "radioNoResults": "Sonuç yok",
+  "radioNoFavorites": "Bir istasyonu favorilerinize eklemek için ♥ simgesine dokunun",
+  "radioNoRecent": "Henüz bir istasyon dinlemediniz",
+  "radioAddFavorite": "Favorilere ekle",
+  "radioRemoveFavorite": "Favorilerden çıkar",
+  "radioRiwayaLabel": "Kıraat",
+  "radioReconnecting": "Yeniden bağlanıyor…",
+  "radioPlaybackFailed": "Bu istasyon şu an çalınamadı",
+  "radioContinueListening": "Dinlemeye devam et",
+  "radioTapToPlay": "Oynatmak için dokunun",
+  "radioKindQuran": "Kur'an",
+  "radioKindTafsir": "Tefsir",
+  "radioKindLectures": "Siyer ve sohbetler",
+  "radioKindHadith": "Hadis ve fıkıh",
+  "radioKindDhikr": "Zikir ve rukye",
+  "radioKindTranslation": "Mealler",
+  "radioKindNasheed": "İlahiler",
+  "radioRiwayaWarsh": "Verş",
+  "radioRiwayaQalun": "Kâlûn",
+  "radioRiwayaDuri": "Ed-Dûrî",
+  "radioRiwayaSusi": "Es-Sûsî",
+  "radioRiwayaShuba": "Şu'be",
+  "radioRiwayaBazzi": "El-Bezzî",
+  "radioRiwayaQunbul": "Kunbül",
+  "homeRamadanLetterChip": "✉️ Ramazan mektubu",
+  "homeAtYourAgeChip": "🎂 Senin yaşında",
+  "homeDuaJarChip": "🫙 Dua kavanozu",
+  "homeDailyBlessingsChip": "🌴 Günlük nimetler",
+  "khatmaAcceptedTitle": "Allah hatminizi kabul etsin 🎉",
+  "khatmaStartTitle": "Hatminize başlayın",
+  "khatmaStartSub": "Vaktinize uygun günlük bir vird — ilerlemenizi biz takip ederiz.",
+  "khatmaTodayWirdTitle": "Bugünün Kur'an virdi",
+  "khatmaStartsOn": "Başlangıç: {date}",
+  "@khatmaStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayDone": "Bugünün virdi tamamlandı ✓",
+  "khatmaPagesLeft": "{count} sayfa kaldı",
+  "@khatmaPagesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaContinueBtn": "Oku",
+  "marksViewAllCount": "Tüm işaretleri gör ({count})",
+  "@marksViewAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marksEmptyTitle": "Favori ayetlerinizi kaydedin",
+  "marksEmptyDesc": "Okurken yer imi, vurgu veya not eklemek için herhangi bir ayete dokunun ve buradan hızlıca ulaşın.",
+  "ayahLabel": "Ayet",
+  "unknownLabel": "Bilinmiyor",
+  "termsQuestionsPrompt": "Bu koşullar hakkında sorularınız mı var?",
+  "emailAction": "E-posta",
+  "sadaqaTitle": "Sadaka-i cariye",
+  "sadaqaNarratedMuslim": "Müslim rivayet etmiştir",
+  "sadaqaYourInviteCode": "Davet kodunuz",
+  "sadaqaCodeCopied": "Kod kopyalandı",
+  "sadaqaShareApp": "Uygulamayı paylaş",
+  "sadaqaShareWhatsApp": "WhatsApp ile paylaş",
+  "sadaqaFirstSharePrompt": "İlk paylaşımınızı yapın 🌱",
+  "sadaqaSharedCount": "{count} kez paylaştınız — Allah kabul etsin",
+  "@sadaqaSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sadaqaFriendCodePrompt": "Bir arkadaşınızın davet kodu var mı?",
+  "sadaqaInvalidCode": "Geçersiz kod (örn. BSH-AB3K9)",
+  "sadaqaOwnCodeError": "Bu sizin kendi kodunuz",
+  "sadaqaRecordedInvite": "{code} daveti kaydedildi — Allah hayırla mükâfatlandırsın",
+  "@sadaqaRecordedInvite": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeTitle": "Şükran lillah",
+  "gratitudePrompt": "Bugün hangi nimeti fark ettiniz? 🤍",
+  "gratitudeHint": "örn. huzurlu bir fincan çay, annemden gelen bir telefon…",
+  "gratitudeSavedLabel": "Kaydedildi ✓ — Elhamdülillah",
+  "gratitudeNightlyTitle": "Her gece bir soru",
+  "gratitudeNightlySub": "Yatsıdan bir saat sonra sakin bir bildirim (bugün zaten yazdıysanız gönderilmez)",
+  "gratitudeMonthCardTitle": "Şükür kartı — {month} {year} H.",
+  "@gratitudeMonthCardTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeMonthEmpty": "Bu ay henüz nimet yazılmadı. Bu geceki ilk satır kartı başlatır 🌱",
+  "gratitudeMonthCount": "Bu ay {count} nimet — ay sonunda kartınız paylaşıma hazır olacak.",
+  "@gratitudeMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeShareCard": "Ay kartını paylaş",
+  "gratitudeHistoryTitle": "Nimetleriniz",
+  "gratitudeDeviceOnlyNote": "Yazdığınız her şey yalnızca cihazınızda saklanır.",
+  "gratitudeImageError": "Görsel oluşturulamadı",
+  "gratitudeCardHeader": "{month} {year} H. Nimetleri",
+  "@gratitudeCardHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardSubtitle": "Verdiği nimetler için Elhamdülillah 🤍",
+  "gratitudeCardMore": "ve {count} tane daha…",
+  "@gratitudeCardMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardFooter": "Boshra uygulaması",
+  "treasureTitle": "Hazine Sandığı",
+  "treasureMyCollection": "🗂️ Koleksiyonum ({opened}/{total})",
+  "@treasureMyCollection": {
+    "placeholders": {
+      "opened": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureReadyTitle": "Cuma sandığınız hazır!",
+  "treasureClosedTitle": "Sandık kapalı",
+  "treasureReadySub": "İçinde bir sürpriz var: nadir bir dua, bir bilgi veya kısa bir kıssa",
+  "treasureNextInDays": "Sonraki sandık {days} gün sonra",
+  "@treasureNextInDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureOpenBtn": "Sandığı aç",
+  "treasureLocked": "Kilitli",
+  "treasureKindDua": "🤲 Dua",
+  "treasureKindFact": "💡 Bilgi",
+  "treasureKindStory": "📖 Kıssa",
+  "treasureRarityRare": "Nadir ⭐⭐⭐",
+  "treasureRaritySpecial": "Özel ⭐⭐",
+  "treasureRarityCommon": "Yaygın ⭐",
+  "treasureNewBanner": "🎉 Yeni hazine!",
+  "namesOfAllahTitle": "Esmaü'l-Hüsna",
+  "namesTestYourself": "Kendini test et",
+  "namesMemorizedProgress": "{total} esmadan {done} tanesi ezberlendi",
+  "@namesMemorizedProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesFilterMemorized": "Ezberlenenler",
+  "namesFilterRemaining": "Kalanlar",
+  "namesMemorizedCheck": "Ezberlendi ✓",
+  "namesMarkMemorized": "Ezberledim",
+  "namesLearnMore": "Daha fazla bilgi",
+  "namesPracticeScore": "Puanınız: {score} / {total}",
+  "@namesPracticeScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesPracticeQuestion": "Hangi Esmaü'l-Hüsna şu anlama gelir:",
+  "copiedToClipboard": "Kopyalandı",
+  "copy": "Kopyala",
+  "save": "Kaydet",
+  "back": "Geri",
+  "adhanChooseMuadhin": "Müezzin Seçin",
+  "adhanMuadhinDesc": "Namaz vakti girdiğinde seçilen müezzinin sesi çalar.",
+  "defaultLabel": "Varsayılan",
+  "placeSearchHint": "Şehir, mahalle veya adres ara…",
+  "placeLocateFailed": "Bu yer bulunamadı, başka bir yer deneyin",
+  "placeNoResults": "\"{query}\" için sonuç bulunamadı",
+  "@placeNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "mapCurrentLocFailed": "Mevcut konumunuz alınamadı",
+  "mapPrayerLocationLabel": "Namaz vakitleri konumu",
+  "mapFindingName": "İsim bulunuyor…",
+  "mapPointOnMap": "Haritada işaretleyin",
+  "mapConfirmLocation": "Bu konumu onayla",
+  "locHelpServiceOff": "Konum servisi (GPS) kapalı",
+  "locHelpPermissionDenied": "Konum izni verilmedi",
+  "locHelpMockLocation": "Telefon sahte konum kullanıyor",
+  "locHelpTzMismatch": "Konum cihaz saat dilimiyle çelişiyor",
+  "locHelpInaccurate": "Telefon doğru konum alamadı",
+  "locHelpIntro": "Bu adımları sırayla deneyin (durumların ~%95'ini çözer):",
+  "locHelpStepCommon": "Hızlı ayarlardan Konum'un AÇIK olduğundan emin olun.",
+  "locHelpStepGoogleAccuracy": "Ayarlar → Konum → Google Konum Doğruluğu'nu açın.",
+  "locHelpStepAppPerm": "Ayarlar → Uygulamalar → Boshra → İzinler → Konum: Kullanırken + Tam konum.",
+  "locHelpStepBattery": "Ayarlar → Pil → Boshra → kısıtlamasız arka plan etkinliğine izin verin.",
+  "locHelpStepSamsungAccuracy": "Ayarlar → Konum → Konum servisleri → Doğruluğu artır: Wi-Fi ve Bluetooth taramasını açın.",
+  "locHelpStepPowerSaving": "Güç tasarrufunu geçici olarak kapatın, ardından Tekrar Dene'ye dokunup pencere kenarında ~20 sn bekleyin.",
+  "locHelpStepMockOff": "Geliştirici seçeneklerinde Sahte konum uygulaması etkinse kapatın.",
+  "locHelpStepHuawei": "Etkinleştirin: Ayarlar → Konum → Gelişmiş → Konum doğruluğunu artır.",
+  "locHelpOpenAccuracy": "Konum doğruluğu ayarlarını aç",
+  "locHelpOpenAppSettings": "Uygulama ayarları (izinler)",
+  "locHelpChooseCity": "Şehri manuel seç (%100 güvenilir)",
+  "ayahSajdaNote": "Bu ayet tilavet secdesi ayetidir.",
+  "ayahPlayFromHere": "Buradan oynat (takip et)",
+  "ayahMarkHighlightNote": "Yer imi · vurgu · not",
+  "surahInfoFetchFailed": "Üzgünüz, bu sure hakkında bilgi alınamadı.",
+  "surahInfoServerError": "Sunucuya bağlanırken bir hata oluştu.",
+  "storageOf3Gb": "/ 3 GB",
+  "prayerLocUpdatedPrecisely": "Konum hassas biçimde güncellendi ✓",
+  "prayerLocManual": "Manuel seçildi",
+  "prayerLocDefault": "Varsayılan konum (doğru değil)",
+  "prayerLocNetwork": "Yaklaşık (ağ) — lütfen şehrinizi doğrulayın",
+  "prayerLocCached": "Son kaydedilen konum",
+  "prayerLocAutoGps": "Otomatik (GPS)",
+  "prayerAlertTypeTitle": "Namaz başına uyarı türü",
+  "prayerAlertTypeSub": "Tam ezan / kısa uyarı / sessiz — canlı önizleme ile",
+  "openAction": "Aç",
+  "checkNowAction": "Şimdi kontrol et",
+  "willAdhanWorkSub": "İzinleri, pili, konumu ve son planlamayı kontrol et",
+  "chooseYourCityAction": "Şehrinizi seçin",
+  "updateMyLocationAction": "Konumumu güncelle",
+  "showOnMapAction": "Haritada göster",
+  "changeCityAction": "Şehri değiştir",
+  "wrongLocationAction": "Yanlış konum mu?",
+  "fridayRemindersTitle": "Cuma hatırlatıcıları",
+  "fridayRemindersSub": "5 uyarı: Peygamberimize ﷺ salavat ve Kehf Suresi (Perşembe gecesi → İkindi)",
+  "fridayRemindersTimes": "Per yatsıdan sonra · sabahtan önce · gün doğumu · öğleden sonra · ikindiden sonra",
+  "aboutTitle": "Boshra Hakkında",
+  "aboutTagline": "Günlük İslami Yol Arkadaşınız • %100 Ücretsiz ve Reklamsız",
+  "aboutMissionTitle": "Misyonumuz",
+  "aboutMissionBody": "Boshra huzurlu manevi sığınağınız olmak için tasarlandı; doğru namaz vakitleri ve ezan, Kur'an okuma ve tefekkür, namaz bahçeniz ve Boshra kuşu ile namaz alışkanlığı takibi, Sahabe bilgi yarışması ve 99 Esmaü'l-Hüsna ile İslami ilim — hepsi reklamsız ve dikkat dağıtmayan bir ortamda.",
+  "aboutCoreFeatures": "Temel Özellikler",
+  "aboutFeatQuranTitle": "Kur'an-ı Kerim ve Tefsir",
+  "aboutFeatQuranSub": "Osmanî hat, kolay tefsir, sure fihristi ve kişiselleştirilmiş hatim planları.",
+  "aboutFeatAudioTitle": "Sesli Kur'an ve Çevrimdışı İndirme",
+  "aboutFeatAudioSub": "Ünlü hafızlardan gönüllere dokunan tilavetler ve tam çevrimdışı sure indirmeleri.",
+  "aboutFeatPrayerTitle": "Doğru Namaz Vakitleri ve Ezan",
+  "aboutFeatPrayerSub": "Hassas hesaplama, 9 seçkin müezzin sesi, kapatılabilir ezan başlığı ve namaz öncesi uyarılar.",
+  "aboutFeatBirdTitle": "Boshra Yol Arkadaşı Kuş",
+  "aboutFeatBirdSub": "Namazlarınıza eşlik eden, mescidi ziyaret eden ve nebevi hediyeler getiren etkileşimli yol arkadaşı.",
+  "aboutFeatGardenTitle": "Namaz Bahçesi ve Seriler",
+  "aboutFeatGardenSub": "Her namaz için ayrı ağaç türleriyle günlük serinizle birlikte gelişen manevi bir bahçe.",
+  "aboutFeatQuizTitle": "Sahabe Bilgi Yarışması (365 Gün)",
+  "aboutFeatQuizSub": "Zorluk seviyeleri, puanlar ve onur madalyalarıyla Siyerden her gün bir soru.",
+  "aboutFeatNamesTitle": "99 Esmaü'l-Hüsna",
+  "aboutFeatNamesSub": "Allah'ın 99 güzel isminin anlamlarını, açıklamalarını ve manevi tefekkürlerini keşfedin.",
+  "aboutFeatChestTitle": "Cuma Sandığı ve Haftalık Hazineler",
+  "aboutFeatChestSub": "Haftalık cuma hediyeleri, nebevi sünnetler ve cuma gününe özel manevi hatırlatmalar.",
+  "aboutFeatTasbihTitle": "Akıllı Tesbih ve Zikirler",
+  "aboutFeatTasbihSub": "Sabah/akşam zikirleri, Hısnü'l-Müslim ve titreşim destekli dijital tesbih.",
+  "aboutFeatQiblaTitle": "Hassas Kıble Pusulası",
+  "aboutFeatQiblaSub": "Kâbe-i Muazzama yönünü doğru gösteren gerçek zamanlı pusula.",
+  "aboutFeatRadioTitle": "165+ Canlı İslami Radyo",
+  "aboutFeatRadioSub": "Uluslararası Kur'an istasyonları, tefsir ve İslami yayınlar için 7/24 canlı akış.",
+  "aboutFeatBattlesTitle": "Etkileşimli Gazve Canlandırmaları",
+  "aboutFeatBattlesSub": "Erken dönem İslam gazvelerinin etkileşimli hareketli harita ve stratejik tarihi özeti.",
+  "aboutFeatThemeTitle": "Canlı Gökyüzü Teması",
+  "aboutFeatThemeSub": "Gerçek zamanlı güneş evreleri ve gökyüzü atmosferiyle nefes alan dinamik estetik.",
+  "aboutConnectSection": "İletişim ve Destek",
+  "aboutRateTitle": "Boshra'yı Google Play'de Değerlendir",
+  "aboutRateSub": "5 yıldızlı değerlendirmeniz daha fazla Müslümanın Boshra'yı keşfetmesine yardımcı olur",
+  "aboutShareTitle": "Boshra'yı Sevdiklerinizle Paylaşın",
+  "aboutShareSub": "Uygulamayı aileniz ve arkadaşlarınızla paylaşarak sevaba ortak olun",
+  "aboutShareMessage": "Boshra: Kur'an, Ezan, Zikir ve ibadet takibi için günlük İslami yol arkadaşınız — %100 ücretsiz ve reklamsız:\nhttps://play.google.com/store/apps/details?id=com.app.boshra",
+  "aboutWhatsappTitle": "WhatsApp Destek",
+  "aboutWhatsappSub": "Yeni özellikler önerin veya geri bildirimlerinizi doğrudan iletin",
+  "aboutEmailTitle": "Geliştiriciye E-posta Gönder",
+  "aboutLicensesTitle": "Açık Kaynak Lisansları",
+  "aboutLicensesSub": "Boshra'yı mümkün kılan üçüncü taraf açık kaynak kütüphaneler",
+  "aboutLegalese": "Boshra Allah rızası için ücretsiz bir vakıftır • Ümmete ithaf edilmiştir",
+  "aboutDevelopedBy": "Geliştirici",
+  "aboutDeveloperName": "Müh. Mahmoud Ashraf",
+  "aboutDedicationBadge": "Sadaka-i Cariye • Rahmetle Anıyoruz",
+  "aboutDedicationPerson": "Lütfen merhume için rahmet ve mağfiret duası edin:\nBoshra Mohamed",
+  "aboutDedicationDua": "“Allah'ım ona engin rahmetin ve mağfiretinle muamele eyle, kabrini nurlandır ve onu hesapsız olarak Firdevs Cennetine kabul eyle.”",
+  "aboutClosingDua": "“Allah'ım, bu çalışmayı yalnızca Senin rızan için halis kıl; kendim, anne babam ve geliştirilmesine ve yayılmasına katkıda bulunan herkes için sadaka-i cariye eyle.”",
+  "aboutVersionLine": "Sürüm {version} (Derleme {build})",
+  "@aboutVersionLine": {
+    "placeholders": {
+      "build": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutFooterLove": "Ümmet için gönülden hazırlandı 🤍",
+  "privacyPermsSectionTitle": "İzinler ve Neden Gereklidir",
+  "privacyPermsSectionSub": "Yalnızca doğru dini özellikler için gerekli izinleri isteriz:",
+  "privacyPermLocationTitle": "Konum Erişimi (İsteğe Bağlı)",
+  "privacyPermLocationReason": "İsteğe bağlı — doğru namaz vakitlerini, Kıble yönünü (yerel olarak) ve yakındaki camileri hesaplamak için kullanılır. Çevrimiçiyken koordinatlar yalnızca gereken dış servise gönderilir (AlAdhan, Open-Meteo ve yalnızca harita veya en yakın cami açıldığında Google Maps/Places ya da OpenStreetMap). İzni reddedip herhangi bir şehri manuel seçebilirsiniz.",
+  "privacyPermLocationStatus": "İsteğe Bağlı • Manuel Şehir Desteklenir",
+  "privacyPermNotifTitle": "Bildirim İzni",
+  "privacyPermNotifReason": "Namaz vakitlerinde ezanı çalmak, namaz öncesi uyarılar, günlük sabah/akşam zikirleri ve (etkinse) Boshra Postası'ndan mektup geldiğinde bildirim vermek için.",
+  "privacyPermNotifStatus": "Ezan Uyarıları",
+  "privacyPermAlarmTitle": "Tam Zamanlı Alarm İzni",
+  "privacyPermAlarmReason": "Android'de cihaz uykuda olsa bile ezanın tam saniyesinde çalması için gereklidir.",
+  "privacyPermAlarmStatus": "Tam Zamanlama",
+  "privacyPermStorageTitle": "Depolama Erişimi",
+  "privacyPermStorageReason": "İndirilen Kur'an tilavetlerini internet olmadan çevrimdışı dinlemek için kaydetmek amacıyla.",
+  "privacyPermStorageStatus": "Çevrimdışı Ses",
+  "privacyPermMicTitle": "Mikrofon ve Sesli Arama",
+  "privacyPermMicReason": "Yalnızca Kur'an ayetlerinde sesli aramaya dokunduğunuzda isteğe bağlı olarak kullanılır. Sesiniz asla kaydedilmez, saklanmaz veya sunucularımıza gönderilmez.",
+  "privacyPermMicStatus": "İsteğe Bağlı • Yalnızca Arama",
+  "privacyPermBatteryTitle": "Pil Tasarrufu İstisnası",
+  "privacyPermBatteryReason": "Android güç yönetiminin arka plandaki ezan alarmlarını kapatmasını veya geciktirmesini önler.",
+  "privacyPermBatteryStatus": "Arka Plan Sürekliliği",
+  "privacyGuaranteesTitle": "Veri ve Gizlilik Güvenceleri",
+  "privacyGuaranteesSub": "Asla taviz vermediğimiz ilkeler:",
+  "privacyGuarLocalTitle": "Verileriniz Cihazınızda Kalır",
+  "privacyGuarLocalDesc": "Namazlarınız, bahçe ilerlemeniz, sahabe yarışması puanlarınız, hatim planlarınız ve tesbih sayılarınız tamamen yerel cihazınızda saklanır. Tek istisna aşağıda açıklanan isteğe bağlı Boshra Postası'dır.",
+  "privacyGuarNoAdsTitle": "%100 Ticari Olmayan ve Reklamsız",
+  "privacyGuarNoAdsDesc": "Reklam ağları yok, ticari takip SDK'ları yok ve sıfır gelir elde etme amacı. Allah rızası için saf bir vakıf.",
+  "privacyGuarRadioTitle": "Halka Açık ve Yetkili Yayınlar",
+  "privacyGuarRadioDesc": "Canlı İslami radyolar ve Kur'an sesleri doğrudan güvenilir, halka açık İslami yayın kaynaklarından aktarılır.",
+  "privacyGuarExternalTitle": "Dış Servisler ve GPS / IP",
+  "privacyGuarExternalDesc": "Boshra konumunuzu saklayan bir sunucu çalıştırmaz. Gerektiğinde koordinatlar doğrudan AlAdhan (namaz vakitleri), Open-Meteo (hava durumu ve saat dilimi) ve Google Maps/Places veya OpenStreetMap'e (yalnızca harita veya en yakın cami açıldığında) gönderilir. GPS reddedilirse yaklaşık şehir sorgusu yalnızca IP kullanabilir. Zekât maden ve kur oranları yalnızca açıldığında halka açık API'lerden alınır.",
+  "privacyZeroServerTitle": "Onay Öncesi Sıfır Sunucu Teması",
+  "privacyZeroServerDesc": "Boshra Postası'na açıkça katılmadığınız sürece Firebase, anonim oturum açma ve anlık bildirim belirteçleri asla başlatılmaz veya gönderilmez.",
+  "privacyManageTitle": "İzinleri Yönet",
+  "privacyOpenAppPermsTitle": "Uygulama İzin Ayarlarını Aç",
+  "privacyOpenAppPermsSub": "Sistem ayarlarında konum, mikrofon, depolama ve bildirim izinlerini düzenleyin",
+  "privacySystemNotifTitle": "Sistem Bildirim Ayarları",
+  "privacySystemNotifSub": "Bildirim kanallarını, ezan seslerini ve kilit ekranı başlıklarını yapılandırın",
+  "privacyReadTermsTitle": "Tam Kullanım Koşullarını Oku",
+  "privacyReadTermsSub": "Resmi kullanım kuralları ve dini içerik şartları",
+  "privacyFooterNote": "Gizliliğinize ve güvenliğinize kendi gizliliğimiz kadar değer veriyoruz. Allah hepimizin salih amellerini kabul etsin.",
+  "tasbihTitle": "Akıllı tesbih",
+  "tasbihGoalReached": "Maşallah! {goal} günlük hedefine ulaşıldı 🎯",
+  "@tasbihGoalReached": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihNewBadge": "Yeni rozet",
+  "tasbihYourGift": "Hediyeniz",
+  "tasbihMayAllahAccept": "Allah kabul etsin 🤍",
+  "tasbihSeqComplete": "Tesbihat tamamlandı — Allah kabul etsin.\n100'e tamamlamak için: “Lâ ilâhe illallâhu vahdehû lâ şerîke leh, lehü'l-mülkü ve lehü'l-hamdü ve hüve alâ külli şey'in kadîr”",
+  "tasbihNextLabel": "Sonraki",
+  "tasbihRestartTitle": "Sayaç sıfırlansın mı?",
+  "tasbihRestartBody": "Tüm zamanların toplamı istatistiklerde saklı kalır.",
+  "tasbihRestartAction": "Sıfırla",
+  "tasbihSeqFixedToast": "Namaz sonrası tesbihatı sırasında tur sayısı sabittir",
+  "tasbihEyesFreeToast": "Ekrana bakmadan mod — herhangi bir yere dokunun",
+  "tasbihEyesFreeTip": "Ekrana bakmadan mod",
+  "tasbihStatsTip": "İstatistikler",
+  "tasbihSugFriday": "Bugün Cuma — Peygamberimize ﷺ bolca salavat getirin",
+  "tasbihSugMorning": "Sabah virdi: Sübhanallahi ve bihamdihi ×100",
+  "tasbihSugEvening": "Akşam virdi: Sübhanallahi ve bihamdihi ×100",
+  "tasbihSugNight": "Gününüzü istiğfar ile kapatın",
+  "tasbihSugTahlil": "En faziletli zikir: Lâ ilâhe illallah",
+  "tasbihEndSetTip": "Tesbihatı bitir",
+  "tasbihGoalRaised": "Günlük hedef {goal} olarak yükseltildi 💪",
+  "@tasbihGoalRaised": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihRoundsDoneCount": "{count} tur tamamlandı",
+  "@tasbihRoundsDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihUndoTip": "Bir taneyi geri al",
+  "tasbihRoundPill": "Tur: {count}",
+  "@tasbihRoundPill": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihOpenCount": "Serbest sayım",
+  "tasbihResetTip": "Sıfırla",
+  "tasbihGestureHint": "Herhangi bir yere dokunun · veya tane çeker gibi yukarı kaydırın",
+  "tasbihExitTip": "Çıkış",
+  "tasbihTodayWord": "bugün",
+  "tasbihMyOwnDhikr": "Kendi zikrim",
+  "tasbihTypeDhikrHint": "Zikrinizi veya duanızı yazın",
+  "addAction": "Ekle",
+  "tasbihCustomCountTitle": "Özel sayı",
+  "tasbihCustomCountHint": "örn. 700",
+  "doneAction": "Bitti",
+  "tasbihChooseDhikr": "Zikrinizi seçin",
+  "tasbihAfterPrayerSet": "Namaz sonrası tesbihatı",
+  "tasbihTodayAndAllTime": "Bugün {today} · Toplam {total}",
+  "@tasbihTodayAndAllTime": {
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihDeleteDhikrTitle": "Bu zikir silinsin mi?",
+  "tasbihRoundSizeTitle": "Tur sayısı",
+  "tasbihOpenInfinity": "Serbest ∞",
+  "tasbihCustomLabel": "Özel",
+  "tasbihSettingsTitle": "Tesbih ayarları",
+  "tasbihHapticsLabel": "Her tanede titreşim",
+  "tasbihHapticOff": "Kapalı",
+  "tasbihHapticSoft": "Hafif",
+  "tasbihHapticStrong": "Güçlü",
+  "tasbihClickSound": "Hafif tık sesi",
+  "tasbihDailyGoalLabel": "Günlük hedef",
+  "tasbihBeadMaterialLabel": "Tane malzemesi — hedefler ve rozetlerle açılır",
+  "tasbihNewTag": "Yeni",
+  "tasbihBadgeEarned": "Tebrikler — rozet kazanıldı ✓",
+  "tasbihBadgeGiftsTitle": "Bu rozetin hediyeleri",
+  "tasbihUseItAction": "Kullan",
+  "tasbihStatsTitle": "Tesbih istatistikleri",
+  "tasbihLast7Days": "Son 7 gün",
+  "tasbihLast12Weeks": "Son 12 hafta",
+  "tasbihByDhikr": "Zikre göre",
+  "tasbihYourBadges": "Rozetleriniz",
+  "tasbihAllTimeTitle": "Tüm zamanların tesbihi",
+  "tasbihTitlePrefix": "Ünvan",
+  "tasbihAllMilestonesPassed": "Tüm aşamaları geçtiniz — Allah mübarek etsin 🤍",
+  "tasbihToReachNext": "{target} için kalan: {left}",
+  "@tasbihToReachNext": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihThisWeek": "Bu hafta",
+  "tasbihDayStreak": "Gün serisi",
+  "tasbihBestStreak": "En iyi seri",
+  "tasbihRoundsLabel": "Tamamlanan tur",
+  "tasbihBestDay": "En iyi gün",
+  "tasbihGoalsReached": "Ulaşılan hedef",
+  "tasbihSalawatLabel": "Salavat",
+  "tasbihBadgesLabel": "Rozetler",
+  "tasbihLessLabel": "Daha az",
+  "tasbihMoreLabel": "Daha fazla",
+  "tasbihEmptyStats": "İlk tesbihinizi çekin, her zikir burada görünecek 🌱",
+  "tasbihOtherAdhkar": "Diğer zikirler",
+  "tasbihNextReward": "Sonraki ödülünüz",
+  "tasbihLeftWord": "Kalan",
+  "tasbihShareCardTitle": "Boshra'daki tesbihim",
+  "tasbihShareTodaySub": "bugün tesbih",
+  "deleteAction": "Sil",
+  "settingsLabel": "Ayarlar",
+  "todayLabel": "Bugün",
+  "shareAchievementTip": "Paylaş",
+  "loadingEllipsis": "Yükleniyor…",
+  "stopAction": "Durdur",
+  "readerFollowAlongTip": "Takip et",
+  "readerRepeatTip": "Tekrar",
+  "readerRepeatEachAyah": "Her ayeti tekrarla",
+  "readerRepeatEachSub": "Ezber ve tekrar için harikadır.",
+  "readerRepeatOff": "Kapalı",
+  "readerRepeatEndless": "Süresiz ∞",
+  "readerLoopSurah": "Sureyi döngüye al",
+  "readerAutoNextSurah": "Sonraki sureye geç",
+  "readerSleepChip": "Uyku",
+  "readerEndOfSurah": "Sure sonu",
+  "readerAtEndOfSurah": "Surenin sonunda",
+  "readerBgLabel": "Arka plan",
+  "readerThemeAuto": "Otomatik",
+  "readerThemePaper": "Sıcak kâğıt",
+  "readerThemeWarmNight": "Sıcak gece",
+  "readerThemeBlack": "Siyah",
+  "readerThemeSky": "Gökyüzünü takip et",
+  "readerThemeSkyHint": "Konumunuza göre akşamdan sabaha kadar sıcak gece sayfasına geçer.",
+  "readerFontLabel": "Yazı tipi",
+  "readerFontSizeLabel": "Yazı boyutu",
+  "readerLineSpacingLabel": "Satır aralığı",
+  "readerTajweedTitle": "Tecvid renkleri",
+  "readerTajweedSub": "Renkler doğrulanmış bir tecvid metninden alınır.",
+  "readerTajweedMissingTitle": "Tecvid verisi yüklü değil",
+  "readerTajweedMissingBody": "Tecvid renk verisi henüz dahil edilmedi; doğruluğu korumak için kurallar asla otomatik tahmin edilmez.",
+  "readerAutoScrollTitle": "Otomatik kaydırma",
+  "readerFocusModeTitle": "Odak modu",
+  "readerFocusModeSub": "Üst ve alt çubukları gizler. Geri dönmek için göz düğmesine dokunun.",
+  "okAction": "Tamam",
+  "marksScreenTitle": "İşaretlerim",
+  "marksNewCollection": "Yeni koleksiyon",
+  "marksCollectionNameHint": "Ad",
+  "marksCollectionLabel": "Koleksiyon",
+  "marksHighlightColorLabel": "Vurgu rengi",
+  "marksNoteOptionalLabel": "Not (isteğe bağlı)",
+  "marksDeleteCollectionTitle": "Koleksiyon silinsin mi?",
+  "marksDeleteCollectionBody": "İçindeki işaretler “Yer İmleri”ne taşınacaktır.",
+  "marksEmptyScreenHint": "Henüz işaret yok.\nOkurken herhangi bir ayete dokunun, ardından “Yer imi · vurgu · not” seçeneğini kullanın.",
+  "editAction": "Düzenle",
+  "marksListenAndFollow": "Dinle ve takip et",
+  "moodAyahTitle": "Ruh halinize göre ayet",
+  "moodHowDoYouFeel": "Şu an nasıl hissediyorsunuz?",
+  "moodChooseSub": "Seçin, kalbinize dokunacak ayetleri gösterelim.",
+  "moodWriteGratitude": "Bugünün şükrünü yaz",
+  "moodShuffle": "Karıştır",
+  "moodAudioError": "Ses oynatılamadı",
+  "readingStatsTitle": "İstatistiklerim",
+  "readingStatsTodayTime": "Bugün",
+  "readingStatsAyahsRead": "Okunan/dinlenen ayet",
+  "readingStatsCalendar": "Okuma takvimi",
+  "readingStatsYourYear": "Kur'an ile {year} yılınız",
+  "@readingStatsYourYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsShareSummary": "Özetinizi paylaşın",
+  "readingStatsShareFailed": "Paylaşım başarısız oldu",
+  "readingStatsMyYear": "Kur'an ile {year} yılım",
+  "@readingStatsMyYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsWithQuran": "Kur'an ile",
+  "readingStatsAyahsWord": "ayet",
+  "readingStatsActiveDays": "aktif gün",
+  "readingStatsMostVisited": "En çok okunan sure",
+  "readingStatsCompletedKhatmas": "Tamamlanan hatimler: {count}",
+  "@readingStatsCompletedKhatmas": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPlanTitle": "Hatim planı",
+  "khatmaSetupHeadline": "Size uygun bir hatim başlatın",
+  "khatmaSetupSub": "Mushafı (604 sayfa) günlere böleriz ve siz okudukça ilerlemenizi takip ederiz.",
+  "khatmaPreset30Days": "30 günlük hatim",
+  "khatmaPresetRamadan": "Ramazan hatmi",
+  "khatmaPreset3Months": "3 aylık hatim",
+  "khatmaPresetCustom": "Özel süre",
+  "khatmaDaysCount": "{days} gün",
+  "@khatmaDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDailyWirdApprox": "Günlük virdiniz ≈ {pages} sayfa",
+  "@khatmaDailyWirdApprox": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaStartDate": "Başlangıç tarihi",
+  "khatmaStartFromLast": "Kaldığım yerden başla",
+  "khatmaStartFromLastSub": "Aksi halde baştan başlarız.",
+  "khatmaRemindAfterFajr": "Sabahtan sonra hatırlat",
+  "khatmaAfterFajrBy": "Sabahtan sonra",
+  "khatmaStartBtn": "Hatmi başlat",
+  "khatmaAheadBy": "Planın {pages} sayfa önündesiniz",
+  "@khatmaAheadBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaBehindBy": "Planın {pages} sayfa gerisindesiniz",
+  "@khatmaBehindBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDayOfTotal": "{total} günün {day}. günü",
+  "@khatmaDayOfTotal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPagesProgress": "{read} / {target} sayfa",
+  "@khatmaPagesProgress": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayWirdShort": "Bugünün virdi",
+  "khatmaCatchUpNotice": "{behind} sayfa kaçırdınız. Yetişmek için bugün {remaining} sayfa okuyun veya kalan günlere yayın (günde {perDay} sayfa).",
+  "@khatmaCatchUpNotice": {
+    "placeholders": {
+      "behind": {
+        "type": "String"
+      },
+      "perDay": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaRespawnPlan": "Planı yeniden dağıt",
+  "khatmaOverdueNotice": "Plan süresi doldu ancak kalan sayfalar var. Yeni bir 7 günlük planla devam edilsin mi?",
+  "yesAction": "Evet",
+  "khatmasWord": "Hatimler",
+  "khatmaLast10NightsTitle": "Ramazan'ın son on gecesi hatırlatıcısı",
+  "khatmaLast10NightsSub": "Yatsıdan sonra her gece tek geceleri vurgulayan bir bildirim.",
+  "khatmaFinishedBtn": "Bitirdim",
+  "khatmaDeletePlan": "Planı sil",
+  "khatmaDeletePlanBody": "Bu plandaki ilerlemeniz silinecektir.",
+  "khatmaDuaText": "Allah'ım, Kur'an ile bana merhamet eyle; onu benim için bir rehber, bir nur ve bir rahmet kıl.",
+  "khatmaStartNewBtn": "Yeni hatim başlat",
+  "quranSajdaToast": "۩ Secde ayeti — duyulduğunda tilavet secdesi yapmak sünnettir.",
+  "quranCloseSurahTip": "Sureyi kapat",
+  "quranSearchTip": "Kur'an'da ara",
+  "quranSurahsListTip": "Sure listesi",
+  "quranShowBarsTip": "Çubukları göster",
+  "quranSearchBarPlaceholder": "Kelime, ayet, konu veya ses ile ara…",
+  "quranCardKhatmaSub": "Size uygun günlük vird",
+  "quranCardMarksSub": "Yer imleri, vurgular, notlar",
+  "quranCardMoodSub": "Hissettiklerinize dokunan ayetler",
+  "quranCardStatsSub": "Kur'an ile yılınız",
+  "recitationBgEnabled": "Arka planda oynatma etkin, ekranınızı kilitleyebilirsiniz",
+  "recitationCurrentAyah": "Geçerli Ayet",
+  "recitationSelectReciter": "Hafız Seçin",
+  "searchRecitationFailed": "Tilavet oynatılamadı",
+  "searchPickSecondCompare": "İkinci bir ayet seçin ve “Karşılaştır”a dokunun",
+  "searchFilterResults": "Sonuçları filtrele",
+  "searchSurahLabel": "Sure",
+  "searchAllSurahs": "Tüm sureler",
+  "searchJuzLabel": "Cüz",
+  "searchAllJuz": "Tüm cüzler",
+  "searchMakki": "Mekki",
+  "searchMadani": "Medeni",
+  "clearAction": "Temizle",
+  "applyAction": "Uygula",
+  "searchBoxHint": "Ara: kelime, ayet, sure, konu…",
+  "searchVoiceTip": "Sesli arama",
+  "searchFilterTip": "Filtrele",
+  "searchPreparingIndex": "Kur'an dizini hazırlanıyor…",
+  "searchModeAnywhere": "Herhangi bir yerde",
+  "searchModeStartsWith": "İle başlayan",
+  "searchModeEndsWith": "İle biten",
+  "searchScopeWholeQuran": "Tüm Kur'an",
+  "searchScopeSharedByMe": "Paylaştıklarım",
+  "searchCompareBanner": "{surah} {ayah} ile karşılaştırılıyor — başka bir ayet seçin",
+  "@searchCompareBanner": {
+    "placeholders": {
+      "ayah": {
+        "type": "String"
+      },
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoMarksYet": "Henüz işaret yok",
+  "searchNoSharedYet": "Henüz bir ayet paylaşmadınız",
+  "searchScopeEmptySub": "Burada görünecekler ve içlerinde arama yapabileceksiniz.",
+  "searchVoiceClosest": "Söylediğinize en yakın ayetler: “{query}”",
+  "@searchVoiceClosest": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDidYouMean": "Bunu mu demek istediniz: {suggestion}?",
+  "@searchDidYouMean": {
+    "placeholders": {
+      "suggestion": {
+        "type": "String"
+      }
+    }
+  },
+  "searchForMoodPrefix": "Şöyle hissettiğinizde: {mood}",
+  "@searchForMoodPrefix": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDirectResult": "Doğrudan sonuç",
+  "searchFromMarksNotes": "İşaretleriniz ve notlarınızdan",
+  "searchPartialResults": "Tüm kelimeleri içeren ayet yok — en yakın {count} sonuç",
+  "@searchPartialResults": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchResultsCount": "{count} sonuç",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsSub": "Daha kısa bir kelime, harekesiz yazım deneyin veya modu/filtreleri genişletin.",
+  "searchShowMore": "Daha fazla göster ({count})",
+  "@searchShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSurahWordsTip": "Sure kelimeleri",
+  "searchCuratedAyahsCount": "{count} seçilmiş ayet",
+  "@searchCuratedAyahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecentTitle": "Son aramalar",
+  "searchTryTyping": "Yazmayı deneyin…",
+  "searchByMoodTitle": "Hissettiklerinize göre",
+  "searchTopicsTitle": "Konular",
+  "searchVoiceTileTitle": "Bir ayetin bir kısmını mı hatırlıyorsunuz? Okuyun",
+  "searchVoiceTileSub": "En yakın ayetleri önerelim",
+  "micConsentTitle": "Kur'an'da Sesli Arama",
+  "micConsentSub": "Hatırladığınız ayetin bir kısmını okuyun ve anında bulun",
+  "micPillNoRecord": "Kayıt Yok",
+  "micPillInstant": "Anında",
+  "micPillOptional": "İsteğe Bağlı",
+  "micRow1Title": "Yalnızca Arama İçin Konuşmadan Metne",
+  "micRow1Sub": "Mikrofon yalnızca sesli aramaya dokunduğunuzda etkinleşir.",
+  "micRow2Title": "Gizliliğiniz Korunur",
+  "micRow2Sub": "Sesiniz asla kaydedilmez, saklanmaz veya Boshra sunucularına gönderilmez.",
+  "micRow3Title": "Her Zaman Kontrolünüzde",
+  "micRow3Sub": "Mikrofon erişimini istediğiniz zaman cihaz ayarlarından kaldırabilirsiniz.",
+  "micPermDeniedBanner": "Mikrofon erişimi daha önce reddedildi. Uygulama ayarlarından etkinleştirin.",
+  "micDeniedOnceNote": "İzin verilmedi. Tekrar deneyebilir veya metin araması kullanabilirsiniz.",
+  "micAllowBtn": "Sesli Aramaya İzin Ver",
+  "micOpenSettingsBtn": "Uygulama Ayarlarını Aç",
+  "notNowAction": "Şimdi Değil",
+  "voiceUnavailableErr": "Konuşma tanıma kullanılamıyor veya mikrofon izni reddedildi.",
+  "voiceRecitePrompt": "Hatırladığınız ayeti okuyun",
+  "voiceListening": "Dinleniyor…",
+  "searchContextTip": "Bağlam",
+  "searchSimilarAyahsTip": "Benzer ayetler",
+  "searchCompareAction": "Karşılaştır",
+  "searchWordStatsSummary": "{surahs} surede {ayahs} ayette {occurrences}× geçiyor (tüm biçimler)",
+  "@searchWordStatsSummary": {
+    "placeholders": {
+      "ayahs": {
+        "type": "String"
+      },
+      "occurrences": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMakkiMadaniStats": "Mekki: {makki} · Medeni: {madani}",
+  "@searchMakkiMadaniStats": {
+    "placeholders": {
+      "madani": {
+        "type": "String"
+      },
+      "makki": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMoreSurahsCount": "+{count} sure daha",
+  "@searchMoreSurahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCompareTwoTitle": "İki ayeti karşılaştır",
+  "searchCompareDiffHint": "Farklı kelimeler kırmızıyla vurgulanır",
+  "searchSimilarSheetTitle": "Buna benzeyen ayetler",
+  "searchNoSimilarFound": "Yakın eşleşme bulunamadı.",
+  "searchTopWordsTitle": "{surah} suresinde en çok tekrarlanan kelimeler",
+  "@searchTopWordsTitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTopWordsSub": "Türemiş biçimler gruplanır · sure içinde aramak için bir kelimeye dokunun",
+  "hifzSystemBtn": "Ezber sistemi",
+  "hifzSettingsTitle": "Ezber ayarları",
+  "hifzDailyTargets": "Günlük hedefler",
+  "hifzTimeLabel": "Saat",
+  "hifzDailyNewLabel": "Yeni ezber (hedefsiz): günde {count} ayet",
+  "@hifzDailyNewLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewPerSession": "Tekrar oturumu başına bölüm: {count}",
+  "@hifzReviewPerSession": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMaxInterval": "Tekrarlar arası en uzun aralık: {days} gün",
+  "@hifzMaxInterval": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzWhileLearning": "Öğrenirken",
+  "hifzRepeatListen": "Her ayetin tekrar sayısı: {count}",
+  "@hifzRepeatListen": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHintInReviews": "Tekrarlarda ipucu",
+  "hifzHintInReviewsSub": "Okumadan önce bölümün ilk kelimelerini göster.",
+  "hifzRemindersSection": "Hatırlatıcılar ve teşvik",
+  "hifzDailyNewReminder": "Günlük yeni bölüm hatırlatıcısı",
+  "hifzReviewReminder": "Tekrar hatırlatıcısı",
+  "hifzStreakProtection": "Seri koruması (pratik yapmadıysanız)",
+  "hifzComebackTitle": "Ara verdikten sonra “Seni özledik”",
+  "hifzComebackSub": "Tekrarsız geçen 2, 4, 7, 14 günden sonra nazik bir hatırlatma.",
+  "hifzReminderFootnote": "Her hatırlatıcı teşvik edici bir hadis veya ayet içerir ve görevinizi tamamladığınızda otomatik olarak iptal edilir.",
+  "hifzStatsTitle": "İstatistikler ve başarımlar",
+  "hifzAyahsMemorised": "Ezberlenen ayet",
+  "hifzStrengthLabel": "Sağlamlık",
+  "hifzReviewsDone": "Yapılan tekrar",
+  "hifzNewThisWeek": "Bu haftaki yeni ayetler",
+  "hifzTotalTime": "Toplam süre",
+  "hifzExamAverage": "Sınav ortalaması",
+  "hifzLast30Days": "Son 30 gün",
+  "hifzLegendNew": "Yeni",
+  "hifzLegendReview": "Tekrar",
+  "hifzExamsSection": "Sınavlar",
+  "hifzExamOral": "Sözlü",
+  "hifzExamQuiz": "Test",
+  "hifzAchievementsSection": "Başarımlar",
+  "hifzSearchSurahHint": "Sure ara…",
+  "hifzNewAchievementTitle": "Yeni başarım!",
+  "alhamdulillahAction": "Elhamdülillah",
+  "hifzToReviewLabel": "tekrar edilecek",
+  "hifzTodaySummary": "Bugün: {newAyahs} yeni · {reviews} tekrar",
+  "@hifzTodaySummary": {
+    "placeholders": {
+      "newAyahs": {
+        "type": "String"
+      },
+      "reviews": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBeginJourney": "Yolculuğunuza ilk bölümle başlayın 🌱",
+  "hifzReviewNowPrompt": "Unutmadan şimdi tekrar edin",
+  "hifzReviewsDoneMsg": "Tekrarlar tamamlandı — bârekallâhu fîk 🌟",
+  "hifzStartReview": "Tekrara başla",
+  "hifzLearnNewBtn": "Yeni ezberle",
+  "hifzYourGoalSection": "Hedefiniz",
+  "hifzSetGoalTitle": "Ezber hedefi belirle",
+  "hifzSetGoalSub": "Neyi ve ne zamana kadar ezberleyeceğinizi seçin — günlük miktarınızı hesaplayıp hatırlatalım.",
+  "hifzToolsSection": "Araçlar",
+  "hifzQuizTitle": "Test",
+  "hifzQuizSub": "Kendini sına",
+  "hifzOralSub": "Hoca / veli için",
+  "hifzMyMapTitle": "Ezber haritam",
+  "hifzMyMapSub": "Sureler ve cüzler",
+  "hifzLast14Days": "Son 14 gün",
+  "hifzWeakestPortions": "En zayıf bölümleriniz",
+  "hifzReviewThem": "Tekrar et",
+  "hifzGoalComplete": "Hedef tamamlandı — elhamdülillah 🎉",
+  "hifzGoalOverdue": "Süre doldu — hedefi düzenleyin veya uzatın",
+  "hifzGoalAhead": "Yolunda — {amount} öndesiniz",
+  "@hifzGoalAhead": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGoalBehind": "{amount} geridesiniz — tempoyu biraz artırın",
+  "@hifzGoalBehind": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStudyDaysLeft": "{days} çalışma günü kaldı",
+  "@hifzStudyDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAtYourPace": "hızınızla: {date}",
+  "@hifzAtYourPace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDayToday": "Bugün dinlenme günü 🌿",
+  "hifzTodayGoalProgress": "Bugün: {perDay} · tamamlanan {done}",
+  "@hifzTodayGoalProgress": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzEditGoal": "Hedefi düzenle",
+  "hifzGoalScreenTitle": "Ezber hedefi",
+  "hifzWhatToMemorise": "Neyi ezberlemek istiyorsunuz?",
+  "hifzRangeAmma": "Amme Cüzü",
+  "hifzRangeJuz2930": "29. ve 30. Cüz",
+  "hifzRangeWholeQuran": "Tüm Kur'an",
+  "hifzRangeJuzRange": "Cüz aralığı",
+  "hifzRangeSurahRange": "Sure aralığı",
+  "hifzFromJuz": "Başlangıç cüzü",
+  "hifzToJuz": "Bitiş cüzü",
+  "hifzStartFromEnd": "Aralığın sonundan başla",
+  "hifzStartFromEndSub": "Yeni başlayanlar için yaygın yol: Nas Suresi'nden Nebe Suresi'ne doğru (önce kısa sureler).",
+  "hifzTimeframeSection": "Zaman diliminiz",
+  "hifzPickDateMode": "Tarih seçeyim",
+  "hifzPickPaceMode": "Günlük hızımı seçeyim",
+  "hifzFinishByLabel": "Bitirmek istediğim tarih",
+  "hifzMyPacePerDay": "Hızım: günde {amount}",
+  "@hifzMyPacePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDaysLabel": "Dinlenme günleri (yeni ezber yok)",
+  "hifzDaySat": "Cmt",
+  "hifzDaySun": "Paz",
+  "hifzDayMon": "Pzt",
+  "hifzDayTue": "Sal",
+  "hifzDayWed": "Çar",
+  "hifzDayThu": "Per",
+  "hifzDayFri": "Cum",
+  "hifzYourPlanSection": "Planınız",
+  "hifzAlreadyMemorisedRange": "Bu aralığın tamamını zaten ezberlediniz 🎉 Başka bir aralık seçin.",
+  "hifzPlanTotalLabel": "Toplam",
+  "hifzPlanDoneLabel": "tamamlandı",
+  "hifzPlanRemainingLabel": "Kalan",
+  "hifzPlanNewEachDay": "Her gün yeni",
+  "hifzPageUnit": "sayfa",
+  "hifzPlanFinishLabel": "Bitiş",
+  "hifzStudyDaysCount": "{days} çalışma günü",
+  "@hifzStudyDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzDailyTimeLabel": "Günlük süre",
+  "hifzMinEstimate": "≈ {minutes} dk (tahmini)",
+  "@hifzMinEstimate": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHeavyPaceWarn": "⚠ Bu yoğun bir tempo — günde 12 ayetin altında kalmanızı öneririz. Daha uzun bir süre düşünün.",
+  "hifzSetGoalBtn": "Hedefi belirle",
+  "hifzUpdateGoalBtn": "Hedefi güncelle",
+  "hifzGoalSavedSnack": "Hedef belirlendi — size her gün hatırlatacağız 💚",
+  "hifzRemoveGoalBtn": "Hedefi kaldır",
+  "hifzAlsoSection": "Ayrıca",
+  "hifzCurrentGoalLabel": "Mevcut hedefiniz",
+  "hifzCompleteTag": "Tamamlandı 🎉",
+  "hifzAheadByShort": "{amount} öndesiniz",
+  "@hifzAheadByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBehindByShort": "{amount} geridesiniz",
+  "@hifzBehindByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAddWhatIKnow": "Bildiklerimi ekle",
+  "hifzFullJuzSurahs": "{juz} tam cüz  ·  {surahs} tam sure",
+  "@hifzFullJuzSurahs": {
+    "placeholders": {
+      "juz": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzJuzPlural": "Cüz",
+  "hifzSurahsPlural": "Sure",
+  "hifzTapSurahHint": "Bir sureye dokunun",
+  "hifzAyahsMemorisedRatio": "{done} / {total} ayet ezberlendi",
+  "@hifzAyahsMemorisedRatio": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNothingInSurahYet": "Bu surede henüz ezberlenmiş bölüm yok.",
+  "hifzAyahsRangeLabel": "{from}–{to}. Ayetler",
+  "@hifzAyahsRangeLabel": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNextReviewLabel": "sonraki",
+  "hifzNowLabel": "şimdi",
+  "hifzReviewAction": "Tekrar et",
+  "hifzRemovePortionTitle": "Ezberlerden kaldırılsın mı?",
+  "hifzRemovePortionBody": "Bu bölüm tekrar sisteminden çıkarılacaktır.",
+  "hifzImportTitle": "Zaten bildiklerinizi ekleyin",
+  "hifzImportSub": "Bölümlere ayırıp ilk tekrarları önümüzdeki günlere yayarız, böylece birikmez.",
+  "hifzJuzNum": "{num}. Cüz",
+  "@hifzJuzNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzFromPrefix": "Başlangıç",
+  "hifzToPrefix": "Bitiş",
+  "hifzHowWellKnow": "Ne kadar iyi biliyorsunuz?",
+  "hifzLevelWeak": "Zayıf",
+  "hifzLevelMedium": "Orta",
+  "hifzLevelStrong": "Sağlam",
+  "hifzAlreadyAddedRange": "Bu aralık zaten eklendi.",
+  "hifzPortionsAddedSnack": "{count} bölüm tekrarlarınıza eklendi 💚",
+  "@hifzPortionsAddedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewTitle": "Tekrar",
+  "hifzAudioPlayError": "Ses oynatılamadı",
+  "hifzAudioConnError": "Ses oynatılamadı — bağlantınızı kontrol edin",
+  "hifzNothingToReview": "Bugün tekrar edilecek bölüm yok 🎉",
+  "hifzNothingToReviewSub": "Ezberiniz güvende. Yeni bir bölüm öğrenin veya sınava girin.",
+  "hifzPracticeAgain": "Tekrar pratik yap",
+  "hifzReciteThenShow": "Tüm bölümü ezberden okuyun, ardından “Göster”e dokunun",
+  "hifzHintLabel": "İpucu",
+  "hifzShowBtn": "Göster",
+  "hifzRepeatedNext": "Tekrar ettim — sonraki",
+  "hifzHowWellRecalled": "Ne kadar iyi hatırladınız?",
+  "hifzGradeForgot": "Unuttum",
+  "hifzGradeHard": "Zor",
+  "hifzGradeGood": "İyi",
+  "hifzGradeEasy": "Kolay",
+  "hifzSolidLabel": "Sağlam",
+  "hifzSessionTime": "Oturum süresi",
+  "hifzLeftKeepGoing": "{count} kaldı — devam edin",
+  "@hifzLeftKeepGoing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnTitle": "Yeni ezberle",
+  "hifzLearnIntro": "Adım adım rehberlik ederiz: dinleyin, okuyun, sonra giderek daha az ipucuyla hatırlayın.",
+  "hifzSuggestedToday": "Bugün için önerilen",
+  "hifzGoalShortLabel": "hedef",
+  "hifzDayUnit": "gün",
+  "hifzFromAyah": "Başlangıç ayeti",
+  "hifzToAyah": "Bitiş ayeti",
+  "hifzLongPortionWarn": "Bu oldukça uzun — en fazla 15 ayet daha kolay pekişir.",
+  "hifzOverlapWarn": "Bu aralığın bir kısmı zaten ezberlenmiş. Başka bir aralık seçin.",
+  "hifzStartMemorising": "Ezberlemeye başla",
+  "hifzStep1Listen": "1) Dinle",
+  "hifzStep1Hint": "Metni takip ederek dikkatlice dinleyin. {times} kez tekrar eder.",
+  "@hifzStep1Hint": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep2Read": "2) Sesli oku",
+  "hifzStep2Hint": "Ayeti 3 kez sesli okuyun ve her seferinde “Okudum”a dokunun.",
+  "hifzStep3Recall": "3) Hatırla — 4 üzerinden {level}. seviye",
+  "@hifzStep3Recall": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep3FullHidden": "Tamamen gizli. Ezberden okuyun, ardından kontrol edin.",
+  "hifzStep3PartialHidden": "Bazı kelimeler gizli. Ayeti ezberden tamamlayın, ardından kontrol edin.",
+  "hifzStep4Chain": "4) Ayetleri birleştir",
+  "hifzStep4Hint": "{from}. ayetten {to}. ayete kadar tek seferde ezberden okuyun, ardından kontrol edin.",
+  "@hifzStep4Hint": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzKnowItTestMe": "Biliyorum — beni sına",
+  "hifzPlayBtn": "Oynat",
+  "hifzIListenedNext": "Dinledim — sonraki",
+  "hifzSkipAudio": "Sesi atla",
+  "hifzIReadItCount": "Okudum ({count}/3)",
+  "@hifzIReadItCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGreatNext": "Harika — sonraki",
+  "hifzCheckBtn": "Kontrol et",
+  "hifzTryAgainBtn": "Tekrar dene",
+  "hifzGotItBtn": "Tamamdır",
+  "hifzOverlapSaveErr": "Kaydedilemedi: zaten ezberlenmiş bir bölümle çakışıyor.",
+  "hifzMemorisedDoneTitle": "Maşallah! Ezberlediniz",
+  "hifzSrsReminderInfo": "Yarın, ardından 3 gün sonra, bir hafta sonra… inşallah iyice yerleşene kadar tekrar etmenizi hatırlatacağız.",
+  "hifzTodayGoalDoneLine": "Bugün: {todayNew} · hedef ilerlemesi {pct}",
+  "@hifzTodayGoalDoneLine": {
+    "placeholders": {
+      "todayNew": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnNextPortion": "Sonraki bölümü öğren",
+  "hifzExamTitle": "Sınav",
+  "hifzScopeMine": "Ezberim",
+  "hifzScopeWeakest": "En zayıflarım",
+  "hifzExamTooLittle": "Yeterli bölüm yok. Daha fazla ezberleyin veya bir sure/cüz seçin.",
+  "hifzExamPrepError": "Bu aralık için sorular hazırlanamadı.",
+  "hifzExamTestHeading": "Ezberinizi sınayın",
+  "hifzOralExaminerTab": "Sözlü (sınav yapan)",
+  "hifzOralDesc": "Hoca veya veli için: öğrenci okur, sınav yapan takip eder ve 100 üzerinden puanlar.",
+  "hifzQuizDesc": "Gerçek ezberi ortaya çıkarmak için kasten benzer şıklara sahip çeşitli sorular.",
+  "hifzScopeSection": "Kapsam",
+  "hifzNumPrompts": "Bölüm sayısı",
+  "hifzNumQuestions": "Soru sayısı",
+  "hifzOralAyahsPrompt": "Her başlangıçtan sonra okunacak ayet sayısı",
+  "hifzQuestionTypes": "Soru türleri",
+  "hifzTimedLabel": "Süreli (soru başına 30 sn)",
+  "hifzStartExamBtn": "Sınavı başlat",
+  "hifzRecentExams": "Son sınavlar",
+  "hifzPlayAgain": "Tekrar oyna",
+  "hifzCorrectFeedback": "Doğru! ✓",
+  "hifzTimeUpFeedback": "Süre doldu ⏱",
+  "hifzRightAnswerLabel": "Doğru cevap:",
+  "hifzSeeResultBtn": "Sonucu gör",
+  "hifzNextBtn": "Sonraki",
+  "hifzReadToStudent": "Bu ayeti öğrenciye okuyun:",
+  "hifzAskStudentContinue": "Öğrenciden {from}. ayetten {to}. ayete kadar ezberden devam etmesini isteyin.",
+  "@hifzAskStudentContinue": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzShowAnswerExaminer": "Cevabı sınav yapana göster",
+  "hifzScoreStudent": "Öğrencinin okuyuşunu puanlayın:",
+  "hifzOralFlawless": "Kusursuz",
+  "hifzOralHesitant": "Tereddütlü",
+  "hifzOralMistakes": "Hatalı",
+  "hifzOralFailed": "Başarısız",
+  "hifzOralScoreOf": "{total} üzerinden {score} puan",
+  "@hifzOralScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzQuizScoreOf": "{total} soruda {score} doğru",
+  "@hifzQuizScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzResultExcellent": "Maşallah, çok sağlam bir ezber 🌟",
+  "hifzResultGood": "Güzel — pekiştirmek için zayıf noktaları tekrar edin.",
+  "hifzResultNeedsWork": "Sorun değil — bu sınav nelerin çalışılması gerektiğini gösteriyor. Yakında tekrar karşınıza çıkacak.",
+  "hifzYourAverage": "Ortalamanız",
+  "hifzYourMistakesCount": "Hatalarınız ({count})",
+  "@hifzYourMistakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMissedAddedNote": "Kaçırdığınız bölümler otomatik olarak bugünün tekrarına geri eklendi.",
+  "hifzSpotsToRevise": "Gözden geçirilecek yerler",
+  "hifzNewExamBtn": "Yeni sınav",
+  "hifzReviewNowCount": "Şimdi tekrar et ({count})",
+  "@hifzReviewNowCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTitle": "Sahabeyi Tahmin Et",
+  "sahabaDiffEasy": "Kolay",
+  "sahabaDiffMedium": "Orta",
+  "sahabaDiffHard": "Zor",
+  "sahabaTodayDate": "Bugün • {date}",
+  "@sahabaTodayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYesterdayDate": "Dün • {date}",
+  "@sahabaYesterdayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTwoDaysAgoDate": "2 gün önce • {date}",
+  "@sahabaTwoDaysAgoDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDaysAgoDate": "{days} gün önce • {date}",
+  "@sahabaDaysAgoDate": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGreetMorning": "Günaydın",
+  "sahabaGreetAfternoon": "İyi günler",
+  "sahabaGreetEvening": "İyi akşamlar",
+  "sahabaJourneyBeginsTitle": "Yolculuğunuz şimdi başlıyor",
+  "sahabaJourneyBeginsBody": "İlk madalyanızı kazanmak için bugünün sorusunu cevaplayın.",
+  "sahabaStreakWaitingTitle": "{days} günlük seriniz sizi bekliyor",
+  "@sahabaStreakWaitingTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStreakWaitingBody": "Seriyi korumak ve +5 bonus puan kazanmak için gece yarısından önce cevaplayın.",
+  "sahabaTodayReadyBody": "Bugünün sorusu hazır. Birkaç dakika büyük fark oluşturur.",
+  "sahabaChestReadyTitle": "Sandığınız hazır!",
+  "sahabaChestReadyBody": "Günlük görevler tamamlandı. Ücretsiz jokerler için Arenadaki sandığı açın.",
+  "sahabaAlmostRankTitle": "Yeni rütbeye çok az kaldı",
+  "sahabaAlmostRankBody": "“{rank}” rütbesine ulaşmak için yalnızca {pts} puan kaldı.",
+  "@sahabaAlmostRankBody": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountTitle": "{count} kaçırılmış sorunuz var",
+  "@sahabaMissedCountTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountBody": "Eski bir soru olsa bile her doğru cevap yeni bir madalya açar.",
+  "sahabaOutstandingTitle": "Harika",
+  "sahabaOutstandingBody": "Şimdiye kadar doğruluk oranınız %{pct}. Böyle devam edin!",
+  "@sahabaOutstandingBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDoneTodayTitle": "Bugün çok iyiydiniz",
+  "sahabaWellDoneTodayBody": "Her soru sizi Sahabelerin kıssalarına biraz daha yaklaştırır. Yarın görüşmek üzere, inşallah.",
+  "sahabaSeerahRanks": "Siyer rütbeleri",
+  "sahabaSeerahRanksSub": "Her doğru cevap sizi bir sonraki rütbeye yaklaştırır",
+  "sahabaYourRankUpper": "RÜTBENİZ",
+  "sahabaPointsUnit": "puan",
+  "sahabaPtsShort": "p",
+  "sahabaHighestRankReached": "👑 En yüksek rütbeye ulaştınız",
+  "sahabaPtsToRank": "{rank} için {pts} p",
+  "@sahabaPtsToRank": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStatAnswered": "Cevaplanan",
+  "sahabaStatAccuracy": "Doğruluk",
+  "sahabaStatMedals": "Madalyalar",
+  "sahabaArenaTitle": "Meydan Okuma Arenası",
+  "sahabaArenaDefaultSub": "Günlük 10 • Hayatta Kalma • görevler ve ödüller",
+  "sahabaArenaChestSub": "🎁 Sandığınız hazır! Şimdi açın",
+  "sahabaArenaDailyWaiting": "Günlük 10 sizi bekliyor",
+  "sahabaArenaDailyLeft": "Günlük 10'u tamamla • {left} kaldı",
+  "@sahabaArenaDailyLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaArenaSurvivalBest": "Hayatta kalma rekorunuz: {best}",
+  "@sahabaArenaSurvivalBest": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionOfDay": "🎯 Günün sorusu",
+  "sahabaPlusPts": "+{pts} p",
+  "@sahabaPlusPts": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDone": "Aferin!",
+  "sahabaNotThisTime": "Bu sefer olmadı",
+  "sahabaAnswerPrefix": "Cevap: {answer}",
+  "@sahabaAnswerPrefix": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDidYouKnow": "Biliyor muydunuz?",
+  "sahabaNiceTry": "Güzel deneme! Her gün yeni bir şanstır 🌿",
+  "sahabaMissedBtnLeft": "Kaçırılan bir soru ({count} kaldı)",
+  "@sahabaMissedBtnLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaFinishedAll": "🎉 Mevcut tüm soruları bitirdiniz",
+  "sahabaNewQuestionIn": "Yeni soruya kalan: ",
+  "sahabaAcedToday": "Bugünün meydan okumasını başarıyla geçtiniz!",
+  "sahabaAttemptDone": "Bugünkü deneme tamamlandı",
+  "sahabaKeepStreakTomorrow": "Serinizi korumak için yarın tekrar gelin 🔥",
+  "sahabaTomorrowNewChance": "Yarın yeni bir şans, inşallah",
+  "sahabaTomorrowQuestionIn": "Yarının sorusuna kalan: ",
+  "sahabaAnswerMissedBtn": "Kaçırılan bir soruyu cevapla ({count})",
+  "@sahabaAnswerMissedBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYourJourney": "Yolculuğunuz",
+  "sahabaJourneySub": "Son {days} gün • {ok} doğru",
+  "@sahabaJourneySub": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionTitle": "📅 Kaçırılan sorular ({count})",
+  "@sahabaMissedSectionTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionSub": "Yarım puan kazanmak ve madalyaları açmak için istediğiniz zaman cevaplayın",
+  "sahabaStartBtn": "Başla",
+  "sahabaShowMoreBtn": "Daha fazla göster",
+  "sahabaMedalsTitle": "🏅 Madalyalar ve hediyeler",
+  "sahabaAllMedalsCollected": "👑 Maşallah, tüm madalyaları topladınız!",
+  "sahabaNextMedalHint": "Bir doğru cevap sonraki madalyayı açar",
+  "sahabaLockedMedalSnack": "🔒 Bu madalyayı açmak için {count} doğru cevap daha gerekli",
+  "@sahabaLockedMedalSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCorrectExcl": "Doğru!",
+  "sahabaNewMedal": "Yeni madalya",
+  "sahabaNewRankUnlocked": "Yeni rütbe açıldı!",
+  "sahabaThanksBtn": "Teşekkürler!",
+  "sahabaMedalWord": "Madalya",
+  "sahabaYouBadge": "Sen",
+  "sahabaStartingRank": "Başlangıç rütbesi",
+  "sahabaPointsToGo": "{pts} puan kaldı",
+  "@sahabaPointsToGo": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGotItBadge": "Bildiniz",
+  "sahabaMissedBadge": "Kaçırıldı",
+  "sahabaDiffUpToast": "Zorluk arttı: {level}",
+  "@sahabaDiffUpToast": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCombo5Toast": "KOMBO! Üst üste 5 doğru",
+  "sahabaOnFire3Toast": "Harika gidiyorsunuz! Üst üste 3 doğru",
+  "sahabaInARowToast": "Üst üste {count} doğru, muhteşem!",
+  "@sahabaInARowToast": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaLeaveTitle": "Meydan okumadan ayrılınsın mı?",
+  "sahabaLeaveDailyBody": "Mevcut soru yanlış sayılacaktır. Kalanlara bugün daha sonra devam edebilirsiniz. Süre akmaya devam eder.",
+  "sahabaLeaveSurvivalBody": "Mevcut turunuz sona erecek; en iyi skorunuz zaten kaydedildi. Süre akmaya devam eder.",
+  "sahabaKeepPlaying": "Oynamaya devam et",
+  "sahabaLeaveBtn": "Ayrıl",
+  "sahabaArenaSubtitle": "Süre baskısı altında Sahabeler hakkındaki bilginizi sınayın",
+  "sahabaBestLabel": "En iyi {best}",
+  "@sahabaBestLabel": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSkipWord": "Atla",
+  "sahabaDaily10Title": "Günlük 10",
+  "sahabaDaily10Sub": "Herkes için aynı sorular • tek deneme",
+  "sahabaContinueChallenge": "Devam et • {done}/{total}",
+  "@sahabaContinueChallenge": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStartChallengeBtn": "Meydan okumaya başla",
+  "sahabaDaily10Rule": "Soru başına 20 saniye. Soru ortasında ayrılmak yanlış sayılır.",
+  "sahabaNextChallengeIn": "Sonraki meydan okumaya kalan: ",
+  "sahabaCopyChallengeFriends": "Sonucu kopyala ve arkadaşlarına meydan oku",
+  "sahabaSurvivalTitle": "Hayatta Kalma",
+  "sahabaSurvivalDesc": "3 can ve giderek zorlaşan sorular: kolay, orta, sonra zor. Ne kadar ileri gidebilirsiniz?",
+  "sahabaStartSurvivalBtn": "Hayatta kalmaya başla",
+  "sahabaDailyQuestsTitle": "Günlük görevler",
+  "sahabaDailyQuestsSub": "Sandığı açmak için hepsini tamamlayın",
+  "sahabaQuestAnswerToday": "Bugünün sorusunu cevapla",
+  "sahabaQuestFinishDaily10": "Günlük 10'u tamamla",
+  "sahabaQuest5InRow": "Üst üste 5 doğru",
+  "sahabaChestStreak": "🔥 Sandık serisi",
+  "sahabaChestWeekHint": "{progress}/7 • 7. günde büyük sandık",
+  "@sahabaChestWeekHint": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaChestOpenedToday": "Sandık bugün açıldı",
+  "sahabaOpenChestBtn": "Sandığı aç (ücretsiz jokerler)",
+  "sahabaFinishQuestsChest": "Sandığı açmak için görevleri tamamlayın",
+  "sahabaGetReady": "Hazırlanın…",
+  "sahabaSecondsShort": "{sec} sn",
+  "@sahabaSecondsShort": {
+    "placeholders": {
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNumOf": "{total} sorudan {num}. soru",
+  "@sahabaQuestionNumOf": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNum": "{num}. Soru",
+  "@sahabaQuestionNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTimeIsUpExcl": "Süre doldu!",
+  "sahabaWrongAnswer": "Yanlış cevap",
+  "sahabaResultsBtn": "Sonuçlar",
+  "sahabaGradePerfect": "Mükemmel!",
+  "sahabaGradeExcellent": "Harika!",
+  "sahabaGradeGood": "Güzel iş",
+  "sahabaGradeTomorrow": "Yarın daha iyi olacak",
+  "sahabaGradeNewRecord": "Yeni rekor!",
+  "sahabaGradeChampion": "Siyer şampiyonu",
+  "sahabaGradeWarrior": "Cesur mücahit",
+  "sahabaGradeGoodStart": "Güzel bir başlangıç",
+  "sahabaDaily10ResultTitle": "Günlük 10 sonucu",
+  "sahabaSurvivalOverTitle": "Hayatta kalma turu bitti",
+  "sahabaPersonalBestBadge": "Kişisel rekor",
+  "sahabaCombo5TodayBadge": "Bugün ×5 kombo",
+  "sahabaStatCorrect": "Doğru",
+  "sahabaStatWrong": "Yanlış",
+  "sahabaStatYourBest": "En iyiniz",
+  "sahabaStatTopStage": "En yüksek aşama",
+  "sahabaPlayAgainBtn": "Tekrar oyna",
+  "sahabaBackToArena": "Arenaya dön",
+  "sahabaGrandChest": "Büyük sandık!",
+  "sahabaChestOpened": "Sandık açıldı!",
+  "sahabaChestStreakDays": "🔥 Sandık serisi: {days} gün",
+  "@sahabaChestStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaAwesomeBtn": "Harika!",
+  "lifeUndoAction": "Geri al",
+  "lifeRamadanTitle": "Ramazan Niyetleri",
+  "lifeRamadanCompletedToday": "🌙 Maşallah! Bugünün niyetlerini tamamladınız",
+  "lifeIntentionRemoved": "Niyet kaldırıldı",
+  "lifeSealTitle": "Niyetlerinizi mühürleyin 🔒",
+  "lifeSealBody": "Mühürlenen niyetler 1 Ramazan'a kadar gizli ve kilitli kalır, ardından gün gün takip edebilmeniz için açılır. Mühürledikten sonra da yenilerini ekleyebilirsiniz.",
+  "lifeNotYetBtn": "Henüz değil",
+  "lifeSealBtn": "Mühürle",
+  "lifeNextRamadanTitle": "Gelecek Ramazan 🌙",
+  "lifeRollOverBody": "Sonucunuz (%{pct}) geçmişinize kaydedilecektir. Tamamlanmamış {count} niyeti aktarmak ister misiniz?",
+  "@lifeRollOverBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeStartFreshBtn": "Sıfırdan başla",
+  "lifeCarryOverBtn": "Aktar",
+  "lifeNewIntention": "Yeni niyet",
+  "lifeEditIntention": "Niyeti düzenle",
+  "lifeIntentionHint": "örn. Kur'an'ı iki kez hatmetmek",
+  "lifeTrackDailyTitle": "Ramazan'ın her günü takip et",
+  "lifeTrackDailySub": "30 kutucuk, her gün birini işaretleyin",
+  "lifeOneTimeGoalSub": "Tek seferlik bir hedef",
+  "lifeQuickIdeas": "Hızlı fikirler",
+  "lifeWriteFirstIntention": "İlk niyetinizi yazın.\nHer biri takip edip düzenleyebileceğiniz bir hedeftir.",
+  "lifeAddOneTap": "Tek dokunuşla ekle",
+  "lifeUntilRamadan": "{year} H. Ramazan'ına kalan",
+  "@lifeUntilRamadan": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeDaysWord": "gün",
+  "lifePrepareRamadanSub": "Şimdiden hazırlanın; Ramazan'ı planlayan, onu berrak bir kalp ve net niyetlerle karşılar.",
+  "lifeSealedWaiting": "🔒 {count} mühürlü niyet 1 Ramazan'ı bekliyor",
+  "@lifeSealedWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealWrittenBtn": "Yazılı niyetleri mühürle",
+  "lifeRamadanKareem": "Hayırlı Ramazanlar 🌙",
+  "lifeDayOf30": "30 günün {day}. günü",
+  "@lifeDayOf30": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeLastTenBanner": "🌟 Son on gün: gayret edin ve Kadir Gecesi'ni tek gecelerde arayın.",
+  "lifeSmallDeedToday": "Bugün için küçük bir amel",
+  "lifeEidMubarakHeading": "🌙 Bayramınız Mübarek Olsun. Nasıl geçti?",
+  "lifeAfterMsgGreat": "Maşallah! Bereketli bir Ramazan oldu. Allah sonrasında da istikamet versin.",
+  "lifeAfterMsgGood": "Güzel adımlar. Kaçırdıklarınız istikrarla telafi edilebilir.",
+  "lifeAfterMsgGentle": "Üzülmeyin; Allah az da olsa devamlı olan ameli sever. Gelecek Ramazan'da yeniden başlayın.",
+  "lifeWriteNextRamadan": "Gelecek Ramazan için yaz",
+  "lifeNoIntentionsThisYear": "Bu yıl niyet yok. Gelecek Ramazan için şimdiden başlayın.",
+  "lifePastRamadans": "Geçmiş Ramazanlarınız",
+  "lifeIntentionsCount": "{count} niyet",
+  "@lifeIntentionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealedIntention": "Mühürlü niyet",
+  "lifeDailyFreq": "Günlük",
+  "lifeOnceFreq": "Tek seferlik",
+  "lifeYourAgeTitle": "Senin Yaşında",
+  "lifeGoalAtAge": "{age} yaşımdaki hedefim",
+  "@lifeGoalAtAge": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeGoalYearHint": "Bu yıl neyi başarmak istiyorsunuz?",
+  "lifeChangeBirthDate": "Doğum tarihini değiştir",
+  "lifeGridTitle": "Hayat tablonuz",
+  "lifeGridSub": "Her daire bir yıldır. Altın noktalı yıllarda kıssalar vardır. Herhangi bir yıla dokunun.",
+  "lifeDuaFortyTitle": "Kırk yaş duası",
+  "lifeHadithLifespan": "“Ümmetimin ömrü altmış ile yetmiş arasındadır, bunu geçen pek azdır.” — Tirmizî",
+  "lifeAgesApproxNote": "Yaşlar yaklaşıktır; tarihçiler bazılarında farklı görüşler belirtmiştir.",
+  "lifeAgeIntro": "Sahabelerin ve âlimlerin sizin yaşınızda neler yaptığını keşfedin",
+  "lifePickBirthDate": "Doğum tarihinizi seçin",
+  "lifeChirp1": "Her gün bir fırsattır. Kendine sor: onu nasıl değerlendirdim?",
+  "lifeChirp2": "Sahabeler de senin gibi insandı; sadece erken başladılar.",
+  "lifeChirp3": "İhtiyarlıktan önce gençliğinin kıymetini bil.",
+  "lifeHappyBirthday": "🎂 Doğum gününüz kutlu olsun! Yeni bir yaş, yeni bir hedef",
+  "lifeYouAreLabel": "Yaşınız",
+  "lifeYearsUnit": "yaş",
+  "lifeDaysLived": "yaşanan gün",
+  "lifePrayersPassed": "geçen namaz",
+  "lifeRamadansPassed": "Ramazan",
+  "lifeDaysToBirthday": "Doğum gününüze {days} gün kaldı",
+  "@lifeDaysToBirthday": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeRoleModelOfDay": "Günün örneği · {age} yaşında",
+  "@lifeRoleModelOfDay": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSavedFilter": "Kaydedilenler",
+  "lifeSavedStoriesTitle": "⭐ Kaydettiğiniz kıssalar",
+  "lifeAtAgeHeading": "{age} yaşında",
+  "@lifeAtAgeHeading": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeYourAgeTag": " (sen)",
+  "lifeNothingSavedYet": "Henüz kaydedilen yok. Herhangi bir kıssada ⭐ simgesine dokunun.",
+  "lifeNoStoryAtAge": "Bu yaş için kayıtlı kıssa yok, ancak en yakın olanlar şunlar:",
+  "lifeAgeTagShort": "{age} yaş",
+  "@lifeAgeTagShort": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeWhatLiesAhead": "Önünüzde ne var",
+  "lifeGoalThisYear": "Bu yılki hedefim",
+  "lifeWriteOneGoalHint": "Bu yaşta kendinize söz verdiğiniz bir hedef yazın",
+  "lifeGoalYearPassed": "Bir yıl geçti. Başardınız mı? Yeni bir hedef yazmak için dokunun",
+  "lifeDuaJarTitle": "Dua Kavanozu",
+  "lifeJarFullSnack": "🫙 Kavanozunuz bugün doldu. Allah kabul etsin",
+  "lifeWhoPrayFor": "Kimin için dua etmek istersiniz?",
+  "lifeNameOrDescHint": "Bir isim veya açıklama",
+  "lifeAddToJarBtn": "Kavanoza ekle",
+  "lifeRemovedFromJar": "Kavanozdan çıkarıldı",
+  "lifeAddSomeoneBtn": "Birini ekle",
+  "lifeJarEmptyTitle": "Kavanozunuz boş",
+  "lifePrayedForCount": "{total} kişiden {done} kişi için dua edildi",
+  "@lifePrayedForCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBestStreakColon": "En iyi seri: {best}",
+  "@lifeBestStreakColon": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "lifePrayedForAllBtn": "Hepsi için dua ettim 🤲",
+  "lifeTodayJarComplete": "✨ Bugünün kavanozu tamamlandı",
+  "lifeSuggestedDuaTap": "Önerilen dua · başkası için dokunun",
+  "lifeJarEmptyBody": "Sevdiğiniz kişileri ekleyin ve her gün onlar için dua etmek üzere geri dönün. Müslümanın din kardeşi için gıyabında yaptığı dua kabul olunur ve bir melek şöyle der: “Âmin, bir misli de senin için olsun.”",
+  "lifePrayedTimes": "{count} kez dua edildi",
+  "@lifePrayedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsTitle": "Günlük Nimetler",
+  "lifeBlessingsCompleteSnack": "🌴 Elhamdülillah, bugünün 3 nimeti tamamlandı",
+  "lifeNoOldBlessings": "Henüz eski nimet yok. Anılar için yarın tekrar gelin.",
+  "lifeStageSeed": "Bir şükür tohumu",
+  "lifeStageSprout": "Bir şükür filizi",
+  "lifeStageTree": "Bir şükür ağacı",
+  "lifeStagePalm": "Bir şükür hurması",
+  "lifeBlessingsCounted": "{count} nimet sayıldı",
+  "@lifeBlessingsCounted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeTodayBlessingsHeading": "Bugünün nimetleri ({count}/{max})",
+  "@lifeTodayBlessingsHeading": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsVerseNote": "“Allah'ın nimetlerini saymaya kalksanız sayamazsınız.” (16:18)\nAllah'ın üzerimizdeki nimetleri saymakla bitmez; her gün üç tanesi üzerinde duruyoruz ki kalplerimize hatırlatalım ve lütfunu hissedelim.",
+  "lifeAlhamdulillahForHint": "Elhamdülillah…",
+  "lifeBlessingsDoneBanner": "Elhamdülillah, bugün 3 nimet not ettiniz — ve Allah'ın nimetleri asla bitmez. Yarın şükreden bir kalple görüşmek üzere.",
+  "lifeRemindOldBlessing": "💌 Bana eski bir nimeti hatırlat",
+  "lifePreviousDays": "Önceki günler",
+  "ghazawatTitle": "Peygamberimizin Gazveleri ﷺ",
+  "ghazawatExperimentalBadge": "Deneysel",
+  "ghazawatSoonBadge": "Yakında",
+  "ghazawatIntroBanner": "Deneysel: Her gazveyi kendi haritasında canlandıran hareketli sahneler. Temsili bir canlandırmadır — Peygamberimiz ﷺ, Sahabeler ve melekler asla tasvir edilmez.",
+  "ghazwaBadrName": "Bedir Gazvesi",
+  "ghazwaUhudName": "Uhud Gazvesi",
+  "ghazwaKhandaqName": "Hendek Gazvesi",
+  "ghazwaFathName": "Mekke'nin Fethi",
+  "ghazwaHunaynName": "Huneyn Gazvesi",
+  "ghazwaMuslimsSide": "Müslümanlar",
+  "ghazwaQurayshSide": "Kureyş",
+  "ghazwaConfederatesSide": "Ahzab (Müttefikler)",
+  "ghazwaIdolsSide": "Putlar",
+  "ghazwaMartyrsLabel": "Şehitler",
+  "ghazwaSlainLabel": "Öldürülenler",
+  "ghazwaCaptivesLabel": "Esirler",
+  "ghazwaSlainKhandama": "Handeme'de öldürülenler",
+  "ghazwaSceneNum": "SAHNE {num}",
+  "@ghazwaSceneNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "ghazwaDisclaimer1": "Temsili bir canlandırmadır — Peygamberimiz ﷺ, Sahabeler ve melekler asla tasvir edilmez: askerler nokta, nur ise semboldür.",
+  "ghazwaDisclaimer2": "Temsili bir canlandırmadır — Peygamberimiz ﷺ, Sahabeler ve melekler asla tasvir edilmez: askerler noktadır (her nokta = iki savaşçı), nur ise semboldür.",
+  "ghazwaBadrEndTitle": "17 Ramazan Zaferi",
+  "ghazwaBadrEndNote": "Ubeyde bin el-Haris on dört şehit arasında sayılır: savaştan sonra yaraları nedeniyle şehit oldu.",
+  "ghazwaUhudEndTitle": "Asla unutulmayan bir ders",
+  "ghazwaUhudArchersStat": "okçu mevzisini terk etti",
+  "ghazwaUhudEndNote": "Emirlere bağlı kalmak zafer kazandırır; ganimet için dahi olsa onları terk etmek gidişatı değiştirir. Uhud, sabır ve sadakatin dersi olarak kalır.",
+  "ghazwaKhandaqEndTitle": "Sabır ve stratejiyle gelen zafer",
+  "ghazwaKhandaqSiegeStat": "gece kuşatma",
+  "ghazwaKhandaqEndNote": "Kazdıkları bir hendek, onları ayakta tutan bir sabır, ittifakı bölen bir strateji ve kuşatmayı sona erdiren bir rüzgâr.",
+  "ghazwaFathEndTitle": "En Büyük Fetih",
+  "ghazwaFathIdolsStat": "put yıkıldı",
+  "ghazwaFathDaysStat": "gün Mekke'de",
+  "ghazwaFathEndNote": "Mekke'ye neredeyse hiç savaşmadan girdiler — ve Peygamberimiz ﷺ halka şöyle buyurdu: “Gidiniz, serbestsiniz.”",
+  "weeklyShareTooltip": "Görsel olarak paylaş",
+  "weeklyEmptyPrompt": "Bu hafta henüz kayıtlı namaz yok. Ana Sayfa'daki bahçenizden başlayın 🌱",
+  "weeklyShareTreeBtn": "Haftalık ağacınızı paylaşın",
+  "weeklyFridayNote": "Her cuma akşamı haftalık özetinizi içeren bir bildirim alırsınız.",
+  "ornamentScreenTitle": "Ayın tezyinatı",
+  "ornamentShareHeader": "{month} {year} H. Tezyinatı",
+  "@ornamentShareHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentLitPrayers": "Bu ay {possible} namazdan {prayed} tanesini aydınlattınız",
+  "@ornamentLitPrayers": {
+    "placeholders": {
+      "prayed": {
+        "type": "String"
+      },
+      "possible": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentDesc": "Her halka bir namaz, her yaprak bir gündür. Ne kadar çok kılarsanız o kadar parlar — ve her ay farklı görünür. Paylaşın veya telefon duvar kâğıdı olarak kaydedin.",
+  "ornamentShareSaveBtn": "Paylaş / görsel olarak kaydet",
+  "hijriEraSuffix": "H."
+}

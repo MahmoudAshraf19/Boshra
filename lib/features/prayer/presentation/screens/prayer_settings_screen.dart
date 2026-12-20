@@ -102,8 +102,6 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
     });
   }
 
-  bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
-
   Future<void> _refreshLocation() async {
     setState(() => _locBusy = true);
     final svc = LocationService();
@@ -113,10 +111,10 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
     await _load();
     if (!mounted) return;
     setState(() => _locBusy = false);
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final l = AppLocalizations.of(context)!;
     if (r.source == LocationSource.gps || r.source == LocationSource.lastKnown) {
       ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-          content: Text(ar ? 'تم تحديث موقعك بدقة ✓' : 'Location updated precisely ✓')));
+          content: Text(l.prayerLocUpdatedPrecisely)));
     } else {
       await LocationHelpSheet.show(context, issue: await svc.lastIssue());
     }
@@ -136,13 +134,13 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
     if (changed) await _load();
   }
 
-  String _locationLabel(bool ar) {
+  String _locationLabel(AppLocalizations l) {
     final how = switch (_locSource) {
-      'manual' => ar ? 'مدينة مختارة يدويًا' : 'Chosen manually',
-      'defaultCity' => ar ? 'موقع افتراضي (غير دقيق)' : 'Default location (not accurate)',
-      'network' => ar ? 'تقريبي عبر الإنترنت — يُفضّل تحديد مدينتك' : 'Approximate (network) — please confirm your city',
-      'cached' => ar ? 'آخر موقع محفوظ' : 'Last saved location',
-      _ => ar ? 'تلقائي (GPS)' : 'Automatic (GPS)',
+      'manual' => l.prayerLocManual,
+      'defaultCity' => l.prayerLocDefault,
+      'network' => l.prayerLocNetwork,
+      'cached' => l.prayerLocCached,
+      _ => l.prayerLocAutoGps,
     };
     return _locName.isEmpty ? how : '$_locName · $how';
   }
@@ -213,15 +211,13 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
           // ---- Quick entries: alert type per prayer + "will the Adhan ring?" check
           SettingCard(
             icon: Icons.tune_rounded,
-            title: Localizations.localeOf(context).languageCode == 'ar' ? 'نوع إشعار كل صلاة' : 'Alert type per prayer',
-            subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                ? 'أذان كامل / تنبيه قصير / صامت — مع تجربة صوتية'
-                : 'Full Adhan / short alert / silent — with live preview',
+            title: l.prayerAlertTypeTitle,
+            subtitle: l.prayerAlertTypeSub,
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 icon: const Icon(Icons.arrow_forward_rounded),
-                label: Text(Localizations.localeOf(context).languageCode == 'ar' ? 'فتح' : 'Open'),
+                label: Text(l.openAction),
                 onPressed: () async {
                   await Navigator.push(context, MaterialPageRoute(builder: (_) => const NotificationTypeScreen()));
                   if (mounted) await _load();
@@ -231,30 +227,26 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
           ),
           SettingCard(
             icon: Icons.do_not_disturb_on_rounded,
-            title: Localizations.localeOf(context).languageCode == 'ar' ? 'وضع الصلاة والإقامة' : 'Prayer mode & Iqama',
-            subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                ? 'كتم تلقائي بعد الأذان + تنبيه "بعد الأذان بـ X دقيقة"'
-                : 'Auto-silence after the Adhan + "X minutes after the Adhan" alert',
+            title: l.prayerModeIqamaTitle,
+            subtitle: l.prayerModeIqamaSub,
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 icon: const Icon(Icons.arrow_forward_rounded),
-                label: Text(Localizations.localeOf(context).languageCode == 'ar' ? 'فتح' : 'Open'),
+                label: Text(l.openAction),
                 onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const PrayerModeScreen())),
               ),
             ),
           ),
           SettingCard(
             icon: Icons.health_and_safety_rounded,
-            title: Localizations.localeOf(context).languageCode == 'ar' ? 'هل الأذان هيشتغل؟' : 'Will the Adhan ring?',
-            subtitle: Localizations.localeOf(context).languageCode == 'ar'
-                ? 'فحص أخضر/أحمر لكل ما يمنع الأذان مع إصلاح بضغطة'
-                : 'Green/red check of everything that can silence the Adhan, one-tap fixes',
+            title: l.willAdhanRingTitle,
+            subtitle: l.willAdhanRingSub,
             child: Align(
               alignment: AlignmentDirectional.centerStart,
               child: TextButton.icon(
                 icon: const Icon(Icons.arrow_forward_rounded),
-                label: Text(Localizations.localeOf(context).languageCode == 'ar' ? 'فحص الآن' : 'Check now'),
+                label: Text(l.checkNowAction),
                 onPressed: () => Navigator.push(
                     context, MaterialPageRoute(builder: (_) => const AdhanDiagnosticsScreen())),
               ),
@@ -269,11 +261,9 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
             ),
             child: ListTile(
               leading: Icon(Icons.health_and_safety_rounded, color: cs.primary),
-              title: Text(_ar ? 'هل الأذان هيشتغل؟' : 'Will the Adhan work?',
+              title: Text(l.willAdhanRingTitle,
                   style: const TextStyle(fontWeight: FontWeight.bold)),
-              subtitle: Text(_ar
-                  ? 'افحص الأذونات والبطارية والموقع وآخر جدولة'
-                  : 'Check permissions, battery, location and the last schedule'),
+              subtitle: Text(l.willAdhanWorkSub),
               trailing: const Icon(Icons.chevron_right_rounded),
               onTap: () => Navigator.of(context)
                   .push(MaterialPageRoute(builder: (_) => const AdhanDiagnosticsScreen())),
@@ -300,9 +290,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
                   alignment: AlignmentDirectional.centerEnd,
                   child: FilledButton.tonal(
                     onPressed: _pickCity,
-                    child: Text(Localizations.localeOf(context).languageCode == 'ar'
-                        ? 'اختر مدينتك'
-                        : 'Choose your city'),
+                    child: Text(l.chooseYourCityAction),
                   ),
                 ),
               ]),
@@ -310,8 +298,8 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
           // ---- Location used for prayer times (auto / manual) with verification tools
           SettingCard(
             icon: Icons.location_on_rounded,
-            title: Localizations.localeOf(context).languageCode == 'ar' ? 'موقع مواعيد الصلاة' : 'Prayer-times location',
-            subtitle: _locationLabel(Localizations.localeOf(context).languageCode == 'ar'),
+            title: l.mapPrayerLocationLabel,
+            subtitle: _locationLabel(l),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (_locDetail.isNotEmpty)
                 Padding(
@@ -325,22 +313,22 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
                   icon: _locBusy
                       ? const SizedBox(width: 16, height: 16, child: CircularProgressIndicator(strokeWidth: 2))
                       : const Icon(Icons.my_location_rounded),
-                  label: Text(Localizations.localeOf(context).languageCode == 'ar' ? 'تحديث موقعي الآن' : 'Update my location'),
+                  label: Text(l.updateMyLocationAction),
                   onPressed: _locBusy ? null : _refreshLocation,
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.map_rounded),
-                  label: Text(Localizations.localeOf(context).languageCode == 'ar' ? 'عرض على الخريطة' : 'Show on map'),
+                  label: Text(l.showOnMapAction),
                   onPressed: _openMap,
                 ),
                 OutlinedButton.icon(
                   icon: const Icon(Icons.edit_location_alt_rounded),
-                  label: Text(Localizations.localeOf(context).languageCode == 'ar' ? 'تغيير المدينة' : 'Change city'),
+                  label: Text(l.changeCityAction),
                   onPressed: _pickCity,
                 ),
                 TextButton.icon(
                   icon: const Icon(Icons.help_outline_rounded),
-                  label: Text(Localizations.localeOf(context).languageCode == 'ar' ? 'الموقع غلط؟' : 'Wrong location?'),
+                  label: Text(l.wrongLocationAction),
                   onPressed: () => LocationHelpSheet.show(context, issue: _locIssue),
                 ),
               ]),
@@ -487,17 +475,13 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
           // ---- Friday: Salawat + Al-Kahf (own chime + gold accent)
           SettingCard(
             icon: Icons.star_rounded,
-            title: _ar ? 'تذكيرات يوم الجمعة' : 'Friday reminders',
-            subtitle: _ar
-                ? '٥ تنبيهات: الصلاة على النبي ﷺ وسورة الكهف (من ليلة الجمعة حتى العصر)'
-                : '5 alerts: blessings upon the Prophet ﷺ and Surat Al-Kahf (Thursday night → Asr)',
+            title: l.fridayRemindersTitle,
+            subtitle: l.fridayRemindersSub,
             enabled: _r.fridayEnabled,
             onToggle: (v) => _setR(_r.copyWith(fridayEnabled: v)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(
-                _ar
-                    ? 'الخميس بعد العشاء · قبل الفجر · الشروق · بعد الظهر · بعد العصر'
-                    : 'Thu after Isha · before Fajr · sunrise · after Dhuhr · after Asr',
+                l.fridayRemindersTimes,
                 style: TextStyle(fontSize: 12.5, color: cs.onSurfaceVariant),
               ),
               const SizedBox(height: 12),
@@ -610,6 +594,7 @@ class _PrayerSettingsScreenState extends State<PrayerSettingsScreen> {
       body: l.prayerNotifBody,
       rawSound: r.rawName,
       stopLabel: l.adhanStopAction,
+      route: 'adhan:1',
     );
     if (_s.adhanBanner) {
       AdhanBannerController.instance.show(AdhanBannerData(

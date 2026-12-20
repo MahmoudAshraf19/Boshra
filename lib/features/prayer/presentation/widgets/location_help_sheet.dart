@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:geolocator/geolocator.dart';
 import '../../../../core/permissions/permission_center.dart';
 import '../../../../core/services/location_service.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import 'city_picker_sheet.dart';
 
 /// Step-by-step help for "my phone can't get / gets the wrong location", tailored to the
@@ -22,90 +24,81 @@ class LocationHelpSheet extends StatelessWidget {
     return r ?? false;
   }
 
-  List<String> _steps(String brand, bool ar) {
-    String t(String a, String e) => ar ? a : e;
-    final common = [
-      t('تأكد إن «الموقع» مفعّل من شريط الإشعارات.', 'Make sure Location is ON from the quick settings.'),
-    ];
+  List<String> _steps(String brand, AppLocalizations l10n) {
+    final common = [l10n.locHelpStepCommon];
     if (brand.contains('samsung')) {
       return [
         ...common,
-        t('الإعدادات ← الموقع ← خدمات الموقع ← «تحسين الدقة» وفعّل: البحث عن شبكات Wi-Fi + البحث عن أجهزة Bluetooth.',
-            'Settings → Location → Location services → "Improve accuracy": turn on Wi-Fi scanning and Bluetooth scanning.'),
-        t('في نفس الصفحة فعّل «دقة الموقع من Google» (Google Location Accuracy).',
-            'On the same page turn on "Google Location Accuracy".'),
-        t('الإعدادات ← التطبيقات ← بُشرى ← الأذونات ← الموقع: اختر «السماح أثناء استخدام التطبيق» وفعّل «استخدام الموقع الدقيق».',
-            'Settings → Apps → Boshra → Permissions → Location: "Allow only while using the app" and turn on "Use precise location".'),
-        t('أوقف «توفير الطاقة» مؤقتًا (بيحدّ من الـ GPS)، ثم اضغط «إعادة المحاولة» وانتظر 20 ثانية قرب شباك.',
-            'Turn off Power saving (it limits GPS), then tap Retry and wait ~20 s near a window.'),
-        t('لو في «موقع وهمي» (Mock location) في خيارات المطوّر، أوقفه.', 'If a Mock location app is set in Developer options, turn it off.'),
+        l10n.locHelpStepSamsungAccuracy,
+        l10n.locHelpStepGoogleAccuracy,
+        l10n.locHelpStepAppPerm,
+        l10n.locHelpStepPowerSaving,
+        l10n.locHelpStepMockOff,
       ];
     }
     if (brand.contains('xiaomi') || brand.contains('redmi') || brand.contains('poco')) {
       return [
         ...common,
-        t('الإعدادات ← الموقع ← «دقة الموقع من Google» شغّلها.', 'Settings → Location → turn on Google Location Accuracy.'),
-        t('الإعدادات ← التطبيقات ← إدارة التطبيقات ← بُشرى ← الأذونات ← الموقع: «السماح أثناء الاستخدام» + الموقع الدقيق.',
-            'Settings → Apps → Manage apps → Boshra → Permissions → Location: Allow while using + precise.'),
-        t('الإعدادات ← البطارية ← بُشرى ← «بدون قيود».', 'Settings → Battery → Boshra → "No restrictions".'),
+        l10n.locHelpStepGoogleAccuracy,
+        l10n.locHelpStepAppPerm,
+        l10n.locHelpStepBattery,
       ];
     }
     if (brand.contains('huawei') || brand.contains('honor')) {
       return [
         ...common,
-        t('جهازك على الأغلب بدون خدمات Google، فبنستخدم مدير الموقع الأصلي. فعّل: الإعدادات ← الموقع ← متقدم ← «تحسين دقة الموقع».',
-            'Your phone likely has no Google services, so we use the system location manager. Enable Settings → Location → Advanced → improve accuracy.'),
-        t('اسمح للتطبيق بالموقع «دائمًا أو أثناء الاستخدام» من إذن التطبيق.', 'Allow the app location "always / while in use".'),
+        l10n.locHelpStepHuawei,
+        l10n.locHelpStepAppPerm,
       ];
     }
     if (brand.contains('oppo') || brand.contains('realme') || brand.contains('vivo') || brand.contains('oneplus')) {
       return [
         ...common,
-        t('الإعدادات ← الموقع ← «دقة الموقع من Google» شغّلها.', 'Settings → Location → turn on Google Location Accuracy.'),
-        t('الإعدادات ← إدارة التطبيقات ← بُشرى ← الأذونات ← الموقع: «أثناء الاستخدام» + الموقع الدقيق.',
-            'Settings → App management → Boshra → Permissions → Location: while using + precise.'),
-        t('الإعدادات ← البطارية ← بُشرى ← اسمح بالنشاط في الخلفية.', 'Settings → Battery → Boshra → allow background activity.'),
+        l10n.locHelpStepGoogleAccuracy,
+        l10n.locHelpStepAppPerm,
+        l10n.locHelpStepBattery,
       ];
     }
     return [
       ...common,
-      t('الإعدادات ← الموقع ← «دقة الموقع من Google» شغّلها.', 'Settings → Location → turn on Google Location Accuracy.'),
-      t('إذن التطبيق ← الموقع: «أثناء الاستخدام» + الموقع الدقيق.', 'App permission → Location: while using + precise.'),
+      l10n.locHelpStepGoogleAccuracy,
+      l10n.locHelpStepAppPerm,
     ];
   }
 
-  String _headline(bool ar) {
+  String _headline(AppLocalizations l10n) {
     switch (issue) {
       case 'service_off':
-        return ar ? 'خدمة الموقع (GPS) مقفولة' : 'Location service (GPS) is off';
+        return l10n.locHelpServiceOff;
       case 'permission_denied':
       case 'permission_forever':
-        return ar ? 'إذن الموقع مش مسموح' : 'Location permission is not granted';
+        return l10n.locHelpPermissionDenied;
       case 'mock_location':
-        return ar ? 'الجهاز بيستخدم موقع وهمي' : 'The phone is using a mock location';
+        return l10n.locHelpMockLocation;
       case 'tz_mismatch':
-        return ar ? 'الموقع متعارض مع المنطقة الزمنية للجهاز' : 'Location contradicts the device time zone';
+        return l10n.locHelpTzMismatch;
       default:
-        return ar ? 'الجهاز ما قدرش يحدد موقعك بدقة' : 'The phone could not get an accurate fix';
+        return l10n.locHelpInaccurate;
     }
   }
 
   @override
   Widget build(BuildContext context) {
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     final cs = Theme.of(context).colorScheme;
     return FutureBuilder<String>(
       future: PermissionCenter.brand(),
       builder: (context, snap) {
-        final steps = _steps(snap.data ?? '', ar);
+        final steps = _steps(snap.data ?? '', l10n);
         return ListView(
           shrinkWrap: true,
           padding: const EdgeInsets.fromLTRB(20, 0, 20, 24),
           children: [
-            Text(_headline(ar), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(_headline(l10n), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 4),
             Text(
-              ar ? 'جرّب الخطوات دي بالترتيب (بتحل 95% من الحالات):' : 'Try these steps in order (fixes ~95% of cases):',
+              l10n.locHelpIntro,
               style: TextStyle(color: cs.onSurfaceVariant),
             ),
             const SizedBox(height: 12),
@@ -113,7 +106,7 @@ class LocationHelpSheet extends StatelessWidget {
               Padding(
                 padding: const EdgeInsets.symmetric(vertical: 5),
                 child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  CircleAvatar(radius: 12, backgroundColor: cs.primary, child: Text('${i + 1}', style: TextStyle(color: cs.onPrimary, fontSize: 12))),
+                  CircleAvatar(radius: 12, backgroundColor: cs.primary, child: Text(AppLocaleUtils.formatDigits(i + 1, lang), style: TextStyle(color: cs.onPrimary, fontSize: 12))),
                   const SizedBox(width: 10),
                   Expanded(child: Text(steps[i], style: const TextStyle(height: 1.5))),
                 ]),
@@ -122,13 +115,13 @@ class LocationHelpSheet extends StatelessWidget {
             FilledButton.icon(
               onPressed: () => LocationService().openAccuracySettings(),
               icon: const Icon(Icons.location_searching_rounded),
-              label: Text(ar ? 'فتح إعدادات دقة الموقع' : 'Open location accuracy settings'),
+              label: Text(l10n.locHelpOpenAccuracy),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: () => Geolocator.openAppSettings(),
               icon: const Icon(Icons.settings_applications_rounded),
-              label: Text(ar ? 'إعدادات التطبيق (الأذونات)' : 'App settings (permissions)'),
+              label: Text(l10n.locHelpOpenAppSettings),
             ),
             const SizedBox(height: 8),
             OutlinedButton.icon(
@@ -137,12 +130,12 @@ class LocationHelpSheet extends StatelessWidget {
                 if (changed && context.mounted) Navigator.pop(context, false);
               },
               icon: const Icon(Icons.location_city_rounded),
-              label: Text(ar ? 'اختيار المدينة يدويًا (مضمون 100%)' : 'Choose city manually (100% reliable)'),
+              label: Text(l10n.locHelpChooseCity),
             ),
             const SizedBox(height: 8),
             TextButton(
               onPressed: () => Navigator.pop(context, true),
-              child: Text(ar ? 'إعادة المحاولة' : 'Retry'),
+              child: Text(l10n.tafsirRetry),
             ),
           ],
         );

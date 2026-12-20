@@ -29,6 +29,11 @@ class MainActivity : AudioServiceActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        // Self-heal: an update / reinstall / `flutter run` wipes every AlarmManager alarm. Re-arm
+        // everything the native store still remembers (future items only) the moment the app
+        // process starts - before Dart even boots - so the Adhan can never depend on a manual
+        // "reschedule". Idempotent (same request codes, FLAG_UPDATE_CURRENT).
+        try { AdhanReceiver.rearmAll(applicationContext) } catch (_: Exception) {}
         captureRoute(intent)
     }
 

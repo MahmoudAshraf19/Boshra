@@ -1,4 +1,5 @@
 import 'features/post/data/post_store.dart';
+import 'features/adhan_scene/presentation/adhan_scene_screen.dart';
 import 'dart:async';
 import 'package:device_preview/device_preview.dart';
 import 'package:flutter/foundation.dart';
@@ -45,16 +46,24 @@ Future<void> main() async {
         ));
     await _safe('NotificationService', () => NotificationService().init());
     await _safe('BackgroundRefresh', () => BackgroundRefresh.init());
+    // Was the app launched by tapping the Adhan notification? → open the Adhan scene directly (no splash).
+    await _safe('ColdRoute', () async {
+      await AppRoutes.captureColdStart();
+    });
+    final coldAdhan = AppRoutes.takeColdAdhan();
     await _safe('WidgetSync', () => WidgetSyncService.init());
     unawaited(_safe('BushraLife', () => BushraLifeStore.instance.init())); // never delays the first frame
     unawaited(_safe('BushraPost', () => PostStore.instance.init())); // offline-first; contacts the server only after the user agreed
 
     WidgetsBinding.instance.addObserver(NotificationLifecycleObserver());
+    // Re-build and re-arm every notification on EVERY process start (update / reinstall / run),
+    // forced and independent of the first screen. Never blocks the first frame.
+    unawaited(_safe('NotificationStart', () => NotificationCoordinator.instance.onAppStart()));
 
     runApp(DevicePreview(
       // Only for desktop/web debugging – never in a release build.
       enabled: kDebugMode && kIsWeb,
-      builder: (context) => const MyApp(),
+      builder: (context) => MyApp(coldAdhan: coldAdhan),
     ));
   }, (error, stack) => AppLogger.e('Zone', error, stack));
 }
@@ -68,7 +77,9 @@ Future<void> _safe(String name, Future<void> Function() job) async {
 }
 
 class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+  /// Prayer index (0–4, or -1 = from the clock) when the app was launched by the Adhan notification.
+  final int? coldAdhan;
+  const MyApp({super.key, this.coldAdhan});
 
   @override
   Widget build(BuildContext context) {
@@ -103,7 +114,9 @@ class MyApp extends StatelessWidget {
             builder: (context, child) => RajabIntroHost(
               child: AdhanBannerHost(child: DevicePreview.appBuilder(context, child)),
             ),
-            home: const SplashScreen(),
+            home: coldAdhan != null
+                ? AdhanSceneScreen(prayerIndex: coldAdhan!, coldStart: true)
+                : const SplashScreen(),
           );
         },
       ),

@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../../quran/data/quran_i18n.dart';
 import '../../../quran/data/quran_meta.dart';
 import '../../../quran/presentation/screens/khatma_screen.dart';
@@ -109,13 +110,15 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(context.qt('هدف الحفظ', 'Memorisation goal')), centerTitle: true),
+      appBar: AppBar(title: Text(l10n.hifzGoalScreenTitle), centerTitle: true),
       body: !_ready ? const Center(child: CircularProgressIndicator()) : _body(context),
     );
   }
 
   Widget _body(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final (a, b) = _bounds();
@@ -153,20 +156,20 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
 
     return ListView(padding: const EdgeInsets.all(20), children: [
       if (_store.goal != null) _currentGoal(context),
-      HifzSectionTitle(context.qt('ماذا تريد أن تحفظ؟', 'What do you want to memorise?')),
+      HifzSectionTitle(l10n.hifzWhatToMemorise),
       Wrap(spacing: 8, runSpacing: 8, children: [
-        range(_Range.amma, context.qt('جزء عمّ', 'Juz Amma')),
-        range(_Range.juz2930, context.qt('الجزآن ٢٩ و٣٠', 'Juz 29 & 30')),
-        range(_Range.full, context.qt('القرآن كاملًا', 'The whole Quran')),
-        range(_Range.juzRange, context.qt('من جزء إلى جزء', 'Juz range')),
-        range(_Range.surahRange, context.qt('من سورة إلى سورة', 'Surah range')),
+        range(_Range.amma, l10n.hifzRangeAmma),
+        range(_Range.juz2930, l10n.hifzRangeJuz2930),
+        range(_Range.full, l10n.hifzRangeWholeQuran),
+        range(_Range.juzRange, l10n.hifzRangeJuzRange),
+        range(_Range.surahRange, l10n.hifzRangeSurahRange),
       ]),
       if (_range == _Range.juzRange) ...[
         const SizedBox(height: 10),
         Row(children: [
-          Expanded(child: _juzDrop(context.qt('من جزء', 'From juz'), _juzA, (v) => setState(() => _juzA = v))),
+          Expanded(child: _juzDrop(l10n.hifzFromJuz, _juzA, (v) => setState(() => _juzA = v))),
           const SizedBox(width: 10),
-          Expanded(child: _juzDrop(context.qt('إلى جزء', 'To juz'), _juzB, (v) => setState(() => _juzB = v))),
+          Expanded(child: _juzDrop(l10n.hifzToJuz, _juzB, (v) => setState(() => _juzB = v))),
         ]),
       ],
       if (_range == _Range.surahRange) ...[
@@ -195,16 +198,16 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
       ],
       SwitchListTile(
         contentPadding: EdgeInsets.zero,
-        title: Text(context.qt('ابدأ من آخر النطاق', 'Start from the end of the range')),
-        subtitle: Text(context.qt('الطريقة المعتادة للمبتدئين: من الناس إلى النبأ (سور قصيرة أولًا).', 'The common path for beginners: from An-Nas back to An-Naba (short surahs first).')),
+        title: Text(l10n.hifzStartFromEnd),
+        subtitle: Text(l10n.hifzStartFromEndSub),
         value: _backward,
         onChanged: (v) => setState(() => _backward = v),
       ),
-      HifzSectionTitle(context.qt('الوقت الذي تحتاجه', 'Your timeframe')),
+      HifzSectionTitle(l10n.hifzTimeframeSection),
       SegmentedButton<bool>(
         segments: [
-          ButtonSegment(value: true, icon: const Icon(Icons.event_rounded), label: Text(context.qt('أحدّد التاريخ', 'I pick a date'))),
-          ButtonSegment(value: false, icon: const Icon(Icons.speed_rounded), label: Text(context.qt('أحدّد وردي اليومي', 'I pick my daily pace'))),
+          ButtonSegment(value: true, icon: const Icon(Icons.event_rounded), label: Text(l10n.hifzPickDateMode)),
+          ButtonSegment(value: false, icon: const Icon(Icons.speed_rounded), label: Text(l10n.hifzPickPaceMode)),
         ],
         selected: {_byDate},
         onSelectionChanged: (s) => setState(() => _byDate = s.first),
@@ -214,7 +217,7 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
         ListTile(
           contentPadding: EdgeInsets.zero,
           leading: const Icon(Icons.event_available_rounded),
-          title: Text(context.qt('أريد أن أنهي بحلول', 'I want to finish by')),
+          title: Text(l10n.hifzFinishByLabel),
           subtitle: Text(hifzDateLabel(_deadline, ar)),
           trailing: const Icon(Icons.edit_calendar_rounded),
           onTap: () async {
@@ -228,24 +231,24 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
           },
         )
       else ...[
-        Text(context.qt('وردي: ${hifzAyahsLabel(_perDay.round(), true)} يوميًا', 'My pace: ${hifzAyahsLabel(_perDay.round(), false)} per day')),
+        Text(l10n.hifzMyPacePerDay(hifzAyahsLabel(_perDay.round(), ar))),
         Slider(value: _perDay, min: 1, max: 30, divisions: 29, label: '${_perDay.round()}', onChanged: (v) => setState(() => _perDay = v)),
       ],
       const SizedBox(height: 4),
-      Text(context.qt('أيام الراحة (بلا حفظ جديد)', 'Rest days (no new memorisation)'), style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
+      Text(l10n.hifzRestDaysLabel, style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
       const SizedBox(height: 6),
       Wrap(spacing: 6, runSpacing: 6, children: [
-        for (final d in const [
-          (DateTime.saturday, 'السبت', 'Sat'),
-          (DateTime.sunday, 'الأحد', 'Sun'),
-          (DateTime.monday, 'الاثنين', 'Mon'),
-          (DateTime.tuesday, 'الثلاثاء', 'Tue'),
-          (DateTime.wednesday, 'الأربعاء', 'Wed'),
-          (DateTime.thursday, 'الخميس', 'Thu'),
-          (DateTime.friday, 'الجمعة', 'Fri'),
+        for (final d in [
+          (DateTime.saturday, l10n.hifzDaySat),
+          (DateTime.sunday, l10n.hifzDaySun),
+          (DateTime.monday, l10n.hifzDayMon),
+          (DateTime.tuesday, l10n.hifzDayTue),
+          (DateTime.wednesday, l10n.hifzDayWed),
+          (DateTime.thursday, l10n.hifzDayThu),
+          (DateTime.friday, l10n.hifzDayFri),
         ])
           FilterChip(
-            label: Text(ar ? d.$2 : d.$3),
+            label: Text(d.$2),
             selected: _rest.contains(d.$1),
             onSelected: (v) => setState(() {
               if (v) {
@@ -256,20 +259,20 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
             }),
           ),
       ]),
-      HifzSectionTitle(context.qt('خطتك', 'Your plan')),
+      HifzSectionTitle(l10n.hifzYourPlanSection),
       HifzCard(
         child: remaining <= 0
-            ? Text(context.qt('هذا النطاق محفوظ بالكامل عندك بالفعل 🎉 اختر نطاقًا آخر.', 'You already memorised this whole range 🎉 Pick another one.'))
+            ? Text(l10n.hifzAlreadyMemorisedRange)
             : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                _line(Icons.menu_book_rounded, context.qt('المطلوب', 'Total'), '${hifzAyahsLabel(total, ar)}  ·  ${context.qt('محفوظ', 'done')} ${qNum(done, ar)}'),
-                _line(Icons.flag_rounded, context.qt('المتبقي', 'Remaining'), hifzAyahsLabel(remaining, ar)),
-                _line(Icons.today_rounded, context.qt('وردك الجديد', 'New each day'), '${hifzAyahsLabel(perDay, ar)}  (≈ ${qNum((perDay / 15).toStringAsFixed(1), ar)} ${context.qt('صفحة', 'page')})'),
-                _line(Icons.event_available_rounded, context.qt('تنتهي في', 'Finish'), '${hifzDateLabel(deadline, ar)}  ·  ${qNum(days, ar)} ${context.qt('يوم دراسة', 'study days')}'),
-                _line(Icons.timer_rounded, context.qt('الوقت اليومي', 'Daily time'), '≈ ${qNum(minutes, ar)} ${context.qt('دقيقة (تقديري)', 'min (estimate)')}'),
+                _line(Icons.menu_book_rounded, l10n.hifzPlanTotalLabel, '${hifzAyahsLabel(total, ar)}  ·  ${l10n.hifzPlanDoneLabel} ${qNum(done, ar)}'),
+                _line(Icons.flag_rounded, l10n.hifzPlanRemainingLabel, hifzAyahsLabel(remaining, ar)),
+                _line(Icons.today_rounded, l10n.hifzPlanNewEachDay, '${hifzAyahsLabel(perDay, ar)}  (≈ ${qNum((perDay / 15).toStringAsFixed(1), ar)} ${l10n.hifzPageUnit})'),
+                _line(Icons.event_available_rounded, l10n.hifzPlanFinishLabel, '${hifzDateLabel(deadline, ar)}  ·  ${l10n.hifzStudyDaysCount(qNum(days, ar))}'),
+                _line(Icons.timer_rounded, l10n.hifzDailyTimeLabel, l10n.hifzMinEstimate(qNum(minutes, ar))),
                 if (perDay > 12)
                   Padding(
                     padding: const EdgeInsets.only(top: 8),
-                    child: Text(context.qt('⚠ الورد كبير — للثبات ننصح بأقل من ١٢ آية يوميًا. مدّد المدة قليلًا.', '⚠ That is a heavy pace — we recommend under 12 ayahs a day. Consider a longer timeframe.'),
+                    child: Text(l10n.hifzHeavyPaceWarn,
                         style: const TextStyle(color: Color(0xFFD08A2E))),
                   ),
               ]),
@@ -278,7 +281,7 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
       FilledButton.icon(
         style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
         icon: const Icon(Icons.check_rounded),
-        label: Text(_store.goal == null ? context.qt('اعتمد الهدف', 'Set the goal') : context.qt('حدّث الهدف', 'Update the goal'), style: const TextStyle(fontSize: 16)),
+        label: Text(_store.goal == null ? l10n.hifzSetGoalBtn : l10n.hifzUpdateGoalBtn, style: const TextStyle(fontSize: 16)),
         onPressed: remaining <= 0
             ? null
             : () async {
@@ -294,7 +297,7 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
                 await _store.flush();
                 hifzReschedule();
                 if (context.mounted) {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.qt('تم اعتماد هدفك — وسنذكّرك بوردك كل يوم 💚', 'Goal set — we will remind you every day 💚'))));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.hifzGoalSavedSnack)));
                   Navigator.pop(context);
                 }
               },
@@ -307,14 +310,14 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
             hifzReschedule();
             if (mounted) Navigator.pop(context);
           },
-          child: Text(context.qt('حذف الهدف', 'Remove goal'), style: TextStyle(color: cs.error)),
+          child: Text(l10n.hifzRemoveGoalBtn, style: TextStyle(color: cs.error)),
         ),
-      HifzSectionTitle(context.qt('وأيضًا', 'Also')),
+      HifzSectionTitle(l10n.hifzAlsoSection),
       ListTile(
         contentPadding: EdgeInsets.zero,
         leading: const Icon(Icons.auto_stories_rounded),
-        title: Text(context.qt('ختمة قراءة القرآن', 'Quran reading khatma')),
-        subtitle: Text(context.qt('خطة لختم التلاوة في المدة التي تناسبك.', 'A plan to finish reading the Quran in the time that suits you.')),
+        title: Text(l10n.khatmaPlanTitle),
+        subtitle: Text(l10n.khatmaStartSub),
         trailing: const Icon(Icons.chevron_right_rounded),
         onTap: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const KhatmaScreen())),
       ),
@@ -344,6 +347,7 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
       );
 
   Widget _currentGoal(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final ar = context.isAr;
     final st = _store.goalStatus();
     if (st == null) return const SizedBox.shrink();
@@ -361,14 +365,14 @@ class _HifzGoalScreenState extends State<HifzGoalScreen> {
         const SizedBox(width: 14),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(context.qt('هدفك الحالي', 'Your current goal'), style: const TextStyle(fontWeight: FontWeight.bold)),
-            Text('${qNum(st.done, ar)} / ${qNum(st.total, ar)} ${context.qt('آية', 'ayahs')}'),
+            Text(l10n.hifzCurrentGoalLabel, style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text('${qNum(st.done, ar)} / ${qNum(st.total, ar)} ${l10n.ayahLabel}'),
             Text(
                 st.finished
-                    ? context.qt('مكتمل 🎉', 'Complete 🎉')
+                    ? l10n.hifzCompleteTag
                     : (ahead >= 0
-                        ? context.qt('متقدّم بـ ${hifzAyahsLabel(ahead, true)}', 'Ahead by ${hifzAyahsLabel(ahead, false)}')
-                        : context.qt('متأخر ${hifzAyahsLabel(-ahead, true)}', 'Behind by ${hifzAyahsLabel(-ahead, false)}')),
+                        ? l10n.hifzAheadByShort(hifzAyahsLabel(ahead, ar))
+                        : l10n.hifzBehindByShort(hifzAyahsLabel(-ahead, ar))),
                 style: TextStyle(color: ahead >= 0 ? hifzGreen : const Color(0xFFD08A2E), fontWeight: FontWeight.w600)),
           ]),
         ),

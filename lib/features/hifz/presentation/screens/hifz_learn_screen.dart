@@ -1,5 +1,6 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../../quran/data/playback/reader_playback.dart';
 import '../../../quran/data/quran_i18n.dart';
 import '../../../quran/data/quran_meta.dart';
@@ -179,7 +180,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
       if (mounted) setState(() => _heard = true);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.qt('تعذّر تشغيل الصوت — تأكد من الاتصال', 'Could not play audio — check your connection'))));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.hifzAudioConnError)));
         setState(() => _heard = true); // never block the user because of the network
       }
     }
@@ -189,8 +190,9 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(context.qt('حفظ جديد', 'Learn new')), centerTitle: true),
+      appBar: AppBar(title: Text(l10n.hifzLearnTitle), centerTitle: true),
       body: !_ready
           ? const Center(child: CircularProgressIndicator())
           : (!_learning ? _picker(context) : (_i >= _steps.length ? _done(context) : _stepView(context))),
@@ -200,6 +202,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
   // ───────────────────────────── picker ─────────────────────────────
 
   Widget _picker(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final cnt = QuranMeta.ayahCount(_surah);
@@ -227,10 +230,10 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
     return ListView(padding: const EdgeInsets.all(20), children: [
       Icon(Icons.psychology_rounded, size: 52, color: cs.primary),
       const SizedBox(height: 8),
-      Text(context.qt('ماذا تريد أن تحفظ؟', 'What do you want to memorise?'),
+      Text(l10n.hifzWhatToMemorise,
           textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
       const SizedBox(height: 4),
-      Text(context.qt('نمشي معك خطوة بخطوة: استماع، قراءة، ثم تسميع بتلميحات أقل فأقل.', 'We guide you step by step: listen, read, then recall with fewer and fewer hints.'),
+      Text(l10n.hifzLearnIntro,
           textAlign: TextAlign.center, style: TextStyle(color: cs.onSurfaceVariant)),
       const SizedBox(height: 18),
       if (sug != null)
@@ -246,8 +249,8 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(context.qt('المقترح لك اليوم', 'Suggested for today'), style: const TextStyle(fontWeight: FontWeight.bold)),
-                Text('${hifzRangeLabel(sug.surah, sug.from, sug.to, ar)}${st != null ? '  ·  ${context.qt('هدفك', 'goal')}: ${hifzAyahsLabel(st.perDay, ar)}/${context.qt('يوم', 'day')}' : ''}',
+                Text(l10n.hifzSuggestedToday, style: const TextStyle(fontWeight: FontWeight.bold)),
+                Text('${hifzRangeLabel(sug.surah, sug.from, sug.to, ar)}${st != null ? '  ·  ${l10n.hifzGoalShortLabel}: ${hifzAyahsLabel(st.perDay, ar)}/${l10n.hifzDayUnit}' : ''}',
                     style: TextStyle(fontSize: 13, color: cs.onSurfaceVariant)),
               ]),
             ),
@@ -255,7 +258,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
         ),
       const SizedBox(height: 14),
       Row(children: [
-        tile(Icons.menu_book_rounded, context.qt('السورة', 'Surah'), hifzSurahName(_surah, ar), () async {
+        tile(Icons.menu_book_rounded, l10n.searchSurahLabel, hifzSurahName(_surah, ar), () async {
           final s = await showHifzSurahPicker(context, selected: _surah);
           if (s != null) {
             setState(() {
@@ -268,7 +271,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
       ]),
       const SizedBox(height: 10),
       Row(children: [
-        tile(Icons.first_page_rounded, context.qt('من آية', 'From ayah'), qNum(_from, ar), () async {
+        tile(Icons.first_page_rounded, l10n.hifzFromAyah, qNum(_from, ar), () async {
           final v = await showHifzAyahPicker(context, cnt, selected: _from);
           if (v != null) setState(() {
             _from = v;
@@ -276,7 +279,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
           });
         }),
         const SizedBox(width: 10),
-        tile(Icons.last_page_rounded, context.qt('إلى آية', 'To ayah'), qNum(_to, ar), () async {
+        tile(Icons.last_page_rounded, l10n.hifzToAyah, qNum(_to, ar), () async {
           final v = await showHifzAyahPicker(context, cnt, selected: _to);
           if (v != null) setState(() {
             _to = v;
@@ -289,20 +292,20 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
       if (_to - _from + 1 > 15)
         Padding(
           padding: const EdgeInsets.only(top: 8),
-          child: Text(context.qt('المقطع طويل — الأفضل أن يكون ١٥ آية فأقل ليسهل ضبطه.', 'That is long — up to 15 ayahs is easier to master.'),
+          child: Text(l10n.hifzLongPortionWarn,
               textAlign: TextAlign.center, style: const TextStyle(color: Color(0xFFD08A2E), fontSize: 13)),
         ),
       if (overlap)
         Padding(
           padding: const EdgeInsets.only(top: 8),
-          child: Text(context.qt('في هذا النطاق آيات محفوظة بالفعل. اختر نطاقًا آخر.', 'Part of this range is already memorised. Choose another range.'),
+          child: Text(l10n.hifzOverlapWarn,
               textAlign: TextAlign.center, style: TextStyle(color: cs.error, fontSize: 13)),
         ),
       const SizedBox(height: 18),
       FilledButton.icon(
         style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
         icon: const Icon(Icons.play_arrow_rounded),
-        label: Text(context.qt('ابدأ الحفظ', 'Start memorising'), style: const TextStyle(fontSize: 16)),
+        label: Text(l10n.hifzStartMemorising, style: const TextStyle(fontSize: 16)),
         onPressed: overlap || (_to - _from + 1) > 40 ? null : _start,
       ),
     ]);
@@ -311,6 +314,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
   // ───────────────────────────── a learning step ─────────────────────────────
 
   Widget _stepView(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final s = _steps[_i];
@@ -320,22 +324,22 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
     String hint;
     switch (s.kind) {
       case _Kind.listen:
-        title = context.qt('١) استمع', '1) Listen');
-        hint = context.qt('استمع للآية بتركيز وانظر إلى نطقها. ستُكرَّر ${qNum(_store.settings.repeatListen, true)} مرات.', 'Listen closely while following the text. It repeats ${_store.settings.repeatListen} times.');
+        title = l10n.hifzStep1Listen;
+        hint = l10n.hifzStep1Hint(qNum(_store.settings.repeatListen, ar));
         break;
       case _Kind.read:
-        title = context.qt('٢) اقرأ بصوت مسموع', '2) Read aloud');
-        hint = context.qt('اقرأ الآية بصوتك ٣ مرات، وعدّ كل مرة بزر «قرأتها».', 'Read the ayah aloud 3 times, tapping “I read it” each time.');
+        title = l10n.hifzStep2Read;
+        hint = l10n.hifzStep2Hint;
         break;
       case _Kind.recall:
-        title = context.qt('٣) تسميع — المستوى ${qNum(s.level, true)} من ٤', '3) Recall — level ${s.level} of 4');
+        title = l10n.hifzStep3Recall(qNum(s.level, ar));
         hint = s.level == 4
-            ? context.qt('الآية مخفية بالكامل. اتلُها من حفظك ثم تحقّق.', 'Fully hidden. Recite it from memory, then check.')
-            : context.qt('بعض الكلمات مخفية. أكمل الآية من حفظك ثم تحقّق.', 'Some words are hidden. Complete the ayah from memory, then check.');
+            ? l10n.hifzStep3FullHidden
+            : l10n.hifzStep3PartialHidden;
         break;
       case _Kind.chain:
-        title = context.qt('٤) اربط الآيات', '4) Link the ayahs');
-        hint = context.qt('اتلُ من الآية ${qNum(_from, true)} إلى ${qNum(s.upTo, true)} متصلةً من حفظك، ثم تحقّق.', 'Recite ayah $_from to ${s.upTo} in one go from memory, then check.');
+        title = l10n.hifzStep4Chain;
+        hint = l10n.hifzStep4Hint(qNum(_from, ar), qNum(s.upTo, ar));
         break;
     }
 
@@ -365,7 +369,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
           Row(children: [
             Chip(label: Text(hifzRangeLabel(_surah, s.ayah, s.ayah, ar)), visualDensity: VisualDensity.compact),
             const Spacer(),
-            TextButton(onPressed: _skipToTest, child: Text(context.qt('أعرفها — اختبرني', 'I know it — test me'))),
+            TextButton(onPressed: _skipToTest, child: Text(l10n.hifzKnowItTestMe)),
           ]),
           const SizedBox(height: 6),
           Text(title, style: const TextStyle(fontSize: 19, fontWeight: FontWeight.bold)),
@@ -381,6 +385,8 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
   }
 
   List<Widget> _controls(BuildContext context, _Step s) {
+    final l10n = AppLocalizations.of(context)!;
+    final ar = context.isAr;
     switch (s.kind) {
       case _Kind.listen:
         return [
@@ -389,21 +395,21 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
             builder: (_, playing, __) => OutlinedButton.icon(
               style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
               icon: Icon(playing ? Icons.stop_circle_rounded : Icons.play_circle_fill_rounded),
-              label: Text(playing ? context.qt('إيقاف', 'Stop') : context.qt('تشغيل', 'Play')),
+              label: Text(playing ? l10n.stopAction : l10n.hifzPlayBtn),
               onPressed: () => _play(s.ayah),
             ),
           ),
           const SizedBox(height: 10),
-          _primary(context.qt('سمعتها — التالي', 'I listened — next'), _advance, enabled: _heard),
+          _primary(l10n.hifzIListenedNext, _advance, enabled: _heard),
           if (!_heard)
-            TextButton(onPressed: () => setState(() => _heard = true), child: Text(context.qt('تخطّي الصوت', 'Skip audio'))),
+            TextButton(onPressed: () => setState(() => _heard = true), child: Text(l10n.hifzSkipAudio)),
         ];
       case _Kind.read:
         return [
           _primary(
             _reads < 3
-                ? context.qt('قرأتها (${qNum(_reads, true)}/٣)', 'I read it ($_reads/3)')
-                : context.qt('أحسنت — التالي', 'Great — next'),
+                ? l10n.hifzIReadItCount(qNum(_reads, ar))
+                : l10n.hifzGreatNext,
             () async {
               if (_reads < 3) {
                 setState(() => _reads++);
@@ -416,7 +422,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
       case _Kind.recall:
       case _Kind.chain:
         if (!_peek) {
-          return [_primary(context.qt('تحقّق', 'Check'), () async => setState(() => _peek = true), icon: Icons.visibility_rounded)];
+          return [_primary(l10n.hifzCheckBtn, () async => setState(() => _peek = true), icon: Icons.visibility_rounded)];
         }
         return [
           Row(children: [
@@ -424,7 +430,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
               child: OutlinedButton.icon(
                 style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(52)),
                 icon: const Icon(Icons.refresh_rounded),
-                label: Text(context.qt('أعد المحاولة', 'Try again')),
+                label: Text(l10n.hifzTryAgainBtn),
                 onPressed: () => setState(() => _peek = false),
               ),
             ),
@@ -433,7 +439,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
               child: FilledButton.icon(
                 style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52), backgroundColor: hifzGreen),
                 icon: const Icon(Icons.check_rounded),
-                label: Text(context.qt('أصبت', 'Got it')),
+                label: Text(l10n.hifzGotItBtn),
                 onPressed: _advance,
               ),
             ),
@@ -457,6 +463,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
   // ───────────────────────────── done ─────────────────────────────
 
   Widget _done(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     if (_saveFailed) {
@@ -466,9 +473,9 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
           child: Column(mainAxisSize: MainAxisSize.min, children: [
             Icon(Icons.error_outline_rounded, size: 60, color: cs.error),
             const SizedBox(height: 12),
-            Text(context.qt('تعذّر حفظ المقطع لأنه يتداخل مع محفوظ سابق.', 'Could not save: it overlaps something already memorised.'), textAlign: TextAlign.center),
+            Text(l10n.hifzOverlapSaveErr, textAlign: TextAlign.center),
             const SizedBox(height: 16),
-            FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.qt('رجوع', 'Back'))),
+            FilledButton(onPressed: () => Navigator.pop(context), child: Text(l10n.back)),
           ]),
         ),
       );
@@ -480,7 +487,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
       const SizedBox(height: 10),
       const Icon(Icons.celebration_rounded, size: 72, color: hifzGold),
       const SizedBox(height: 12),
-      Text(context.qt('ما شاء الله! أتممت الحفظ', 'Masha’Allah! You memorised it'),
+      Text(l10n.hifzMemorisedDoneTitle,
           textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
       const SizedBox(height: 6),
       Text(hifzRangeLabel(_surah, _from, _to, ar), textAlign: TextAlign.center, style: TextStyle(color: cs.onSurfaceVariant, fontSize: 16)),
@@ -491,7 +498,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
             const Icon(Icons.event_repeat_rounded, color: hifzGreen),
             const SizedBox(width: 10),
             Expanded(
-              child: Text(context.qt('سنذكّرك بمراجعته غدًا، ثم بعد ٣ أيام، ثم أسبوع… حتى يثبت بإذن الله.', 'We will remind you to review it tomorrow, then after 3 days, a week… until it is firm, in sha Allah.')),
+              child: Text(l10n.hifzSrsReminderInfo),
             ),
           ]),
           if (st != null) ...[
@@ -500,9 +507,7 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
               const Icon(Icons.flag_rounded, color: hifzGold),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(context.qt(
-                    'اليوم حفظت ${hifzAyahsLabel(todayNew, true)} · تقدّم هدفك ${hifzPercent(st.progress, true)}',
-                    'Today: ${hifzAyahsLabel(todayNew, false)} · goal progress ${hifzPercent(st.progress, false)}')),
+                child: Text(l10n.hifzTodayGoalDoneLine(hifzAyahsLabel(todayNew, ar), hifzPercent(st.progress, ar))),
               ),
             ]),
           ],
@@ -513,14 +518,14 @@ class _HifzLearnScreenState extends State<HifzLearnScreen> {
         FilledButton.icon(
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           icon: const Icon(Icons.add_rounded),
-          label: Text(context.qt('احفظ المقطع التالي', 'Learn the next portion')),
+          label: Text(l10n.hifzLearnNextPortion),
           onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const HifzLearnScreen())),
         ),
       const SizedBox(height: 8),
       OutlinedButton(
         style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
         onPressed: () => Navigator.pop(context),
-        child: Text(context.qt('تم', 'Done')),
+        child: Text(l10n.doneAction),
       ),
     ]);
   }

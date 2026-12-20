@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/tasbih_data.dart';
 import '../../data/tasbih_store.dart';
 import '../widgets/tasbih_share_card.dart';
@@ -18,7 +20,8 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
   bool _ready = false;
 
   bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
-  String _t(String ar, String en) => _ar ? ar : en;
+  String get _lang => Localizations.localeOf(context).languageCode;
+  AppLocalizations get _l10n => AppLocalizations.of(context)!;
 
   @override
   void initState() {
@@ -37,10 +40,10 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: th.ink,
-        title: Text(_t('إحصائيات المسبحة', 'Tasbih statistics'), style: TextStyle(color: th.ink, fontWeight: FontWeight.bold)),
+        title: Text(_l10n.tasbihStatsTitle, style: TextStyle(color: th.ink, fontWeight: FontWeight.bold)),
         actions: [
           IconButton(
-            tooltip: _t('شارك إنجازك', 'Share'),
+            tooltip: _l10n.shareAchievementTip,
             icon: const Icon(Icons.ios_share_rounded),
             onPressed: !_ready ? null : () => TasbihShare.today(context, ar: _ar),
           ),
@@ -57,17 +60,17 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
                   const SizedBox(height: 14),
                   _tiles(th),
                   const SizedBox(height: 18),
-                  _title(th, _t('آخر ٧ أيام', 'Last 7 days')),
+                  _title(th, _l10n.tasbihLast7Days),
                   _week(th),
                   const SizedBox(height: 18),
-                  _title(th, _t('آخر ١٢ أسبوعًا', 'Last 12 weeks')),
+                  _title(th, _l10n.tasbihLast12Weeks),
                   _heat(th),
                   const SizedBox(height: 18),
-                  _title(th, _t('حسب الذكر', 'By dhikr')),
+                  _title(th, _l10n.tasbihByDhikr),
                   _byDhikr(th),
                   const SizedBox(height: 18),
                   _nextReward(th),
-                  _title(th, '${_t('أوسمتك', 'Your badges')}  ·  ${tsbNum(_s.earnedCount, _ar)} / ${tsbNum(kTsbBadges.length, _ar)}'),
+                  _title(th, '${_l10n.tasbihYourBadges}  ·  ${AppLocaleUtils.formatDigits(_s.earnedCount, _lang)} / ${AppLocaleUtils.formatDigits(kTsbBadges.length, _lang)}'),
                   _badges(th),
                 ],
               ),
@@ -112,12 +115,12 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
             child: Row(mainAxisSize: MainAxisSize.min, children: [
               Icon(Icons.workspace_premium_rounded, size: 16, color: th.glow),
               const SizedBox(width: 6),
-              Flexible(child: Text('${_t('لقبك', 'Title')}: ${_s.titleBadge!.title(_ar)}', style: TextStyle(color: th.ink, fontSize: 13, fontWeight: FontWeight.w700))),
+              Flexible(child: Text('${_l10n.tasbihTitlePrefix}: ${_s.titleBadge!.title(_ar)}', style: TextStyle(color: th.ink, fontSize: 13, fontWeight: FontWeight.w700))),
             ]),
           ),
           const SizedBox(height: 8),
         ],
-        Text(_t('إجمالي تسبيحك', 'Your all-time tasbih'), style: TextStyle(color: th.ink.withValues(alpha: 0.75), fontSize: 14)),
+        Text(_l10n.tasbihAllTimeTitle, style: TextStyle(color: th.ink.withValues(alpha: 0.75), fontSize: 14)),
         const SizedBox(height: 4),
         TweenAnimationBuilder<int>(
           tween: IntTween(begin: 0, end: total),
@@ -143,8 +146,11 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
         const SizedBox(height: 8),
         Text(
           next == null
-              ? _t('بلغتَ أعلى الأوسمة — بارك الله لك 🤍', 'You passed every milestone — may Allah bless you 🤍')
-              : _t('باقي ${tsbNum(next - total, true)} على ${tsbNum(next, true)}', '${tsbNum(next - total, false)} to reach ${tsbNum(next, false)}'),
+              ? _l10n.tasbihAllMilestonesPassed
+              : _l10n.tasbihToReachNext(
+                  AppLocaleUtils.formatDigits(next - total, _lang),
+                  AppLocaleUtils.formatDigits(next, _lang),
+                ),
           style: TextStyle(color: th.ink.withValues(alpha: 0.75), fontSize: 13),
         ),
       ]),
@@ -156,15 +162,15 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
   Widget _tiles(TsbTheme th) {
     final week = _s.lastDays(7).fold<int>(0, (a, b) => a + b);
     final items = <(IconData, String, String)>[
-      (Icons.today_rounded, tsbNum(_s.today, _ar), _t('اليوم', 'Today')),
-      (Icons.date_range_rounded, tsbNum(week, _ar), _t('هذا الأسبوع', 'This week')),
-      (Icons.local_fire_department_rounded, tsbNum(_s.streak, _ar), _t('أيام متتالية', 'Day streak')),
-      (Icons.whatshot_rounded, tsbNum(_s.bestStreak, _ar), _t('أطول سلسلة', 'Best streak')),
-      (Icons.repeat_rounded, tsbNum(_s.totalRounds, _ar), _t('جولة مكتملة', 'Rounds done')),
-      (Icons.emoji_events_rounded, tsbNum(_s.bestDay, _ar), _t('أفضل يوم', 'Best day')),
-      (Icons.flag_rounded, tsbNum(_s.goalDays.length, _ar), _t('أهداف محققة', 'Goals reached')),
-      (Icons.favorite_rounded, tsbNum(_s.lifetime['salawat'] ?? 0, _ar), _t('صلاة على النبي ﷺ', 'Salawat')),
-      (Icons.military_tech_rounded, '${tsbNum(_s.earnedCount, _ar)}/${tsbNum(kTsbBadges.length, _ar)}', _t('أوسمة', 'Badges')),
+      (Icons.today_rounded, AppLocaleUtils.formatDigits(_s.today, _lang), _l10n.todayLabel),
+      (Icons.date_range_rounded, AppLocaleUtils.formatDigits(week, _lang), _l10n.tasbihThisWeek),
+      (Icons.local_fire_department_rounded, AppLocaleUtils.formatDigits(_s.streak, _lang), _l10n.tasbihDayStreak),
+      (Icons.whatshot_rounded, AppLocaleUtils.formatDigits(_s.bestStreak, _lang), _l10n.tasbihBestStreak),
+      (Icons.repeat_rounded, AppLocaleUtils.formatDigits(_s.totalRounds, _lang), _l10n.tasbihRoundsLabel),
+      (Icons.emoji_events_rounded, AppLocaleUtils.formatDigits(_s.bestDay, _lang), _l10n.tasbihBestDay),
+      (Icons.flag_rounded, AppLocaleUtils.formatDigits(_s.goalDays.length, _lang), _l10n.tasbihGoalsReached),
+      (Icons.favorite_rounded, AppLocaleUtils.formatDigits(_s.lifetime['salawat'] ?? 0, _lang), _l10n.tasbihSalawatLabel),
+      (Icons.military_tech_rounded, '${AppLocaleUtils.formatDigits(_s.earnedCount, _lang)}/${AppLocaleUtils.formatDigits(kTsbBadges.length, _lang)}', _l10n.tasbihBadgesLabel),
     ];
     return LayoutBuilder(builder: (ctx, c) {
       final w = (c.maxWidth - 20) / 3;
@@ -291,7 +297,7 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
           ),
           const SizedBox(height: 10),
           Row(mainAxisAlignment: MainAxisAlignment.end, children: [
-            Text(_t('أقل', 'Less'), style: TextStyle(color: th.ink.withValues(alpha: 0.55), fontSize: 11)),
+            Text(_l10n.tasbihLessLabel, style: TextStyle(color: th.ink.withValues(alpha: 0.55), fontSize: 11)),
             const SizedBox(width: 6),
             for (final v in [0, 1, (_s.goal / 4).ceil(), (_s.goal / 2).ceil(), _s.goal])
               Container(
@@ -301,7 +307,7 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
                 decoration: BoxDecoration(color: level(v), borderRadius: BorderRadius.circular(4)),
               ),
             const SizedBox(width: 6),
-            Text(_t('أكثر', 'More'), style: TextStyle(color: th.ink.withValues(alpha: 0.55), fontSize: 11)),
+            Text(_l10n.tasbihMoreLabel, style: TextStyle(color: th.ink.withValues(alpha: 0.55), fontSize: 11)),
           ]),
         ]);
       }),
@@ -316,7 +322,7 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
       return Container(
         padding: const EdgeInsets.all(18),
         decoration: _card(th),
-        child: Text(_t('ابدأ أول تسبيحة وستظهر هنا حصّة كل ذكر 🌱', 'Count your first tasbih and every dhikr will show up here 🌱'), style: TextStyle(color: th.ink.withValues(alpha: 0.7))),
+        child: Text(_l10n.tasbihEmptyStats, style: TextStyle(color: th.ink.withValues(alpha: 0.7))),
       );
     }
     final peak = entries.first.value;
@@ -359,7 +365,7 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
 
   bool _isKnown(String id) => _s.all.any((d) => d.id == id);
 
-  String _nameOf(String id) => _isKnown(id) ? _s.byId(id).ar : _t('أذكار أخرى', 'Other adhkar');
+  String _nameOf(String id) => _isKnown(id) ? _s.byId(id).ar : _l10n.tasbihOtherAdhkar;
 
   // ------------------------------------------------------------------ next reward
 
@@ -383,7 +389,7 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
             Row(children: [
               Icon(Icons.card_giftcard_rounded, color: th.glow, size: 20),
               const SizedBox(width: 8),
-              Expanded(child: Text('${_t('جائزتك القادمة', 'Your next reward')}: ${b.name(_ar)}', style: TextStyle(color: th.ink, fontWeight: FontWeight.bold, fontSize: 14.5))),
+              Expanded(child: Text('${_l10n.tasbihNextReward}: ${b.name(_ar)}', style: TextStyle(color: th.ink, fontWeight: FontWeight.bold, fontSize: 14.5))),
             ]),
             const SizedBox(height: 4),
             Text(b.desc(_ar), style: TextStyle(color: th.ink.withValues(alpha: 0.7), fontSize: 12.5)),
@@ -397,7 +403,7 @@ class _TasbihStatsScreenState extends State<TasbihStatsScreen> {
             ),
             const SizedBox(height: 6),
             Text(
-              '${_t('باقي', 'Left')} ${tsbNum(_s.remaining(b), _ar)} ${tsbMetricUnit(b.metric, _ar)}${reward.isEmpty ? '' : '  ·  🎁 $reward'}',
+              '${_l10n.tasbihLeftWord} ${AppLocaleUtils.formatDigits(_s.remaining(b), _lang)} ${tsbMetricUnit(b.metric, _ar)}${reward.isEmpty ? '' : '  ·  🎁 $reward'}',
               style: TextStyle(color: th.ink.withValues(alpha: 0.8), fontSize: 12.5),
             ),
           ]),

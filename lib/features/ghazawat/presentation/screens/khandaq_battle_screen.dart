@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import 'package:boshra/core/utils/app_locale_utils.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../data/badr_content.dart' show CaptionKind;
 import '../../data/khandaq_content.dart';
 import '../../engine/badr_painter.dart' show BadrColors;
@@ -106,7 +108,9 @@ class _KhandaqBattleScreenState extends State<KhandaqBattleScreen> with SingleTi
 
   @override
   Widget build(BuildContext context) {
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
+    final rtl = AppLocaleUtils.isRtlCode(lang);
     final mq = MediaQuery.of(context);
     final top = mq.padding.top + 112;
     final bottom = mq.padding.bottom + 236;
@@ -114,7 +118,7 @@ class _KhandaqBattleScreenState extends State<KhandaqBattleScreen> with SingleTi
     return Scaffold(
       backgroundColor: BadrColors.bg0,
       body: Directionality(
-        textDirection: ar ? TextDirection.rtl : TextDirection.ltr,
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
         child: Stack(
           children: [
             Positioned.fill(
@@ -182,6 +186,8 @@ class _TopHud extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final sim = KhandaqSim.instance;
     return Container(
       padding: EdgeInsets.fromLTRB(8, MediaQuery.of(context).padding.top + 4, 12, 10),
@@ -199,11 +205,11 @@ class _TopHud extends StatelessWidget {
             children: [
               IconButton(
                 onPressed: onBack,
-                icon: Icon(ar ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, color: Colors.white),
+                icon: Icon(rtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, color: Colors.white),
               ),
               Expanded(
                 child: Text(
-                  ar ? 'غزوة الأحزاب (الخندق)' : 'The Battle of the Trench',
+                  l10n.ghazwaKhandaqName,
                   style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -215,7 +221,7 @@ class _TopHud extends StatelessWidget {
                   border: Border.all(color: BadrColors.gold.withAlpha(150)),
                 ),
                 child: Text(
-                  ar ? 'تجريبي' : 'Experimental',
+                  l10n.ghazawatExperimentalBadge,
                   style: const TextStyle(color: BadrColors.gold, fontSize: 11, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -237,11 +243,11 @@ class _TopHud extends StatelessWidget {
                     Expanded(
                       child: _Side(
                         color: BadrColors.muslim,
-                        title: ar ? 'المسلمون' : 'Muslims',
+                        title: l10n.ghazwaMuslimsSide,
                         now: mNow,
                         total: 3000,
                         chips: [
-                          if (mDead > 0) _chip(ar ? 'شهداء' : 'Martyrs', mDead, BadrColors.muslim),
+                          if (mDead > 0) _chip(l10n.ghazwaMartyrsLabel, mDead, BadrColors.muslim),
                         ],
                         visible: showM,
                       ),
@@ -250,11 +256,11 @@ class _TopHud extends StatelessWidget {
                     Expanded(
                       child: _Side(
                         color: BadrColors.quraysh,
-                        title: ar ? 'الأحزاب' : 'Confederates',
+                        title: l10n.ghazwaConfederatesSide,
                         now: qNow,
                         total: 10000,
                         chips: [
-                          if (qDead > 0) _chip(ar ? 'قتلى' : 'Slain', qDead, BadrColors.quraysh),
+                          if (qDead > 0) _chip(l10n.ghazwaSlainLabel, qDead, BadrColors.quraysh),
                         ],
                         visible: showQ,
                       ),
@@ -358,6 +364,7 @@ class _Cards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final ch = KhandaqContent.chapterAt(t);
     final into = t - ch.start;
     // title card for the first ~3.2 s of each chapter (and the intro title)
@@ -381,7 +388,7 @@ class _Cards extends StatelessWidget {
                 children: [
                   if (ch.index > 0)
                     Text(
-                      ar ? 'المشهد ${ch.index}' : 'SCENE ${ch.index}',
+                      l10n.ghazwaSceneNum('${ch.index}'),
                       style: const TextStyle(color: BadrColors.gold, fontSize: 12, letterSpacing: 2, fontWeight: FontWeight.w700),
                     ),
                   const SizedBox(height: 4),
@@ -403,9 +410,7 @@ class _Cards extends StatelessWidget {
                   if (ch.index == 0) ...[
                     const SizedBox(height: 14),
                     Text(
-                      ar
-                          ? 'محاكاة تخيّلية — لا تُصوَّر فيها الذات الشريفة ولا الصحابة ولا الملائكة؛ الجنود نقاط (كل نقطة = مقاتلان)، والنور رمز.'
-                          : 'An imaginary simulation — the Prophet ﷺ, the Companions and the angels are never depicted: soldiers are dots (each dot = two fighters), light is a symbol.',
+                      l10n.ghazwaDisclaimer2,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white54, fontSize: 11.5, height: 1.5),
                     ),
@@ -428,29 +433,27 @@ class _Cards extends StatelessWidget {
                     const Icon(Icons.auto_awesome_rounded, color: BadrColors.gold, size: 30),
                     const SizedBox(height: 8),
                     Text(
-                      ar ? 'نصرٌ بالصبر والدهاء' : 'Victory through patience & cunning',
+                      l10n.ghazwaKhandaqEndTitle,
                       style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 18),
                     Row(
                       children: [
-                        Expanded(child: _stat('3000', ar ? 'مسلم' : 'Muslims', BadrColors.muslim)),
-                        Expanded(child: _stat('10000', ar ? 'من الأحزاب' : 'Confederates', BadrColors.quraysh)),
+                        Expanded(child: _stat('3000', l10n.ghazwaMuslimsSide, BadrColors.muslim)),
+                        Expanded(child: _stat('10000', l10n.ghazwaConfederatesSide, BadrColors.quraysh)),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Row(
                       children: [
-                        Expanded(child: _stat('6', ar ? 'شهداء' : 'martyrs', BadrColors.muslim)),
-                        Expanded(child: _stat('3–4', ar ? 'قتلى من الأحزاب' : 'Confederates slain', BadrColors.quraysh)),
-                        Expanded(child: _stat('20–27', ar ? 'ليلة حصار' : 'nights of siege', BadrColors.captive)),
+                        Expanded(child: _stat('6', l10n.ghazwaMartyrsLabel, BadrColors.muslim)),
+                        Expanded(child: _stat('3–4', l10n.ghazwaSlainLabel, BadrColors.quraysh)),
+                        Expanded(child: _stat('20–27', l10n.ghazwaKhandaqSiegeStat, BadrColors.captive)),
                       ],
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      ar
-                          ? 'خندقٌ حفره المسلمون، وصبرٌ ثبّتهم، وحيلةٌ فرّقت الأحزاب، وريحٌ أنهت الحصار.'
-                          : 'A trench they dug, patience that held them, a ruse that split the coalition, and a wind that ended the siege.',
+                      l10n.ghazwaKhandaqEndNote,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white54, fontSize: 12, height: 1.5),
                     ),

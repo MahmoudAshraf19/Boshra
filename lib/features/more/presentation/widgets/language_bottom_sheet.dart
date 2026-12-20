@@ -11,10 +11,14 @@ class LanguageBottomSheet extends StatelessWidget {
   const LanguageBottomSheet({super.key, required this.parentContext});
 
   static const List<Map<String, String>> supportedLanguages = [
-    {'code': 'en', 'name': 'English'},
     {'code': 'ar', 'name': 'العربية'},
-    {'code': 'es', 'name': 'Español'},
+    {'code': 'en', 'name': 'English'},
+    {'code': 'id', 'name': 'Bahasa Indonesia'},
+    {'code': 'tr', 'name': 'Türkçe'},
+    {'code': 'bn', 'name': 'বাংলা'},
+    {'code': 'de', 'name': 'Deutsch'},
     {'code': 'fr', 'name': 'Français'},
+    {'code': 'es', 'name': 'Español'},
     {'code': 'it', 'name': 'Italiano'},
     {'code': 'fa', 'name': 'فارسی'},
     {'code': 'ur', 'name': 'اردو'},
@@ -109,18 +113,22 @@ class LanguageBottomSheet extends StatelessWidget {
             
             const SizedBox(height: 24),
             
-            Container(
-              decoration: BoxDecoration(
-                color: isDark ? colorScheme.surface : Colors.white,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(
-                  color: isDark ? colorScheme.outlineVariant : Colors.black.withValues(alpha: 0.05),
-                ),
+            ConstrainedBox(
+              constraints: BoxConstraints(
+                maxHeight: MediaQuery.sizeOf(context).height * 0.62,
               ),
-              child: ListView.separated(
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                itemCount: supportedLanguages.length,
+              child: Container(
+                decoration: BoxDecoration(
+                  color: isDark ? colorScheme.surface : Colors.white,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(
+                    color: isDark ? colorScheme.outlineVariant : Colors.black.withValues(alpha: 0.05),
+                  ),
+                ),
+                clipBehavior: Clip.antiAlias,
+                child: ListView.separated(
+                  shrinkWrap: true,
+                  itemCount: supportedLanguages.length,
                 separatorBuilder: (context, index) => Divider(
                   height: 1,
                   indent: 20,
@@ -187,6 +195,7 @@ class LanguageBottomSheet extends StatelessWidget {
                     ),
                   );
                 },
+                ),
               ),
             ),
             

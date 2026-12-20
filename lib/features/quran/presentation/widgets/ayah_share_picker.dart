@@ -131,7 +131,7 @@ class _SharePickerState extends State<_SharePicker> {
           width: double.infinity,
           child: FilledButton.icon(
             icon: const Icon(Icons.share_rounded),
-            label: Text(context.qt('مشاركة', 'Share')),
+            label: Text(l10n.shareOption),
             onPressed: () async {
               final host = widget.host;
               final t = _t, sky = _sky;

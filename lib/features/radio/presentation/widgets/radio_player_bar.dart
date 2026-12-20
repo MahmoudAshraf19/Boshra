@@ -3,6 +3,7 @@ import '../../../../l10n/app_localizations.dart';
 import 'package:provider/provider.dart';
 import '../providers/radio_provider.dart';
 import '../../../../core/theme/app_colors.dart';
+import 'radio_image.dart';
 
 class RadioPlayerBar extends StatelessWidget {
   const RadioPlayerBar({super.key});
@@ -32,21 +33,7 @@ class RadioPlayerBar extends StatelessWidget {
         child: Row(
           children: [
             // Radio Image
-            ClipRRect(
-              borderRadius: BorderRadius.circular(8),
-              child: Image.network(
-                radio.img,
-                width: 50,
-                height: 50,
-                fit: BoxFit.cover,
-                errorBuilder: (context, error, stackTrace) => Container(
-                  width: 50,
-                  height: 50,
-                  color: isDark ? Colors.grey[800] : Colors.grey[200],
-                  child: const Icon(Icons.radio),
-                ),
-              ),
-            ),
+            RadioImage(url: radio.img, name: radio.name, size: 50),
             const SizedBox(width: 12),
             
             // Radio Name and Status
@@ -81,17 +68,20 @@ class RadioPlayerBar extends StatelessWidget {
             // Play/Pause Button
             IconButton(
               iconSize: 32,
-              icon: Icon(
-                provider.isPlaying ? Icons.pause_circle_filled : Icons.play_circle_fill,
-                color: Theme.of(context).colorScheme.primary,
-              ),
-              onPressed: () {
-                if (provider.isPlaying) {
-                  provider.togglePlayPause();
-                } else {
-                  provider.playSelectedRadio();
-                }
-              },
+              icon: provider.isBuffering
+                  ? SizedBox(
+                      width: 24,
+                      height: 24,
+                      child: CircularProgressIndicator(
+                        strokeWidth: 2.5,
+                        color: Theme.of(context).colorScheme.primary,
+                      ),
+                    )
+                  : Icon(
+                      provider.isActive ? Icons.pause_circle_filled : Icons.play_circle_fill,
+                      color: Theme.of(context).colorScheme.primary,
+                    ),
+              onPressed: provider.isBuffering ? null : () => provider.togglePlayPause(),
             ),
           ],
         ),

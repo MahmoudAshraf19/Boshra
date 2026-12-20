@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:boshra/core/utils/app_locale_utils.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../../tracker/data/hijri_calendar.dart';
 import '../../data/hijri_stories.dart';
 import '../screens/hijri_story_screen.dart';
@@ -25,7 +27,9 @@ class _HijriStoryCardState extends State<HijriStoryCard> {
   @override
   Widget build(BuildContext context) {
     if (!_ready) return const SizedBox.shrink();
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     final now = DateTime.now();
     final h = HijriCalendar.fromGregorian(now);
     final s = HijriStories.forDay(now, ar);
@@ -46,7 +50,7 @@ class _HijriStoryCardState extends State<HijriStoryCard> {
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text('${h.day} ${HijriCalendar.monthName(h.month, ar)} ${h.year} ${ar ? 'هـ' : 'AH'}',
+                Text('${h.day} ${AppLocaleUtils.hijriMonthName(h.month, lang)} ${h.year} ${l10n.hijriEraSuffix}',
                     style: const TextStyle(color: Colors.white70, fontSize: 11.5)),
                 const SizedBox(height: 2),
                 Text(s.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 15)),

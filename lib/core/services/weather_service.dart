@@ -10,14 +10,19 @@ class WeatherNow {
   final double? tempC;
   final bool isDay;
   final DateTime at;
-  const WeatherNow(this.kind, this.tempC, this.isDay, this.at);
 
-  Map<String, dynamic> toJson() => {'k': kind.index, 't': tempC, 'd': isDay, 'a': at.millisecondsSinceEpoch};
+  /// Raw WMO weather code (0 clear · 1 mostly clear · 2 partly cloudy · 3 overcast …). Optional,
+  /// older cached values do not have it.
+  final int? code;
+  const WeatherNow(this.kind, this.tempC, this.isDay, this.at, [this.code]);
+
+  Map<String, dynamic> toJson() => {'k': kind.index, 't': tempC, 'd': isDay, 'a': at.millisecondsSinceEpoch, 'c': code};
   factory WeatherNow.fromJson(Map<String, dynamic> j) => WeatherNow(
         GardenWeather.values[(j['k'] as int).clamp(0, GardenWeather.values.length - 1)],
         (j['t'] as num?)?.toDouble(),
         j['d'] as bool? ?? true,
         DateTime.fromMillisecondsSinceEpoch(j['a'] as int),
+        (j['c'] as num?)?.toInt(),
       );
 }
 
@@ -81,7 +86,7 @@ class WeatherService {
       } else {
         kind = GardenWeather.clear;
       }
-      final w = WeatherNow(kind, (cur['temperature_2m'] as num?)?.toDouble(), (cur['is_day'] as num?)?.toInt() != 0, DateTime.now());
+      final w = WeatherNow(kind, (cur['temperature_2m'] as num?)?.toDouble(), (cur['is_day'] as num?)?.toInt() != 0, DateTime.now(), code);
       await prefs.setString(_key, jsonEncode({...w.toJson(), 'lat': lat}));
       return w;
     } catch (e) {

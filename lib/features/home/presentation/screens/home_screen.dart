@@ -6,11 +6,14 @@ import '../../../rajab/presentation/rajab_card.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../../core/theme/app_theme.dart';
 import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../core/navigation/app_navigator.dart';
+import '../../../adhan_scene/data/adhan_i18n.dart';
 import '../controllers/home_controller.dart';
 import '../widgets/ayah_of_the_day_card.dart';
 import '../widgets/daily_wird_card.dart';
 import '../widgets/quran_hub_card.dart';
 import '../widgets/quick_access_card.dart';
+import '../widgets/radio_resume_card.dart';
 import '../widgets/daily_fun_card.dart';
 import '../widgets/discover_section.dart';
 import '../widgets/quran_marks_card.dart';
@@ -320,7 +323,9 @@ class _HomeScreenState extends State<HomeScreen> {
                                       fit: BoxFit.scaleDown,
                                       child: Padding(
                                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                                        child: Column(
+                                        child: _controller.inAdhanWindow
+                                            ? _adhanWindowBlock(l10n, headerMainColor, headerAccentColor, headerSubColor)
+                                            : Column(
                                           mainAxisSize: MainAxisSize.min,
                                           children: [
                                             Text(
@@ -371,11 +376,11 @@ class _HomeScreenState extends State<HomeScreen> {
                                   child: Row(
                                     mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                                     children: [
-                                      Expanded(child: _buildPrayerItem(l10n.fajr, _controller.prayerTimes!.timings.fajr, Icons.wb_twilight, _controller.nextPrayerName == 'Fajr')),
-                                      Expanded(child: _buildPrayerItem(l10n.dhuhr, _controller.prayerTimes!.timings.dhuhr, Icons.wb_sunny_outlined, _controller.nextPrayerName == 'Dhuhr')),
-                                      Expanded(child: _buildPrayerItem(l10n.asr, _controller.prayerTimes!.timings.asr, Icons.light_mode_outlined, _controller.nextPrayerName == 'Asr')),
-                                      Expanded(child: _buildPrayerItem(l10n.maghrib, _controller.prayerTimes!.timings.maghrib, Icons.wb_twilight_outlined, _controller.nextPrayerName == 'Maghrib')),
-                                      Expanded(child: _buildPrayerItem(l10n.isha, _controller.prayerTimes!.timings.isha, Icons.nights_stay_outlined, _controller.nextPrayerName == 'Isha')),
+                                      Expanded(child: _buildPrayerItem(l10n.fajr, _controller.prayerTimes!.timings.fajr, Icons.wb_twilight, _controller.highlightedPrayerName == 'Fajr')),
+                                      Expanded(child: _buildPrayerItem(l10n.dhuhr, _controller.prayerTimes!.timings.dhuhr, Icons.wb_sunny_outlined, _controller.highlightedPrayerName == 'Dhuhr')),
+                                      Expanded(child: _buildPrayerItem(l10n.asr, _controller.prayerTimes!.timings.asr, Icons.light_mode_outlined, _controller.highlightedPrayerName == 'Asr')),
+                                      Expanded(child: _buildPrayerItem(l10n.maghrib, _controller.prayerTimes!.timings.maghrib, Icons.wb_twilight_outlined, _controller.highlightedPrayerName == 'Maghrib')),
+                                      Expanded(child: _buildPrayerItem(l10n.isha, _controller.prayerTimes!.timings.isha, Icons.nights_stay_outlined, _controller.highlightedPrayerName == 'Isha')),
                                     ],
                                   ),
                                 ),
@@ -422,6 +427,9 @@ class _HomeScreenState extends State<HomeScreen> {
               QuickAccessCard(
                 onTabChange: widget.onTabChange,
               ),
+
+              // One-tap "continue listening" to the last radio station (hidden until first use).
+              RadioResumeCard(onOpenRadio: () => widget.onTabChange?.call(3)),
 
               // Friday: surface today's challenges (Friday chest) right under the tools
               if (_isFriday) const DailyFunCard(key: ValueKey('fun_friday')),
@@ -521,6 +529,46 @@ class _HomeScreenState extends State<HomeScreen> {
     }
   }
 
+  /// Between the Adhan and the mosque's iqama the dome stays on the CURRENT prayer
+  /// ("It's time for the Dhuhr Adhan") with a countdown to the iqama – then it moves on.
+  Widget _adhanWindowBlock(AppLocalizations l10n, Color main, Color accent, Color sub) {
+    final name = _getLocalizedPrayerName(_controller.currentPrayerName, l10n);
+    return Column(
+      mainAxisSize: MainAxisSize.min,
+      children: [
+        Row(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            _PulseDot(color: accent),
+            const SizedBox(width: 10),
+            Text(
+              AdhanI18n.t(context, 'now_title', {'prayer': name}),
+              style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold, color: main),
+            ),
+          ],
+        ),
+        const SizedBox(height: 6),
+        Text(
+          _controller.formattedIqamaCountdown,
+          style: TextStyle(fontSize: 42, fontWeight: FontWeight.bold, color: accent, fontFamily: 'Courier'),
+        ),
+        const SizedBox(height: 4),
+        Text(AdhanI18n.t(context, 'until_iqama'), style: TextStyle(fontSize: 14, color: sub)),
+        const SizedBox(height: 10),
+        OutlinedButton.icon(
+          onPressed: () => AppRoutes.handle('adhan:${_controller.currentPrayerIndex}'),
+          icon: const Icon(Icons.mosque, size: 18),
+          label: Text(AdhanI18n.t(context, 'scene_btn')),
+          style: OutlinedButton.styleFrom(
+            foregroundColor: main,
+            side: BorderSide(color: accent.withValues(alpha: 0.7)),
+            shape: const StadiumBorder(),
+          ),
+        ),
+      ],
+    );
+  }
+
   Widget _buildPrayerItem(String name, String timeStr, IconData icon, bool isNext) {
     // Format the time slightly
     String formattedTime = timeStr.split(' ')[0]; // Remove timezone part if any
@@ -569,6 +617,42 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
           ),
         ],
+      ),
+    );
+  }
+}
+
+
+class _PulseDot extends StatefulWidget {
+  final Color color;
+  const _PulseDot({required this.color});
+
+  @override
+  State<_PulseDot> createState() => _PulseDotState();
+}
+
+class _PulseDotState extends State<_PulseDot> with SingleTickerProviderStateMixin {
+  late final AnimationController _c =
+      AnimationController(vsync: this, duration: const Duration(milliseconds: 1200))..repeat(reverse: true);
+
+  @override
+  void dispose() {
+    _c.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return AnimatedBuilder(
+      animation: _c,
+      builder: (_, __) => Container(
+        width: 12,
+        height: 12,
+        decoration: BoxDecoration(
+          shape: BoxShape.circle,
+          color: widget.color,
+          boxShadow: [BoxShadow(color: widget.color.withValues(alpha: 0.6 * _c.value), blurRadius: 4 + 10 * _c.value, spreadRadius: 1 + 3 * _c.value)],
+        ),
       ),
     );
   }

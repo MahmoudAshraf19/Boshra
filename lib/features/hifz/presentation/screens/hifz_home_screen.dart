@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../../quran/data/quran_i18n.dart';
 import '../../data/hifz_achievements.dart';
 import '../../data/hifz_messages.dart';
@@ -52,12 +53,13 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.qt('نظام الحفظ', 'Memorisation')),
+        title: Text(l10n.hifzSystemBtn),
         centerTitle: true,
         actions: [
-          IconButton(tooltip: context.qt('الإعدادات', 'Settings'), icon: const Icon(Icons.tune_rounded), onPressed: () => _go(const HifzSettingsScreen())),
+          IconButton(tooltip: l10n.settingsLabel, icon: const Icon(Icons.tune_rounded), onPressed: () => _go(const HifzSettingsScreen())),
         ],
       ),
       body: !_ready ? const Center(child: CircularProgressIndicator()) : ListenableBuilder(listenable: _store, builder: (c, _) => _body(c)),
@@ -65,6 +67,7 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
   }
 
   Widget _body(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final due = _store.dueCount();
@@ -92,7 +95,7 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
               color: hifzGreen,
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 Text(qNum(due, ar), style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold)),
-                Text(context.qt('للمراجعة', 'to review'), style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
+                Text(l10n.hifzToReviewLabel, style: TextStyle(fontSize: 11, color: cs.onSurfaceVariant)),
               ]),
             ),
             const SizedBox(width: 16),
@@ -101,18 +104,18 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
                 Row(children: [
                   const Icon(Icons.local_fire_department_rounded, color: Colors.deepOrange),
                   const SizedBox(width: 4),
-                  Text('${qNum(streak, ar)} ${context.qt('يوم متتالي', 'day streak')}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                  Text('${qNum(streak, ar)} ${l10n.tasbihDayStreak}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
                 ]),
                 const SizedBox(height: 6),
-                Text('${context.qt('اليوم', 'Today')}: ${hifzAyahsLabel(today.newAyahs, ar)} ${context.qt('جديدة', 'new')} · ${qNum(today.reviews, ar)} ${context.qt('مراجعة', 'reviews')}',
+                Text(l10n.hifzTodaySummary(hifzAyahsLabel(today.newAyahs, ar), qNum(today.reviews, ar)),
                     style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
                 const SizedBox(height: 4),
                 Text(
                     empty
-                        ? context.qt('ابدأ رحلتك بأول مقطع 🌱', 'Begin your journey with a first portion 🌱')
+                        ? l10n.hifzBeginJourney
                         : (due > 0
-                            ? context.qt('راجع الآن قبل أن يتفلّت المحفوظ', 'Review now before it slips away')
-                            : context.qt('أنجزت مراجعاتك — بارك الله فيك 🌟', 'Reviews done — barakallahu feek 🌟')),
+                            ? l10n.hifzReviewNowPrompt
+                            : l10n.hifzReviewsDoneMsg),
                     style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w600)),
               ]),
             ),
@@ -124,7 +127,7 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
                 child: FilledButton.icon(
                   style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                   icon: const Icon(Icons.repeat_rounded),
-                  label: Text(context.qt('ابدأ المراجعة', 'Start review')),
+                  label: Text(l10n.hifzStartReview),
                   onPressed: () => _go(const HifzReviewScreen()),
                 ),
               ),
@@ -134,13 +137,13 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
                   ? OutlinedButton.icon(
                       style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                       icon: const Icon(Icons.add_rounded),
-                      label: Text(context.qt('احفظ جديدًا', 'Learn new')),
+                      label: Text(l10n.hifzLearnNewBtn),
                       onPressed: () => _go(const HifzLearnScreen()),
                     )
                   : FilledButton.icon(
                       style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(50)),
                       icon: const Icon(Icons.add_rounded),
-                      label: Text(context.qt('احفظ جديدًا', 'Learn new')),
+                      label: Text(l10n.hifzLearnNewBtn),
                       onPressed: () => _go(const HifzLearnScreen()),
                     ),
             ),
@@ -154,7 +157,7 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
       ),
 
       // ── goal
-      HifzSectionTitle(context.qt('هدفك', 'Your goal')),
+      HifzSectionTitle(l10n.hifzYourGoalSection),
       if (st == null)
         HifzCard(
           color: hifzGold.withValues(alpha: 0.14),
@@ -164,8 +167,8 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
             const SizedBox(width: 12),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(context.qt('حدّد هدف حفظك', 'Set a memorisation goal'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
-                Text(context.qt('اختر ما تريد حفظه والمدة، ونحسب لك وردك اليومي ونذكّرك به.', 'Pick what and by when — we work out your daily amount and remind you.'),
+                Text(l10n.hifzSetGoalTitle, style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+                Text(l10n.hifzSetGoalSub,
                     style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
               ]),
             ),
@@ -176,7 +179,7 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
         _goalCard(context, st, sug),
 
       // ── quick actions
-      HifzSectionTitle(context.qt('أدواتك', 'Tools')),
+      HifzSectionTitle(l10n.hifzToolsSection),
       GridView.count(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -185,20 +188,20 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
         crossAxisSpacing: 10,
         childAspectRatio: 2.2,
         children: [
-          _tile(Icons.quiz_rounded, context.qt('اختبار أسئلة', 'Quiz'), context.qt('اختبر حفظك', 'Test yourself'), () => _go(const HifzExamScreen())),
-          _tile(Icons.record_voice_over_rounded, context.qt('اختبار شفهي', 'Oral exam'), context.qt('لمُسمِّع أو معلّم', 'For a teacher / parent'), () => _go(const HifzExamScreen(oral: true))),
-          _tile(Icons.grid_view_rounded, context.qt('خريطة حفظي', 'My memorisation'), context.qt('السور والأجزاء', 'Surahs & juz'), () => _go(const HifzMapScreen())),
-          _tile(Icons.emoji_events_rounded, context.qt('إنجازاتي', 'Achievements'), '${qNum(_store.unlocked.length, ar)} / ${qNum(hifzAchievements.length, ar)}', () => _go(const HifzStatsScreen())),
+          _tile(Icons.quiz_rounded, l10n.hifzQuizTitle, l10n.hifzQuizSub, () => _go(const HifzExamScreen())),
+          _tile(Icons.record_voice_over_rounded, l10n.hifzExamOral, l10n.hifzOralSub, () => _go(const HifzExamScreen(oral: true))),
+          _tile(Icons.grid_view_rounded, l10n.hifzMyMapTitle, l10n.hifzMyMapSub, () => _go(const HifzMapScreen())),
+          _tile(Icons.emoji_events_rounded, l10n.hifzStatsTitle, '${qNum(_store.unlocked.length, ar)} / ${qNum(hifzAchievements.length, ar)}', () => _go(const HifzStatsScreen())),
         ],
       ),
 
       // ── week
-      HifzSectionTitle(context.qt('آخر ١٤ يومًا', 'Last 14 days')),
+      HifzSectionTitle(l10n.hifzLast14Days),
       HifzWeekStrip(dayOf: _store.dayOf),
 
       // ── weak spots
       if (_store.itemCount > 0) ...[
-        HifzSectionTitle(context.qt('أضعف محفوظاتك', 'Your weakest portions'), trailing: TextButton(onPressed: () => _go(HifzReviewScreen(items: _store.weakest(8))), child: Text(context.qt('راجعها', 'Review them')))),
+        HifzSectionTitle(l10n.hifzWeakestPortions, trailing: TextButton(onPressed: () => _go(HifzReviewScreen(items: _store.weakest(8))), child: Text(l10n.hifzReviewThem))),
         for (final it in _store.weakest(3)) _weakTile(context, it),
       ],
     ]);
@@ -250,6 +253,7 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
   }
 
   Widget _goalCard(BuildContext context, HifzGoalStatus st, HifzSuggestion? sug) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final delta = st.delta;
@@ -257,16 +261,16 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
     final String status;
     final Color statusColor;
     if (st.finished) {
-      status = context.qt('أتممت هدفك — الحمد لله 🎉', 'Goal complete — alhamdulillah 🎉');
+      status = l10n.hifzGoalComplete;
       statusColor = hifzGreen;
     } else if (st.overdue) {
-      status = context.qt('تجاوزت الموعد — عدّل الهدف أو مدّده', 'Past the deadline — adjust or extend the goal');
+      status = l10n.hifzGoalOverdue;
       statusColor = const Color(0xFFC0563B);
     } else if (delta >= 0) {
-      status = context.qt('أنت في المسار — متقدّم بـ ${hifzAyahsLabel(delta, true)}', 'On track — ahead by ${hifzAyahsLabel(delta, false)}');
+      status = l10n.hifzGoalAhead(hifzAyahsLabel(delta, ar));
       statusColor = hifzGreen;
     } else {
-      status = context.qt('متأخر ${hifzAyahsLabel(-delta, true)} — زد وردك قليلًا', 'Behind by ${hifzAyahsLabel(-delta, false)} — pick up the pace a little');
+      status = l10n.hifzGoalBehind(hifzAyahsLabel(-delta, ar));
       statusColor = const Color(0xFFD08A2E);
     }
     return HifzCard(
@@ -276,13 +280,13 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text('${qNum(st.done, ar)} / ${qNum(st.total, ar)} ${context.qt('آية', 'ayahs')}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
+              Text('${qNum(st.done, ar)} / ${qNum(st.total, ar)} ${l10n.ayahLabel}', style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               const SizedBox(height: 2),
               Text(status, style: TextStyle(color: statusColor, fontWeight: FontWeight.w600, fontSize: 13)),
               const SizedBox(height: 2),
               if (!st.finished)
                 Text(
-                    '${qNum(st.daysLeft, ar)} ${context.qt('يوم دراسة متبقٍّ', 'study days left')}${st.projectedFinish != null ? ' · ${context.qt('بوتيرتك تنتهي', 'at your pace')} ${hifzDateLabel(st.projectedFinish!, ar)}' : ''}',
+                    '${l10n.hifzStudyDaysLeft(qNum(st.daysLeft, ar))}${st.projectedFinish != null ? ' · ${l10n.hifzAtYourPace(hifzDateLabel(st.projectedFinish!, ar))}' : ''}',
                     style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12)),
             ]),
           ),
@@ -295,8 +299,8 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
             Expanded(
               child: Text(
                   st.restToday
-                      ? context.qt('اليوم يوم راحة 🌿', 'Rest day today 🌿')
-                      : context.qt('وردك اليوم: ${hifzAyahsLabel(st.perDay, true)} · أنجزت ${qNum(todayNew, true)}', 'Today: ${hifzAyahsLabel(st.perDay, false)} · done $todayNew'),
+                      ? l10n.hifzRestDayToday
+                      : l10n.hifzTodayGoalProgress(hifzAyahsLabel(st.perDay, ar), qNum(todayNew, ar)),
                   style: const TextStyle(fontWeight: FontWeight.w600)),
             ),
             if (sug != null && !st.restToday)
@@ -316,7 +320,7 @@ class _HifzHomeScreenState extends State<HifzHomeScreen> with WidgetsBindingObse
         ],
         Align(
           alignment: AlignmentDirectional.centerEnd,
-          child: TextButton(onPressed: () => _go(const HifzGoalScreen()), child: Text(context.qt('تعديل الهدف', 'Edit goal'))),
+          child: TextButton(onPressed: () => _go(const HifzGoalScreen()), child: Text(l10n.hifzEditGoal)),
         ),
       ]),
     );

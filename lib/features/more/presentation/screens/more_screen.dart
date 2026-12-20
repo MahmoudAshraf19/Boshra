@@ -58,6 +58,10 @@ class MoreScreen extends StatelessWidget {
     'es': 'Herramientas de culto',
     'it': 'Strumenti di culto',
     'hi': 'इबादत के साधन',
+    'id': 'Alat Ibadah',
+    'tr': 'İbadet Araçları',
+    'bn': 'ইবাদতের সরঞ্জাম',
+    'de': 'Gottesdienst-Werkzeuge',
     'en': 'Worship Tools',
   };
   static const _myProgress = {
@@ -68,6 +72,10 @@ class MoreScreen extends StatelessWidget {
     'es': 'Mi progreso',
     'it': 'I miei progressi',
     'hi': 'मेरी प्रगति',
+    'id': 'Kemajuan Saya',
+    'tr': 'İlerlemem',
+    'bn': 'আমার অগ্রগতি',
+    'de': 'Mein Fortschritt',
     'en': 'My Progress',
   };
   static const _exploreLearn = {
@@ -78,6 +86,10 @@ class MoreScreen extends StatelessWidget {
     'es': 'Explora y aprende',
     'it': 'Esplora e impara',
     'hi': 'जानें और सीखें',
+    'id': 'Jelajahi & Pelajari',
+    'tr': 'Keşfet ve Öğren',
+    'bn': 'অন্বেষণ ও শিখুন',
+    'de': 'Entdecken & Lernen',
     'en': 'Explore & Learn',
   };
   static const _supportBoshra = {
@@ -88,6 +100,10 @@ class MoreScreen extends StatelessWidget {
     'es': 'Apoya Boshra',
     'it': 'Sostieni Boshra',
     'hi': 'बुशरा का समर्थन करें',
+    'id': 'Dukung Boshra',
+    'tr': 'Boshra’yı Destekle',
+    'bn': 'বুশরাকে সমর্থন করুন',
+    'de': 'Boshra unterstützen',
     'en': 'Support Boshra',
   };
 
@@ -332,12 +348,6 @@ class MoreScreen extends StatelessWidget {
                 onTap: () => open(const ProphetsScreen()),
               ),
               _SettingsTile(
-                iconData: Icons.terrain_rounded,
-                title: l10n.hijrahRoadBetaTitle,
-                subtitle: l10n.hijrahRoadBetaSub,
-                onTap: () => _HijraComingSoonSheet.show(context),
-              ),
-              _SettingsTile(
                 iconData: Icons.dark_mode_outlined,
                 title: l10n.theMoonTitle,
                 subtitle: l10n.theMoonSub,
@@ -370,7 +380,7 @@ class MoreScreen extends StatelessWidget {
                 subtitle: l10n.shareBoshraDesc,
                 onTap: () async {
                   final code = await SadaqaJariyaScreen.inviteCode();
-                  await Share.share(SadaqaJariyaScreen.message(code, isAr));
+                  await Share.share(l10n.inviteShareMessage(SadaqaJariyaScreen.link(code), code));
                 },
               ),
               _SettingsTile(
@@ -548,7 +558,7 @@ class _SectionTitle extends StatelessWidget {
   const _SectionTitle({required this.title});
 
   // Scripts where letter-spacing would break the connected letters.
-  static const _noSpacing = {'ar', 'ur', 'fa', 'hi'};
+  static const _noSpacing = {'ar', 'ur', 'fa', 'hi', 'bn'};
 
   @override
   Widget build(BuildContext context) {
@@ -684,197 +694,6 @@ class _SettingsTile extends StatelessWidget {
               color: colorScheme.onSurfaceVariant.withValues(alpha: 0.5),
             ),
           ],
-        ),
-      ),
-    );
-  }
-}
-
-class _HijraComingSoonSheet extends StatelessWidget {
-  const _HijraComingSoonSheet();
-
-  static void show(BuildContext context) {
-    HapticFeedback.lightImpact();
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      backgroundColor: Colors.transparent,
-      builder: (_) => const _HijraComingSoonSheet(),
-    );
-  }
-
-  @override
-  Widget build(BuildContext context) {
-    final lang = Localizations.localeOf(context).languageCode;
-    final theme = Theme.of(context);
-    final cs = theme.colorScheme;
-    final isDark = theme.brightness == Brightness.dark;
-
-    final data = switch (lang) {
-      'ar' => const (
-          title: 'على درب الهجرة',
-          headline: 'انتظرونا في التحديث القادم إن شاء الله',
-          desc: 'نعمل حالياً على تجهيز هذه التجربة التاريخية التفاعلية لتقديمها لكم بأعلى جودة وتأثير واقعي.',
-          button: 'حسناً، بانتظاركم',
-        ),
-      'ur' => const (
-          title: 'راہِ ہجرت پر',
-          headline: 'اگلی اپ ڈیٹ میں انتظار فرمائیں، ان شاء اللہ',
-          desc: 'ہم اس تاریخی تجربے کو بہترین انداز میں پیش کرنے کے لیے تیار کر رہے ہیں، جلد دستیاب ہوگا۔',
-          button: 'ٹھیک ہے',
-        ),
-      'fa' => const (
-          title: 'در مسیر هجرت',
-          headline: 'در به‌روزرسانی بعدی منتظر باشید، ان‌شاءالله',
-          desc: 'در حال آماده‌سازی این تجربه تعاملی و تاریخی با بالاترین کیفیت هستیم و به زودی منتشر خواهد شد.',
-          button: 'متوجه شدم',
-        ),
-      'fr' => const (
-          title: 'Sur le chemin de l’Hégire',
-          headline: 'Bientôt dans la prochaine mise à jour, Incha Allah',
-          desc: 'Nous préparons cette expérience historique et interactive avec la plus grande qualité.',
-          button: 'Compris',
-        ),
-      'es' => const (
-          title: 'En el camino de la Hégira',
-          headline: 'Espéralo en la próxima actualización, Insha\'Allah',
-          desc: 'Estamos preparando esta experiencia histórica interactiva para brindarte la mejor calidad.',
-          button: 'Entendido',
-        ),
-      'it' => const (
-          title: 'Sulla via dell’Egira',
-          headline: 'In arrivo nel prossimo aggiornamento, Insha\'Allah',
-          desc: 'Stiamo preparando questa esperienza storica interattiva per offrirvela con la massima cura.',
-          button: 'Ho capito',
-        ),
-      'hi' => const (
-          title: 'हिजरत की राह पर',
-          headline: 'अगले अपडेट में इंतज़ार करें, इंशाअल्लाह',
-          desc: 'हम इस ऐतिहासिक इंटरैक्टिव अनुभव को बेहतरीन गुणवत्ता के साथ तैयार कर रहे हैं।',
-          button: 'ठीक है',
-        ),
-      _ => const (
-          title: 'On the Road of the Hijrah',
-          headline: 'Stay tuned in the next update, Insha\'Allah',
-          desc: 'We are currently preparing this interactive historical experience to bring it to you with the highest quality.',
-          button: 'Got it',
-        ),
-    };
-
-    return Container(
-      decoration: BoxDecoration(
-        color: isDark ? cs.surface : Colors.white,
-        borderRadius: const BorderRadius.vertical(top: Radius.circular(32)),
-        boxShadow: [
-          BoxShadow(
-            color: Colors.black.withValues(alpha: 0.12),
-            blurRadius: 20,
-            offset: const Offset(0, -6),
-          ),
-        ],
-      ),
-      child: SafeArea(
-        top: false,
-        child: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 24.0, vertical: 20.0),
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              // Handle indicator
-              Container(
-                width: 44,
-                height: 5,
-                decoration: BoxDecoration(
-                  color: cs.onSurfaceVariant.withValues(alpha: 0.25),
-                  borderRadius: BorderRadius.circular(10),
-                ),
-              ),
-              const SizedBox(height: 24),
-
-              // Animated icon container
-              Container(
-                width: 72,
-                height: 72,
-                decoration: BoxDecoration(
-                  shape: BoxShape.circle,
-                  color: isDark
-                      ? cs.primaryContainer.withValues(alpha: 0.35)
-                      : cs.primary.withValues(alpha: 0.1),
-                ),
-                child: Icon(
-                  Icons.terrain_rounded,
-                  size: 36,
-                  color: cs.primary,
-                ),
-              ),
-              const SizedBox(height: 18),
-
-              // Feature title badge
-              Container(
-                padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 5),
-                decoration: BoxDecoration(
-                  color: cs.surfaceContainerHighest.withValues(alpha: isDark ? 0.4 : 0.6),
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                child: Text(
-                  data.title,
-                  style: TextStyle(
-                    fontSize: 13,
-                    fontWeight: FontWeight.w600,
-                    color: cs.onSurfaceVariant,
-                  ),
-                ),
-              ),
-              const SizedBox(height: 14),
-
-              // Headline: "انتظرونا في التحديث القادم إن شاء الله"
-              Text(
-                data.headline,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 20,
-                  fontWeight: FontWeight.bold,
-                  height: 1.35,
-                  color: cs.onSurface,
-                ),
-              ),
-              const SizedBox(height: 10),
-
-              // Description
-              Text(
-                data.desc,
-                textAlign: TextAlign.center,
-                style: TextStyle(
-                  fontSize: 14,
-                  height: 1.5,
-                  color: cs.onSurfaceVariant,
-                ),
-              ),
-              const SizedBox(height: 28),
-
-              // Confirm button
-              SizedBox(
-                width: double.infinity,
-                height: 50,
-                child: FilledButton(
-                  onPressed: () => Navigator.pop(context),
-                  style: FilledButton.styleFrom(
-                    shape: RoundedRectangleBorder(
-                      borderRadius: BorderRadius.circular(16),
-                    ),
-                  ),
-                  child: Text(
-                    data.button,
-                    style: const TextStyle(
-                      fontSize: 16,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ),
-              ),
-              const SizedBox(height: 8),
-            ],
-          ),
         ),
       ),
     );

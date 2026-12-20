@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/marks/marks_store.dart';
-import '../../data/quran_i18n.dart';
 import '../../data/quran_text_source.dart';
 
 /// Bottom sheet to bookmark / highlight an ayah: collection, colour, note.
@@ -49,16 +50,17 @@ class _MarkEditorState extends State<_MarkEditor> {
   }
 
   Future<void> _newCollection() async {
+    final l10n = AppLocalizations.of(context)!;
     final c = TextEditingController();
     final name = await showDialog<String>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(ctx.qt('مجموعة جديدة', 'New collection')),
+        title: Text(l10n.marksNewCollection),
         content: TextField(
-            controller: c, autofocus: true, decoration: InputDecoration(hintText: ctx.qt('اسم المجموعة', 'Name'))),
+            controller: c, autofocus: true, decoration: InputDecoration(hintText: l10n.marksCollectionNameHint)),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(ctx.qt('إلغاء', 'Cancel'))),
-          FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(ctx.qt('إضافة', 'Add'))),
+          TextButton(onPressed: () => Navigator.pop(ctx), child: Text(l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, c.text), child: Text(l10n.addAction)),
         ],
       ),
     );
@@ -71,16 +73,18 @@ class _MarkEditorState extends State<_MarkEditor> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     final sName = QuranTextSource.meta(widget.surah).name;
     return Padding(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + MediaQuery.of(context).viewInsets.bottom),
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text('$sName · ${context.qt('آية', 'Ayah')} ${qNum(widget.ayah, ar)}',
+          Text('$sName · ${l10n.ayahLabel} ${AppLocaleUtils.formatDigits(widget.ayah, lang)}',
               style: TextStyle(fontWeight: FontWeight.bold, fontSize: 18, color: cs.primary)),
           const SizedBox(height: 16),
-          Text(context.qt('المجموعة', 'Collection'), style: const TextStyle(fontWeight: FontWeight.w600)),
+          Text(l10n.marksCollectionLabel, style: const TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 8),
           AnimatedBuilder(
             animation: _store,
@@ -94,12 +98,12 @@ class _MarkEditorState extends State<_MarkEditor> {
                 ),
               ActionChip(
                   avatar: const Icon(Icons.add, size: 16),
-                  label: Text(context.qt('جديدة', 'New')),
+                  label: Text(l10n.tasbihNewTag),
                   onPressed: _newCollection),
             ]),
           ),
           const SizedBox(height: 16),
-          Text(context.qt('لون التظليل', 'Highlight colour'), style: const TextStyle(fontWeight: FontWeight.w600)),
+          Text(l10n.marksHighlightColorLabel, style: const TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 10),
           Row(children: [
             for (var i = 0; i < MarkPalette.colors.length; i++)
@@ -124,7 +128,7 @@ class _MarkEditorState extends State<_MarkEditor> {
             minLines: 2,
             maxLines: 5,
             decoration: InputDecoration(
-              labelText: context.qt('ملاحظة (اختياري)', 'Note (optional)'),
+              labelText: l10n.marksNoteOptionalLabel,
               border: OutlineInputBorder(borderRadius: BorderRadius.circular(14)),
             ),
           ),
@@ -133,7 +137,7 @@ class _MarkEditorState extends State<_MarkEditor> {
             if (_existing)
               TextButton.icon(
                 icon: const Icon(Icons.delete_outline),
-                label: Text(context.qt('حذف', 'Remove')),
+                label: Text(l10n.deleteAction),
                 style: TextButton.styleFrom(foregroundColor: cs.error),
                 onPressed: () async {
                   await _store.remove(widget.surah, widget.ayah);
@@ -143,7 +147,7 @@ class _MarkEditorState extends State<_MarkEditor> {
             const Spacer(),
             FilledButton.icon(
               icon: const Icon(Icons.bookmark_added_rounded),
-              label: Text(context.qt('حفظ', 'Save')),
+              label: Text(l10n.save),
               onPressed: () async {
                 await _store.upsert(widget.surah, widget.ayah,
                     collection: _collection, colorIdx: _color, note: _note.text);

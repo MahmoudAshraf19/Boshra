@@ -12,12 +12,12 @@ import 'package:boshra/core/utils/app_locale_utils.dart';
 import 'package:boshra/l10n/app_localizations.dart';
 
 void main() {
-  const allLocales = ['ar', 'en', 'es', 'fr', 'it', 'fa', 'ur', 'hi'];
+  const allLocales = ['ar', 'en', 'es', 'fr', 'it', 'fa', 'ur', 'hi', 'id', 'tr', 'bn', 'de'];
   const rtlLocales = {'ar', 'fa', 'ur'};
   final placeholderRegex = RegExp(r'\{([a-zA-Z0-9_]+)\}');
 
-  group('1. ARB Validation (all 8 files)', () {
-    test('All 8 ARB files are valid JSON with identical keys, non-empty values, and matching placeholders', () {
+  group('1. ARB Validation (all 12 files)', () {
+    test('All 12 ARB files are valid JSON with identical keys, non-empty values, and matching placeholders', () {
       final enFile = File('lib/l10n/app_en.arb');
       expect(enFile.existsSync(), isTrue);
       final enMap = jsonDecode(enFile.readAsStringSync()) as Map<String, dynamic>;
@@ -56,8 +56,8 @@ void main() {
     });
   });
 
-  group('2. AppLocalizations 8-Language Coverage', () {
-    test('Loads AppLocalizations cleanly for all 8 locales', () async {
+  group('2. AppLocalizations 12-Language Coverage', () {
+    test('Loads AppLocalizations cleanly for all 12 locales', () async {
       for (final code in allLocales) {
         final l10n = await AppLocalizations.delegate.load(Locale(code));
         expect(l10n.appTitle, isNotEmpty);
@@ -97,6 +97,10 @@ void main() {
       expect(AppLocaleUtils.hijriMonthName(7, 'ur'), 'رجب');
       expect(AppLocaleUtils.hijriMonthName(9, 'hi'), 'रमज़ान');
       expect(AppLocaleUtils.hijriMonthName(9, 'es'), 'Ramadán');
+      expect(AppLocaleUtils.hijriMonthName(9, 'id'), 'Ramadan');
+      expect(AppLocaleUtils.hijriMonthName(9, 'tr'), 'Ramazan');
+      expect(AppLocaleUtils.hijriMonthName(9, 'bn'), 'রমজান');
+      expect(AppLocaleUtils.hijriMonthName(9, 'de'), 'Ramadan');
     });
 
     test('Digit formatting matches script conventions', () {
@@ -147,7 +151,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      const sequence = ['ar', 'en', 'fr', 'ur', 'fa', 'es', 'hi', 'it'];
+      const sequence = ['ar', 'en', 'id', 'tr', 'bn', 'de', 'fr', 'ur', 'fa', 'es', 'hi', 'it'];
       for (final code in sequence) {
         await provider.changeLanguage(code);
         await tester.pumpAndSettle();

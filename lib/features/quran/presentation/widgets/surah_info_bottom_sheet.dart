@@ -50,20 +50,18 @@ class _SurahInfoBottomSheetState extends State<SurahInfoBottomSheet> {
             _isLoading = false;
           });
         } else {
+          final l10n = AppLocalizations.of(context);
           setState(() {
-            _errorMessage = widget.locale == 'ar' 
-                ? 'عذراً، لم نتمكن من جلب معلومات هذه السورة.' 
-                : 'Sorry, could not fetch information for this Surah.';
+            _errorMessage = l10n?.surahInfoFetchFailed ?? 'Sorry, could not fetch information for this Surah.';
             _isLoading = false;
           });
         }
       }
     } catch (e) {
       if (mounted) {
+        final l10n = AppLocalizations.of(context);
         setState(() {
-          _errorMessage = widget.locale == 'ar' 
-              ? 'حدث خطأ أثناء الاتصال بالخادم.' 
-              : 'An error occurred while connecting to the server.';
+          _errorMessage = l10n?.surahInfoServerError ?? 'An error occurred while connecting to the server.';
           _isLoading = false;
         });
       }

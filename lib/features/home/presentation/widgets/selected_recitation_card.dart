@@ -212,7 +212,7 @@ class _SelectedRecitationCardState extends State<SelectedRecitationCard> {
           // Right Side: Text
           Expanded(
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.end, // Align text to the right
+              crossAxisAlignment: CrossAxisAlignment.end,
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
@@ -222,7 +222,7 @@ class _SelectedRecitationCardState extends State<SelectedRecitationCard> {
                     fontWeight: FontWeight.bold,
                     color: colorScheme.onSurface,
                   ),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                 ),
                 const SizedBox(height: 4),
                 Text(
@@ -231,7 +231,7 @@ class _SelectedRecitationCardState extends State<SelectedRecitationCard> {
                     fontSize: 14,
                     color: colorScheme.onSurfaceVariant,
                   ),
-                  textAlign: TextAlign.right,
+                  textAlign: TextAlign.end,
                 ),
               ],
             ),

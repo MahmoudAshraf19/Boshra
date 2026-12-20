@@ -1,9 +1,9 @@
+import '../../../../core/utils/app_locale_utils.dart';
 import '../../../../core/utils/app_logger.dart';
 import 'package:flutter/material.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../quran/data/khatma/khatma_plan.dart';
-import '../../../quran/data/quran_i18n.dart';
 import '../../../quran/data/repositories/quran_repository.dart';
 import '../../../quran/presentation/screens/khatma_screen.dart';
 import '../../../quran/presentation/screens/quran_screen.dart';
@@ -146,7 +146,9 @@ class _QuranHubCardState extends State<QuranHubCard> {
 
   // ───────────────────────── khatma wird ─────────────────────────
   Widget _wirdRow(BuildContext context, ColorScheme cs) {
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     final p = _store.plan;
 
     // No plan yet, or the khatma is finished.
@@ -163,13 +165,13 @@ class _QuranHubCardState extends State<QuranHubCard> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
                   p?.finished == true
-                      ? context.qt('تقبّل الله ختمتك 🎉', 'May Allah accept your khatma 🎉')
-                      : context.qt('ابدأ ختمتك', 'Start your khatma'),
+                      ? l10n.khatmaAcceptedTitle
+                      : l10n.khatmaStartTitle,
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15),
                 ),
                 const SizedBox(height: 2),
                 Text(
-                  context.qt('ورد يومي يناسب وقتك، ونتابع تقدّمك.', 'A daily wird that fits your time — we track your progress.'),
+                  l10n.khatmaStartSub,
                   style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
                 ),
               ]),
@@ -183,10 +185,10 @@ class _QuranHubCardState extends State<QuranHubCard> {
     final t = p.today(DateTime.now());
     final pages = t.toK - t.fromK;
     final sub = t.notStarted
-        ? context.qt('تبدأ في ${p.startDate}', 'Starts ${p.startDate}')
+        ? l10n.khatmaStartsOn(p.startDate)
         : t.achieved
-            ? context.qt('أتممت ورد اليوم ✓', 'Today’s wird done ✓')
-            : context.qt('متبقي ${qNum(t.remaining, true)} صفحة', '${t.remaining} pages left');
+            ? l10n.khatmaTodayDone
+            : l10n.khatmaPagesLeft(AppLocaleUtils.formatDigits(t.remaining, lang));
 
     return InkWell(
       borderRadius: const BorderRadius.vertical(bottom: Radius.circular(24)),
@@ -210,7 +212,7 @@ class _QuranHubCardState extends State<QuranHubCard> {
           const SizedBox(width: 14),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(context.qt('ورد القرآن اليوم', 'Today’s Quran wird'),
+              Text(l10n.khatmaTodayWirdTitle,
                   style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15)),
               const SizedBox(height: 2),
               if (pages > 0)
@@ -221,13 +223,13 @@ class _QuranHubCardState extends State<QuranHubCard> {
           ),
           if (_store.streak > 0) ...[
             const Icon(Icons.local_fire_department_rounded, color: Colors.deepOrange),
-            Text(qNum(_store.streak, ar), style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(AppLocaleUtils.formatDigits(_store.streak, lang), style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(width: 8),
           ],
           FilledButton(
             style: FilledButton.styleFrom(padding: const EdgeInsets.symmetric(horizontal: 14), minimumSize: const Size(0, 40)),
             onPressed: () => openKhatmaReader(context),
-            child: Text(context.qt('تابع', 'Read')),
+            child: Text(l10n.khatmaContinueBtn),
           ),
         ]),
       ),

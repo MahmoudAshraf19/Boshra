@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../../gratitude/presentation/screens/gratitude_screen.dart';
 import '../../../../core/error/error_handler.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/mood/mood_ayahs.dart';
 import '../../data/playback/reader_playback.dart';
-import '../../data/quran_i18n.dart';
 import '../../data/quran_text_source.dart';
 import '../../data/quran_text_utils.dart';
 import '../widgets/ayah_share_picker.dart';
@@ -32,20 +33,22 @@ class _MoodAyahScreenState extends State<MoodAyahScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     final mood = _mood;
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.qt('آية لحالتك', 'Ayah for your mood')),
+        title: Text(l10n.moodAyahTitle),
         centerTitle: true,
         leading: mood == null ? null : IconButton(icon: const Icon(Icons.arrow_back), onPressed: () => setState(() => _mood = null)),
       ),
       body: mood == null
           ? ListView(padding: const EdgeInsets.all(20), children: [
-              Text(context.qt('كيف تشعر الآن؟', 'How do you feel right now?'),
+              Text(l10n.moodHowDoYouFeel,
                   style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
               const SizedBox(height: 4),
-              Text(context.qt('اختر، وسنعرض عليك آيات تناسب حالك.', 'Choose, and we’ll show ayahs that meet you there.'),
+              Text(l10n.moodChooseSub,
                   style: TextStyle(color: cs.onSurfaceVariant)),
               const SizedBox(height: 16),
               GridView.count(
@@ -94,7 +97,7 @@ class _MoodAyahScreenState extends State<MoodAyahScreen> {
                   padding: const EdgeInsets.only(bottom: 12),
                   child: OutlinedButton.icon(
                     icon: const Icon(Icons.favorite_border_rounded),
-                    label: Text(context.qt('سجّل امتنانك اليوم', 'Write today’s gratitude')),
+                    label: Text(l10n.moodWriteGratitude),
                     onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const GratitudeScreen())),
                   ),
                 ),
@@ -103,7 +106,7 @@ class _MoodAyahScreenState extends State<MoodAyahScreen> {
               Center(
                 child: TextButton.icon(
                   icon: const Icon(Icons.shuffle_rounded),
-                  label: Text(context.qt('رتّبها بشكل آخر', 'Shuffle')),
+                  label: Text(l10n.moodShuffle),
                   onPressed: () => setState(() => _shift++),
                 ),
               ),
@@ -121,7 +124,9 @@ class _AyahCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     final s = QuranTextSource.surah(surah);
     final a = s.ayahs[ayah - 1];
     final text = QuranText.stripBismillah(a.text, surahNumber: surah, ayahNumber: ayah);
@@ -139,21 +144,21 @@ class _AyahCard extends StatelessWidget {
               textDirection: TextDirection.rtl,
               style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 26, height: 2)),
           const SizedBox(height: 8),
-          Text('${s.name} · ${qNum(ayah, ar)}', textAlign: TextAlign.center, style: TextStyle(color: cs.onSurfaceVariant)),
+          Text('${s.name} · ${AppLocaleUtils.formatDigits(ayah, lang)}', textAlign: TextAlign.center, style: TextStyle(color: cs.onSurfaceVariant)),
           const Divider(height: 24),
           Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-            _Act(Icons.menu_book_rounded, context.qt('اقرأ', 'Read'), () {
+            _Act(Icons.menu_book_rounded, l10n.khatmaContinueBtn, () {
               Navigator.of(context).push(MaterialPageRoute(builder: (_) => QuranScreen(initialSurah: surah, initialAyah: ayah)));
             }),
-            _Act(Icons.play_circle_rounded, context.qt('استمع', 'Listen'), () async {
+            _Act(Icons.play_circle_rounded, l10n.listen, () async {
               try {
                 await ReaderPlayback.instance.playSingle(surah, ayah, arabic: ar);
               } catch (_) {
-                if (context.mounted) AppFeedback.message(context, context.qt('تعذّر تشغيل الصوت', 'Could not play audio'), isError: true);
+                if (context.mounted) AppFeedback.message(context, l10n.moodAudioError, isError: true);
               }
             }),
-            _Act(Icons.bookmark_add_rounded, context.qt('احفظ', 'Save'), () => showMarkEditor(context, surah: surah, ayah: ayah)),
-            _Act(Icons.share_rounded, context.qt('شارك', 'Share'), () => showAyahSharePicker(context, ayah: a, surah: s)),
+            _Act(Icons.bookmark_add_rounded, l10n.save, () => showMarkEditor(context, surah: surah, ayah: ayah)),
+            _Act(Icons.share_rounded, l10n.shareOption, () => showAyahSharePicker(context, ayah: a, surah: s)),
           ]),
         ]),
       ),

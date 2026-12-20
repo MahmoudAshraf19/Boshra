@@ -61,7 +61,7 @@ Future<void> showAyahActionsSheet(
               const SizedBox(width: 10),
               Expanded(
                 child: Text(
-                    hostContext.qt('هذه الآية موضع سجدة تلاوة.', 'This ayah is a place of prostration (sajdat al-tilawah).'),
+                    l10n.ayahSajdaNote,
                     style: const TextStyle(fontWeight: FontWeight.w600)),
               ),
             ]),
@@ -69,7 +69,7 @@ Future<void> showAyahActionsSheet(
         ],
         const SizedBox(height: 12),
         tile(sheetCtx, Icons.play_circle_fill_rounded,
-            hostContext.qt('تشغيل من هنا (تابع التلاوة)', 'Play from here (follow along)'), () async {
+            l10n.ayahPlayFromHere, () async {
           try {
             await ReaderPlayback.instance
                 .playFrom(surah.number, ayah.numberInSurah, arabic: hostContext.isAr);
@@ -81,7 +81,7 @@ Future<void> showAyahActionsSheet(
             MarksStore.instance.markFor(surah.number, ayah.numberInSurah) != null
                 ? Icons.bookmark_added_rounded
                 : Icons.bookmark_add,
-            hostContext.qt('علامة · تظليل · ملاحظة', 'Bookmark · highlight · note'), () async {
+            l10n.ayahMarkHighlightNote, () async {
           await showMarkEditor(hostContext, surah: surah.number, ayah: ayah.numberInSurah);
         }),
         tile(sheetCtx, Icons.menu_book, l10n.tafsirOption, () async {

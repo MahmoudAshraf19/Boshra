@@ -73,7 +73,7 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
     } catch (e) {
       if (mounted) {
         ScaffoldMessenger.of(context).showSnackBar(SnackBar(
-            content: Text(ar ? 'تعذّر إنشاء الصورة، حاول مرة أخرى' : 'Could not create the image, try again')));
+            content: Text(AppLocalizations.of(context)!.gratitudeImageError)));
       }
     } finally {
       if (mounted) setState(() => _sharing = false);
@@ -89,14 +89,14 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
 
     return Scaffold(
       appBar: AppBar(
-        title: Text(ar ? 'ملخّصك الأسبوعي' : 'Weekly summary'),
+        title: Text(l.weeklySummaryTitle),
         actions: [
           IconButton(
             onPressed: stats == null || _sharing ? null : _share,
             icon: _sharing
                 ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
                 : const Icon(Icons.share_rounded),
-            tooltip: ar ? 'مشاركة كصورة' : 'Share as image',
+            tooltip: l.weeklyShareTooltip,
           ),
         ],
       ),
@@ -107,7 +107,7 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
               children: [
                 Text(
                   stats.total == 0
-                      ? (ar ? 'لسه ما سجّلتش صلوات هذا الأسبوع. ابدأ من «حديقة صلواتك» في الرئيسية 🌱' : 'No prayers logged this week yet. Start from your garden on Home 🌱')
+                      ? l.weeklyEmptyPrompt
                       : stats.sentence(names, ar),
                   style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, height: 1.5),
                 ),
@@ -126,13 +126,11 @@ class _WeeklySummaryScreenState extends State<WeeklySummaryScreen> {
                 FilledButton.icon(
                   onPressed: _sharing ? null : _share,
                   icon: const Icon(Icons.ios_share_rounded),
-                  label: Text(ar ? 'شارك شجرة أسبوعك' : 'Share your weekly tree'),
+                  label: Text(l.weeklyShareTreeBtn),
                 ),
                 const SizedBox(height: 10),
                 Text(
-                  ar
-                      ? 'كل جمعة بعد العشاء بيجيلك إشعار بملخّص أسبوعك. تقدر تشاركه صدقة جارية لتشجيع غيرك.'
-                      : 'Every Friday evening you get a notification with your weekly summary.',
+                  l.weeklyFridayNote,
                   style: TextStyle(color: Theme.of(context).colorScheme.onSurfaceVariant, fontSize: 12.5, height: 1.4),
                 ),
                 const SizedBox(height: 24),

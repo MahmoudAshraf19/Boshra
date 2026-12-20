@@ -578,6 +578,7 @@ class NotificationService {
     List<int> enabledSlots = const [0, 1, 2, 3, 4],
     List<int> adhanSlots = const [],
     bool preEnabled = true,
+    bool rearm = false,
   }) {
     return synchronized(() async {
       if (kIsWeb || !_initialized) return;
@@ -589,6 +590,19 @@ class NotificationService {
         try {
           stored = (jsonDecode(prefs.getString(_planKey) ?? '{}') as Map).cast<String, dynamic>();
         } catch (_) {}
+
+        // Fresh install / update / `flutter run`: Android has wiped every AlarmManager alarm, but the
+        // native store (and our fingerprints) still say "already scheduled" → nothing would ring.
+        // Start from a clean slate so EVERYTHING below is armed again for real.
+        if (rearm && !kIsWeb && Platform.isAndroid) {
+          await AdhanNativeService.instance.sync(const [], replace: true, keepSlots: const []);
+          await AdhanNativeService.instance
+              .sync(const [], replace: true, keepSlots: const [], kind: 'alert');
+          await AdhanNativeService.instance
+              .sync(const [], replace: true, keepSlots: const [], kind: 'mode');
+          stored = {};
+          AppLogger.d(_tag, 'fresh install detected → native alarms cleared and re-armed');
+        }
 
         final wanted = plans.map((p) => p.id).toSet();
         bool isStale(int id) {

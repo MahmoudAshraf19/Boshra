@@ -248,7 +248,7 @@ class _NoahStoryScreenState extends State<NoahStoryScreen> with SingleTickerProv
       child: Row(
         children: [
           IconButton(
-            icon: Icon(PL.isRtl(context) ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, color: Colors.white),
+            icon: const Icon(Icons.arrow_back_rounded, color: Colors.white),
             onPressed: () => Navigator.maybePop(context),
           ),
           Expanded(
@@ -431,24 +431,27 @@ class _NoahStoryScreenState extends State<NoahStoryScreen> with SingleTickerProv
                   child: Text('${_speed}x', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13)),
                 ),
               ),
-              Row(
-                children: [
-                  _RoundBtn(icon: Icons.skip_previous_rounded, onTap: _prev),
-                  const SizedBox(width: 12),
-                  _RoundBtn(
-                    icon: _playing && !_ended ? Icons.pause_rounded : Icons.play_arrow_rounded,
-                    big: true,
-                    onTap: () {
-                      if (_ended) {
-                        _replay();
-                      } else {
-                        setState(() => _playing = !_playing);
-                      }
-                    },
-                  ),
-                  const SizedBox(width: 12),
-                  _RoundBtn(icon: Icons.skip_next_rounded, onTap: _next),
-                ],
+              Directionality(
+                textDirection: TextDirection.ltr,
+                child: Row(
+                  children: [
+                    _RoundBtn(icon: Icons.skip_previous_rounded, onTap: _prev),
+                    const SizedBox(width: 12),
+                    _RoundBtn(
+                      icon: _playing && !_ended ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                      big: true,
+                      onTap: () {
+                        if (_ended) {
+                          _replay();
+                        } else {
+                          setState(() => _playing = !_playing);
+                        }
+                      },
+                    ),
+                    const SizedBox(width: 12),
+                    _RoundBtn(icon: Icons.skip_next_rounded, onTap: _next),
+                  ],
+                ),
               ),
               const SizedBox(width: 48),
             ],

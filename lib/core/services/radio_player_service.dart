@@ -5,6 +5,7 @@ import 'package:just_audio/just_audio.dart';
 import 'package:just_audio_background/just_audio_background.dart';
 
 import '../../features/radio/data/models/radio_model.dart';
+import '../../features/radio/data/radio_image_cache.dart';
 import '../utils/app_logger.dart';
 import 'audio_service.dart';
 
@@ -30,8 +31,16 @@ class RadioPlayerService {
   factory RadioPlayerService() => _instance;
   RadioPlayerService._internal();
 
+  static const Duration _openTimeout = Duration(seconds: 15);
+
   final AudioPlayer _player = GlobalAudioPlayer.player;
   RadioModel? _currentRadio;
+
+  /// Address that worked last time for a station (tried first next time).
+  final Map<String, String> _lastGoodUrl = {};
+
+  /// Latest request wins: a slower, older request must never replace a newer one.
+  int _reqId = 0;
 
   AudioPlayer get player => _player;
   RadioModel? get currentRadio => _currentRadio;
@@ -40,61 +49,92 @@ class RadioPlayerService {
       GlobalAudioPlayer.isOwnedBy(AudioOwner.radio) && _player.playing;
 
   /// Starts playing a radio stream, claiming [AudioOwner.radio] and configuring MediaItem.
-  Future<void> playRadio(RadioModel radio) async {
-    if (GlobalAudioPlayer.isOwnedBy(AudioOwner.radio) &&
-        _currentRadio?.id == radio.id &&
+  /// Tries the station's addresses in order (last working one first); throws only if all fail.
+  /// [force] skips the "already playing this station" shortcut (used when reconnecting).
+  Future<void> playRadio(RadioModel radio, {bool force = false}) async {
+    if (!force &&
+        GlobalAudioPlayer.isOwnedBy(AudioOwner.radio) &&
+        _currentRadio?.key == radio.key &&
         _player.playing) {
       return;
     }
 
+    final my = ++_reqId;
     _currentRadio = radio;
     await GlobalAudioPlayer.claim(AudioOwner.radio);
 
-    try {
-      final audioSource = AudioSource.uri(
-        Uri.parse(radio.url),
-        tag: MediaItem(
-          id: 'radio_${radio.id}',
-          album: 'Boshra Live Radio',
-          title: radio.name,
-          artUri: radio.img.isNotEmpty ? Uri.tryParse(radio.img) : null,
-        ),
-      );
+    final urls = _orderedUrls(radio);
+    final artUri = await RadioImageCache.instance.artUriFor(radio.img);
+    Object? lastError;
 
-      await _player.stop();
-      await _player
-          .setAudioSource(audioSource)
-          .timeout(const Duration(seconds: 15));
-      await _player.play();
-    } on TimeoutException {
-      appLog('📻 [RadioPlayerService] Stream timeout: ${radio.name}');
-      await _player.stop().catchError((_) {});
-      throw const RadioPlaybackException(
+    for (final url in urls) {
+      if (my != _reqId) return; // superseded by a newer request
+      try {
+        final audioSource = AudioSource.uri(
+          Uri.parse(url),
+          tag: MediaItem(
+            id: 'radio_${radio.key}',
+            album: 'Boshra Live Radio',
+            title: radio.name,
+            artUri: artUri,
+          ),
+        );
+
+        await _player.stop();
+        await _player.setAudioSource(audioSource).timeout(_openTimeout);
+        if (my != _reqId) return;
+        _lastGoodUrl[radio.key] = url;
+        // NOT awaited: just_audio's play() only completes once playback pauses / stops, so
+        // awaiting it kept the UI in the "connecting" state for the whole listening session.
+        unawaited(_player.play().catchError((Object e) {
+          appLog('📻 [RadioPlayerService] play() error: $e');
+        }));
+        return;
+      } catch (e) {
+        // A newer request interrupted this one: not a failure, and must not touch the player.
+        if (e is PlayerInterruptedException || my != _reqId) return;
+        lastError = e;
+        appLog('📻 [RadioPlayerService] ${radio.name} failed on $url: $e');
+        await _player.stop().catchError((_) {});
+      }
+    }
+    if (my != _reqId) return;
+    throw _map(lastError);
+  }
+
+  /// Makes an in-flight [playRadio] give up silently (it will not start playing).
+  void cancelPending() => _reqId++;
+
+  List<String> _orderedUrls(RadioModel radio) {
+    final all = radio.allUrls;
+    final good = _lastGoodUrl[radio.key];
+    if (good == null || !all.contains(good)) return all;
+    return [good, ...all.where((u) => u != good)];
+  }
+
+  RadioPlaybackException _map(Object? e) {
+    if (e is TimeoutException) {
+      return const RadioPlaybackException(
         RadioPlaybackErrorKind.timeout,
         'Stream connection timed out',
       );
-    } on SocketException catch (e) {
-      appLog('📻 [RadioPlayerService] No internet: $e');
-      await _player.stop().catchError((_) {});
-      throw const RadioPlaybackException(
+    }
+    if (e is SocketException) {
+      return const RadioPlaybackException(
         RadioPlaybackErrorKind.noInternet,
         'No internet connection',
       );
-    } on PlayerException catch (e) {
-      appLog('📻 [RadioPlayerService] PlayerException (${e.code}): ${e.message}');
-      await _player.stop().catchError((_) {});
-      throw RadioPlaybackException(
+    }
+    if (e is PlayerException) {
+      return RadioPlaybackException(
         RadioPlaybackErrorKind.streamUnavailable,
         e.message ?? 'Stream unavailable',
       );
-    } catch (e) {
-      appLog('📻 [RadioPlayerService] Error playing audio: $e');
-      await _player.stop().catchError((_) {});
-      throw RadioPlaybackException(
-        RadioPlaybackErrorKind.playbackError,
-        e.toString(),
-      );
     }
+    return RadioPlaybackException(
+      RadioPlaybackErrorKind.playbackError,
+      '$e',
+    );
   }
 
   Future<void> pause() async {
@@ -111,11 +151,8 @@ class RadioPlayerService {
     if (isRadioPlaying) {
       await _player.pause();
     } else if (_currentRadio != null) {
-      if (GlobalAudioPlayer.isOwnedBy(AudioOwner.radio)) {
-        await _player.play();
-      } else {
-        await playRadio(_currentRadio!);
-      }
+      // A live stream must be re-opened: resuming would replay stale buffered audio.
+      await playRadio(_currentRadio!, force: true);
     }
   }
 

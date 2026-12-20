@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/physics.dart';
 import 'package:flutter/services.dart';
 import '../../../../core/services/telemetry.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/tasbih_coach.dart';
 import '../../data/tasbih_data.dart';
 import '../../data/tasbih_haptics.dart';
@@ -54,7 +56,8 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
   bool _nudgeHidden = false;
 
   bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
-  String _t(String ar, String en) => _ar ? ar : en;
+  String get _lang => Localizations.localeOf(context).languageCode;
+  AppLocalizations get _l10n => AppLocalizations.of(context)!;
   TsbTheme get _th => tsbThemeById(_s.themeId);
 
   int _target(TsbDhikr d) => _s.seq >= 0 ? kTsbSeqTargets[_s.seq] : _s.targetOf(d);
@@ -170,12 +173,12 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
     if (!goalHit && badges.isEmpty) return;
     final lines = <String>[];
     if (goalHit) {
-      lines.add(_t('ما شاء الله! حققت هدف اليوم ${tsbNum(_s.goal, true)} 🎯', 'Mashaa Allah! Daily goal of ${tsbNum(_s.goal, false)} reached 🎯'));
+      lines.add(_l10n.tasbihGoalReached(AppLocaleUtils.formatDigits(_s.goal, _lang)));
     }
     for (final b in badges) {
-      lines.add('🏅 ${_t('وسام جديد', 'New badge')}: ${b.name(_ar)}');
+      lines.add('🏅 ${_l10n.tasbihNewBadge}: ${b.name(_ar)}');
       final r = tsbRewardText(b, _ar);
-      if (r.isNotEmpty) lines.add('🎁 ${_t('جائزتك', 'Your gift')}: $r');
+      if (r.isNotEmpty) lines.add('🎁 ${_l10n.tasbihYourGift}: $r');
     }
     final text = lines.join('\n');
     _rewardTimer?.cancel();
@@ -208,7 +211,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
     if (_s.seq >= 0) {
       _advanceSeq();
     } else {
-      _toast(_t('تقبّل الله منك 🤍', 'May Allah accept it 🤍'));
+      _toast(_l10n.tasbihMayAllahAccept);
     }
   }
 
@@ -218,14 +221,13 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
       _s.setSeq(-1);
       _s.completeSeq();
       _toast(
-        _t('أتممت الورد — تقبّل الله.\nوتمام المئة: «لا إله إلا الله وحده لا شريك له، له الملك وله الحمد وهو على كل شيء قدير»',
-            'Set complete — may Allah accept it.\nTo make it 100: “La ilaha illallah wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay’in qadir”'),
+        _l10n.tasbihSeqComplete,
         long: true,
       );
     } else {
       _s.setSeq(next);
       _selectDhikr(kTsbSeqIds[next]);
-      _toast('${_t('التالي', 'Next')}: ${_s.byId(kTsbSeqIds[next]).text(_ar)}');
+      _toast('${_l10n.tasbihNextLabel}: ${_s.byId(kTsbSeqIds[next]).text(_ar)}');
     }
   }
 
@@ -245,11 +247,11 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
     final ok = await showDialog<bool>(
       context: context,
       builder: (ctx) => AlertDialog(
-        title: Text(_t('إعادة العدّ من الصفر؟', 'Restart the count from zero?')),
-        content: Text(_t('يبقى إجمالي تسبيحك في الإحصائيات كما هو.', 'Your all-time total stays in the statistics.')),
+        title: Text(_l10n.tasbihRestartTitle),
+        content: Text(_l10n.tasbihRestartBody),
         actions: [
-          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(_t('إلغاء', 'Cancel'))),
-          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(_t('إعادة', 'Restart'))),
+          TextButton(onPressed: () => Navigator.pop(ctx, false), child: Text(_l10n.cancel)),
+          FilledButton(onPressed: () => Navigator.pop(ctx, true), child: Text(_l10n.tasbihRestartAction)),
         ],
       ),
     );
@@ -288,7 +290,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
 
   Future<void> _pickTarget() async {
     if (_s.seq >= 0) {
-      _toast(_t('عدد الجولة ثابت أثناء ورد ما بعد الصلاة', 'The round size is fixed during the after-prayer set'));
+      _toast(_l10n.tasbihSeqFixedToast);
       return;
     }
     final d = _s.current;
@@ -315,7 +317,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
       overlays: _night ? null : SystemUiOverlay.values,
     );
     HapticFeedback.selectionClick();
-    if (_night) _toast(_t('وضع العدّ بدون نظر — اضغط في أي مكان', 'Eyes-free mode — tap anywhere'));
+    if (_night) _toast(_l10n.tasbihEyesFreeToast);
   }
 
   void _openStats() {
@@ -339,19 +341,19 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
     String why;
     if (now.weekday == DateTime.friday) {
       id = 'salawat';
-      why = _t('يوم الجمعة — أكثِروا من الصلاة على النبي ﷺ', 'It’s Friday — send many blessings upon the Prophet ﷺ');
+      why = _l10n.tasbihSugFriday;
     } else if (h >= 4 && h < 11) {
       id = 'bihamdih';
-      why = _t('ورد الصباح: سبحان الله وبحمده ١٠٠ مرة', 'Morning set: Subhan Allah wa bihamdih ×100');
+      why = _l10n.tasbihSugMorning;
     } else if (h >= 15 && h < 21) {
       id = 'bihamdih';
-      why = _t('ورد المساء: سبحان الله وبحمده ١٠٠ مرة', 'Evening set: Subhan Allah wa bihamdih ×100');
+      why = _l10n.tasbihSugEvening;
     } else if (h >= 21 || h < 4) {
       id = 'istighfar';
-      why = _t('اختم يومك بالاستغفار', 'Close your day with istighfar');
+      why = _l10n.tasbihSugNight;
     } else {
       id = 'tahlil';
-      why = _t('أفضل الذكر: لا إله إلا الله', 'The best dhikr: La ilaha illallah');
+      why = _l10n.tasbihSugTahlil;
     }
     if (id == _s.dhikrId || (_s.todayBy[id] ?? 0) > 0) return null;
     return (d: _s.byId(id), why: why);
@@ -466,17 +468,17 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
     return Padding(
       padding: const EdgeInsets.symmetric(horizontal: 4),
       child: Row(children: [
-        btn(Icons.arrow_back_rounded, () => Navigator.maybePop(context), _t('رجوع', 'Back')),
+        btn(Icons.arrow_back_rounded, () => Navigator.maybePop(context), _l10n.back),
         Expanded(
           child: Text(
-            _t('المسبحة الذكية', 'Smart tasbih'),
+            _l10n.tasbihTitle,
             textAlign: TextAlign.center,
             style: TextStyle(color: th.ink, fontSize: 18, fontWeight: FontWeight.bold),
           ),
         ),
-        btn(Icons.dark_mode_rounded, _toggleNight, _t('عدّ بدون نظر', 'Eyes-free mode')),
-        btn(Icons.insights_rounded, _openStats, _t('الإحصائيات', 'Statistics')),
-        btn(Icons.tune_rounded, _openSettings, _t('الإعدادات', 'Settings')),
+        btn(Icons.dark_mode_rounded, _toggleNight, _l10n.tasbihEyesFreeTip),
+        btn(Icons.insights_rounded, _openStats, _l10n.tasbihStatsTip),
+        btn(Icons.tune_rounded, _openSettings, _l10n.settingsLabel),
       ]),
     );
   }
@@ -570,7 +572,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
             ]),
           ),
           IconButton(
-            tooltip: _t('إنهاء الورد', 'End the set'),
+            tooltip: _l10n.tasbihEndSetTip,
             icon: Icon(Icons.close_rounded, color: th.ink.withValues(alpha: 0.7)),
             onPressed: _cancelSeq,
           ),
@@ -590,7 +592,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
               onTap: () {
                 if (nudge.action == TsbNudgeAction.raiseGoal) {
                   _s.setGoal(nudge.value);
-                  _toast(_t('تم رفع هدفك اليومي إلى ${tsbNum(nudge.value, true)} 💪', 'Daily goal raised to ${tsbNum(nudge.value, false)} 💪'));
+                  _toast(_l10n.tasbihGoalRaised(AppLocaleUtils.formatDigits(nudge.value, _lang)));
                 }
                 setState(() => _nudgeHidden = true);
               },
@@ -703,7 +705,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
             Padding(
               padding: const EdgeInsets.only(top: 4),
               child: Text(
-                _t('${tsbNum(_s.totalRounds, true)} جولة مكتملة', '${tsbNum(_s.totalRounds, false)} rounds done'),
+                _l10n.tasbihRoundsDoneCount(AppLocaleUtils.formatDigits(_s.totalRounds, _lang)),
                 style: TextStyle(color: th.glow.withValues(alpha: 0.8), fontSize: 11.5),
               ),
             ),
@@ -725,7 +727,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
         );
     return Column(children: [
       Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: [
-        round(Icons.undo_rounded, _undo, _t('تراجع عن حبّة', 'Undo one bead'), enabled: count > 0),
+        round(Icons.undo_rounded, _undo, _l10n.tasbihUndoTip, enabled: count > 0),
         GestureDetector(
           onTap: _pickTarget,
           child: Container(
@@ -739,17 +741,17 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
               Icon(Icons.repeat_rounded, size: 18, color: th.glow),
               const SizedBox(width: 8),
               Text(
-                target > 0 ? _t('الجولة: ${tsbNum(target, true)}', 'Round: ${tsbNum(target, false)}') : _t('عدّ مفتوح', 'Open count'),
+                target > 0 ? _l10n.tasbihRoundPill(AppLocaleUtils.formatDigits(target, _lang)) : _l10n.tasbihOpenCount,
                 style: TextStyle(color: th.ink, fontWeight: FontWeight.w700),
               ),
             ]),
           ),
         ),
-        round(Icons.restart_alt_rounded, _reset, _t('تصفير', 'Restart'), enabled: count > 0),
+        round(Icons.restart_alt_rounded, _reset, _l10n.tasbihResetTip, enabled: count > 0),
       ]),
       const SizedBox(height: 8),
       Text(
-        _t('اضغط في أي مكان · أو اسحب لأعلى كأنك تسحب حبّة', 'Tap anywhere · or swipe up like pulling a bead'),
+        _l10n.tasbihGestureHint,
         style: TextStyle(color: th.ink.withValues(alpha: 0.45), fontSize: 11.5),
       ),
     ]);
@@ -781,7 +783,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
         top: 0,
         end: 4,
         child: IconButton(
-          tooltip: _t('خروج', 'Exit'),
+          tooltip: _l10n.tasbihExitTip,
           icon: Icon(Icons.close_rounded, color: th.ink.withValues(alpha: 0.4)),
           onPressed: _toggleNight,
         ),
@@ -791,7 +793,7 @@ class _TasbihScreenState extends State<TasbihScreen> with TickerProviderStateMix
         left: 0,
         right: 0,
         child: Text(
-          '${tsbNum(_s.today, _ar)} ${_t('اليوم', 'today')}',
+          '${AppLocaleUtils.formatDigits(_s.today, _lang)} ${_l10n.tasbihTodayWord}',
           textAlign: TextAlign.center,
           style: TextStyle(color: th.ink.withValues(alpha: 0.35), fontSize: 13),
         ),

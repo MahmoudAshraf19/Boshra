@@ -3,7 +3,6 @@ import '../../../post/data/post_strings.dart';
 import '../../../post/presentation/post_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:app_settings/app_settings.dart';
-import 'package:boshra/features/quran/data/quran_i18n.dart';
 import 'package:boshra/l10n/app_localizations.dart';
 import 'terms_screen.dart';
 
@@ -97,11 +96,8 @@ class PrivacyScreen extends StatelessWidget {
           // SECTION 1: PERMISSIONS & WHY WE NEED THEM
           _SectionHeader(
             icon: Icons.security_rounded,
-            title: context.qt('الصلاحيات المطلوبة وسبب استخدامها', 'Permissions & Why They Are Needed'),
-            subtitle: context.qt(
-              'نطلب فقط الصلاحيات الضرورية لتشغيل الخصائص الدينية بدقة:',
-              'We only request permissions essential for accurate religious features:',
-            ),
+            title: l10n.privacyPermsSectionTitle,
+            subtitle: l10n.privacyPermsSectionSub,
           ),
           const SizedBox(height: 12),
           _CardContainer(
@@ -109,67 +105,49 @@ class PrivacyScreen extends StatelessWidget {
               _PermissionItem(
                 icon: Icons.location_on_rounded,
                 iconColor: const Color(0xFF2E7D32),
-                title: context.qt('الموقع الجغرافي (Location)', 'Location Access (Optional)'),
-                reason: context.qt(
-                  'اختياري لحساب مواقيت الصلاة بدقة واتجاه القبلة (محليًا) وأقرب مسجد. عند الاتصال بالإنترنت، تُرسل الإحداثيات فقط لمزود الخدمة المطلوب (مثل AlAdhan لمواقيت الصلاة، وOpen-Meteo لحالة الطقس، وGoogle Maps/Places أو OpenStreetMap فقط عند فتح الخريطة أو أقرب مسجد). يمكنك رفض الإذن واختيار مدينتك يدويًا في أي وقت.',
-                  'Optional — used to compute accurate prayer times, Qibla direction (locally), and nearby mosques. When online, coordinates are sent only to the specific external service needed (AlAdhan for prayer calendars, Open-Meteo for weather/timezone, and Google Maps/Places or OpenStreetMap only when you open the map picker or nearest mosque). You can deny permission and pick any city manually.',
-                ),
-                statusText: context.qt('اختياري • يدعم الاختيار اليدوي', 'Optional • Manual City Supported'),
+                title: l10n.privacyPermLocationTitle,
+                reason: l10n.privacyPermLocationReason,
+                statusText: l10n.privacyPermLocationStatus,
               ),
               const Divider(height: 1),
               _PermissionItem(
                 icon: Icons.notifications_active_rounded,
                 iconColor: const Color(0xFF1976D2),
-                title: context.qt('الإشعارات (Notifications)', 'Notification Permission'),
-                reason: context.qt(
-                  'لتشغيل الأذان الصوتي في أوقات الصلوات، وتذكيرات ما قبل الأذان، وأذكار الصباح والمساء، وتنبيه وصول رسالة من بريد بُشرى إن فعّلته.',
-                  'To sound the Adhan at prayer times, pre-prayer alerts, and daily morning/evening Azkar, and a notice when a letter from Boshra\'s Post arrives (if you turn it on).',
-                ),
-                statusText: context.qt('تنبيهات الأذان', 'Adhan Alerts'),
+                title: l10n.privacyPermNotifTitle,
+                reason: l10n.privacyPermNotifReason,
+                statusText: l10n.privacyPermNotifStatus,
               ),
               const Divider(height: 1),
               _PermissionItem(
                 icon: Icons.alarm_on_rounded,
                 iconColor: const Color(0xFFE65100),
-                title: context.qt('المنبهات الدقيقة (Exact Alarms)', 'Exact Alarm Permission'),
-                reason: context.qt(
-                  'ضرورية لرفع الأذان بالثانية المحددة حتى لو كان الهاتف في وضع السكون التام.',
-                  'Required on Android to trigger the Adhan on the exact second, even when the device is asleep.',
-                ),
-                statusText: context.qt('دقة الأذان', 'Exact Timing'),
+                title: l10n.privacyPermAlarmTitle,
+                reason: l10n.privacyPermAlarmReason,
+                statusText: l10n.privacyPermAlarmStatus,
               ),
               const Divider(height: 1),
               _PermissionItem(
                 icon: Icons.download_for_offline_rounded,
                 iconColor: const Color(0xFF6A1B9A),
-                title: context.qt('التخزين والملفات (Storage)', 'Storage Access'),
-                reason: context.qt(
-                  'لحفظ تلاوات القرآن الكريم الكاملة وسور المصحف للاستماع الخاشع دون اتصال بالإنترنت.',
-                  'To save downloaded Quran recitations for offline spiritual listening without internet.',
-                ),
-                statusText: context.qt('تلاوات أوفلاين', 'Offline Audio'),
+                title: l10n.privacyPermStorageTitle,
+                reason: l10n.privacyPermStorageReason,
+                statusText: l10n.privacyPermStorageStatus,
               ),
               const Divider(height: 1),
               _PermissionItem(
                 icon: Icons.mic_rounded,
                 iconColor: const Color(0xFFD81B60),
-                title: context.qt('الميكروفون والبحث الصوتي (Microphone)', 'Microphone & Voice Search'),
-                reason: context.qt(
-                  'يُستخدم اختياريًا عند الضغط على زر البحث الصوتي للبحث داخل آيات القرآن الكريم فقط. لا يتم تسجيل صوتك أو حفظه أو إرساله لأي خادم خاص بنا.',
-                  'Used optionally only when you tap voice search to search within Quran verses. Your voice is never recorded, stored, or sent to our servers.',
-                ),
-                statusText: context.qt('اختياري • للبحث فقط', 'Optional • Search Only'),
+                title: l10n.privacyPermMicTitle,
+                reason: l10n.privacyPermMicReason,
+                statusText: l10n.privacyPermMicStatus,
               ),
               const Divider(height: 1),
               _PermissionItem(
                 icon: Icons.battery_charging_full_rounded,
                 iconColor: const Color(0xFF00897B),
-                title: context.qt('استثناء تحسين البطارية (Battery Saver)', 'Battery Saver Exclusion'),
-                reason: context.qt(
-                  'لمنع نظام أندرويد من إيقاف الأذان والتنبيهات في الخلفية لتوفير الطاقة.',
-                  'Prevents Android power management from killing or delaying background Adhan alarms.',
-                ),
-                statusText: context.qt('عمل الخلفية', 'Background Keep-alive'),
+                title: l10n.privacyPermBatteryTitle,
+                reason: l10n.privacyPermBatteryReason,
+                statusText: l10n.privacyPermBatteryStatus,
               ),
             ],
           ),
@@ -179,8 +157,8 @@ class PrivacyScreen extends StatelessWidget {
           // SECTION 2: DATA GUARANTEES
           _SectionHeader(
             icon: Icons.lock_outline_rounded,
-            title: context.qt('ضمانات بياناتك وخصوصيتك', 'Data & Privacy Guarantees'),
-            subtitle: context.qt('مبادئ ثابتة لا نحيد عنها أبداً:', 'Principles we never compromise on:'),
+            title: l10n.privacyGuaranteesTitle,
+            subtitle: l10n.privacyGuaranteesSub,
           ),
           const SizedBox(height: 12),
           _CardContainer(
@@ -188,38 +166,26 @@ class PrivacyScreen extends StatelessWidget {
             children: [
               _GuaranteeRow(
                 icon: Icons.cloud_off_rounded,
-                title: context.qt('بياناتك ملكك ومخزنة على هاتفك فقط', 'Your Data Stays on Your Device'),
-                desc: context.qt(
-                  'سجل صلواتك، حديقتك، درجات مسابقة الصحابة، ختماتك، وأذكارك مخزنة محلياً في ذاكرة جهازك فقط ولا ترفع لأي قاعدة بيانات سحابية. الاستثناء الوحيد هو «بريد بُشرى» الاختياري الموضّح أدناه.',
-                  'Your prayers, garden progress, sahaba quiz points, khatma plans, and tasbih counts are stored strictly on your local device. The only exception is the optional Boshra\'s Post, explained below.',
-                ),
+                title: l10n.privacyGuarLocalTitle,
+                desc: l10n.privacyGuarLocalDesc,
               ),
               const SizedBox(height: 16),
               _GuaranteeRow(
                 icon: Icons.money_off_csred_rounded,
-                title: context.qt('خالٍ تماماً من الإعلانات والاستغلال', '100% Non-Commercial & Ad-Free'),
-                desc: context.qt(
-                  'لا توجد أي إعلانات، ولا شبكات تسويقية، ولا حزم برمجية لتحليل السلوك التجاري. التطبيق وقف لوجه الله تعالى.',
-                  'No advertising networks, no commercial tracking SDKs, and zero monetization. A pure waqf for the sake of Allah.',
-                ),
+                title: l10n.privacyGuarNoAdsTitle,
+                desc: l10n.privacyGuarNoAdsDesc,
               ),
               const SizedBox(height: 16),
               _GuaranteeRow(
                 icon: Icons.radio_button_checked_rounded,
-                title: context.qt('إذاعات وتلاوات مفتوحة ومصرح بها', 'Public & Authorized Relays'),
-                desc: context.qt(
-                  'الإذاعات والتلاوات تعتمد على بثوث ومصادر إسلامية موثوقة ومفتوحة للعامة دون أي وسائط إعلانية.',
-                  'Live Islamic radios and Quran audio are streamed directly from trusted, publicly available Islamic relays.',
-                ),
+                title: l10n.privacyGuarRadioTitle,
+                desc: l10n.privacyGuarRadioDesc,
               ),
               const SizedBox(height: 16),
               _GuaranteeRow(
                 icon: Icons.hub_outlined,
-                title: context.qt('الخدمات الخارجية وفرق GPS عن IP', 'External Services & GPS vs. IP'),
-                desc: context.qt(
-                  'لا يملك بُشرى خادمًا لتخزين موقعك. عند الحاجة للميزة تُرسل الإحداثيات مباشرة إلى: AlAdhan (مواقيت الصلاة والتاريخ الهجري)، Open-Meteo (طقس حديقة الصلاة وتوقيت السفر بدقة مقربة)، وGoogle Maps/Places/Routes أو OpenStreetMap (فقط عند فتح محدد الخريطة أو أقرب مسجد). إذا رفضت إذن GPS ولم تختر مدينة يدويًا، قد يُستعلم عن المدينة التقريبية عبر عنوان IP فقط (ipwho.is / ipapi.co) دون إرسال إحداثيات GPS. كما تُجلب أسعار الذهب والعملات في حاسبة الزكاة من مزودين عامين عند فتحها فقط.',
-                  'Boshra does not run a server that stores your location. When needed for a feature, coordinates are sent directly to: AlAdhan (prayer calendar & Hijri date), Open-Meteo (Prayer Garden weather & travel timezone, rounded), and Google Maps/Places/Routes or OpenStreetMap (only when you open the map picker or nearest mosque). If you deny GPS and have not picked a manual city, an approximate city lookup may use your IP address only (ipwho.is / ipapi.co) without sending GPS coordinates. Zakat metal & currency rates are fetched from public APIs only when you open the Zakat calculator.',
-                ),
+                title: l10n.privacyGuarExternalTitle,
+                desc: l10n.privacyGuarExternalDesc,
               ),
             ],
           ),
@@ -270,11 +236,8 @@ class PrivacyScreen extends StatelessWidget {
                     children: [
                       _GuaranteeRow(
                         icon: Icons.power_settings_new_rounded,
-                        title: context.qt('لا يتصل بالسيرفر قبل موافقتك', 'Zero Server Contact Before Consent'),
-                        desc: context.qt(
-                          'لا يتم تهيئة Firebase أو إرسال أي رمز إشعارات أو معرف مجهول إلا بعد موافقتك الصريحة داخل ميزة بريد بُشرى.',
-                          'Firebase, anonymous sign-in, and push notification tokens are never initialized or sent unless you explicitly opt in to Boshra\'s Post.',
-                        ),
+                        title: l10n.privacyZeroServerTitle,
+                        desc: l10n.privacyZeroServerDesc,
                       ),
                       const SizedBox(height: 16),
                       _GuaranteeRow(icon: Icons.cloud_upload_rounded, title: ps.t('pv_t1'), desc: ps.t('pv_p1')),
@@ -305,29 +268,29 @@ class PrivacyScreen extends StatelessWidget {
           // SECTION 3: MANAGEMENT ACTIONS
           _SectionHeader(
             icon: Icons.tune_rounded,
-            title: context.qt('التحكم وإدارة الصلاحيات', 'Manage Permissions'),
+            title: l10n.privacyManageTitle,
           ),
           const SizedBox(height: 12),
           _CardContainer(
             children: [
               _ActionTile(
                 icon: Icons.settings_applications_rounded,
-                title: context.qt('فتح إعدادات صلاحيات التطبيق', 'Open App Permission Settings'),
-                subtitle: context.qt('تعديل إذن الموقع، الميكروفون، التخزين، والإشعارات من النظام', 'Modify location, microphone, storage, and notification permissions in system settings'),
+                title: l10n.privacyOpenAppPermsTitle,
+                subtitle: l10n.privacyOpenAppPermsSub,
                 onTap: () => AppSettings.openAppSettings(),
               ),
               const Divider(height: 1),
               _ActionTile(
                 icon: Icons.notifications_paused_rounded,
-                title: context.qt('إعدادات إشعارات النظام', 'System Notification Settings'),
-                subtitle: context.qt('التحكم في قنوات صوت الأذان وشاشات القفل', 'Configure notification channels, Adhan sounds, and lock-screen banners'),
+                title: l10n.privacySystemNotifTitle,
+                subtitle: l10n.privacySystemNotifSub,
                 onTap: () => AppSettings.openAppSettings(type: AppSettingsType.notification),
               ),
               const Divider(height: 1),
               _ActionTile(
                 icon: Icons.menu_book_rounded,
-                title: context.qt('قراءة الشروط والأحكام الكاملة', 'Read Full Terms & Conditions'),
-                subtitle: context.qt('وثيقة الاستخدام الرسمية لتطبيق بُشرى', 'Official usage guidelines and religious content terms'),
+                title: l10n.privacyReadTermsTitle,
+                subtitle: l10n.privacyReadTermsSub,
                 onTap: () => Navigator.push(context, MaterialPageRoute(builder: (_) => const TermsScreen())),
               ),
             ],
@@ -350,10 +313,7 @@ class PrivacyScreen extends StatelessWidget {
                 const SizedBox(width: 14),
                 Expanded(
                   child: Text(
-                    context.qt(
-                      'نحن نحرص على خصوصيتك وأمان بياناتك كما نحرص على خصوصيتنا. نسأل الله أن يتقبل منا ومنكم صالح الأعمال.',
-                      'We value your privacy and security as we value our own. May Allah accept our collective good deeds.',
-                    ),
+                    l10n.privacyFooterNote,
                     style: TextStyle(
                       fontSize: 13.5,
                       height: 1.5,

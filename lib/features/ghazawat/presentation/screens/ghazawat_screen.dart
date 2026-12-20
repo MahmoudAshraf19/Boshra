@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../engine/badr_painter.dart';
 import 'badr_battle_screen.dart';
 import 'fath_battle_screen.dart';
@@ -26,15 +27,15 @@ class GhazawatScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final ar = Localizations.localeOf(context).languageCode == 'ar';
-    String t(String a, String e) => ar ? a : e;
     return Scaffold(
       backgroundColor: BadrColors.bg0,
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
         foregroundColor: Colors.white,
-        title: Text(t('غزوات رسول الله ﷺ', 'Campaigns of the Prophet ﷺ')),
+        title: Text(l10n.ghazawatTitle),
       ),
       body: ListView(
         padding: const EdgeInsets.fromLTRB(18, 6, 18, 28),
@@ -53,8 +54,7 @@ class GhazawatScreen extends StatelessWidget {
                 const SizedBox(width: 10),
                 Expanded(
                   child: Text(
-                    t('ميزة تجريبية: مشاهد متحركة تحاكي الغزوة على الخريطة. هي محاكاة تخيّلية؛ لا تُصوَّر فيها الذات الشريفة ولا الصحابة ولا الملائكة.',
-                        'Experimental: animated scenes that re-enact each campaign on its map. An imaginary simulation — the Prophet ﷺ, the Companions and the angels are never depicted.'),
+                    l10n.ghazawatIntroBanner,
                     style: const TextStyle(color: Colors.white70, fontSize: 13, height: 1.6),
                   ),
                 ),
@@ -62,14 +62,15 @@ class GhazawatScreen extends StatelessWidget {
             ),
           ),
           const SizedBox(height: 18),
-          for (final g in _items) _card(context, g, ar),
+          for (var i = 0; i < _items.length; i++) _card(context, _items[i], i, l10n, ar),
         ],
       ),
     );
   }
 
-  Widget _card(BuildContext context, _Ghazwa g, bool ar) {
+  Widget _card(BuildContext context, _Ghazwa g, int index, AppLocalizations l10n, bool ar) {
     final on = g.ready;
+    final titles = [l10n.ghazwaBadrName, l10n.ghazwaUhudName, l10n.ghazwaKhandaqName, l10n.ghazwaFathName, l10n.ghazwaHunaynName];
     return Padding(
       padding: const EdgeInsets.only(bottom: 12),
       child: Material(
@@ -114,7 +115,7 @@ class GhazawatScreen extends StatelessWidget {
                   child: Column(
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Text(ar ? g.ar : g.en,
+                      Text(titles[index],
                           style: TextStyle(color: on ? Colors.white : Colors.white54, fontSize: 17, fontWeight: FontWeight.w700)),
                       const SizedBox(height: 3),
                       Text(ar ? g.whenAr : g.whenEn, style: const TextStyle(color: Colors.white38, fontSize: 12.5)),
@@ -128,7 +129,7 @@ class GhazawatScreen extends StatelessWidget {
                     borderRadius: BorderRadius.circular(20),
                   ),
                   child: Text(
-                    on ? (ar ? 'تجريبي' : 'Experimental') : (ar ? 'قريبًا' : 'Soon'),
+                    on ? l10n.ghazawatExperimentalBadge : l10n.ghazawatSoonBadge,
                     style: TextStyle(color: on ? BadrColors.gold : Colors.white38, fontSize: 11, fontWeight: FontWeight.w700),
                   ),
                 ),

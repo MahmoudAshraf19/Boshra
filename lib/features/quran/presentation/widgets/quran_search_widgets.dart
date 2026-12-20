@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../data/quran_i18n.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/quran_meta.dart';
 import '../../data/search/arabic_normalizer.dart';
 import '../../data/search/quran_search_engine.dart';
@@ -87,7 +88,9 @@ class AyahResultCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     final (s, a) = QuranMeta.fromGlobal(global);
     final page = engine.source.page(s, a);
     final juz = engine.source.juz(s, a);
@@ -115,12 +118,12 @@ class AyahResultCard extends StatelessWidget {
             child: Row(children: [
               Expanded(
                 child: Text(
-                  '${_name(engine, s)} · ${ar ? 'آية' : 'Ayah'} ${qNum(a, ar)}',
+                  '${_name(engine, s)} · ${l10n.ayahLabel} ${AppLocaleUtils.formatDigits(a, lang)}',
                   style: TextStyle(fontWeight: FontWeight.bold, color: cs.primary),
                 ),
               ),
               Text(
-                '${ar ? 'ص' : 'p.'} ${qNum(page, ar)} · ${ar ? 'ج' : 'Juz'} ${qNum(juz, ar)}',
+                '${ar ? 'ص' : 'p.'} ${AppLocaleUtils.formatDigits(page, lang)} · ${l10n.searchJuzLabel} ${AppLocaleUtils.formatDigits(juz, lang)}',
                 style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
               ),
               const SizedBox(width: 6),
@@ -153,12 +156,12 @@ class AyahResultCard extends StatelessWidget {
               ]),
             ),
           Row(children: [
-            small(Icons.play_circle_outline_rounded, context.qt('استماع', 'Listen'), onPlay),
-            small(Icons.unfold_more_rounded, context.qt('السياق', 'Context'), onToggleContext, on: contextOpen),
-            small(Icons.join_inner_rounded, context.qt('آيات تشبهها', 'Similar ayahs'), onSimilar),
-            small(Icons.compare_arrows_rounded, context.qt('قارن', 'Compare'), onCompare, on: compareArmed),
+            small(Icons.play_circle_outline_rounded, l10n.listen, onPlay),
+            small(Icons.unfold_more_rounded, l10n.searchContextTip, onToggleContext, on: contextOpen),
+            small(Icons.join_inner_rounded, l10n.searchSimilarAyahsTip, onSimilar),
+            small(Icons.compare_arrows_rounded, l10n.searchCompareAction, onCompare, on: compareArmed),
             const Spacer(),
-            small(Icons.more_horiz_rounded, context.qt('المزيد', 'More'), onMore),
+            small(Icons.more_horiz_rounded, l10n.navMore, onMore),
           ]),
         ]),
       ),
@@ -177,7 +180,8 @@ class WordStatsCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     final top = stats.bySurah.entries.toList()..sort((a, b) => b.value.compareTo(a.value));
     final shown = top.take(6).toList();
     final maxV = shown.isEmpty ? 1 : shown.first.value;
@@ -194,17 +198,21 @@ class WordStatsCard extends StatelessWidget {
             const SizedBox(width: 8),
             Expanded(
               child: Text(
-                ar
-                    ? 'وردت بصيغها ${qNum(stats.occurrences, true)} مرة في ${qNum(stats.ayahs, true)} آية من ${qNum(stats.surahs, true)} سورة'
-                    : 'Appears ${stats.occurrences}× in ${stats.ayahs} ayahs across ${stats.surahs} surahs (all forms)',
+                l10n.searchWordStatsSummary(
+                  AppLocaleUtils.formatDigits(stats.occurrences, lang),
+                  AppLocaleUtils.formatDigits(stats.ayahs, lang),
+                  AppLocaleUtils.formatDigits(stats.surahs, lang),
+                ),
                 style: const TextStyle(fontWeight: FontWeight.bold),
               ),
             ),
           ]),
           const SizedBox(height: 4),
           Text(
-            context.qt('مكية: ${qNum(stats.makkiOccurrences, true)} · مدنية: ${qNum(stats.madaniOccurrences, true)}',
-                'Makki: ${stats.makkiOccurrences} · Madani: ${stats.madaniOccurrences}'),
+            l10n.searchMakkiMadaniStats(
+              AppLocaleUtils.formatDigits(stats.makkiOccurrences, lang),
+              AppLocaleUtils.formatDigits(stats.madaniOccurrences, lang),
+            ),
             style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant),
           ),
           const SizedBox(height: 8),
@@ -221,12 +229,12 @@ class WordStatsCard extends StatelessWidget {
                       child: LinearProgressIndicator(value: e.value / maxV, minHeight: 8, backgroundColor: cs.primary.withValues(alpha: 0.1)),
                     ),
                   ),
-                  SizedBox(width: 34, child: Text(qNum(e.value, ar), textAlign: TextAlign.end, style: const TextStyle(fontSize: 12))),
+                  SizedBox(width: 34, child: Text(AppLocaleUtils.formatDigits(e.value, lang), textAlign: TextAlign.end, style: const TextStyle(fontSize: 12))),
                 ]),
               ),
             ),
           if (top.length > shown.length)
-            Text(context.qt('و${qNum(top.length - shown.length, true)} سورة أخرى', '+${top.length - shown.length} more surahs'),
+            Text(l10n.searchMoreSurahsCount(AppLocaleUtils.formatDigits(top.length - shown.length, lang)),
                 style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
         ]),
       ),
@@ -238,10 +246,11 @@ class WordStatsCard extends StatelessWidget {
 
 /// Two ayahs side by side with the different words highlighted.
 Future<void> showAyahCompareSheet(BuildContext context, QuranSearchEngine e, int a, int b) {
+  final l10n = AppLocalizations.of(context)!;
+  final lang = Localizations.localeOf(context).languageCode;
   final d = QuranSearchEngine.diff(e.displayTokens(a), e.displayTokens(b));
   Widget block(int g, List<bool> diff) {
     final (s, n) = QuranMeta.fromGlobal(g);
-    final ar = context.isAr;
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.only(bottom: 12),
@@ -251,7 +260,7 @@ Future<void> showAyahCompareSheet(BuildContext context, QuranSearchEngine e, int
         borderRadius: BorderRadius.circular(16),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text('${_name(e, s)} · ${ar ? 'آية' : 'Ayah'} ${qNum(n, ar)}',
+        Text('${_name(e, s)} · ${l10n.ayahLabel} ${AppLocaleUtils.formatDigits(n, lang)}',
             style: TextStyle(fontWeight: FontWeight.bold, color: Theme.of(context).colorScheme.primary)),
         const SizedBox(height: 6),
         HighlightedAyah(engine: e, global: g, diff: diff),
@@ -269,9 +278,9 @@ Future<void> showAyahCompareSheet(BuildContext context, QuranSearchEngine e, int
       initialChildSize: 0.7,
       maxChildSize: 0.95,
       builder: (ctx, scroll) => ListView(controller: scroll, padding: const EdgeInsets.all(16), children: [
-        Text(context.qt('مقارنة آيتين', 'Compare two ayahs'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        Text(l10n.searchCompareTwoTitle, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 4),
-        Text(context.qt('الكلمات المختلفة مظللة بالأحمر', 'Different words are highlighted in red'),
+        Text(l10n.searchCompareDiffHint,
             style: TextStyle(fontSize: 12, color: Theme.of(context).colorScheme.onSurfaceVariant)),
         const SizedBox(height: 12),
         block(a, d.aDiff),
@@ -289,10 +298,11 @@ Future<void> showSimilarAyahsSheet(
   required void Function(int global) onOpen,
   required void Function(int a, int b) onCompare,
 }) {
+  final l10n = AppLocalizations.of(context)!;
+  final lang = Localizations.localeOf(context).languageCode;
   final sims = e.similar(global);
   final base = e.displayTokens(global);
   final cs = Theme.of(context).colorScheme;
-  final ar = context.isAr;
   return showModalBottomSheet<void>(
     context: context,
     isScrollControlled: true,
@@ -303,14 +313,14 @@ Future<void> showSimilarAyahsSheet(
       initialChildSize: 0.75,
       maxChildSize: 0.95,
       builder: (ctx, scroll) => ListView(controller: scroll, padding: const EdgeInsets.all(16), children: [
-        Text(context.qt('آيات تشبه هذه الآية', 'Ayahs that resemble this one'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        Text(l10n.searchSimilarSheetTitle, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 8),
         HighlightedAyah(engine: e, global: global),
         const Divider(height: 28),
         if (sims.isEmpty)
           Padding(
             padding: const EdgeInsets.all(24),
-            child: Text(context.qt('لا توجد آيات متشابهة بدرجة كافية.', 'No close matches found.'), textAlign: TextAlign.center),
+            child: Text(l10n.searchNoSimilarFound, textAlign: TextAlign.center),
           ),
         for (final s in sims)
           Builder(builder: (_) {
@@ -323,10 +333,10 @@ Future<void> showSimilarAyahsSheet(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Expanded(
-                    child: Text('${_name(e, sn)} · ${ar ? 'آية' : 'Ayah'} ${qNum(an, ar)}',
+                    child: Text('${_name(e, sn)} · ${l10n.ayahLabel} ${AppLocaleUtils.formatDigits(an, lang)}',
                         style: TextStyle(fontWeight: FontWeight.bold, color: cs.primary)),
                   ),
-                  Text('${qNum((s.score * 100).clamp(0, 100).round(), ar)}%', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+                  Text('${AppLocaleUtils.formatDigits((s.score * 100).clamp(0, 100).round(), lang)}%', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
                 ]),
                 const SizedBox(height: 4),
                 HighlightedAyah(engine: e, global: s.global, diff: d.bDiff, fontSize: 20),
@@ -337,7 +347,7 @@ Future<void> showSimilarAyahsSheet(
                       onOpen(s.global);
                     },
                     icon: const Icon(Icons.menu_book_rounded, size: 18),
-                    label: Text(context.qt('فتح', 'Open')),
+                    label: Text(l10n.openAction),
                   ),
                   TextButton.icon(
                     onPressed: () {
@@ -345,7 +355,7 @@ Future<void> showSimilarAyahsSheet(
                       onCompare(global, s.global);
                     },
                     icon: const Icon(Icons.compare_arrows_rounded, size: 18),
-                    label: Text(context.qt('قارن', 'Compare')),
+                    label: Text(l10n.searchCompareAction),
                   ),
                 ]),
               ]),
@@ -363,9 +373,10 @@ Future<void> showSurahWordsSheet(
   int surah, {
   required void Function(String word) onWord,
 }) {
+  final l10n = AppLocalizations.of(context)!;
+  final lang = Localizations.localeOf(context).languageCode;
   final words = e.topWords(surah);
   final cs = Theme.of(context).colorScheme;
-  final ar = context.isAr;
   return showModalBottomSheet<void>(
     context: context,
     useSafeArea: true,
@@ -373,16 +384,16 @@ Future<void> showSurahWordsSheet(
     builder: (_) => SingleChildScrollView(
       padding: const EdgeInsets.all(18),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-        Text(context.qt('أكثر الكلمات تكراراً في ${_name(e, surah)}', 'Most repeated words in ${_name(e, surah)}'),
+        Text(l10n.searchTopWordsTitle(_name(e, surah)),
             style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 4),
-        Text(context.qt('الصيغ المشتقة مجمّعة معاً · اضغط كلمة للبحث عنها داخل السورة', 'Derived forms are grouped · tap a word to search inside the surah'),
+        Text(l10n.searchTopWordsSub,
             style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
         const SizedBox(height: 14),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final w in words)
             ActionChip(
-              label: Text('${w.word}  ${qNum(w.count, ar)}', style: const TextStyle(fontFamily: _quranFont, fontSize: 17)),
+              label: Text('${w.word}  ${AppLocaleUtils.formatDigits(w.count, lang)}', style: const TextStyle(fontFamily: _quranFont, fontSize: 17)),
               onPressed: () {
                 Navigator.pop(context);
                 onWord(w.word);

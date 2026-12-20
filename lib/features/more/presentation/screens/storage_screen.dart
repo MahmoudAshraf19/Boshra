@@ -290,7 +290,7 @@ class _StorageScreenState extends State<StorageScreen> {
                   ),
                   const SizedBox(height: 2),
                   Text(
-                    Localizations.localeOf(context).languageCode == 'ar' ? 'من 3 جيجا' : 'of 3 GB',
+                    AppLocalizations.of(context)!.storageOf3Gb,
                     style: TextStyle(
                       color: colorScheme.onSurfaceVariant.withValues(alpha: 0.8),
                       fontSize: 13,

@@ -27,8 +27,10 @@ class AyahOfTheDayCard extends StatelessWidget {
     final String tafseerStr = l10n.tafseer;
     
     // Safely extract the surah name based on language
-    final isAr = Localizations.localeOf(context).languageCode == 'ar';
-    final surahName = isAr ? (ayah.surahName ?? 'غير معروف') : (ayah.surahEnglishName ?? 'Unknown');
+    final isRtl = Directionality.of(context) == TextDirection.rtl;
+    final surahName = isRtl
+        ? (ayah.surahName ?? l10n.unknownLabel)
+        : (ayah.surahEnglishName ?? l10n.unknownLabel);
     final ayahInfo = l10n.surahAndVerse(surahName, ayah.numberInSurah.toString());
 
     return Container(

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 import 'package:flutter/material.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../../quran/data/playback/reader_playback.dart';
 import '../../../quran/data/quran_i18n.dart';
 import '../../../quran/data/quran_meta.dart';
@@ -102,13 +103,13 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
 
   // ───────────────────────────── setup helpers ─────────────────────────────
 
-  List<int> _pool(bool ar) {
+  List<int> _pool(AppLocalizations l10n, bool ar) {
     switch (_scope) {
       case _Scope.mine:
-        _scopeLabel = ar ? 'محفوظاتي' : 'My memorisation';
+        _scopeLabel = l10n.hifzScopeMine;
         return [for (var g = 1; g <= QuranMeta.totalAyahs; g++) if (_store.isMemorizedGlobal(g)) g];
       case _Scope.weak:
-        _scopeLabel = ar ? 'الأضعف عندي' : 'My weakest';
+        _scopeLabel = l10n.hifzScopeWeakest;
         return [
           for (final it in _store.weakest(6))
             for (var g = it.firstGlobal; g <= it.lastGlobal; g++) g
@@ -118,16 +119,17 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
         final f = QuranMeta.globalAyah(_surah, 1);
         return [for (var i = 0; i < QuranMeta.ayahCount(_surah); i++) f + i];
       case _Scope.juz:
-        _scopeLabel = ar ? 'الجزء ${qNum(_juz, true)}' : 'Juz $_juz';
+        _scopeLabel = l10n.hifzJuzNum(qNum(_juz, ar));
         return [for (var g = HifzStore.juzStartGlobal(_juz); g <= HifzStore.juzEndGlobal(_juz); g++) g];
     }
   }
 
   Future<void> _start() async {
+    final l10n = AppLocalizations.of(context)!;
     final ar = context.isAr;
-    final pool = _pool(ar);
+    final pool = _pool(l10n, ar);
     if (pool.length < 6) {
-      setState(() => _error = ar ? 'النطاق صغير جدًا للاختبار. احفظ المزيد أو اختر سورة/جزءًا.' : 'Too little material. Memorise more or pick a surah/juz.');
+      setState(() => _error = l10n.hifzExamTooLittle);
       return;
     }
     setState(() {
@@ -164,7 +166,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
       if (starts.isEmpty) {
         setState(() {
           _phase = _Phase.setup;
-          _error = ar ? 'تعذّر تجهيز الأسئلة لهذا النطاق.' : 'Could not prepare prompts for this range.';
+          _error = l10n.hifzExamPrepError;
         });
         return;
       }
@@ -175,7 +177,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
       if (qs.isEmpty) {
         setState(() {
           _phase = _Phase.setup;
-          _error = ar ? 'تعذّر تجهيز الأسئلة لهذا النطاق.' : 'Could not prepare questions for this range.';
+          _error = l10n.hifzExamPrepError;
         });
         return;
       }
@@ -216,7 +218,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
       await rp.playSingle(s, a, arabic: true);
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(context.qt('تعذّر تشغيل الصوت — تأكد من الاتصال', 'Could not play audio — check your connection'))));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.hifzAudioConnError)));
       }
     }
   }
@@ -328,8 +330,9 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
-      appBar: AppBar(title: Text(context.qt('الاختبار', 'Exam')), centerTitle: true),
+      appBar: AppBar(title: Text(l10n.hifzExamTitle), centerTitle: true),
       body: switch (_phase) {
         _Phase.setup => _setup(context),
         _Phase.loading => const Center(child: CircularProgressIndicator()),
@@ -345,17 +348,18 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
       ]);
 
   Widget _setup(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     return ListView(padding: const EdgeInsets.all(20), children: [
       Icon(Icons.quiz_rounded, size: 52, color: cs.primary),
       const SizedBox(height: 8),
-      Text(context.qt('اختبر حفظك', 'Test your memorisation'), textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
+      Text(l10n.hifzExamTestHeading, textAlign: TextAlign.center, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
       const SizedBox(height: 16),
       SegmentedButton<bool>(
         segments: [
-          ButtonSegment(value: false, icon: const Icon(Icons.checklist_rounded), label: Text(context.qt('أسئلة', 'Quiz'))),
-          ButtonSegment(value: true, icon: const Icon(Icons.record_voice_over_rounded), label: Text(context.qt('شفهي (مُسمِّع)', 'Oral (examiner)'))),
+          ButtonSegment(value: false, icon: const Icon(Icons.checklist_rounded), label: Text(l10n.hifzExamQuiz)),
+          ButtonSegment(value: true, icon: const Icon(Icons.record_voice_over_rounded), label: Text(l10n.hifzOralExaminerTab)),
         ],
         selected: {_oral},
         onSelectionChanged: (s) => setState(() {
@@ -365,16 +369,14 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
       ),
       const SizedBox(height: 8),
       Text(
-          _oral
-              ? context.qt('للمُحفِّظ أو الوالد: يقرأ الطالب والمُمتحِن يتابع ويقيّم، والدرجة من ١٠٠.', 'For a teacher or parent: the student recites, the examiner follows and scores out of 100.')
-              : context.qt('أسئلة متنوعة بخيارات متشابهة عن قصد، لتكشف الحفظ الحقيقي.', 'Varied questions with deliberately similar options, to reveal real memorisation.'),
+          _oral ? l10n.hifzOralDesc : l10n.hifzQuizDesc,
           style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
-      HifzSectionTitle(context.qt('النطاق', 'Scope')),
+      HifzSectionTitle(l10n.hifzScopeSection),
       _chipRow<_Scope>([
-        if (_store.itemCount > 0) (_Scope.mine, context.qt('محفوظاتي', 'My memorisation')),
-        if (_store.itemCount > 0) (_Scope.weak, context.qt('الأضعف', 'Weakest')),
-        (_Scope.surah, context.qt('سورة', 'A surah')),
-        (_Scope.juz, context.qt('جزء', 'A juz')),
+        if (_store.itemCount > 0) (_Scope.mine, l10n.hifzScopeMine),
+        if (_store.itemCount > 0) (_Scope.weak, l10n.hifzScopeWeakest),
+        (_Scope.surah, l10n.searchSurahLabel),
+        (_Scope.juz, l10n.searchJuzLabel),
       ], _scope, (v) => setState(() => _scope = v)),
       if (_scope == _Scope.surah) ...[
         const SizedBox(height: 10),
@@ -392,19 +394,19 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
         DropdownButton<int>(
           value: _juz,
           isExpanded: true,
-          items: [for (var j = 1; j <= 30; j++) DropdownMenuItem(value: j, child: Text(context.qt('الجزء ${qNum(j, true)}', 'Juz $j')))],
+          items: [for (var j = 1; j <= 30; j++) DropdownMenuItem(value: j, child: Text(l10n.hifzJuzNum(qNum(j, ar))))],
           onChanged: (v) => setState(() => _juz = v ?? 30),
         ),
       ],
-      HifzSectionTitle(_oral ? context.qt('عدد المقاطع', 'Number of prompts') : context.qt('عدد الأسئلة', 'Number of questions')),
+      HifzSectionTitle(_oral ? l10n.hifzNumPrompts : l10n.hifzNumQuestions),
       _chipRow<int>([
         for (final n in (_oral ? const [3, 5, 10] : const [5, 10, 20])) (n, qNum(n, ar)),
       ], _count, (v) => setState(() => _count = v)),
       if (_oral) ...[
-        HifzSectionTitle(context.qt('كم آية يتلو الطالب بعد كل مقطع؟', 'Ayahs to recite after each prompt')),
+        HifzSectionTitle(l10n.hifzOralAyahsPrompt),
         _chipRow<int>([for (final n in const [2, 3, 5]) (n, qNum(n, ar))], _oralAyahs, (v) => setState(() => _oralAyahs = v)),
       ] else ...[
-        HifzSectionTitle(context.qt('أنواع الأسئلة', 'Question types')),
+        HifzSectionTitle(l10n.hifzQuestionTypes),
         Wrap(spacing: 8, runSpacing: 8, children: [
           for (final t in HifzQType.values)
             FilterChip(
@@ -421,7 +423,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
         ]),
         SwitchListTile(
           contentPadding: EdgeInsets.zero,
-          title: Text(context.qt('اختبار بوقت (٣٠ ثانية للسؤال)', 'Timed (30 s per question)')),
+          title: Text(l10n.hifzTimedLabel),
           value: _timed,
           onChanged: (v) => setState(() => _timed = v),
         ),
@@ -431,11 +433,11 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
       FilledButton.icon(
         style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(54)),
         icon: const Icon(Icons.play_arrow_rounded),
-        label: Text(context.qt('ابدأ الاختبار', 'Start exam'), style: const TextStyle(fontSize: 16)),
+        label: Text(l10n.hifzStartExamBtn, style: const TextStyle(fontSize: 16)),
         onPressed: _types.isEmpty ? null : _start,
       ),
       if (_store.exams.isNotEmpty) ...[
-        HifzSectionTitle(context.qt('آخر اختباراتك', 'Recent exams')),
+        HifzSectionTitle(l10n.hifzRecentExams),
         for (final e in _store.exams.reversed.take(4))
           ListTile(
             contentPadding: EdgeInsets.zero,
@@ -443,7 +445,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
               backgroundColor: hifzStrengthColor(e.percent / 100).withValues(alpha: 0.18),
               child: Text(qNum(e.percent.round(), ar), style: TextStyle(fontWeight: FontWeight.bold, color: hifzStrengthColor(e.percent / 100))),
             ),
-            title: Text(e.scope.isEmpty ? (e.kind == 'oral' ? context.qt('شفهي', 'Oral') : context.qt('أسئلة', 'Quiz')) : e.scope),
+            title: Text(e.scope.isEmpty ? (e.kind == 'oral' ? l10n.hifzExamOral : l10n.hifzExamQuiz) : e.scope),
             subtitle: Text(hifzDateLabel(DateTime.fromMillisecondsSinceEpoch(e.ms), ar)),
             trailing: Text(HifzMessages.examGrade(e.percent, ar)),
           ),
@@ -454,6 +456,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
   // ───────────────────────────── quiz view ─────────────────────────────
 
   Widget _quiz(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final q = _qs[_qi];
@@ -486,7 +489,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
                 child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                   Icon(playing ? Icons.stop_circle_rounded : Icons.play_circle_fill_rounded, size: 42, color: cs.primary),
                   const SizedBox(width: 10),
-                  Text(playing ? context.qt('إيقاف', 'Stop') : context.qt('أعد الاستماع', 'Play again')),
+                  Text(playing ? l10n.stopAction : l10n.hifzPlayAgain),
                 ]),
               ),
             )
@@ -501,8 +504,8 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(
                     (isOrder ? _lastWasCorrectOrder(q) : _chosen == q.correct)
-                        ? context.qt('أحسنت! إجابة صحيحة ✓', 'Correct! ✓')
-                        : (_chosen == -1 ? context.qt('انتهى الوقت ⏱', 'Time is up ⏱') : context.qt('الإجابة الصحيحة:', 'The right answer:')),
+                        ? l10n.hifzCorrectFeedback
+                        : (_chosen == -1 ? l10n.hifzTimeUpFeedback : l10n.hifzRightAnswerLabel),
                     style: const TextStyle(fontWeight: FontWeight.bold)),
                 if (!(isOrder ? _lastWasCorrectOrder(q) : _chosen == q.correct) || q.type == HifzQType.whichSurah || q.type == HifzQType.ayahNumber) ...[
                   const SizedBox(height: 8),
@@ -517,7 +520,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
             FilledButton(
               style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
               onPressed: _nextQuestion,
-              child: Text(_qi + 1 >= _qs.length ? context.qt('عرض النتيجة', 'See result') : context.qt('التالي', 'Next')),
+              child: Text(_qi + 1 >= _qs.length ? l10n.hifzSeeResultBtn : l10n.hifzNextBtn),
             ),
           ],
         ]),
@@ -605,7 +608,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
         FilledButton(
           style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
           onPressed: _picked.length == q.pieces.length ? _checkOrder : null,
-          child: Text(context.qt('تحقّق', 'Check')),
+          child: Text(AppLocalizations.of(context)!.hifzCheckBtn),
         ),
     ];
   }
@@ -613,6 +616,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
   // ───────────────────────────── oral view ─────────────────────────────
 
   Widget _oralView(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final g = _prompts[_oi];
@@ -638,7 +642,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
         child: ListView(padding: const EdgeInsets.fromLTRB(20, 14, 20, 20), children: [
           Text('${qNum(_oi + 1, ar)} / ${qNum(_prompts.length, ar)}', style: TextStyle(color: cs.onSurfaceVariant)),
           const SizedBox(height: 8),
-          Text(context.qt('اقرأ هذه الآية على الطالب:', 'Read this ayah to the student:'), style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
+          Text(l10n.hifzReadToStudent, style: const TextStyle(fontSize: 17, fontWeight: FontWeight.bold)),
           const SizedBox(height: 4),
           Text(hifzRangeLabel(s, a, a, ar), style: TextStyle(color: cs.onSurfaceVariant)),
           const SizedBox(height: 10),
@@ -650,7 +654,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
               const Icon(Icons.record_voice_over_rounded, color: hifzGold),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(context.qt('اطلب من الطالب أن يكمل من الآية ${qNum(a + 1, true)} إلى ${qNum(last, true)} من حفظه.', 'Ask the student to continue from ayah ${a + 1} to $last from memory.')),
+                child: Text(l10n.hifzAskStudentContinue(qNum(a + 1, ar), qNum(last, ar))),
               ),
             ]),
           ),
@@ -659,7 +663,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
             OutlinedButton.icon(
               style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
               icon: const Icon(Icons.visibility_rounded),
-              label: Text(context.qt('أظهر الإجابة للمُمتحِن', 'Show the answer to the examiner')),
+              label: Text(l10n.hifzShowAnswerExaminer),
               onPressed: () => setState(() => _shown = true),
             )
           else ...[
@@ -670,13 +674,13 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
               ]),
             ),
             const SizedBox(height: 14),
-            Text(context.qt('قيّم تلاوة الطالب:', 'Score the student’s recitation:'), style: const TextStyle(fontWeight: FontWeight.bold)),
+            Text(l10n.hifzScoreStudent, style: const TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Row(children: [
-              score(10, context.qt('متقن', 'Flawless'), hifzGreen),
-              score(7, context.qt('تردّد', 'Hesitant'), const Color(0xFF8FB35A)),
-              score(4, context.qt('أخطاء', 'Mistakes'), const Color(0xFFD08A2E)),
-              score(0, context.qt('لم يعرف', 'Failed'), const Color(0xFFC0563B)),
+              score(10, l10n.hifzOralFlawless, hifzGreen),
+              score(7, l10n.hifzOralHesitant, const Color(0xFF8FB35A)),
+              score(4, l10n.hifzOralMistakes, const Color(0xFFD08A2E)),
+              score(0, l10n.hifzOralFailed, const Color(0xFFC0563B)),
             ]),
           ],
         ]),
@@ -687,6 +691,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
   // ───────────────────────────── result ─────────────────────────────
 
   Widget _resultView(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final cs = Theme.of(context).colorScheme;
     final ar = context.isAr;
     final r = _result!;
@@ -711,25 +716,25 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
       const SizedBox(height: 14),
       Text(
           r.kind == 'oral'
-              ? context.qt('${qNum(r.score, true)} من ${qNum(r.total * 10, true)} درجة', '${r.score} of ${r.total * 10} points')
-              : context.qt('${qNum(r.score, true)} صحيحة من ${qNum(r.total, true)}', '${r.score} correct of ${r.total}'),
+              ? l10n.hifzOralScoreOf(qNum(r.score, ar), qNum(r.total * 10, ar))
+              : l10n.hifzQuizScoreOf(qNum(r.score, ar), qNum(r.total, ar)),
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 17, fontWeight: FontWeight.w600)),
       const SizedBox(height: 4),
       Text(
           pct >= 85
-              ? context.qt('ما شاء الله، حفظ متقن 🌟', 'Masha’Allah, a solid memorisation 🌟')
-              : (pct >= 60 ? context.qt('أداء جيد — راجع مواضع الخطأ لتثبيتها.', 'Good — review the weak spots to lock them in.') : context.qt('لا بأس، هذا الاختبار يكشف ما يحتاج مراجعة. سنعيده لك قريبًا.', 'That is fine — this exam shows what needs work. It will come back soon.')),
+              ? l10n.hifzResultExcellent
+              : (pct >= 60 ? l10n.hifzResultGood : l10n.hifzResultNeedsWork),
           textAlign: TextAlign.center,
           style: TextStyle(color: cs.onSurfaceVariant)),
       const SizedBox(height: 16),
       Row(children: [
-        Expanded(child: HifzStat(Icons.timer_rounded, cs.primary, hifzMinutes(r.seconds, ar), context.qt('الوقت', 'Time'))),
+        Expanded(child: HifzStat(Icons.timer_rounded, cs.primary, hifzMinutes(r.seconds, ar), l10n.hifzTimeLabel)),
         const SizedBox(width: 8),
-        Expanded(child: HifzStat(Icons.insights_rounded, hifzGold, '${qNum(_store.examAverage.round(), ar)}%', context.qt('متوسط اختباراتك', 'Your average'))),
+        Expanded(child: HifzStat(Icons.insights_rounded, hifzGold, '${qNum(_store.examAverage.round(), ar)}%', l10n.hifzYourAverage)),
       ]),
       if (r.kind == 'quiz' && _wrong.isNotEmpty) ...[
-        HifzSectionTitle(context.qt('أخطاؤك (${qNum(_wrong.length, true)})', 'Your mistakes (${_wrong.length})')),
+        HifzSectionTitle(l10n.hifzYourMistakesCount(qNum(_wrong.length, ar))),
         for (final w in _wrong)
           Padding(
             padding: const EdgeInsets.only(bottom: 8),
@@ -746,11 +751,11 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
               ]),
             ),
           ),
-        Text(context.qt('الأجزاء التي أخطأت فيها أُعيدت إلى مراجعة اليوم تلقائيًا.', 'The portions you missed were added back to today’s review automatically.'),
+        Text(l10n.hifzMissedAddedNote,
             style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
       ],
       if (r.kind == 'oral' && oralWeak.isNotEmpty) ...[
-        HifzSectionTitle(context.qt('مواضع تحتاج مراجعة', 'Spots to revise')),
+        HifzSectionTitle(l10n.hifzSpotsToRevise),
         for (final e in oralWeak)
           ListTile(
             contentPadding: EdgeInsets.zero,
@@ -765,7 +770,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
       FilledButton.icon(
         style: FilledButton.styleFrom(minimumSize: const Size.fromHeight(52)),
         icon: const Icon(Icons.replay_rounded),
-        label: Text(context.qt('اختبار جديد', 'New exam')),
+        label: Text(l10n.hifzNewExamBtn),
         onPressed: () => setState(() {
           _phase = _Phase.setup;
           _result = null;
@@ -776,7 +781,7 @@ class _HifzExamScreenState extends State<HifzExamScreen> {
         OutlinedButton.icon(
           style: OutlinedButton.styleFrom(minimumSize: const Size.fromHeight(50)),
           icon: const Icon(Icons.repeat_rounded),
-          label: Text(context.qt('راجع الآن (${qNum(_store.dueCount(), true)})', 'Review now (${_store.dueCount()})')),
+          label: Text(l10n.hifzReviewNowCount(qNum(_store.dueCount(), ar))),
           onPressed: () => Navigator.of(context).pushReplacement(MaterialPageRoute(builder: (_) => const HifzReviewScreen())),
         ),
     ]);

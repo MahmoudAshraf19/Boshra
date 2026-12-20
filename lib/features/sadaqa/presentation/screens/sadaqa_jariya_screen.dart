@@ -5,6 +5,8 @@ import 'package:share_plus/share_plus.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:url_launcher/url_launcher.dart';
 import '../../../../core/services/telemetry.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 
 /// "صدقة جارية": share the app with a personal invite code. The reward is spiritual
 /// («من دلّ على خير فله مثل أجر فاعله»), so people share it for its own sake.
@@ -54,9 +56,6 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
   final _friend = TextEditingController();
   String? _err;
 
-  bool get _ar => Localizations.localeOf(context).languageCode == 'ar';
-  String t(String ar, String en) => _ar ? ar : en;
-
   @override
   void initState() {
     super.initState();
@@ -89,12 +88,15 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
   }
 
   Future<void> _share() async {
-    await Share.share(SadaqaJariyaScreen.message(_code, _ar));
+    final l10n = AppLocalizations.of(context)!;
+    await Share.share(l10n.inviteShareMessage(SadaqaJariyaScreen.link(_code), _code));
     await _countShare('sheet');
   }
 
   Future<void> _whatsapp() async {
-    final uri = Uri.parse('https://wa.me/?text=${Uri.encodeComponent(SadaqaJariyaScreen.message(_code, _ar))}');
+    final l10n = AppLocalizations.of(context)!;
+    final msg = l10n.inviteShareMessage(SadaqaJariyaScreen.link(_code), _code);
+    final uri = Uri.parse('https://wa.me/?text=${Uri.encodeComponent(msg)}');
     final ok = await launchUrl(uri, mode: LaunchMode.externalApplication);
     if (ok) {
       await _countShare('whatsapp');
@@ -104,13 +106,14 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
   }
 
   Future<void> _saveFriend() async {
+    final l10n = AppLocalizations.of(context)!;
     final v = _friend.text.trim().toUpperCase();
     if (!RegExp(r'^BSH-[A-Z0-9]{5}$').hasMatch(v)) {
-      setState(() => _err = t('الكود غير صحيح (مثال: BSH-AB3K9)', 'Invalid code (e.g. BSH-AB3K9)'));
+      setState(() => _err = l10n.sadaqaInvalidCode);
       return;
     }
     if (v == _code) {
-      setState(() => _err = t('ده كودك أنت 🙂', 'That is your own code'));
+      setState(() => _err = l10n.sadaqaOwnCodeError);
       return;
     }
     final p = await SharedPreferences.getInstance();
@@ -127,8 +130,10 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     return Scaffold(
-      appBar: AppBar(title: Text(t('صدقة جارية', 'Ongoing charity'))),
+      appBar: AppBar(title: Text(l10n.sadaqaTitle)),
       body: ListView(
         padding: const EdgeInsets.all(20),
         children: [
@@ -145,11 +150,11 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
                   textAlign: TextAlign.center,
                   style: TextStyle(color: Colors.white, fontSize: 19, fontWeight: FontWeight.bold, height: 1.6)),
               const SizedBox(height: 6),
-              Text(t('رواه مسلم', 'Narrated by Muslim'), style: const TextStyle(color: Colors.white70, fontSize: 12)),
+              Text(l10n.sadaqaNarratedMuslim, style: const TextStyle(color: Colors.white70, fontSize: 12)),
             ]),
           ),
           const SizedBox(height: 20),
-          Text(t('كود الدعوة الخاص بك', 'Your invite code'), style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text(l10n.sadaqaYourInviteCode, style: const TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 14),
@@ -169,7 +174,7 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
                 onPressed: () async {
                   await Clipboard.setData(ClipboardData(text: _code));
                   if (!context.mounted) return;
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t('تم نسخ الكود', 'Code copied'))));
+                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(l10n.sadaqaCodeCopied)));
                 },
               ),
             ]),
@@ -180,7 +185,7 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
             child: FilledButton.icon(
               onPressed: _code.isEmpty ? null : _share,
               icon: const Icon(Icons.share_rounded),
-              label: Text(t('شارك التطبيق', 'Share the app'), style: const TextStyle(fontSize: 16)),
+              label: Text(l10n.sadaqaShareApp, style: const TextStyle(fontSize: 16)),
             ),
           ),
           const SizedBox(height: 10),
@@ -189,20 +194,20 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
             child: OutlinedButton.icon(
               onPressed: _code.isEmpty ? null : _whatsapp,
               icon: const Icon(Icons.chat_rounded),
-              label: Text(t('مشاركة عبر واتساب', 'Share via WhatsApp')),
+              label: Text(l10n.sadaqaShareWhatsApp),
             ),
           ),
           const SizedBox(height: 10),
           Center(
             child: Text(
               _shares == 0
-                  ? t('ابدأ أول مشاركة لك 🌱', 'Make your first share 🌱')
-                  : t('شاركت التطبيق $_shares مرة — تقبّل الله منك', 'You shared $_shares time(s) — may Allah accept it'),
+                  ? l10n.sadaqaFirstSharePrompt
+                  : l10n.sadaqaSharedCount(AppLocaleUtils.formatDigits(_shares, lang)),
               style: TextStyle(color: cs.onSurfaceVariant),
             ),
           ),
           const Divider(height: 36),
-          Text(t('عندك كود دعوة من صديق؟', 'Have a friend\'s invite code?'), style: const TextStyle(fontWeight: FontWeight.bold)),
+          Text(l10n.sadaqaFriendCodePrompt, style: const TextStyle(fontWeight: FontWeight.bold)),
           const SizedBox(height: 8),
           if (_invitedBy != null)
             Container(
@@ -211,7 +216,7 @@ class _SadaqaJariyaScreenState extends State<SadaqaJariyaScreen> {
               child: Row(children: [
                 const Icon(Icons.check_circle_rounded, color: Colors.green),
                 const SizedBox(width: 10),
-                Expanded(child: Text(t('تم تسجيل دعوة $_invitedBy — جزاه الله خيرًا', 'Recorded invite $_invitedBy — may Allah reward them'))),
+                Expanded(child: Text(l10n.sadaqaRecordedInvite(_invitedBy!))),
               ]),
             )
           else ...[

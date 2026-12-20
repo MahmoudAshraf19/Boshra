@@ -640,12 +640,12 @@
   "closedStatus": "Closed",
   "myQuranMarksTitle": "My Quran Marks",
   "viewAll": "View all",
-  "prayerModeIqamaTitle": "Prayer Mode & Iqama",
-  "prayerModeIqamaSub": "Auto-silence after the Adhan and Iqama alert",
+  "prayerModeIqamaTitle": "Prayer mode & Iqama",
+  "prayerModeIqamaSub": "Auto-silence after the Adhan + alert X minutes after the Adhan",
   "vibrationLightAlertsTitle": "Vibration & Light Alerts",
   "vibrationLightAlertsSub": "Optional — for those who prefer not to rely on sound",
   "willAdhanRingTitle": "Will the Adhan ring?",
-  "willAdhanRingSub": "Check permissions, battery, location & scheduling",
+  "willAdhanRingSub": "Green/red check of everything that can silence the Adhan, with one-tap fixes",
   "smartTasbihTitle": "Smart Tasbih",
   "smartTasbihSub": "Real beads with haptics • after-prayer set • daily goal & stats",
   "zakatCalcTitle": "Zakat Calculator",
@@ -725,5 +725,2012 @@
       }
     }
   },
-  "qiblaUsingCachedLocation": "Using last saved location"
+  "qiblaUsingCachedLocation": "Using last saved location",
+  "radioSleepTitle": "Sleep timer",
+  "radioSleepSubtitle": "The radio stops automatically after the time you choose",
+  "radioSleepFade": "Gradual fade-out",
+  "radioSleepFadeSub": "The volume lowers gently before stopping",
+  "radioSleepCancel": "Cancel timer",
+  "radioSleepAdd15": "+15 min",
+  "radioSleepLeft": "Stops in {time}",
+  "@radioSleepLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepMinutes": "{count} min",
+  "@radioSleepMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepOneHour": "1 h",
+  "radioSleepTwoHours": "2 h",
+  "radioSleepHours": "{count} h",
+  "@radioSleepHours": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioAdhanPause": "Pause the radio at Adhan",
+  "radioAdhanPauseSub": "Pauses temporarily and resumes after the Adhan",
+  "radioAdhanPaused": "Paused for the Adhan",
+  "radioLiveStream": "Live stream",
+  "radioStationsTitle": "Stations",
+  "radioSearchHint": "Search a reciter or station…",
+  "radioFilterAll": "All",
+  "radioFilterFavorites": "Favorites",
+  "radioFilterRecent": "Recent",
+  "radioNoResults": "No results",
+  "radioNoFavorites": "Tap ♥ to add a station to your favorites",
+  "radioNoRecent": "You haven't listened to a station yet",
+  "radioAddFavorite": "Add to favorites",
+  "radioRemoveFavorite": "Remove from favorites",
+  "radioRiwayaLabel": "Recitation",
+  "radioReconnecting": "Reconnecting…",
+  "radioPlaybackFailed": "Couldn't play this station right now",
+  "radioContinueListening": "Continue listening",
+  "radioTapToPlay": "Tap to play",
+  "radioKindQuran": "Quran",
+  "radioKindTafsir": "Tafsir",
+  "radioKindLectures": "Seerah & lectures",
+  "radioKindHadith": "Hadith & fiqh",
+  "radioKindDhikr": "Dhikr & ruqyah",
+  "radioKindTranslation": "Translations",
+  "radioKindNasheed": "Nasheeds",
+  "radioRiwayaWarsh": "Warsh",
+  "radioRiwayaQalun": "Qalun",
+  "radioRiwayaDuri": "Al-Duri",
+  "radioRiwayaSusi": "Al-Susi",
+  "radioRiwayaShuba": "Shu'ba",
+  "radioRiwayaBazzi": "Al-Bazzi",
+  "radioRiwayaQunbul": "Qunbul",
+  "homeRamadanLetterChip": "✉️ Ramadan letter",
+  "homeAtYourAgeChip": "🎂 At your age",
+  "homeDuaJarChip": "🫙 Dua jar",
+  "homeDailyBlessingsChip": "🌴 Daily blessings",
+  "khatmaAcceptedTitle": "May Allah accept your khatma 🎉",
+  "khatmaStartTitle": "Start your khatma",
+  "khatmaStartSub": "A daily wird that fits your time — we track your progress.",
+  "khatmaTodayWirdTitle": "Today’s Quran wird",
+  "khatmaStartsOn": "Starts {date}",
+  "@khatmaStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayDone": "Today’s wird done ✓",
+  "khatmaPagesLeft": "{count} pages left",
+  "@khatmaPagesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaContinueBtn": "Read",
+  "marksViewAllCount": "View all marks ({count})",
+  "@marksViewAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marksEmptyTitle": "Save your favourite ayahs",
+  "marksEmptyDesc": "Tap any ayah while reading to add a bookmark, highlight, or note and reach it quickly here.",
+  "ayahLabel": "Ayah",
+  "unknownLabel": "Unknown",
+  "termsQuestionsPrompt": "Have questions about these terms?",
+  "emailAction": "Email",
+  "sadaqaTitle": "Ongoing charity",
+  "sadaqaNarratedMuslim": "Narrated by Muslim",
+  "sadaqaYourInviteCode": "Your invite code",
+  "sadaqaCodeCopied": "Code copied",
+  "sadaqaShareApp": "Share the app",
+  "sadaqaShareWhatsApp": "Share via WhatsApp",
+  "sadaqaFirstSharePrompt": "Make your first share 🌱",
+  "sadaqaSharedCount": "You shared {count} time(s) — may Allah accept it",
+  "@sadaqaSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sadaqaFriendCodePrompt": "Have a friend's invite code?",
+  "sadaqaInvalidCode": "Invalid code (e.g. BSH-AB3K9)",
+  "sadaqaOwnCodeError": "That is your own code",
+  "sadaqaRecordedInvite": "Recorded invite {code} — may Allah reward them",
+  "@sadaqaRecordedInvite": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeTitle": "Shukran lillah",
+  "gratitudePrompt": "What blessing did you notice today? 🤍",
+  "gratitudeHint": "e.g. a quiet cup of tea, a call from my mother…",
+  "gratitudeSavedLabel": "Saved ✓ — Alhamdulillah",
+  "gratitudeNightlyTitle": "A question every night",
+  "gratitudeNightlySub": "A calm notification an hour after Isha (skipped if you already wrote today)",
+  "gratitudeMonthCardTitle": "Gratitude card — {month} {year} AH",
+  "@gratitudeMonthCardTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeMonthEmpty": "No blessings written this month yet. Tonight’s first line starts the card 🌱",
+  "gratitudeMonthCount": "{count} blessings this month — at the end of the month your card is ready to share.",
+  "@gratitudeMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeShareCard": "Share the month card",
+  "gratitudeHistoryTitle": "Your blessings",
+  "gratitudeDeviceOnlyNote": "Everything you write stays on your device only.",
+  "gratitudeImageError": "Could not create the image",
+  "gratitudeCardHeader": "Blessings of {month} {year} AH",
+  "@gratitudeCardHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardSubtitle": "Alhamdulillah for what He blessed 🤍",
+  "gratitudeCardMore": "and {count} more…",
+  "@gratitudeCardMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardFooter": "Boshra app",
+  "treasureTitle": "Treasure Chest",
+  "treasureMyCollection": "🗂️ My collection ({opened}/{total})",
+  "@treasureMyCollection": {
+    "placeholders": {
+      "opened": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureReadyTitle": "Your Friday chest is ready!",
+  "treasureClosedTitle": "The chest is closed",
+  "treasureReadySub": "A surprise inside: a rare dua, a fact or a short story",
+  "treasureNextInDays": "Next chest in {days} day(s)",
+  "@treasureNextInDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureOpenBtn": "Open the chest",
+  "treasureLocked": "Locked",
+  "treasureKindDua": "🤲 Dua",
+  "treasureKindFact": "💡 Fact",
+  "treasureKindStory": "📖 Story",
+  "treasureRarityRare": "Rare ⭐⭐⭐",
+  "treasureRaritySpecial": "Special ⭐⭐",
+  "treasureRarityCommon": "Common ⭐",
+  "treasureNewBanner": "🎉 New treasure!",
+  "namesOfAllahTitle": "Names of Allah",
+  "namesTestYourself": "Test yourself",
+  "namesMemorizedProgress": "Memorized {done} of {total}",
+  "@namesMemorizedProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesFilterMemorized": "Memorized",
+  "namesFilterRemaining": "Remaining",
+  "namesMemorizedCheck": "Memorized ✓",
+  "namesMarkMemorized": "I memorized it",
+  "namesLearnMore": "Learn more",
+  "namesPracticeScore": "Your score: {score} / {total}",
+  "@namesPracticeScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesPracticeQuestion": "Which Name of Allah means:",
+  "copiedToClipboard": "Copied",
+  "copy": "Copy",
+  "save": "Save",
+  "back": "Back",
+  "adhanChooseMuadhin": "Choose Muadhin",
+  "adhanMuadhinDesc": "The selected Muadhin plays when the prayer time arrives.",
+  "defaultLabel": "Default",
+  "placeSearchHint": "Search a city, neighbourhood or address…",
+  "placeLocateFailed": "Could not locate that place, try another",
+  "placeNoResults": "No results for \"{query}\"",
+  "@placeNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "mapCurrentLocFailed": "Could not get your current location",
+  "mapPrayerLocationLabel": "Prayer-times location",
+  "mapFindingName": "Finding the name…",
+  "mapPointOnMap": "Point on the map",
+  "mapConfirmLocation": "Confirm this location",
+  "locHelpServiceOff": "Location service (GPS) is off",
+  "locHelpPermissionDenied": "Location permission is not granted",
+  "locHelpMockLocation": "The phone is using a mock location",
+  "locHelpTzMismatch": "Location contradicts the device time zone",
+  "locHelpInaccurate": "The phone could not get an accurate fix",
+  "locHelpIntro": "Try these steps in order (fixes ~95% of cases):",
+  "locHelpStepCommon": "Make sure Location is ON from quick settings.",
+  "locHelpStepGoogleAccuracy": "Settings → Location → turn on Google Location Accuracy.",
+  "locHelpStepAppPerm": "Settings → Apps → Boshra → Permissions → Location: While using + Precise location.",
+  "locHelpStepBattery": "Settings → Battery → Boshra → allow unrestricted background activity.",
+  "locHelpStepSamsungAccuracy": "Settings → Location → Location services → Improve accuracy: enable Wi-Fi and Bluetooth scanning.",
+  "locHelpStepPowerSaving": "Turn off Power saving temporarily, then tap Retry and wait ~20 s near a window.",
+  "locHelpStepMockOff": "If a Mock location app is enabled in Developer options, turn it off.",
+  "locHelpStepHuawei": "Enable: Settings → Location → Advanced → Improve location accuracy.",
+  "locHelpOpenAccuracy": "Open location accuracy settings",
+  "locHelpOpenAppSettings": "App settings (permissions)",
+  "locHelpChooseCity": "Choose city manually (100% reliable)",
+  "ayahSajdaNote": "This ayah is a place of prostration (sajdat al-tilawah).",
+  "ayahPlayFromHere": "Play from here (follow along)",
+  "ayahMarkHighlightNote": "Bookmark · highlight · note",
+  "surahInfoFetchFailed": "Sorry, could not fetch information for this Surah.",
+  "surahInfoServerError": "An error occurred while connecting to the server.",
+  "storageOf3Gb": "of 3 GB",
+  "prayerLocUpdatedPrecisely": "Location updated precisely ✓",
+  "prayerLocManual": "Chosen manually",
+  "prayerLocDefault": "Default location (not accurate)",
+  "prayerLocNetwork": "Approximate (network) — please confirm your city",
+  "prayerLocCached": "Last saved location",
+  "prayerLocAutoGps": "Automatic (GPS)",
+  "prayerAlertTypeTitle": "Alert type per prayer",
+  "prayerAlertTypeSub": "Full Adhan / short alert / silent — with live preview",
+  "openAction": "Open",
+  "checkNowAction": "Check now",
+  "willAdhanWorkSub": "Check permissions, battery, location and the last schedule",
+  "chooseYourCityAction": "Choose your city",
+  "updateMyLocationAction": "Update my location",
+  "showOnMapAction": "Show on map",
+  "changeCityAction": "Change city",
+  "wrongLocationAction": "Wrong location?",
+  "fridayRemindersTitle": "Friday reminders",
+  "fridayRemindersSub": "5 alerts: blessings upon the Prophet ﷺ and Surat Al-Kahf (Thursday night → Asr)",
+  "fridayRemindersTimes": "Thu after Isha · before Fajr · sunrise · after Dhuhr · after Asr",
+  "aboutTitle": "About Boshra",
+  "aboutTagline": "Your Daily Islamic Companion • 100% Free & Ad-Free",
+  "aboutMissionTitle": "Our Mission",
+  "aboutMissionBody": "Boshra was crafted to be your peaceful spiritual sanctuary; combining accurate prayer times and Adhan, Quran reading and contemplation, prayer habit tracking through your prayer garden and Bushra bird, alongside Islamic knowledge with the Sahaba quiz and the 99 Names of Allah — all in an ad-free, distraction-free environment.",
+  "aboutCoreFeatures": "Core Features",
+  "aboutFeatQuranTitle": "The Holy Quran & Tafsir",
+  "aboutFeatQuranSub": "Uthmanic script, easy Tafsir, Surah index, and personalized Khatma plans.",
+  "aboutFeatAudioTitle": "Quran Audio & Offline Downloads",
+  "aboutFeatAudioSub": "Soulful recitations by renowned reciters with complete offline Surah downloads.",
+  "aboutFeatPrayerTitle": "Accurate Prayer Times & Adhan",
+  "aboutFeatPrayerSub": "Precise calculation, 9 iconic Muadhin voices, dismissible Adhan banner, and pre-prayer alerts.",
+  "aboutFeatBirdTitle": "Bushra Companion Bird",
+  "aboutFeatBirdSub": "An interactive companion that shares your prayers, visits the mosque, and brings prophetic gifts.",
+  "aboutFeatGardenTitle": "Prayer Garden & Streaks",
+  "aboutFeatGardenSub": "A growing spiritual garden with species per prayer, flourishing with your daily streak.",
+  "aboutFeatQuizTitle": "Sahaba Quiz (365 Days)",
+  "aboutFeatQuizSub": "A daily question from the Seerah with difficulty levels, points, and honorary medals.",
+  "aboutFeatNamesTitle": "99 Names of Allah",
+  "aboutFeatNamesSub": "Explore meanings, explanations, and spiritual reflections of the 99 Divine Names.",
+  "aboutFeatChestTitle": "Friday Chest & Weekly Treasures",
+  "aboutFeatChestSub": "Weekly Friday gifts, prophetic Sunnahs, and spiritual reminders for Jumu‘ah.",
+  "aboutFeatTasbihTitle": "Smart Tasbih & Azkar",
+  "aboutFeatTasbihSub": "Morning/evening Azkar, Fortress of the Muslim, with haptic-enabled digital tasbih.",
+  "aboutFeatQiblaTitle": "Precise Qibla Compass",
+  "aboutFeatQiblaSub": "Real-time compass pointing accurately towards the Holy Kaaba.",
+  "aboutFeatRadioTitle": "165+ Live Islamic Radios",
+  "aboutFeatRadioSub": "24/7 streaming for international Quran stations, Tafsir, and Islamic relays.",
+  "aboutFeatBattlesTitle": "Interactive Battle Simulators",
+  "aboutFeatBattlesSub": "Interactive animated canvas and strategic historical recap of early Islamic battles.",
+  "aboutFeatThemeTitle": "Living Sky Theme",
+  "aboutFeatThemeSub": "Dynamic aesthetic that breathes with real-time solar phases and sky ambiance.",
+  "aboutConnectSection": "Connect & Support",
+  "aboutRateTitle": "Rate Boshra on Google Play",
+  "aboutRateSub": "Your 5-star review helps more Muslims discover Boshra",
+  "aboutShareTitle": "Share Boshra with Loved Ones",
+  "aboutShareSub": "Share the reward by spreading the app to family and friends",
+  "aboutShareMessage": "Boshra: Your daily Islamic companion with Quran, Adhan, Azkar, and habit tracking — 100% free and ad-free:\nhttps://play.google.com/store/apps/details?id=com.app.boshra",
+  "aboutWhatsappTitle": "WhatsApp Support",
+  "aboutWhatsappSub": "Suggest new features or report any feedback directly",
+  "aboutEmailTitle": "Email the Developer",
+  "aboutLicensesTitle": "Open Source Licenses",
+  "aboutLicensesSub": "Third-party open-source libraries that make Boshra possible",
+  "aboutLegalese": "Boshra is a free waqf for the sake of Allah • Dedicated to the Ummah",
+  "aboutDevelopedBy": "Developed By",
+  "aboutDeveloperName": "Eng. Mahmoud Ashraf",
+  "aboutDedicationBadge": "Sadaqah Jariyah • In Loving Memory",
+  "aboutDedicationPerson": "Please pray for the mercy and forgiveness of the late:\nBoshra Mohamed",
+  "aboutDedicationDua": "“May Allah grant her His vast mercy and forgiveness, illuminate her resting place, and admit her into the Highest Paradise (Al-Firdaws) without reckoning.”",
+  "aboutClosingDua": "“O Allah, make this work purely for Your Noble Face, and an ongoing charity on behalf of myself, my parents, and everyone who contributed to its development and spread.”",
+  "aboutVersionLine": "Version {version} (Build {build})",
+  "@aboutVersionLine": {
+    "placeholders": {
+      "build": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutFooterLove": "Crafted with devotion for the Ummah 🤍",
+  "privacyPermsSectionTitle": "Permissions & Why They Are Needed",
+  "privacyPermsSectionSub": "We only request permissions essential for accurate religious features:",
+  "privacyPermLocationTitle": "Location Access (Optional)",
+  "privacyPermLocationReason": "Optional — used to compute accurate prayer times, Qibla direction (locally), and nearby mosques. When online, coordinates are sent only to the specific external service needed (AlAdhan, Open-Meteo, and Google Maps/Places or OpenStreetMap only when opening the map or nearest mosque). You can deny permission and pick any city manually.",
+  "privacyPermLocationStatus": "Optional • Manual City Supported",
+  "privacyPermNotifTitle": "Notification Permission",
+  "privacyPermNotifReason": "To sound the Adhan at prayer times, pre-prayer alerts, daily morning/evening Azkar, and a notice when a letter from Boshra's Post arrives (if enabled).",
+  "privacyPermNotifStatus": "Adhan Alerts",
+  "privacyPermAlarmTitle": "Exact Alarm Permission",
+  "privacyPermAlarmReason": "Required on Android to trigger the Adhan on the exact second, even when the device is asleep.",
+  "privacyPermAlarmStatus": "Exact Timing",
+  "privacyPermStorageTitle": "Storage Access",
+  "privacyPermStorageReason": "To save downloaded Quran recitations for offline spiritual listening without internet.",
+  "privacyPermStorageStatus": "Offline Audio",
+  "privacyPermMicTitle": "Microphone & Voice Search",
+  "privacyPermMicReason": "Used optionally only when you tap voice search to search within Quran verses. Your voice is never recorded, stored, or sent to our servers.",
+  "privacyPermMicStatus": "Optional • Search Only",
+  "privacyPermBatteryTitle": "Battery Saver Exclusion",
+  "privacyPermBatteryReason": "Prevents Android power management from killing or delaying background Adhan alarms.",
+  "privacyPermBatteryStatus": "Background Keep-alive",
+  "privacyGuaranteesTitle": "Data & Privacy Guarantees",
+  "privacyGuaranteesSub": "Principles we never compromise on:",
+  "privacyGuarLocalTitle": "Your Data Stays on Your Device",
+  "privacyGuarLocalDesc": "Your prayers, garden progress, sahaba quiz points, khatma plans, and tasbih counts are stored strictly on your local device. The only exception is the optional Boshra's Post, explained below.",
+  "privacyGuarNoAdsTitle": "100% Non-Commercial & Ad-Free",
+  "privacyGuarNoAdsDesc": "No advertising networks, no commercial tracking SDKs, and zero monetization. A pure waqf for the sake of Allah.",
+  "privacyGuarRadioTitle": "Public & Authorized Relays",
+  "privacyGuarRadioDesc": "Live Islamic radios and Quran audio are streamed directly from trusted, publicly available Islamic relays.",
+  "privacyGuarExternalTitle": "External Services & GPS vs. IP",
+  "privacyGuarExternalDesc": "Boshra does not run a server that stores your location. When needed, coordinates are sent directly to AlAdhan (prayer times), Open-Meteo (weather & timezone), and Google Maps/Places or OpenStreetMap (only when opening the map or nearest mosque). If GPS is denied, an approximate city lookup may use IP only. Zakat metal & currency rates are fetched from public APIs only when opened.",
+  "privacyZeroServerTitle": "Zero Server Contact Before Consent",
+  "privacyZeroServerDesc": "Firebase, anonymous sign-in, and push notification tokens are never initialized or sent unless you explicitly opt in to Boshra's Post.",
+  "privacyManageTitle": "Manage Permissions",
+  "privacyOpenAppPermsTitle": "Open App Permission Settings",
+  "privacyOpenAppPermsSub": "Modify location, microphone, storage, and notification permissions in system settings",
+  "privacySystemNotifTitle": "System Notification Settings",
+  "privacySystemNotifSub": "Configure notification channels, Adhan sounds, and lock-screen banners",
+  "privacyReadTermsTitle": "Read Full Terms & Conditions",
+  "privacyReadTermsSub": "Official usage guidelines and religious content terms",
+  "privacyFooterNote": "We value your privacy and security as we value our own. May Allah accept our collective good deeds.",
+  "tasbihTitle": "Smart tasbih",
+  "tasbihGoalReached": "Mashaa Allah! Daily goal of {goal} reached 🎯",
+  "@tasbihGoalReached": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihNewBadge": "New badge",
+  "tasbihYourGift": "Your gift",
+  "tasbihMayAllahAccept": "May Allah accept it 🤍",
+  "tasbihSeqComplete": "Set complete — may Allah accept it.\nTo make it 100: “La ilaha illallah wahdahu la sharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli shay’in qadir”",
+  "tasbihNextLabel": "Next",
+  "tasbihRestartTitle": "Restart the count from zero?",
+  "tasbihRestartBody": "Your all-time total stays in the statistics.",
+  "tasbihRestartAction": "Restart",
+  "tasbihSeqFixedToast": "The round size is fixed during the after-prayer set",
+  "tasbihEyesFreeToast": "Eyes-free mode — tap anywhere",
+  "tasbihEyesFreeTip": "Eyes-free mode",
+  "tasbihStatsTip": "Statistics",
+  "tasbihSugFriday": "It’s Friday — send many blessings upon the Prophet ﷺ",
+  "tasbihSugMorning": "Morning set: Subhan Allah wa bihamdih ×100",
+  "tasbihSugEvening": "Evening set: Subhan Allah wa bihamdih ×100",
+  "tasbihSugNight": "Close your day with istighfar",
+  "tasbihSugTahlil": "The best dhikr: La ilaha illallah",
+  "tasbihEndSetTip": "End the set",
+  "tasbihGoalRaised": "Daily goal raised to {goal} 💪",
+  "@tasbihGoalRaised": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihRoundsDoneCount": "{count} rounds done",
+  "@tasbihRoundsDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihUndoTip": "Undo one bead",
+  "tasbihRoundPill": "Round: {count}",
+  "@tasbihRoundPill": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihOpenCount": "Open count",
+  "tasbihResetTip": "Restart",
+  "tasbihGestureHint": "Tap anywhere · or swipe up like pulling a bead",
+  "tasbihExitTip": "Exit",
+  "tasbihTodayWord": "today",
+  "tasbihMyOwnDhikr": "My own dhikr",
+  "tasbihTypeDhikrHint": "Type your dhikr or dua",
+  "addAction": "Add",
+  "tasbihCustomCountTitle": "Custom count",
+  "tasbihCustomCountHint": "e.g. 700",
+  "doneAction": "Done",
+  "tasbihChooseDhikr": "Choose your dhikr",
+  "tasbihAfterPrayerSet": "After-prayer set",
+  "tasbihTodayAndAllTime": "Today {today} · All-time {total}",
+  "@tasbihTodayAndAllTime": {
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihDeleteDhikrTitle": "Delete this dhikr?",
+  "tasbihRoundSizeTitle": "Round size",
+  "tasbihOpenInfinity": "Open ∞",
+  "tasbihCustomLabel": "Custom",
+  "tasbihSettingsTitle": "Tasbih settings",
+  "tasbihHapticsLabel": "Haptics on every bead",
+  "tasbihHapticOff": "Off",
+  "tasbihHapticSoft": "Soft",
+  "tasbihHapticStrong": "Strong",
+  "tasbihClickSound": "Soft click sound",
+  "tasbihDailyGoalLabel": "Daily goal",
+  "tasbihBeadMaterialLabel": "Bead material — unlocked by goals & badges",
+  "tasbihNewTag": "New",
+  "tasbihBadgeEarned": "Congratulations — badge earned ✓",
+  "tasbihBadgeGiftsTitle": "Gifts of this badge",
+  "tasbihUseItAction": "Use it",
+  "tasbihStatsTitle": "Tasbih statistics",
+  "tasbihLast7Days": "Last 7 days",
+  "tasbihLast12Weeks": "Last 12 weeks",
+  "tasbihByDhikr": "By dhikr",
+  "tasbihYourBadges": "Your badges",
+  "tasbihAllTimeTitle": "Your all-time tasbih",
+  "tasbihTitlePrefix": "Title",
+  "tasbihAllMilestonesPassed": "You passed every milestone — may Allah bless you 🤍",
+  "tasbihToReachNext": "{left} to reach {target}",
+  "@tasbihToReachNext": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihThisWeek": "This week",
+  "tasbihDayStreak": "Day streak",
+  "tasbihBestStreak": "Best streak",
+  "tasbihRoundsLabel": "Rounds done",
+  "tasbihBestDay": "Best day",
+  "tasbihGoalsReached": "Goals reached",
+  "tasbihSalawatLabel": "Salawat",
+  "tasbihBadgesLabel": "Badges",
+  "tasbihLessLabel": "Less",
+  "tasbihMoreLabel": "More",
+  "tasbihEmptyStats": "Count your first tasbih and every dhikr will show up here 🌱",
+  "tasbihOtherAdhkar": "Other adhkar",
+  "tasbihNextReward": "Your next reward",
+  "tasbihLeftWord": "Left",
+  "tasbihShareCardTitle": "My tasbih on Boshra",
+  "tasbihShareTodaySub": "tasbih today",
+  "deleteAction": "Delete",
+  "settingsLabel": "Settings",
+  "todayLabel": "Today",
+  "shareAchievementTip": "Share",
+  "loadingEllipsis": "Loading…",
+  "stopAction": "Stop",
+  "readerFollowAlongTip": "Follow along",
+  "readerRepeatTip": "Repeat",
+  "readerRepeatEachAyah": "Repeat each ayah",
+  "readerRepeatEachSub": "Great for memorising and reviewing.",
+  "readerRepeatOff": "Off",
+  "readerRepeatEndless": "Endless ∞",
+  "readerLoopSurah": "Loop the surah",
+  "readerAutoNextSurah": "Continue to the next surah",
+  "readerSleepChip": "Sleep",
+  "readerEndOfSurah": "End of surah",
+  "readerAtEndOfSurah": "At the end of the surah",
+  "readerBgLabel": "Background",
+  "readerThemeAuto": "Auto",
+  "readerThemePaper": "Warm paper",
+  "readerThemeWarmNight": "Warm night",
+  "readerThemeBlack": "Black",
+  "readerThemeSky": "Follow the sky",
+  "readerThemeSkyHint": "Switches to a warm night page after Maghrib until Fajr, based on your location.",
+  "readerFontLabel": "Font",
+  "readerFontSizeLabel": "Font size",
+  "readerLineSpacingLabel": "Line spacing",
+  "readerTajweedTitle": "Tajweed colours",
+  "readerTajweedSub": "Colours come from a vetted tajweed text.",
+  "readerTajweedMissingTitle": "Tajweed data not installed",
+  "readerTajweedMissingBody": "Tajweed colour data is not bundled yet; rules are never guessed automatically to preserve accuracy.",
+  "readerAutoScrollTitle": "Auto-scroll",
+  "readerFocusModeTitle": "Focus mode",
+  "readerFocusModeSub": "Hides the top and bottom bars. Tap the eye button to return.",
+  "okAction": "OK",
+  "marksScreenTitle": "My marks",
+  "marksNewCollection": "New collection",
+  "marksCollectionNameHint": "Name",
+  "marksCollectionLabel": "Collection",
+  "marksHighlightColorLabel": "Highlight colour",
+  "marksNoteOptionalLabel": "Note (optional)",
+  "marksDeleteCollectionTitle": "Delete collection?",
+  "marksDeleteCollectionBody": "Its marks will move to “Bookmarks”.",
+  "marksEmptyScreenHint": "No marks yet.\nTap any ayah while reading, then “Bookmark · highlight · note”.",
+  "editAction": "Edit",
+  "marksListenAndFollow": "Listen & follow",
+  "moodAyahTitle": "Ayah for your mood",
+  "moodHowDoYouFeel": "How do you feel right now?",
+  "moodChooseSub": "Choose, and we’ll show ayahs that meet you there.",
+  "moodWriteGratitude": "Write today’s gratitude",
+  "moodShuffle": "Shuffle",
+  "moodAudioError": "Could not play audio",
+  "readingStatsTitle": "My statistics",
+  "readingStatsTodayTime": "Today",
+  "readingStatsAyahsRead": "Ayahs read/heard",
+  "readingStatsCalendar": "Reading calendar",
+  "readingStatsYourYear": "Your {year} with the Quran",
+  "@readingStatsYourYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsShareSummary": "Share your summary",
+  "readingStatsShareFailed": "Sharing failed",
+  "readingStatsMyYear": "My {year} with the Quran",
+  "@readingStatsMyYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsWithQuran": "with the Quran",
+  "readingStatsAyahsWord": "ayahs",
+  "readingStatsActiveDays": "active days",
+  "readingStatsMostVisited": "Most visited surah",
+  "readingStatsCompletedKhatmas": "Completed khatmas: {count}",
+  "@readingStatsCompletedKhatmas": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPlanTitle": "Khatma plan",
+  "khatmaSetupHeadline": "Start a khatma that fits you",
+  "khatmaSetupSub": "We spread the Mushaf (604 pages) over the days and track your progress as you read.",
+  "khatmaPreset30Days": "30-day khatma",
+  "khatmaPresetRamadan": "Ramadan khatma",
+  "khatmaPreset3Months": "3-month khatma",
+  "khatmaPresetCustom": "Custom length",
+  "khatmaDaysCount": "{days} days",
+  "@khatmaDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDailyWirdApprox": "Your daily wird ≈ {pages} pages",
+  "@khatmaDailyWirdApprox": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaStartDate": "Start date",
+  "khatmaStartFromLast": "Start from where I stopped",
+  "khatmaStartFromLastSub": "Otherwise we start from the beginning.",
+  "khatmaRemindAfterFajr": "Remind me after Fajr",
+  "khatmaAfterFajrBy": "After Fajr by",
+  "khatmaStartBtn": "Start khatma",
+  "khatmaAheadBy": "Ahead of plan by {pages} pages",
+  "@khatmaAheadBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaBehindBy": "Behind by {pages} pages",
+  "@khatmaBehindBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDayOfTotal": "Day {day} of {total}",
+  "@khatmaDayOfTotal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPagesProgress": "{read} / {target} pages",
+  "@khatmaPagesProgress": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayWirdShort": "Today’s wird",
+  "khatmaCatchUpNotice": "You missed {behind} pages. Read {remaining} today to catch up, or spread them over the remaining days ({perDay} pages a day).",
+  "@khatmaCatchUpNotice": {
+    "placeholders": {
+      "behind": {
+        "type": "String"
+      },
+      "perDay": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaRespawnPlan": "Re-spread the plan",
+  "khatmaOverdueNotice": "The plan period ended with pages left. Continue with a new 7-day plan?",
+  "yesAction": "Yes",
+  "khatmasWord": "Khatmas",
+  "khatmaLast10NightsTitle": "Last ten nights of Ramadan reminder",
+  "khatmaLast10NightsSub": "A notification each night after Isha, highlighting the odd nights.",
+  "khatmaFinishedBtn": "I finished it",
+  "khatmaDeletePlan": "Delete plan",
+  "khatmaDeletePlanBody": "Your progress in this plan will be removed.",
+  "khatmaDuaText": "O Allah, have mercy on me through the Quran, and make it a guide, a light, and a mercy for me.",
+  "khatmaStartNewBtn": "Start a new khatma",
+  "quranSajdaToast": "۩ A place of prostration — it is recommended to prostrate when hearing it.",
+  "quranCloseSurahTip": "Close Surah",
+  "quranSearchTip": "Search the Quran",
+  "quranSurahsListTip": "Surahs list",
+  "quranShowBarsTip": "Show bars",
+  "quranSearchBarPlaceholder": "Search by word, ayah, topic, or voice…",
+  "quranCardKhatmaSub": "A daily wird that fits you",
+  "quranCardMarksSub": "Bookmarks, highlights, notes",
+  "quranCardMoodSub": "Ayahs that meet how you feel",
+  "quranCardStatsSub": "Your year with the Quran",
+  "recitationBgEnabled": "Background playback enabled, you can lock your screen now",
+  "recitationCurrentAyah": "Current Ayah",
+  "recitationSelectReciter": "Select Reciter",
+  "searchRecitationFailed": "Could not play the recitation",
+  "searchPickSecondCompare": "Pick a second ayah and tap “Compare”",
+  "searchFilterResults": "Filter results",
+  "searchSurahLabel": "Surah",
+  "searchAllSurahs": "All surahs",
+  "searchJuzLabel": "Juz",
+  "searchAllJuz": "All juz",
+  "searchMakki": "Makki",
+  "searchMadani": "Madani",
+  "clearAction": "Clear",
+  "applyAction": "Apply",
+  "searchBoxHint": "Search: a word, ayah, surah, topic…",
+  "searchVoiceTip": "Voice search",
+  "searchFilterTip": "Filter",
+  "searchPreparingIndex": "Preparing the Quran index…",
+  "searchModeAnywhere": "Anywhere",
+  "searchModeStartsWith": "Starts with",
+  "searchModeEndsWith": "Ends with",
+  "searchScopeWholeQuran": "Whole Quran",
+  "searchScopeSharedByMe": "Shared by me",
+  "searchCompareBanner": "Comparing with {surah} {ayah} — pick another ayah",
+  "@searchCompareBanner": {
+    "placeholders": {
+      "ayah": {
+        "type": "String"
+      },
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoMarksYet": "No marks yet",
+  "searchNoSharedYet": "You have not shared any ayah yet",
+  "searchScopeEmptySub": "They will show up here and you can search inside them.",
+  "searchVoiceClosest": "Closest ayahs to what you said: “{query}”",
+  "@searchVoiceClosest": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDidYouMean": "Did you mean: {suggestion}?",
+  "@searchDidYouMean": {
+    "placeholders": {
+      "suggestion": {
+        "type": "String"
+      }
+    }
+  },
+  "searchForMoodPrefix": "For when you feel: {mood}",
+  "@searchForMoodPrefix": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDirectResult": "Direct result",
+  "searchFromMarksNotes": "From your marks & notes",
+  "searchPartialResults": "No ayah has all the words — closest {count}",
+  "@searchPartialResults": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchResultsCount": "{count} results",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsSub": "Try a shorter word, without diacritics, or relax the mode / filters.",
+  "searchShowMore": "Show more ({count})",
+  "@searchShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSurahWordsTip": "Surah words",
+  "searchCuratedAyahsCount": "{count} curated ayahs",
+  "@searchCuratedAyahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecentTitle": "Recent searches",
+  "searchTryTyping": "Try typing…",
+  "searchByMoodTitle": "By how you feel",
+  "searchTopicsTitle": "Topics",
+  "searchVoiceTileTitle": "Remember part of an ayah? Recite it",
+  "searchVoiceTileSub": "We suggest the closest ayahs",
+  "micConsentTitle": "Voice Search in the Quran",
+  "micConsentSub": "Recite part of an ayah you remember and find it instantly",
+  "micPillNoRecord": "No Recording",
+  "micPillInstant": "Instant",
+  "micPillOptional": "Optional",
+  "micRow1Title": "Speech-to-Text for Search Only",
+  "micRow1Sub": "The microphone activates only when you tap voice search.",
+  "micRow2Title": "Your Privacy Stays Protected",
+  "micRow2Sub": "Your voice is never recorded, stored, or sent to Boshra servers.",
+  "micRow3Title": "Always Under Your Control",
+  "micRow3Sub": "You can revoke microphone access anytime from device settings.",
+  "micPermDeniedBanner": "Microphone access was previously denied. Enable it from app settings.",
+  "micDeniedOnceNote": "Permission was not granted. You can try again or use text search.",
+  "micAllowBtn": "Allow Voice Search",
+  "micOpenSettingsBtn": "Open App Settings",
+  "notNowAction": "Not Now",
+  "voiceUnavailableErr": "Speech recognition is unavailable or the microphone permission was denied.",
+  "voiceRecitePrompt": "Recite the ayah you remember",
+  "voiceListening": "Listening…",
+  "searchContextTip": "Context",
+  "searchSimilarAyahsTip": "Similar ayahs",
+  "searchCompareAction": "Compare",
+  "searchWordStatsSummary": "Appears {occurrences}× in {ayahs} ayahs across {surahs} surahs (all forms)",
+  "@searchWordStatsSummary": {
+    "placeholders": {
+      "ayahs": {
+        "type": "String"
+      },
+      "occurrences": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMakkiMadaniStats": "Makki: {makki} · Madani: {madani}",
+  "@searchMakkiMadaniStats": {
+    "placeholders": {
+      "madani": {
+        "type": "String"
+      },
+      "makki": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMoreSurahsCount": "+{count} more surahs",
+  "@searchMoreSurahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCompareTwoTitle": "Compare two ayahs",
+  "searchCompareDiffHint": "Different words are highlighted in red",
+  "searchSimilarSheetTitle": "Ayahs that resemble this one",
+  "searchNoSimilarFound": "No close matches found.",
+  "searchTopWordsTitle": "Most repeated words in {surah}",
+  "@searchTopWordsTitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTopWordsSub": "Derived forms are grouped · tap a word to search inside the surah",
+  "hifzSystemBtn": "Memorisation system",
+  "hifzSettingsTitle": "Memorisation settings",
+  "hifzDailyTargets": "Daily targets",
+  "hifzTimeLabel": "Time",
+  "hifzDailyNewLabel": "New memorisation (no goal): {count} ayahs / day",
+  "@hifzDailyNewLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewPerSession": "Portions per review session: {count}",
+  "@hifzReviewPerSession": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMaxInterval": "Longest gap between reviews: {days} days",
+  "@hifzMaxInterval": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzWhileLearning": "While learning",
+  "hifzRepeatListen": "Times each ayah repeats: {count}",
+  "@hifzRepeatListen": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHintInReviews": "Hint in reviews",
+  "hifzHintInReviewsSub": "Show the first words of the portion before reciting.",
+  "hifzRemindersSection": "Reminders & encouragement",
+  "hifzDailyNewReminder": "Daily new-portion reminder",
+  "hifzReviewReminder": "Review reminder",
+  "hifzStreakProtection": "Streak protection (if you have not practised)",
+  "hifzComebackTitle": "“We miss you” after a break",
+  "hifzComebackSub": "A gentle nudge after 2, 4, 7, 14 days without review.",
+  "hifzReminderFootnote": "Each reminder carries an encouraging hadith or verse, and is cancelled automatically once you have done what it asks.",
+  "hifzStatsTitle": "Stats & achievements",
+  "hifzAyahsMemorised": "Ayahs memorised",
+  "hifzStrengthLabel": "Strength",
+  "hifzReviewsDone": "Reviews done",
+  "hifzNewThisWeek": "New ayahs this week",
+  "hifzTotalTime": "Total time",
+  "hifzExamAverage": "Exam average",
+  "hifzLast30Days": "Last 30 days",
+  "hifzLegendNew": "New",
+  "hifzLegendReview": "Review",
+  "hifzExamsSection": "Exams",
+  "hifzExamOral": "Oral",
+  "hifzExamQuiz": "Quiz",
+  "hifzAchievementsSection": "Achievements",
+  "hifzSearchSurahHint": "Search a surah…",
+  "hifzNewAchievementTitle": "New achievement!",
+  "alhamdulillahAction": "Alhamdulillah",
+  "hifzToReviewLabel": "to review",
+  "hifzTodaySummary": "Today: {newAyahs} new · {reviews} reviews",
+  "@hifzTodaySummary": {
+    "placeholders": {
+      "newAyahs": {
+        "type": "String"
+      },
+      "reviews": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBeginJourney": "Begin your journey with a first portion 🌱",
+  "hifzReviewNowPrompt": "Review now before it slips away",
+  "hifzReviewsDoneMsg": "Reviews done — barakallahu feek 🌟",
+  "hifzStartReview": "Start review",
+  "hifzLearnNewBtn": "Learn new",
+  "hifzYourGoalSection": "Your goal",
+  "hifzSetGoalTitle": "Set a memorisation goal",
+  "hifzSetGoalSub": "Pick what and by when — we work out your daily amount and remind you.",
+  "hifzToolsSection": "Tools",
+  "hifzQuizTitle": "Quiz",
+  "hifzQuizSub": "Test yourself",
+  "hifzOralSub": "For a teacher / parent",
+  "hifzMyMapTitle": "My memorisation",
+  "hifzMyMapSub": "Surahs & juz",
+  "hifzLast14Days": "Last 14 days",
+  "hifzWeakestPortions": "Your weakest portions",
+  "hifzReviewThem": "Review them",
+  "hifzGoalComplete": "Goal complete — alhamdulillah 🎉",
+  "hifzGoalOverdue": "Past the deadline — adjust or extend the goal",
+  "hifzGoalAhead": "On track — ahead by {amount}",
+  "@hifzGoalAhead": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGoalBehind": "Behind by {amount} — pick up the pace a little",
+  "@hifzGoalBehind": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStudyDaysLeft": "{days} study days left",
+  "@hifzStudyDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAtYourPace": "at your pace {date}",
+  "@hifzAtYourPace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDayToday": "Rest day today 🌿",
+  "hifzTodayGoalProgress": "Today: {perDay} · done {done}",
+  "@hifzTodayGoalProgress": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzEditGoal": "Edit goal",
+  "hifzGoalScreenTitle": "Memorisation goal",
+  "hifzWhatToMemorise": "What do you want to memorise?",
+  "hifzRangeAmma": "Juz Amma",
+  "hifzRangeJuz2930": "Juz 29 & 30",
+  "hifzRangeWholeQuran": "The whole Quran",
+  "hifzRangeJuzRange": "Juz range",
+  "hifzRangeSurahRange": "Surah range",
+  "hifzFromJuz": "From juz",
+  "hifzToJuz": "To juz",
+  "hifzStartFromEnd": "Start from the end of the range",
+  "hifzStartFromEndSub": "The common path for beginners: from An-Nas back to An-Naba (short surahs first).",
+  "hifzTimeframeSection": "Your timeframe",
+  "hifzPickDateMode": "I pick a date",
+  "hifzPickPaceMode": "I pick my daily pace",
+  "hifzFinishByLabel": "I want to finish by",
+  "hifzMyPacePerDay": "My pace: {amount} per day",
+  "@hifzMyPacePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDaysLabel": "Rest days (no new memorisation)",
+  "hifzDaySat": "Sat",
+  "hifzDaySun": "Sun",
+  "hifzDayMon": "Mon",
+  "hifzDayTue": "Tue",
+  "hifzDayWed": "Wed",
+  "hifzDayThu": "Thu",
+  "hifzDayFri": "Fri",
+  "hifzYourPlanSection": "Your plan",
+  "hifzAlreadyMemorisedRange": "You already memorised this whole range 🎉 Pick another one.",
+  "hifzPlanTotalLabel": "Total",
+  "hifzPlanDoneLabel": "done",
+  "hifzPlanRemainingLabel": "Remaining",
+  "hifzPlanNewEachDay": "New each day",
+  "hifzPageUnit": "page",
+  "hifzPlanFinishLabel": "Finish",
+  "hifzStudyDaysCount": "{days} study days",
+  "@hifzStudyDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzDailyTimeLabel": "Daily time",
+  "hifzMinEstimate": "≈ {minutes} min (estimate)",
+  "@hifzMinEstimate": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHeavyPaceWarn": "⚠ That is a heavy pace — we recommend under 12 ayahs a day. Consider a longer timeframe.",
+  "hifzSetGoalBtn": "Set the goal",
+  "hifzUpdateGoalBtn": "Update the goal",
+  "hifzGoalSavedSnack": "Goal set — we will remind you every day 💚",
+  "hifzRemoveGoalBtn": "Remove goal",
+  "hifzAlsoSection": "Also",
+  "hifzCurrentGoalLabel": "Your current goal",
+  "hifzCompleteTag": "Complete 🎉",
+  "hifzAheadByShort": "Ahead by {amount}",
+  "@hifzAheadByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBehindByShort": "Behind by {amount}",
+  "@hifzBehindByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAddWhatIKnow": "Add what I know",
+  "hifzFullJuzSurahs": "{juz} full juz  ·  {surahs} full surahs",
+  "@hifzFullJuzSurahs": {
+    "placeholders": {
+      "juz": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzJuzPlural": "Juz",
+  "hifzSurahsPlural": "Surahs",
+  "hifzTapSurahHint": "Tap a surah",
+  "hifzAyahsMemorisedRatio": "{done} / {total} ayahs memorised",
+  "@hifzAyahsMemorisedRatio": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNothingInSurahYet": "Nothing memorised in this surah yet.",
+  "hifzAyahsRangeLabel": "Ayahs {from}–{to}",
+  "@hifzAyahsRangeLabel": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNextReviewLabel": "next",
+  "hifzNowLabel": "now",
+  "hifzReviewAction": "Review",
+  "hifzRemovePortionTitle": "Remove from memorised?",
+  "hifzRemovePortionBody": "This portion will leave the review system.",
+  "hifzImportTitle": "Add what you already know",
+  "hifzImportSub": "We split it into portions and spread the first reviews over the coming days so they do not pile up.",
+  "hifzJuzNum": "Juz {num}",
+  "@hifzJuzNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzFromPrefix": "From",
+  "hifzToPrefix": "To",
+  "hifzHowWellKnow": "How well do you know it?",
+  "hifzLevelWeak": "Weak",
+  "hifzLevelMedium": "Medium",
+  "hifzLevelStrong": "Strong",
+  "hifzAlreadyAddedRange": "This range was already added.",
+  "hifzPortionsAddedSnack": "{count} portions added to your reviews 💚",
+  "@hifzPortionsAddedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewTitle": "Review",
+  "hifzAudioPlayError": "Could not play audio",
+  "hifzAudioConnError": "Could not play audio — check your connection",
+  "hifzNothingToReview": "Nothing to review today 🎉",
+  "hifzNothingToReviewSub": "Your memorisation is safe. Learn something new or take an exam.",
+  "hifzPracticeAgain": "Practice again",
+  "hifzReciteThenShow": "Recite the whole portion from memory, then tap “Show”",
+  "hifzHintLabel": "Hint",
+  "hifzShowBtn": "Show",
+  "hifzRepeatedNext": "Repeated it — next",
+  "hifzHowWellRecalled": "How well did you recall it?",
+  "hifzGradeForgot": "Forgot",
+  "hifzGradeHard": "Hard",
+  "hifzGradeGood": "Good",
+  "hifzGradeEasy": "Easy",
+  "hifzSolidLabel": "Solid",
+  "hifzSessionTime": "Session time",
+  "hifzLeftKeepGoing": "{count} left — keep going",
+  "@hifzLeftKeepGoing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnTitle": "Learn new",
+  "hifzLearnIntro": "We guide you step by step: listen, read, then recall with fewer and fewer hints.",
+  "hifzSuggestedToday": "Suggested for today",
+  "hifzGoalShortLabel": "goal",
+  "hifzDayUnit": "day",
+  "hifzFromAyah": "From ayah",
+  "hifzToAyah": "To ayah",
+  "hifzLongPortionWarn": "That is long — up to 15 ayahs is easier to master.",
+  "hifzOverlapWarn": "Part of this range is already memorised. Choose another range.",
+  "hifzStartMemorising": "Start memorising",
+  "hifzStep1Listen": "1) Listen",
+  "hifzStep1Hint": "Listen closely while following the text. It repeats {times} times.",
+  "@hifzStep1Hint": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep2Read": "2) Read aloud",
+  "hifzStep2Hint": "Read the ayah aloud 3 times, tapping “I read it” each time.",
+  "hifzStep3Recall": "3) Recall — level {level} of 4",
+  "@hifzStep3Recall": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep3FullHidden": "Fully hidden. Recite it from memory, then check.",
+  "hifzStep3PartialHidden": "Some words are hidden. Complete the ayah from memory, then check.",
+  "hifzStep4Chain": "4) Link the ayahs",
+  "hifzStep4Hint": "Recite ayah {from} to {to} in one go from memory, then check.",
+  "@hifzStep4Hint": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzKnowItTestMe": "I know it — test me",
+  "hifzPlayBtn": "Play",
+  "hifzIListenedNext": "I listened — next",
+  "hifzSkipAudio": "Skip audio",
+  "hifzIReadItCount": "I read it ({count}/3)",
+  "@hifzIReadItCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGreatNext": "Great — next",
+  "hifzCheckBtn": "Check",
+  "hifzTryAgainBtn": "Try again",
+  "hifzGotItBtn": "Got it",
+  "hifzOverlapSaveErr": "Could not save: it overlaps something already memorised.",
+  "hifzMemorisedDoneTitle": "Masha’Allah! You memorised it",
+  "hifzSrsReminderInfo": "We will remind you to review it tomorrow, then after 3 days, a week… until it is firm, in sha Allah.",
+  "hifzTodayGoalDoneLine": "Today: {todayNew} · goal progress {pct}",
+  "@hifzTodayGoalDoneLine": {
+    "placeholders": {
+      "todayNew": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnNextPortion": "Learn the next portion",
+  "hifzExamTitle": "Exam",
+  "hifzScopeMine": "My memorisation",
+  "hifzScopeWeakest": "My weakest",
+  "hifzExamTooLittle": "Too little material. Memorise more or pick a surah/juz.",
+  "hifzExamPrepError": "Could not prepare questions for this range.",
+  "hifzExamTestHeading": "Test your memorisation",
+  "hifzOralExaminerTab": "Oral (examiner)",
+  "hifzOralDesc": "For a teacher or parent: the student recites, the examiner follows and scores out of 100.",
+  "hifzQuizDesc": "Varied questions with deliberately similar options, to reveal real memorisation.",
+  "hifzScopeSection": "Scope",
+  "hifzNumPrompts": "Number of prompts",
+  "hifzNumQuestions": "Number of questions",
+  "hifzOralAyahsPrompt": "Ayahs to recite after each prompt",
+  "hifzQuestionTypes": "Question types",
+  "hifzTimedLabel": "Timed (30 s per question)",
+  "hifzStartExamBtn": "Start exam",
+  "hifzRecentExams": "Recent exams",
+  "hifzPlayAgain": "Play again",
+  "hifzCorrectFeedback": "Correct! ✓",
+  "hifzTimeUpFeedback": "Time is up ⏱",
+  "hifzRightAnswerLabel": "The right answer:",
+  "hifzSeeResultBtn": "See result",
+  "hifzNextBtn": "Next",
+  "hifzReadToStudent": "Read this ayah to the student:",
+  "hifzAskStudentContinue": "Ask the student to continue from ayah {from} to {to} from memory.",
+  "@hifzAskStudentContinue": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzShowAnswerExaminer": "Show the answer to the examiner",
+  "hifzScoreStudent": "Score the student’s recitation:",
+  "hifzOralFlawless": "Flawless",
+  "hifzOralHesitant": "Hesitant",
+  "hifzOralMistakes": "Mistakes",
+  "hifzOralFailed": "Failed",
+  "hifzOralScoreOf": "{score} of {total} points",
+  "@hifzOralScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzQuizScoreOf": "{score} correct of {total}",
+  "@hifzQuizScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzResultExcellent": "Masha’Allah, a solid memorisation 🌟",
+  "hifzResultGood": "Good — review the weak spots to lock them in.",
+  "hifzResultNeedsWork": "That is fine — this exam shows what needs work. It will come back soon.",
+  "hifzYourAverage": "Your average",
+  "hifzYourMistakesCount": "Your mistakes ({count})",
+  "@hifzYourMistakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMissedAddedNote": "The portions you missed were added back to today’s review automatically.",
+  "hifzSpotsToRevise": "Spots to revise",
+  "hifzNewExamBtn": "New exam",
+  "hifzReviewNowCount": "Review now ({count})",
+  "@hifzReviewNowCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTitle": "Guess the Companion",
+  "sahabaDiffEasy": "Easy",
+  "sahabaDiffMedium": "Medium",
+  "sahabaDiffHard": "Hard",
+  "sahabaTodayDate": "Today • {date}",
+  "@sahabaTodayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYesterdayDate": "Yesterday • {date}",
+  "@sahabaYesterdayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTwoDaysAgoDate": "2 days ago • {date}",
+  "@sahabaTwoDaysAgoDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDaysAgoDate": "{days} days ago • {date}",
+  "@sahabaDaysAgoDate": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGreetMorning": "Good morning",
+  "sahabaGreetAfternoon": "Good afternoon",
+  "sahabaGreetEvening": "Good evening",
+  "sahabaJourneyBeginsTitle": "Your journey begins now",
+  "sahabaJourneyBeginsBody": "Answer today’s question to earn your very first medal.",
+  "sahabaStreakWaitingTitle": "Your {days}-day streak is waiting",
+  "@sahabaStreakWaitingTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStreakWaitingBody": "Answer before midnight to keep it and earn +5 bonus points.",
+  "sahabaTodayReadyBody": "Today’s question is ready. A few minutes make a big difference.",
+  "sahabaChestReadyTitle": "Your chest is ready!",
+  "sahabaChestReadyBody": "Daily quests complete. Open the chest in the Arena for free lifelines.",
+  "sahabaAlmostRankTitle": "Almost a new rank",
+  "sahabaAlmostRankBody": "Only {pts} points to reach “{rank}”.",
+  "@sahabaAlmostRankBody": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountTitle": "You have {count} missed questions",
+  "@sahabaMissedCountTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountBody": "Every correct answer, even an old one, unlocks a new medal.",
+  "sahabaOutstandingTitle": "Outstanding",
+  "sahabaOutstandingBody": "Your accuracy is {pct}% so far. Keep it up!",
+  "@sahabaOutstandingBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDoneTodayTitle": "Well done today",
+  "sahabaWellDoneTodayBody": "Every question brings you closer to the Companions’ stories. See you tomorrow, insha’Allah.",
+  "sahabaSeerahRanks": "Seerah ranks",
+  "sahabaSeerahRanksSub": "Every correct answer brings you closer to the next rank",
+  "sahabaYourRankUpper": "YOUR RANK",
+  "sahabaPointsUnit": "points",
+  "sahabaPtsShort": "pts",
+  "sahabaHighestRankReached": "👑 You reached the highest rank",
+  "sahabaPtsToRank": "{pts} pts to {rank}",
+  "@sahabaPtsToRank": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStatAnswered": "Answered",
+  "sahabaStatAccuracy": "Accuracy",
+  "sahabaStatMedals": "Medals",
+  "sahabaArenaTitle": "Challenge Arena",
+  "sahabaArenaDefaultSub": "Daily 10 • Survival • quests & rewards",
+  "sahabaArenaChestSub": "🎁 Your chest is ready! Open it now",
+  "sahabaArenaDailyWaiting": "Your Daily 10 is waiting",
+  "sahabaArenaDailyLeft": "Finish the Daily 10 • {left} left",
+  "@sahabaArenaDailyLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaArenaSurvivalBest": "Your survival best: {best}",
+  "@sahabaArenaSurvivalBest": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionOfDay": "🎯 Question of the day",
+  "sahabaPlusPts": "+{pts} pts",
+  "@sahabaPlusPts": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDone": "Well done!",
+  "sahabaNotThisTime": "Not this time",
+  "sahabaAnswerPrefix": "Answer: {answer}",
+  "@sahabaAnswerPrefix": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDidYouKnow": "Did you know?",
+  "sahabaNiceTry": "Nice try! Every day is a new chance 🌿",
+  "sahabaMissedBtnLeft": "A missed question ({count} left)",
+  "@sahabaMissedBtnLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaFinishedAll": "🎉 You finished everything available",
+  "sahabaNewQuestionIn": "New question in ",
+  "sahabaAcedToday": "You aced today’s challenge!",
+  "sahabaAttemptDone": "Today’s attempt is done",
+  "sahabaKeepStreakTomorrow": "Come back tomorrow to keep your streak 🔥",
+  "sahabaTomorrowNewChance": "Tomorrow is a new chance, insha’Allah",
+  "sahabaTomorrowQuestionIn": "Tomorrow’s question in ",
+  "sahabaAnswerMissedBtn": "Answer a missed question ({count})",
+  "@sahabaAnswerMissedBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYourJourney": "Your journey",
+  "sahabaJourneySub": "Last {days} days • {ok} correct",
+  "@sahabaJourneySub": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionTitle": "📅 Missed questions ({count})",
+  "@sahabaMissedSectionTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionSub": "Answer them any time for half points and unlock medals",
+  "sahabaStartBtn": "Start",
+  "sahabaShowMoreBtn": "Show more",
+  "sahabaMedalsTitle": "🏅 Medals & gifts",
+  "sahabaAllMedalsCollected": "👑 You collected every medal, masha’Allah!",
+  "sahabaNextMedalHint": "One correct answer unlocks the next medal",
+  "sahabaLockedMedalSnack": "🔒 {count} more correct answers to unlock this medal",
+  "@sahabaLockedMedalSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCorrectExcl": "Correct!",
+  "sahabaNewMedal": "New medal",
+  "sahabaNewRankUnlocked": "New rank unlocked!",
+  "sahabaThanksBtn": "Thank you!",
+  "sahabaMedalWord": "Medal",
+  "sahabaYouBadge": "You",
+  "sahabaStartingRank": "Starting rank",
+  "sahabaPointsToGo": "{pts} points to go",
+  "@sahabaPointsToGo": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGotItBadge": "You got it",
+  "sahabaMissedBadge": "Missed",
+  "sahabaDiffUpToast": "Difficulty up: {level}",
+  "@sahabaDiffUpToast": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCombo5Toast": "COMBO! 5 in a row",
+  "sahabaOnFire3Toast": "On fire! 3 in a row",
+  "sahabaInARowToast": "{count} in a row, amazing!",
+  "@sahabaInARowToast": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaLeaveTitle": "Leave the challenge?",
+  "sahabaLeaveDailyBody": "The current question will count as wrong. You can continue the rest later today. The clock keeps running.",
+  "sahabaLeaveSurvivalBody": "Your current run will end; your best score is already saved. The clock keeps running.",
+  "sahabaKeepPlaying": "Keep playing",
+  "sahabaLeaveBtn": "Leave",
+  "sahabaArenaSubtitle": "Test your knowledge of the Companions under pressure",
+  "sahabaBestLabel": "Best {best}",
+  "@sahabaBestLabel": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSkipWord": "Skip",
+  "sahabaDaily10Title": "Daily 10",
+  "sahabaDaily10Sub": "Same questions for everyone • one attempt",
+  "sahabaContinueChallenge": "Continue • {done}/{total}",
+  "@sahabaContinueChallenge": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStartChallengeBtn": "Start the challenge",
+  "sahabaDaily10Rule": "20 seconds per question. Leaving mid-question counts it as wrong.",
+  "sahabaNextChallengeIn": "Next challenge in ",
+  "sahabaCopyChallengeFriends": "Copy result and challenge friends",
+  "sahabaSurvivalTitle": "Survival",
+  "sahabaSurvivalDesc": "3 lives and questions that get harder: easy, medium, then hard. How far can you go?",
+  "sahabaStartSurvivalBtn": "Start survival",
+  "sahabaDailyQuestsTitle": "Daily quests",
+  "sahabaDailyQuestsSub": "Complete all to open the chest",
+  "sahabaQuestAnswerToday": "Answer today’s question",
+  "sahabaQuestFinishDaily10": "Finish the Daily 10",
+  "sahabaQuest5InRow": "5 correct in a row",
+  "sahabaChestStreak": "🔥 Chest streak",
+  "sahabaChestWeekHint": "{progress}/7 • big chest on day 7",
+  "@sahabaChestWeekHint": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaChestOpenedToday": "Chest opened today",
+  "sahabaOpenChestBtn": "Open chest (free lifelines)",
+  "sahabaFinishQuestsChest": "Finish quests to unlock the chest",
+  "sahabaGetReady": "Get ready…",
+  "sahabaSecondsShort": "{sec} s",
+  "@sahabaSecondsShort": {
+    "placeholders": {
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNumOf": "Question {num} of {total}",
+  "@sahabaQuestionNumOf": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNum": "Question {num}",
+  "@sahabaQuestionNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTimeIsUpExcl": "Time is up!",
+  "sahabaWrongAnswer": "Wrong answer",
+  "sahabaResultsBtn": "Results",
+  "sahabaGradePerfect": "Perfect!",
+  "sahabaGradeExcellent": "Excellent!",
+  "sahabaGradeGood": "Good job",
+  "sahabaGradeTomorrow": "Tomorrow will be better",
+  "sahabaGradeNewRecord": "New record!",
+  "sahabaGradeChampion": "Seerah champion",
+  "sahabaGradeWarrior": "Brave warrior",
+  "sahabaGradeGoodStart": "A good start",
+  "sahabaDaily10ResultTitle": "Daily 10 result",
+  "sahabaSurvivalOverTitle": "Survival run over",
+  "sahabaPersonalBestBadge": "Personal best",
+  "sahabaCombo5TodayBadge": "Combo ×5 today",
+  "sahabaStatCorrect": "Correct",
+  "sahabaStatWrong": "Wrong",
+  "sahabaStatYourBest": "Your best",
+  "sahabaStatTopStage": "Top stage",
+  "sahabaPlayAgainBtn": "Play again",
+  "sahabaBackToArena": "Back to the Arena",
+  "sahabaGrandChest": "Grand chest!",
+  "sahabaChestOpened": "Chest opened!",
+  "sahabaChestStreakDays": "🔥 Chest streak: {days} days",
+  "@sahabaChestStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaAwesomeBtn": "Awesome!",
+  "lifeUndoAction": "Undo",
+  "lifeRamadanTitle": "Ramadan Intentions",
+  "lifeRamadanCompletedToday": "🌙 MashaAllah! You completed today’s intentions",
+  "lifeIntentionRemoved": "Intention removed",
+  "lifeSealTitle": "Seal your intentions 🔒",
+  "lifeSealBody": "Sealed intentions stay hidden and locked until 1 Ramadan, then open so you can track them day by day. You can still add new ones after sealing.",
+  "lifeNotYetBtn": "Not yet",
+  "lifeSealBtn": "Seal",
+  "lifeNextRamadanTitle": "Next Ramadan 🌙",
+  "lifeRollOverBody": "Your result ({pct}%) will be saved to your history. Carry over the {count} unfinished intentions?",
+  "@lifeRollOverBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeStartFreshBtn": "Start fresh",
+  "lifeCarryOverBtn": "Carry over",
+  "lifeNewIntention": "New intention",
+  "lifeEditIntention": "Edit intention",
+  "lifeIntentionHint": "e.g. Finish the Quran twice",
+  "lifeTrackDailyTitle": "Track it every day of Ramadan",
+  "lifeTrackDailySub": "30 boxes, tick one each day",
+  "lifeOneTimeGoalSub": "A one-time goal",
+  "lifeQuickIdeas": "Quick ideas",
+  "lifeWriteFirstIntention": "Write your first intention.\nEach one is a point you can track and edit.",
+  "lifeAddOneTap": "Add with one tap",
+  "lifeUntilRamadan": "Until Ramadan {year} AH",
+  "@lifeUntilRamadan": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeDaysWord": "days",
+  "lifePrepareRamadanSub": "Prepare now; whoever plans for Ramadan meets it with a clear heart and clear intentions.",
+  "lifeSealedWaiting": "🔒 {count} sealed intentions wait for 1 Ramadan",
+  "@lifeSealedWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealWrittenBtn": "Seal written intentions",
+  "lifeRamadanKareem": "Ramadan Kareem 🌙",
+  "lifeDayOf30": "Day {day} of 30",
+  "@lifeDayOf30": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeLastTenBanner": "🌟 The last ten: strive, and seek Laylat al-Qadr in its odd nights.",
+  "lifeSmallDeedToday": "Small deed for today",
+  "lifeEidMubarakHeading": "🌙 Eid Mubarak. How did it go?",
+  "lifeAfterMsgGreat": "MashaAllah! A fruitful Ramadan. May Allah keep you steady after it.",
+  "lifeAfterMsgGood": "Good steps. What you missed can be made up by consistency.",
+  "lifeAfterMsgGentle": "Don’t be sad; Allah loves small, steady deeds. Begin again next Ramadan.",
+  "lifeWriteNextRamadan": "Write for next Ramadan",
+  "lifeNoIntentionsThisYear": "No intentions this year. Start now for next Ramadan.",
+  "lifePastRamadans": "Your past Ramadans",
+  "lifeIntentionsCount": "{count} intentions",
+  "@lifeIntentionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealedIntention": "Sealed intention",
+  "lifeDailyFreq": "Daily",
+  "lifeOnceFreq": "Once",
+  "lifeYourAgeTitle": "At Your Age",
+  "lifeGoalAtAge": "My goal at age {age}",
+  "@lifeGoalAtAge": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeGoalYearHint": "What do you want to achieve this year?",
+  "lifeChangeBirthDate": "Change birth date",
+  "lifeGridTitle": "Your life grid",
+  "lifeGridSub": "Each circle is a year. Gold-dotted years hold stories. Tap any year.",
+  "lifeDuaFortyTitle": "The dua of turning forty",
+  "lifeHadithLifespan": "“The lifespans of my Ummah are between sixty and seventy, and few exceed that.” — al-Tirmidhi",
+  "lifeAgesApproxNote": "Ages are approximate; historians differ on some.",
+  "lifeAgeIntro": "Discover what the Companions and scholars did at your age",
+  "lifePickBirthDate": "Pick your birth date",
+  "lifeChirp1": "Every day is an opportunity. Ask: what did I do with it?",
+  "lifeChirp2": "The Companions were human like you; they simply started early.",
+  "lifeChirp3": "Seize your youth before old age.",
+  "lifeHappyBirthday": "🎂 Happy birthday! A new year, a new goal",
+  "lifeYouAreLabel": "You are",
+  "lifeYearsUnit": "years",
+  "lifeDaysLived": "days lived",
+  "lifePrayersPassed": "prayers passed",
+  "lifeRamadansPassed": "Ramadans",
+  "lifeDaysToBirthday": "{days} days to your birthday",
+  "@lifeDaysToBirthday": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeRoleModelOfDay": "Role model of the day · age {age}",
+  "@lifeRoleModelOfDay": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSavedFilter": "Saved",
+  "lifeSavedStoriesTitle": "⭐ Your saved stories",
+  "lifeAtAgeHeading": "At age {age}",
+  "@lifeAtAgeHeading": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeYourAgeTag": " (you)",
+  "lifeNothingSavedYet": "Nothing saved yet. Tap ⭐ on any story.",
+  "lifeNoStoryAtAge": "No recorded story at this age, but here are the nearest:",
+  "lifeAgeTagShort": "age {age}",
+  "@lifeAgeTagShort": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeWhatLiesAhead": "What lies ahead",
+  "lifeGoalThisYear": "My goal for this year",
+  "lifeWriteOneGoalHint": "Write one goal you commit to at this age",
+  "lifeGoalYearPassed": "A year has passed. Did you? Tap to write a new goal",
+  "lifeDuaJarTitle": "Dua Jar",
+  "lifeJarFullSnack": "🫙 Your jar is full today. May Allah accept",
+  "lifeWhoPrayFor": "Who would you like to pray for?",
+  "lifeNameOrDescHint": "A name or description",
+  "lifeAddToJarBtn": "Add to the jar",
+  "lifeRemovedFromJar": "Removed from the jar",
+  "lifeAddSomeoneBtn": "Add someone",
+  "lifeJarEmptyTitle": "Your jar is empty",
+  "lifePrayedForCount": "Prayed for {done} of {total}",
+  "@lifePrayedForCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBestStreakColon": "Best streak: {best}",
+  "@lifeBestStreakColon": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "lifePrayedForAllBtn": "Prayed for all 🤲",
+  "lifeTodayJarComplete": "✨ Today’s jar is complete",
+  "lifeSuggestedDuaTap": "Suggested dua · tap for another",
+  "lifeJarEmptyBody": "Add people you love and return daily to pray for them. A Muslim’s dua for his brother in his absence is answered, and an angel says: “Ameen, and for you the same.”",
+  "lifePrayedTimes": "Prayed {count} times",
+  "@lifePrayedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsTitle": "Daily Blessings",
+  "lifeBlessingsCompleteSnack": "🌴 Alhamdulillah, today’s 3 blessings are complete",
+  "lifeNoOldBlessings": "No older blessings yet. Come back tomorrow for memories.",
+  "lifeStageSeed": "A seed of gratitude",
+  "lifeStageSprout": "A sprout of gratitude",
+  "lifeStageTree": "A tree of gratitude",
+  "lifeStagePalm": "A palm of gratitude",
+  "lifeBlessingsCounted": "{count} blessings counted",
+  "@lifeBlessingsCounted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeTodayBlessingsHeading": "Today’s blessings ({count}/{max})",
+  "@lifeTodayBlessingsHeading": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsVerseNote": "“If you tried to count Allah’s blessings, you could not enumerate them.” (16:18)\nAllah’s blessings upon us are beyond counting; we pause for three each day simply to remind our hearts and feel His grace.",
+  "lifeAlhamdulillahForHint": "Alhamdulillah for…",
+  "lifeBlessingsDoneBanner": "Alhamdulillah, you noted 3 blessings today — and Allah’s blessings never end. See you tomorrow with a grateful heart.",
+  "lifeRemindOldBlessing": "💌 Remind me of an old blessing",
+  "lifePreviousDays": "Previous days",
+  "ghazawatTitle": "Campaigns of the Prophet ﷺ",
+  "ghazawatExperimentalBadge": "Experimental",
+  "ghazawatSoonBadge": "Soon",
+  "ghazawatIntroBanner": "Experimental: animated scenes that re-enact each campaign on its map. An imaginary simulation — the Prophet ﷺ, the Companions and the angels are never depicted.",
+  "ghazwaBadrName": "The Battle of Badr",
+  "ghazwaUhudName": "The Battle of Uhud",
+  "ghazwaKhandaqName": "The Battle of the Trench",
+  "ghazwaFathName": "The Conquest of Makkah",
+  "ghazwaHunaynName": "The Battle of Hunayn",
+  "ghazwaMuslimsSide": "Muslims",
+  "ghazwaQurayshSide": "Quraysh",
+  "ghazwaConfederatesSide": "Confederates",
+  "ghazwaIdolsSide": "Idols",
+  "ghazwaMartyrsLabel": "Martyrs",
+  "ghazwaSlainLabel": "Slain",
+  "ghazwaCaptivesLabel": "Captives",
+  "ghazwaSlainKhandama": "Slain at Khandama",
+  "ghazwaSceneNum": "SCENE {num}",
+  "@ghazwaSceneNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "ghazwaDisclaimer1": "An imaginary simulation — the Prophet ﷺ, the Companions and the angels are never depicted: soldiers are dots, light is a symbol.",
+  "ghazwaDisclaimer2": "An imaginary simulation — the Prophet ﷺ, the Companions and the angels are never depicted: soldiers are dots (each dot = two fighters), light is a symbol.",
+  "ghazwaBadrEndTitle": "Victory on 17 Ramadan",
+  "ghazwaBadrEndNote": "‘Ubayda ibn al-Harith is counted among the fourteen: he died of his wounds after the battle.",
+  "ghazwaUhudEndTitle": "A lesson never forgotten",
+  "ghazwaUhudArchersStat": "archers left their post",
+  "ghazwaUhudEndNote": "Holding to orders wins victories; abandoning them — even for spoils — turns the tide. Uhud remains a lesson in patience and devotion.",
+  "ghazwaKhandaqEndTitle": "Victory through patience & cunning",
+  "ghazwaKhandaqSiegeStat": "nights of siege",
+  "ghazwaKhandaqEndNote": "A trench they dug, patience that held them, a ruse that split the coalition, and a wind that ended the siege.",
+  "ghazwaFathEndTitle": "The Greatest Conquest",
+  "ghazwaFathIdolsStat": "idols brought down",
+  "ghazwaFathDaysStat": "days in Makkah",
+  "ghazwaFathEndNote": "They entered Makkah with almost no fighting — and he said to its people: “Go — you are free.”",
+  "weeklyShareTooltip": "Share as image",
+  "weeklyEmptyPrompt": "No prayers logged this week yet. Start from your garden on Home 🌱",
+  "weeklyShareTreeBtn": "Share your weekly tree",
+  "weeklyFridayNote": "Every Friday evening you get a notification with your weekly summary.",
+  "ornamentScreenTitle": "Ornament of the month",
+  "ornamentShareHeader": "Ornament of {month} {year} AH",
+  "@ornamentShareHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentLitPrayers": "You lit {prayed} of {possible} prayers this month",
+  "@ornamentLitPrayers": {
+    "placeholders": {
+      "prayed": {
+        "type": "String"
+      },
+      "possible": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentDesc": "Each ring is a prayer, each petal a day. The more you keep, the more it glows — and it looks different every month. Share it or save it as a phone wallpaper.",
+  "ornamentShareSaveBtn": "Share / save as image",
+  "hijriEraSuffix": "AH"
 }

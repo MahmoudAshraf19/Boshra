@@ -3,7 +3,9 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'package:boshra/core/utils/app_locale_utils.dart';
 import 'package:boshra/features/quran/data/quran_i18n.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../data/names_data.dart';
 import '../../data/names_store.dart';
 
@@ -46,18 +48,19 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     final names = NamesData.all;
-    final ar = context.isAr;
     final visible = <int>[
       for (var i = 0; i < names.length; i++)
         if (_filter == _Filter.all || (_filter == _Filter.memorized) == _mem.contains(i)) i,
     ];
     return Scaffold(
       appBar: AppBar(
-        title: Text(context.qt('أسماء الله الحسنى', 'Names of Allah')),
+        title: Text(l10n.namesOfAllahTitle),
         actions: [
           IconButton(
-            tooltip: context.qt('اختبر نفسك', 'Test yourself'),
+            tooltip: l10n.namesTestYourself,
             icon: const Icon(Icons.quiz_outlined),
             onPressed: () => Navigator.push(context, MaterialPageRoute(builder: (_) => _NamesPracticeScreen(memorized: _mem))),
           ),
@@ -67,7 +70,7 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
           ? const Center(child: CircularProgressIndicator())
           : CustomScrollView(
               slivers: [
-                SliverToBoxAdapter(child: _todayCard(context, cs)),
+                SliverToBoxAdapter(child: _todayCard(context, cs, l10n)),
                 SliverToBoxAdapter(
                   child: Padding(
                     padding: const EdgeInsets.fromLTRB(18, 4, 18, 8),
@@ -75,7 +78,10 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(
-                          context.qt('حفظت ${qNum(_mem.length, ar)} من ${qNum(99, ar)}', 'Memorized ${_mem.length} of 99'),
+                          l10n.namesMemorizedProgress(
+                            AppLocaleUtils.formatDigits(_mem.length, lang),
+                            AppLocaleUtils.formatDigits(99, lang),
+                          ),
                           style: const TextStyle(fontWeight: FontWeight.bold),
                         ),
                         const SizedBox(height: 6),
@@ -90,9 +96,9 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
                             for (final f in _Filter.values)
                               ChoiceChip(
                                 label: Text(switch (f) {
-                                  _Filter.all => context.qt('الكل', 'All'),
-                                  _Filter.memorized => context.qt('محفوظ', 'Memorized'),
-                                  _Filter.remaining => context.qt('المتبقي', 'Remaining'),
+                                  _Filter.all => l10n.radioFilterAll,
+                                  _Filter.memorized => l10n.namesFilterMemorized,
+                                  _Filter.remaining => l10n.namesFilterRemaining,
                                 }),
                                 selected: _filter == f,
                                 onSelected: (_) => setState(() => _filter = f),
@@ -123,7 +129,7 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
     );
   }
 
-  Widget _todayCard(BuildContext context, ColorScheme cs) {
+  Widget _todayCard(BuildContext context, ColorScheme cs, AppLocalizations l10n) {
     final i = _todayIndex;
     final n = NamesData.all[i];
     final done = _mem.contains(i);
@@ -140,7 +146,7 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
       ),
       child: Column(
         children: [
-          Text(context.qt('اسم اليوم', 'Name of the day'),
+          Text(l10n.nameOfTheDayTitle,
               style: TextStyle(color: cs.onPrimary.withValues(alpha: 0.85), fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
           Text(n.emoji, style: const TextStyle(fontSize: 48)),
@@ -153,11 +159,11 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
           FilledButton.tonalIcon(
             onPressed: () => _toggle(i),
             icon: Icon(done ? Icons.check_circle_rounded : Icons.bookmark_add_outlined),
-            label: Text(done ? context.qt('حفظته ✓', 'Memorized ✓') : context.qt('حفظته', 'I memorized it')),
+            label: Text(done ? l10n.namesMemorizedCheck : l10n.namesMarkMemorized),
           ),
           TextButton(
             onPressed: () => _openSheet(context, i),
-            child: Text(context.qt('اعرف أكثر', 'Learn more'), style: TextStyle(color: cs.onPrimary)),
+            child: Text(l10n.namesLearnMore, style: TextStyle(color: cs.onPrimary)),
           ),
         ],
       ),
@@ -239,7 +245,7 @@ class _NamesOfAllahScreenState extends State<NamesOfAllahScreen> {
                       setSheet(() {});
                     },
                     icon: Icon(done ? Icons.check_circle_rounded : Icons.bookmark_add_outlined),
-                    label: Text(done ? context.qt('حفظته ✓', 'Memorized ✓') : context.qt('حفظته', 'I memorized it')),
+                    label: Text(done ? AppLocalizations.of(ctx)!.namesMemorizedCheck : AppLocalizations.of(ctx)!.namesMarkMemorized),
                   ),
                 ),
               ],
@@ -308,10 +314,11 @@ class _NamesPracticeScreenState extends State<_NamesPracticeScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     final total = _questions.length;
     return Scaffold(
-      appBar: AppBar(title: Text(context.qt('اختبر نفسك', 'Test yourself'))),
+      appBar: AppBar(title: Text(l10n.namesTestYourself)),
       body: _round >= total
           ? Center(
               child: Padding(
@@ -321,10 +328,14 @@ class _NamesPracticeScreenState extends State<_NamesPracticeScreen> {
                   children: [
                     Text(_score == total ? '🌟' : '🌿', style: const TextStyle(fontSize: 64)),
                     const SizedBox(height: 10),
-                    Text(context.qt('نتيجتك ${qNum(_score, ar)} من ${qNum(total, ar)}', 'Your score: $_score / $total'),
+                    Text(
+                        l10n.namesPracticeScore(
+                          AppLocaleUtils.formatDigits(_score, lang),
+                          AppLocaleUtils.formatDigits(total, lang),
+                        ),
                         style: const TextStyle(fontSize: 22, fontWeight: FontWeight.bold)),
                     const SizedBox(height: 16),
-                    FilledButton(onPressed: () => Navigator.pop(context), child: Text(context.qt('رجوع', 'Back'))),
+                    FilledButton(onPressed: () => Navigator.pop(context), child: Text(l10n.back)),
                   ],
                 ),
               ),
@@ -336,7 +347,7 @@ class _NamesPracticeScreenState extends State<_NamesPracticeScreen> {
                 children: [
                   LinearProgressIndicator(value: _round / total, minHeight: 6),
                   const SizedBox(height: 24),
-                  Text(context.qt('أي اسم من أسماء الله معناه:', 'Which Name of Allah means:'), style: TextStyle(color: cs.onSurfaceVariant)),
+                  Text(l10n.namesPracticeQuestion, style: TextStyle(color: cs.onSurfaceVariant)),
                   const SizedBox(height: 8),
                   Text(context.qt(NamesData.all[_questions[_round]].mAr, NamesData.all[_questions[_round]].mEn),
                       style: const TextStyle(fontSize: 20, fontWeight: FontWeight.bold, height: 1.5)),

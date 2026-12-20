@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../quran/data/quran_i18n.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/hifz_achievements.dart';
 import '../../data/hifz_messages.dart';
 import '../../data/hifz_models.dart';
@@ -30,14 +31,16 @@ class _HifzStatsScreenState extends State<HifzStatsScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(context.qt('إحصائيات وإنجازات', 'Stats & achievements')), centerTitle: true),
+      appBar: AppBar(title: Text(AppLocalizations.of(context)!.hifzStatsTitle), centerTitle: true),
       body: !_ready ? const Center(child: CircularProgressIndicator()) : _body(context),
     );
   }
 
   Widget _body(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
-    final ar = context.isAr;
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
     final t = HifzDates.today();
     final last30 = [for (var i = 29; i >= 0; i--) _store.dayOf(HifzDates.addDays(t, -i))];
     final maxV = last30.fold<int>(1, (m, d) => d.reviewAyahs + d.newAyahs > m ? d.reviewAyahs + d.newAyahs : m);
@@ -52,17 +55,17 @@ class _HifzStatsScreenState extends State<HifzStatsScreen> {
         crossAxisSpacing: 8,
         childAspectRatio: 2.4,
         children: [
-          HifzStat(Icons.menu_book_rounded, hifzGreen, qNum(_store.memorizedAyahs, ar), context.qt('آية محفوظة', 'Ayahs memorised')),
-          HifzStat(Icons.speed_rounded, hifzStrengthColor(_store.averageStrength), hifzPercent(_store.averageStrength, ar), context.qt('قوة الحفظ', 'Strength')),
-          HifzStat(Icons.local_fire_department_rounded, Colors.deepOrange, qNum(_store.streak, ar), context.qt('أيام متتالية', 'Current streak')),
-          HifzStat(Icons.whatshot_rounded, hifzGold, qNum(_store.bestStreak, ar), context.qt('أفضل سلسلة', 'Best streak')),
-          HifzStat(Icons.repeat_rounded, cs.primary, qNum(_store.totalReviews, ar), context.qt('مراجعات', 'Reviews done')),
-          HifzStat(Icons.trending_up_rounded, hifzGreen, qNum(week, ar), context.qt('آيات هذا الأسبوع', 'New ayahs this week')),
-          HifzStat(Icons.timer_rounded, cs.primary, hifzMinutes(_store.totalSecondsSpent, ar), context.qt('إجمالي الوقت', 'Total time')),
-          HifzStat(Icons.quiz_rounded, hifzGold, _store.exams.isEmpty ? '—' : '${qNum(_store.examAverage.round(), ar)}%', context.qt('متوسط الاختبارات', 'Exam average')),
+          HifzStat(Icons.menu_book_rounded, hifzGreen, AppLocaleUtils.formatDigits(_store.memorizedAyahs, lang), l10n.hifzAyahsMemorised),
+          HifzStat(Icons.speed_rounded, hifzStrengthColor(_store.averageStrength), '${AppLocaleUtils.formatDigits((_store.averageStrength * 100).floor(), lang)}%', l10n.hifzStrengthLabel),
+          HifzStat(Icons.local_fire_department_rounded, Colors.deepOrange, AppLocaleUtils.formatDigits(_store.streak, lang), l10n.tasbihDayStreak),
+          HifzStat(Icons.whatshot_rounded, hifzGold, AppLocaleUtils.formatDigits(_store.bestStreak, lang), l10n.tasbihBestStreak),
+          HifzStat(Icons.repeat_rounded, cs.primary, AppLocaleUtils.formatDigits(_store.totalReviews, lang), l10n.hifzReviewsDone),
+          HifzStat(Icons.trending_up_rounded, hifzGreen, AppLocaleUtils.formatDigits(week, lang), l10n.hifzNewThisWeek),
+          HifzStat(Icons.timer_rounded, cs.primary, hifzMinutes(_store.totalSecondsSpent, ar), l10n.hifzTotalTime),
+          HifzStat(Icons.quiz_rounded, hifzGold, _store.exams.isEmpty ? '—' : '${AppLocaleUtils.formatDigits(_store.examAverage.round(), lang)}%', l10n.hifzExamAverage),
         ],
       ),
-      HifzSectionTitle(context.qt('آخر ٣٠ يومًا', 'Last 30 days')),
+      HifzSectionTitle(l10n.hifzLast30Days),
       HifzCard(
         child: SizedBox(
           height: 110,
@@ -89,26 +92,26 @@ class _HifzStatsScreenState extends State<HifzStatsScreen> {
         padding: const EdgeInsets.only(top: 6),
         child: Row(children: [
           const Icon(Icons.square_rounded, size: 12, color: hifzGold),
-          Text(' ${context.qt('حفظ جديد', 'New')}   ', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+          Text(' ${l10n.hifzLegendNew}   ', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
           const Icon(Icons.square_rounded, size: 12, color: hifzGreen),
-          Text(' ${context.qt('مراجعة', 'Review')}', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
+          Text(' ${l10n.hifzLegendReview}', style: TextStyle(fontSize: 12, color: cs.onSurfaceVariant)),
         ]),
       ),
       if (_store.exams.isNotEmpty) ...[
-        HifzSectionTitle(context.qt('الاختبارات', 'Exams')),
+        HifzSectionTitle(l10n.hifzExamsSection),
         for (final e in _store.exams.reversed.take(8))
           ListTile(
             contentPadding: EdgeInsets.zero,
             leading: CircleAvatar(
               backgroundColor: hifzStrengthColor(e.percent / 100).withValues(alpha: 0.18),
-              child: Text(qNum(e.percent.round(), ar), style: TextStyle(fontWeight: FontWeight.bold, color: hifzStrengthColor(e.percent / 100))),
+              child: Text(AppLocaleUtils.formatDigits(e.percent.round(), lang), style: TextStyle(fontWeight: FontWeight.bold, color: hifzStrengthColor(e.percent / 100))),
             ),
-            title: Text('${e.kind == 'oral' ? context.qt('شفهي', 'Oral') : context.qt('أسئلة', 'Quiz')} · ${e.scope}'),
+            title: Text('${e.kind == 'oral' ? l10n.hifzExamOral : l10n.hifzExamQuiz} · ${e.scope}'),
             subtitle: Text(hifzDateLabel(DateTime.fromMillisecondsSinceEpoch(e.ms), ar)),
             trailing: Text(HifzMessages.examGrade(e.percent, ar)),
           ),
       ],
-      HifzSectionTitle(context.qt('الإنجازات', 'Achievements'), trailing: Text('${qNum(_store.unlocked.length, ar)} / ${qNum(hifzAchievements.length, ar)}', style: TextStyle(color: cs.onSurfaceVariant))),
+      HifzSectionTitle(l10n.hifzAchievementsSection, trailing: Text('${AppLocaleUtils.formatDigits(_store.unlocked.length, lang)} / ${AppLocaleUtils.formatDigits(hifzAchievements.length, lang)}', style: TextStyle(color: cs.onSurfaceVariant))),
       GridView.count(
         shrinkWrap: true,
         physics: const NeverScrollableScrollPhysics(),
@@ -142,7 +145,7 @@ class _Badge extends StatelessWidget {
         builder: (d) => AlertDialog(
           title: Text(ar ? a.ar : a.en),
           content: Text(ar ? a.descAr : a.descEn),
-          actions: [TextButton(onPressed: () => Navigator.pop(d), child: Text(ar ? 'حسنًا' : 'OK'))],
+          actions: [TextButton(onPressed: () => Navigator.pop(d), child: Text(AppLocalizations.of(context)!.okAction))],
         ),
       ),
       child: Container(

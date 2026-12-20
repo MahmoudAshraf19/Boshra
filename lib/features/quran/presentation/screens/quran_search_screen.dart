@@ -5,12 +5,13 @@ import 'package:permission_handler/permission_handler.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/error/error_handler.dart';
 import '../../../../core/theme/app_colors.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/marks/marks_store.dart';
 import '../../data/mood/mood_ayahs.dart';
 import '../../data/models/quran_models.dart';
 import '../../data/playback/reader_playback.dart';
 import '../../data/quran_hizb_service.dart';
-import '../../data/quran_i18n.dart';
 import '../../data/quran_meta.dart';
 import '../../data/quran_text_source.dart';
 import '../../data/search/arabic_normalizer.dart';
@@ -181,10 +182,11 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
 
   Future<void> _play(int g) async {
     final (s, a) = QuranMeta.fromGlobal(g);
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
     try {
-      await ReaderPlayback.instance.playFrom(s, a, arabic: context.isAr);
+      await ReaderPlayback.instance.playFrom(s, a, arabic: ar);
     } catch (_) {
-      if (mounted) AppFeedback.message(context, context.qt('تعذّر تشغيل التلاوة', 'Could not play the recitation'), isError: true);
+      if (mounted) AppFeedback.message(context, AppLocalizations.of(context)!.searchRecitationFailed, isError: true);
     }
   }
 
@@ -197,7 +199,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
   void _compare(int g) {
     if (_compareA == null) {
       setState(() => _compareA = g);
-      AppFeedback.message(context, context.qt('اختر آية ثانية واضغط «قارن»', 'Pick a second ayah and tap “Compare”'));
+      AppFeedback.message(context, AppLocalizations.of(context)!.searchPickSecondCompare);
     } else if (_compareA == g) {
       setState(() => _compareA = null);
     } else {
@@ -258,6 +260,8 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
   }
 
   void _openFilters() {
+    final l10n = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
     int? s = _fSurah, j = _fJuz;
     int m = _fMakki == null ? 0 : (_fMakki! ? 1 : 2);
     showModalBottomSheet<void>(
@@ -269,15 +273,15 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
         builder: (ctx, setS) => Padding(
           padding: EdgeInsets.fromLTRB(18, 18, 18, 18 + MediaQuery.of(ctx).viewInsets.bottom),
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-            Text(context.qt('تصفية النتائج', 'Filter results'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+            Text(l10n.searchFilterResults, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
             const SizedBox(height: 14),
             DropdownButtonFormField<int?>(
               value: s,
               isExpanded: true,
-              decoration: InputDecoration(labelText: context.qt('السورة', 'Surah'), border: const OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l10n.searchSurahLabel, border: const OutlineInputBorder()),
               items: [
-                DropdownMenuItem<int?>(value: null, child: Text(context.qt('كل السور', 'All surahs'))),
-                for (var i = 1; i <= 114; i++) DropdownMenuItem<int?>(value: i, child: Text('${qNum(i, context.isAr)} · ${_e.source.surahNameAr(i)}')),
+                DropdownMenuItem<int?>(value: null, child: Text(l10n.searchAllSurahs)),
+                for (var i = 1; i <= 114; i++) DropdownMenuItem<int?>(value: i, child: Text('${AppLocaleUtils.formatDigits(i, lang)} · ${_e.source.surahNameAr(i)}')),
               ],
               onChanged: (v) => setS(() => s = v),
             ),
@@ -285,19 +289,19 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
             DropdownButtonFormField<int?>(
               value: j,
               isExpanded: true,
-              decoration: InputDecoration(labelText: context.qt('الجزء', 'Juz'), border: const OutlineInputBorder()),
+              decoration: InputDecoration(labelText: l10n.searchJuzLabel, border: const OutlineInputBorder()),
               items: [
-                DropdownMenuItem<int?>(value: null, child: Text(context.qt('كل الأجزاء', 'All juz'))),
-                for (var i = 1; i <= 30; i++) DropdownMenuItem<int?>(value: i, child: Text('${context.qt('الجزء', 'Juz')} ${qNum(i, context.isAr)}')),
+                DropdownMenuItem<int?>(value: null, child: Text(l10n.searchAllJuz)),
+                for (var i = 1; i <= 30; i++) DropdownMenuItem<int?>(value: i, child: Text('${l10n.searchJuzLabel} ${AppLocaleUtils.formatDigits(i, lang)}')),
               ],
               onChanged: (v) => setS(() => j = v),
             ),
             const SizedBox(height: 12),
             SegmentedButton<int>(
               segments: [
-                ButtonSegment(value: 0, label: Text(context.qt('الكل', 'All'))),
-                ButtonSegment(value: 1, label: Text(context.qt('مكية', 'Makki'))),
-                ButtonSegment(value: 2, label: Text(context.qt('مدنية', 'Madani'))),
+                ButtonSegment(value: 0, label: Text(l10n.radioFilterAll)),
+                ButtonSegment(value: 1, label: Text(l10n.searchMakki)),
+                ButtonSegment(value: 2, label: Text(l10n.searchMadani)),
               ],
               selected: {m},
               onSelectionChanged: (v) => setS(() => m = v.first),
@@ -312,7 +316,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
                     m = 0;
                   });
                 },
-                child: Text(context.qt('مسح', 'Clear')),
+                child: Text(l10n.clearAction),
               ),
               const Spacer(),
               FilledButton(
@@ -325,7 +329,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
                   });
                   _run();
                 },
-                child: Text(context.qt('تطبيق', 'Apply')),
+                child: Text(l10n.applyAction),
               ),
             ]),
           ]),
@@ -338,6 +342,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     return Scaffold(
       appBar: AppBar(
         titleSpacing: 0,
@@ -349,7 +354,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
           onChanged: _onChanged,
           onSubmitted: (_) => _run(addHistory: true),
           decoration: InputDecoration(
-            hintText: context.qt('ابحث: كلمة، آية، سورة، موضوع…', 'Search: a word, ayah, surah, topic…'),
+            hintText: l10n.searchBoxHint,
             border: InputBorder.none,
             suffixIcon: _c.text.isEmpty
                 ? null
@@ -365,12 +370,12 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
         ),
         actions: [
           IconButton(
-            tooltip: context.qt('بحث بالصوت', 'Voice search'),
+            tooltip: l10n.searchVoiceTip,
             icon: const Icon(Icons.mic_rounded),
             onPressed: _ready ? _voiceSearch : null,
           ),
           IconButton(
-            tooltip: context.qt('تصفية', 'Filter'),
+            tooltip: l10n.searchFilterTip,
             icon: Badge(isLabelVisible: _activeFilters > 0, label: Text('$_activeFilters'), child: const Icon(Icons.tune_rounded)),
             onPressed: _ready ? _openFilters : null,
           ),
@@ -381,18 +386,18 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
               child: Column(mainAxisSize: MainAxisSize.min, children: [
                 const CircularProgressIndicator(),
                 const SizedBox(height: 14),
-                Text(context.qt('جارٍ تجهيز فهرس القرآن…', 'Preparing the Quran index…'), style: TextStyle(color: cs.onSurfaceVariant)),
+                Text(l10n.searchPreparingIndex, style: TextStyle(color: cs.onSurfaceVariant)),
               ]),
             )
           : Column(children: [
-              _controls(cs),
-              if (_compareA != null) _compareBanner(cs),
-              Expanded(child: _body(cs)),
+              _controls(cs, l10n),
+              if (_compareA != null) _compareBanner(cs, l10n),
+              Expanded(child: _body(cs, l10n)),
             ]),
     );
   }
 
-  Widget _controls(ColorScheme cs) {
+  Widget _controls(ColorScheme cs, AppLocalizations l10n) {
     Widget chip(String label, bool sel, VoidCallback f) => Padding(
           padding: const EdgeInsetsDirectional.only(end: 8),
           child: ChoiceChip(label: Text(label), selected: sel, onSelected: (_) => f()),
@@ -400,28 +405,28 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     return SizedBox(
       height: 46,
       child: ListView(scrollDirection: Axis.horizontal, padding: const EdgeInsets.symmetric(horizontal: 12), children: [
-        chip(context.qt('أي مكان', 'Anywhere'), _mode == MatchMode.anywhere, () {
+        chip(l10n.searchModeAnywhere, _mode == MatchMode.anywhere, () {
           setState(() => _mode = MatchMode.anywhere);
           _run();
         }),
-        chip(context.qt('بداية الآية', 'Starts with'), _mode == MatchMode.startsWith, () {
+        chip(l10n.searchModeStartsWith, _mode == MatchMode.startsWith, () {
           setState(() => _mode = MatchMode.startsWith);
           _run();
         }),
-        chip(context.qt('نهاية الآية', 'Ends with'), _mode == MatchMode.endsWith, () {
+        chip(l10n.searchModeEndsWith, _mode == MatchMode.endsWith, () {
           setState(() => _mode = MatchMode.endsWith);
           _run();
         }),
         Container(width: 1, margin: const EdgeInsets.symmetric(vertical: 10, horizontal: 6), color: cs.outlineVariant),
-        chip(context.qt('كل القرآن', 'Whole Quran'), _scope == _Scope.all, () {
+        chip(l10n.searchScopeWholeQuran, _scope == _Scope.all, () {
           setState(() => _scope = _Scope.all);
           _run();
         }),
-        chip(context.qt('علاماتي', 'My marks'), _scope == _Scope.marks, () {
+        chip(l10n.marksScreenTitle, _scope == _Scope.marks, () {
           setState(() => _scope = _Scope.marks);
           _run();
         }),
-        chip(context.qt('ما شاركته', 'Shared by me'), _scope == _Scope.shared, () async {
+        chip(l10n.searchScopeSharedByMe, _scope == _Scope.shared, () async {
           _shared = await SharedAyahsLog.all();
           if (!mounted) return;
           setState(() => _scope = _Scope.shared);
@@ -442,7 +447,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: InputChip(
-              label: Text('${context.qt('الجزء', 'Juz')} $_fJuz'),
+              label: Text('${l10n.searchJuzLabel} $_fJuz'),
               onDeleted: () {
                 setState(() => _fJuz = null);
                 _run();
@@ -453,7 +458,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
           Padding(
             padding: const EdgeInsetsDirectional.only(end: 8),
             child: InputChip(
-              label: Text(_fMakki! ? context.qt('مكية', 'Makki') : context.qt('مدنية', 'Madani')),
+              label: Text(_fMakki! ? l10n.searchMakki : l10n.searchMadani),
               onDeleted: () {
                 setState(() => _fMakki = null);
                 _run();
@@ -464,8 +469,9 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     );
   }
 
-  Widget _compareBanner(ColorScheme cs) {
+  Widget _compareBanner(ColorScheme cs, AppLocalizations l10n) {
     final (s, a) = QuranMeta.fromGlobal(_compareA!);
+    final lang = Localizations.localeOf(context).languageCode;
     return Container(
       width: double.infinity,
       margin: const EdgeInsets.fromLTRB(16, 4, 16, 4),
@@ -476,7 +482,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
         const SizedBox(width: 8),
         Expanded(
           child: Text(
-            context.qt('المقارنة مع ${_e.source.surahNameAr(s)} $a — اختر آية ثانية', 'Comparing with ${_e.source.surahNameAr(s)} $a — pick another ayah'),
+            l10n.searchCompareBanner(_e.source.surahNameAr(s), AppLocaleUtils.formatDigits(a, lang)),
             style: const TextStyle(fontSize: 13),
           ),
         ),
@@ -507,9 +513,10 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     );
   }
 
-  Widget _body(ColorScheme cs) {
+  Widget _body(ColorScheme cs, AppLocalizations l10n) {
     final q = _c.text.trim();
-    final ar = context.isAr;
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
 
     // browse mode: no text but "my marks" / "shared" scope
     if (q.isEmpty && _scope != _Scope.all) {
@@ -520,13 +527,13 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
           if (_passes(g, f)) g
       ];
       if (list.isEmpty) {
-        return _empty(Icons.bookmarks_outlined, _scope == _Scope.marks ? context.qt('لا علامات بعد', 'No marks yet') : context.qt('لم تشارك آيات بعد', 'You have not shared any ayah yet'),
-            context.qt('ستظهر هنا آياتك ويمكنك البحث داخلها.', 'They will show up here and you can search inside them.'));
+        return _empty(Icons.bookmarks_outlined, _scope == _Scope.marks ? l10n.searchNoMarksYet : l10n.searchNoSharedYet,
+            l10n.searchScopeEmptySub);
       }
       return ListView.builder(itemCount: list.length, itemBuilder: (_, i) => _card(list[i]));
     }
 
-    if (q.isEmpty) return _home(cs);
+    if (q.isEmpty) return _home(cs, l10n);
 
     final out = _res.outcome;
     final prefix = <Widget>[];
@@ -550,7 +557,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     if (_compareA == null && _voice) {
       prefix.add(Padding(
         padding: const EdgeInsets.fromLTRB(20, 8, 20, 0),
-        child: Text(context.qt('أقرب الآيات لما قلته: «${_c.text}»', 'Closest ayahs to what you said: “${_c.text}”'),
+        child: Text(l10n.searchVoiceClosest(_c.text),
             style: TextStyle(color: cs.onSurfaceVariant, fontSize: 13)),
       ));
     }
@@ -563,26 +570,26 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
         child: ListTile(
           dense: true,
           leading: const Icon(Icons.spellcheck_rounded, color: Color(0xFFDDA15E)),
-          title: Text(context.qt('هل تقصد: ${out.didYouMean}؟', 'Did you mean: ${out.didYouMean}?')),
+          title: Text(l10n.searchDidYouMean(out.didYouMean!)),
           onTap: () => _setQuery(out.didYouMean!),
         ),
       ));
     }
 
     for (final s in _res.shortcuts) {
-      prefix.add(_shortcutCard(s, cs));
+      prefix.add(_shortcutCard(s, cs, l10n));
     }
 
     for (final t in _res.topics) {
-      prefix.add(_curated('topic:${t.id}', ar ? t.ar : t.en, Icons.auto_awesome_rounded, cs.primary, QuranSmartSearch.topicGlobals(t)));
+      prefix.add(_curated('topic:${t.id}', ar ? t.ar : t.en, Icons.auto_awesome_rounded, cs.primary, QuranSmartSearch.topicGlobals(t), l10n, lang));
     }
     for (final m in _moodsFor(q)) {
-      prefix.add(_curated('mood:${m.id}', context.qt('آيات لحالتك: ${m.ar}', 'For when you feel: ${m.en}'), m.icon, m.color,
-          [for (final r in m.ayahs) QuranMeta.globalAyah(r.$1, r.$2)]));
+      prefix.add(_curated('mood:${m.id}', l10n.searchForMoodPrefix(ar ? m.ar : m.en), m.icon, m.color,
+          [for (final r in m.ayahs) QuranMeta.globalAyah(r.$1, r.$2)], l10n, lang));
     }
 
     if (_res.pinned.isNotEmpty) {
-      prefix.add(_header(context.qt('نتيجة مباشرة', 'Direct result')));
+      prefix.add(_header(l10n.searchDirectResult));
       for (final g in _res.pinned) {
         prefix.add(_card(g));
       }
@@ -602,23 +609,24 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     }
 
     if (_markExtras.isNotEmpty) {
-      prefix.add(_header(context.qt('من علاماتك وملاحظاتك', 'From your marks & notes')));
+      prefix.add(_header(l10n.searchFromMarksNotes));
       for (final m in _markExtras) {
         prefix.add(_card(m.global));
       }
     }
 
     if (out.hits.isNotEmpty) {
+      final countStr = AppLocaleUtils.formatDigits(out.hits.length, lang);
       final label = out.partial
-          ? context.qt('لا توجد آية فيها كل الكلمات — أقرب ${qNum(out.hits.length, true)} نتيجة', 'No ayah has all the words — closest ${out.hits.length}')
-          : context.qt('${qNum(out.hits.length, true)} نتيجة', '${out.hits.length} results');
+          ? l10n.searchPartialResults(countStr)
+          : l10n.searchResultsCount(countStr);
       prefix.add(_header(label));
     }
 
     final nothing = _res.shortcuts.isEmpty && _res.topics.isEmpty && _res.pinned.isEmpty && out.hits.isEmpty && _markExtras.isEmpty && _moodsFor(q).isEmpty;
     if (nothing && !(_showSug && _sug.isNotEmpty)) {
-      return _empty(Icons.search_off_rounded, context.qt('لا نتائج', 'No results'),
-          context.qt('جرّب كلمة أقصر، أو اكتبها بدون تشكيل، أو غيّر وضع البحث والتصفية.', 'Try a shorter word, without diacritics, or relax the mode / filters.'));
+      return _empty(Icons.search_off_rounded, l10n.radioNoResults,
+          l10n.searchNoResultsSub);
     }
 
     final count = _visible.length < _shown ? _visible.length : _shown;
@@ -634,7 +642,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
                 padding: const EdgeInsets.all(16),
                 child: OutlinedButton(
                   onPressed: () => setState(() => _shown += 40),
-                  child: Text(context.qt('عرض المزيد (${qNum(_visible.length - count, true)})', 'Show more (${_visible.length - count})')),
+                  child: Text(l10n.searchShowMore(AppLocaleUtils.formatDigits(_visible.length - count, lang))),
                 ),
               )
             : const SizedBox(height: 24),
@@ -668,7 +676,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     }
   }
 
-  Widget _shortcutCard(Shortcut s, ColorScheme cs) {
+  Widget _shortcutCard(Shortcut s, ColorScheme cs, AppLocalizations l10n) {
     IconData icon;
     switch (s.kind) {
       case ShortcutKind.surah:
@@ -699,7 +707,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
         trailing: s.kind == ShortcutKind.surah
             ? Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(
-                  tooltip: context.qt('كلمات السورة', 'Surah words'),
+                  tooltip: l10n.searchSurahWordsTip,
                   icon: const Icon(Icons.format_list_numbered_rounded),
                   onPressed: () => showSurahWordsSheet(context, _e, s.surah!, onWord: (w) {
                     setState(() => _fSurah = s.surah);
@@ -714,7 +722,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
     );
   }
 
-  Widget _curated(String key, String title, IconData icon, Color color, List<int> globals) {
+  Widget _curated(String key, String title, IconData icon, Color color, List<int> globals, AppLocalizations l10n, String lang) {
     final open = _open.contains(key);
     return Column(children: [
       Card(
@@ -725,7 +733,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
         child: ListTile(
           leading: Icon(icon, color: color),
           title: Text(title, style: const TextStyle(fontWeight: FontWeight.bold)),
-          subtitle: Text(context.qt('${qNum(globals.length, true)} آيات مختارة', '${globals.length} curated ayahs')),
+          subtitle: Text(l10n.searchCuratedAyahsCount(AppLocaleUtils.formatDigits(globals.length, lang))),
           trailing: Icon(open ? Icons.expand_less_rounded : Icons.expand_more_rounded),
           onTap: () => setState(() => open ? _open.remove(key) : _open.add(key)),
         ),
@@ -759,15 +767,16 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
       );
 
   /// Empty query: history, moods, topics, and examples of what the box understands.
-  Widget _home(ColorScheme cs) {
+  Widget _home(ColorScheme cs, AppLocalizations l10n) {
     final hist = SearchHistoryStore.instance;
+    final ar = Localizations.localeOf(context).languageCode == 'ar';
     return ListenableBuilder(
       listenable: hist,
       builder: (_, __) => ListView(padding: const EdgeInsets.fromLTRB(16, 8, 16, 32), children: [
         if (hist.items.isNotEmpty) ...[
           Row(children: [
-            Expanded(child: Text(context.qt('بحثك الأخير', 'Recent searches'), style: const TextStyle(fontWeight: FontWeight.bold))),
-            TextButton(onPressed: hist.clear, child: Text(context.qt('مسح', 'Clear'))),
+            Expanded(child: Text(l10n.searchRecentTitle, style: const TextStyle(fontWeight: FontWeight.bold))),
+            TextButton(onPressed: hist.clear, child: Text(l10n.clearAction)),
           ]),
           Wrap(spacing: 8, runSpacing: 4, children: [
             for (final h in hist.items)
@@ -775,7 +784,7 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
           ]),
           const SizedBox(height: 16),
         ],
-        Text(context.qt('جرّب أن تكتب…', 'Try typing…'), style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text(l10n.searchTryTyping, style: const TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
         Wrap(spacing: 8, runSpacing: 6, children: [
           for (final ex in [
@@ -792,13 +801,13 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
             ActionChip(label: Text(ex.$1), onPressed: () => _setQuery(ex.$1.replaceAll('بـ ', 'ب '))),
         ]),
         const SizedBox(height: 18),
-        Text(context.qt('بحسب حالتك', 'By how you feel'), style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text(l10n.searchByMoodTitle, style: const TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
         Wrap(spacing: 8, runSpacing: 6, children: [
           for (final m in MoodAyahs.all)
             ActionChip(
               avatar: Icon(m.icon, size: 18, color: m.color),
-              label: Text(context.isAr ? m.ar : m.en),
+              label: Text(ar ? m.ar : m.en),
               onPressed: () {
                 _open.add('mood:${m.id}');
                 _setQuery((_moodWords[m.id] ?? [m.ar]).first, history: false);
@@ -806,16 +815,16 @@ class _QuranSearchScreenState extends State<QuranSearchScreen> {
             ),
         ]),
         const SizedBox(height: 18),
-        Text(context.qt('مواضيع', 'Topics'), style: const TextStyle(fontWeight: FontWeight.bold)),
+        Text(l10n.searchTopicsTitle, style: const TextStyle(fontWeight: FontWeight.bold)),
         const SizedBox(height: 6),
         Wrap(spacing: 8, runSpacing: 6, children: [
-          for (final t in QuranTopics.all) ActionChip(label: Text(context.isAr ? t.ar : t.en), onPressed: () => _setQuery(t.ar)),
+          for (final t in QuranTopics.all) ActionChip(label: Text(ar ? t.ar : t.en), onPressed: () => _setQuery(t.ar)),
         ]),
         const SizedBox(height: 18),
         ListTile(
           leading: const Icon(Icons.mic_rounded),
-          title: Text(context.qt('فاكر جزء من آية؟ اتلُه بصوتك', 'Remember part of an ayah? Recite it')),
-          subtitle: Text(context.qt('نقترح عليك أقرب الآيات', 'We suggest the closest ayahs')),
+          title: Text(l10n.searchVoiceTileTitle),
+          subtitle: Text(l10n.searchVoiceTileSub),
           onTap: _voiceSearch,
           shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
         ),
@@ -868,6 +877,7 @@ class _MicConsentSheetState extends State<_MicConsentSheet> {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final isDark = Theme.of(context).brightness == Brightness.dark;
     final sheetBg = isDark ? AppColors.darkSurface : AppColors.lightBackground;
     final cardBg = isDark ? AppColors.darkElevatedSurface : AppColors.lightSurface;
@@ -1022,16 +1032,13 @@ class _MicConsentSheetState extends State<_MicConsentSheet> {
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      context.qt('البحث الصوتي في القرآن', 'Voice Search in the Quran'),
+                      l10n.micConsentTitle,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 18.5, fontWeight: FontWeight.w800, color: mainText),
                     ),
                     const SizedBox(height: 5),
                     Text(
-                      context.qt(
-                        'اتلُ جزءًا من الآية التي تتذكرها وسنصل إليها فورًا',
-                        'Recite part of an ayah you remember and find it instantly',
-                      ),
+                      l10n.micConsentSub,
                       textAlign: TextAlign.center,
                       style: TextStyle(fontSize: 13, height: 1.45, color: subText),
                     ),
@@ -1041,9 +1048,9 @@ class _MicConsentSheetState extends State<_MicConsentSheet> {
                       runSpacing: 6,
                       alignment: WrapAlignment.center,
                       children: [
-                        trustPill(Icons.lock_outline_rounded, context.qt('بدون تسجيل', 'No Recording')),
-                        trustPill(Icons.bolt_rounded, context.qt('بحث فوري', 'Instant')),
-                        trustPill(Icons.verified_user_outlined, context.qt('اختياري 100%', 'Optional')),
+                        trustPill(Icons.lock_outline_rounded, l10n.micPillNoRecord),
+                        trustPill(Icons.bolt_rounded, l10n.micPillInstant),
+                        trustPill(Icons.verified_user_outlined, l10n.micPillOptional),
                       ],
                     ),
                   ],
@@ -1064,31 +1071,22 @@ class _MicConsentSheetState extends State<_MicConsentSheet> {
                     infoRow(
                       icon: Icons.record_voice_over_rounded,
                       accent: primary,
-                      title: context.qt('تحويل الصوت إلى نص للبحث فقط', 'Speech-to-Text for Search Only'),
-                      subtitle: context.qt(
-                        'يُستخدم الميكروفون فقط لحظة ضغطك على زر البحث الصوتي.',
-                        'The microphone activates only when you tap voice search.',
-                      ),
+                      title: l10n.micRow1Title,
+                      subtitle: l10n.micRow1Sub,
                     ),
                     Divider(height: 1, indent: 64, color: divider),
                     infoRow(
                       icon: Icons.shield_outlined,
                       accent: gold,
-                      title: context.qt('خصوصيتك محفوظة بالكامل', 'Your Privacy Stays Protected'),
-                      subtitle: context.qt(
-                        'لا يُسجَّل صوتك ولا يُحفظ ولا يُرسل لأي خادم خاص ببُشرى.',
-                        'Your voice is never recorded, stored, or sent to Boshra servers.',
-                      ),
+                      title: l10n.micRow2Title,
+                      subtitle: l10n.micRow2Sub,
                     ),
                     Divider(height: 1, indent: 64, color: divider),
                     infoRow(
                       icon: Icons.tune_rounded,
                       accent: isDark ? AppColors.darkSuccess : AppColors.lightSuccess,
-                      title: context.qt('تحكم كامل في الصلاحية', 'Always Under Your Control'),
-                      subtitle: context.qt(
-                        'يمكنك إلغاء الإذن في أي وقت من إعدادات الهاتف.',
-                        'You can revoke microphone access anytime from device settings.',
-                      ),
+                      title: l10n.micRow3Title,
+                      subtitle: l10n.micRow3Sub,
                     ),
                   ],
                 ),
@@ -1110,10 +1108,7 @@ class _MicConsentSheetState extends State<_MicConsentSheet> {
                       const SizedBox(width: 8),
                       Expanded(
                         child: Text(
-                          context.qt(
-                            'تم رفض إذن الميكروفون سابقًا من النظام. يمكنك تفعيله من إعدادات التطبيق.',
-                            'Microphone access was previously denied. Enable it from app settings.',
-                          ),
+                          l10n.micPermDeniedBanner,
                           style: TextStyle(fontSize: 12.5, height: 1.4, color: mainText),
                         ),
                       ),
@@ -1123,10 +1118,7 @@ class _MicConsentSheetState extends State<_MicConsentSheet> {
               ] else if (_deniedOnce) ...[
                 const SizedBox(height: 10),
                 Text(
-                  context.qt(
-                    'لم يتم منح الصلاحية. يمكنك المحاولة مجددًا أو استخدام البحث الكتابي.',
-                    'Permission was not granted. You can try again or use text search.',
-                  ),
+                  l10n.micDeniedOnceNote,
                   textAlign: TextAlign.center,
                   style: TextStyle(fontSize: 12.5, color: errColor, fontWeight: FontWeight.w600),
                 ),
@@ -1188,8 +1180,8 @@ class _MicConsentSheetState extends State<_MicConsentSheet> {
                                   const SizedBox(width: 8),
                                   Text(
                                     permDenied
-                                        ? context.qt('فتح إعدادات التطبيق', 'Open App Settings')
-                                        : context.qt('موافق، تفعيل البحث الصوتي', 'Allow Voice Search'),
+                                        ? l10n.micOpenSettingsBtn
+                                        : l10n.micAllowBtn,
                                     style: const TextStyle(
                                       color: Colors.white,
                                       fontSize: 15,
@@ -1208,7 +1200,7 @@ class _MicConsentSheetState extends State<_MicConsentSheet> {
                 onPressed: () => Navigator.pop(context, false),
                 style: TextButton.styleFrom(foregroundColor: subText),
                 child: Text(
-                  context.qt('ليس الآن', 'Not Now'),
+                  l10n.notNowAction,
                   style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w600),
                 ),
               ),
@@ -1243,7 +1235,7 @@ class _VoiceSheetState extends State<_VoiceSheet> {
     final ok = await _v.init();
     if (!mounted) return;
     if (!ok) {
-      setState(() => _err = context.qt('التعرف على الصوت غير متاح على هذا الجهاز أو لم تُمنح صلاحية الميكروفون.', 'Speech recognition is unavailable or the microphone permission was denied.'));
+      setState(() => _err = AppLocalizations.of(context)!.voiceUnavailableErr);
       return;
     }
     await _v.start(
@@ -1267,11 +1259,12 @@ class _VoiceSheetState extends State<_VoiceSheet> {
   @override
   Widget build(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     final scale = ((_level + 2) / 12).clamp(0.0, 1.0);
     return Padding(
       padding: const EdgeInsets.all(24),
       child: Column(mainAxisSize: MainAxisSize.min, children: [
-        Text(context.qt('اتلُ الآية التي تتذكرها', 'Recite the ayah you remember'), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
+        Text(l10n.voiceRecitePrompt, style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold)),
         const SizedBox(height: 20),
         if (_err != null)
           Text(_err!, textAlign: TextAlign.center, style: TextStyle(color: cs.error))
@@ -1284,12 +1277,12 @@ class _VoiceSheetState extends State<_VoiceSheet> {
             child: Icon(Icons.mic_rounded, size: 40, color: cs.primary),
           ),
           const SizedBox(height: 16),
-          Text(_words.isEmpty ? context.qt('أنا أستمع…', 'Listening…') : _words,
+          Text(_words.isEmpty ? l10n.voiceListening : _words,
               textAlign: TextAlign.center, style: const TextStyle(fontFamily: 'AmiriQuran', fontSize: 22, height: 1.8)),
         ],
         const SizedBox(height: 16),
         Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-          TextButton(onPressed: () => Navigator.pop(context), child: Text(context.qt('إلغاء', 'Cancel'))),
+          TextButton(onPressed: () => Navigator.pop(context), child: Text(l10n.cancel)),
           const SizedBox(width: 12),
           if (_err == null)
             FilledButton(
@@ -1297,7 +1290,7 @@ class _VoiceSheetState extends State<_VoiceSheet> {
                 await _v.stop();
                 if (context.mounted) Navigator.pop(context, _words);
               },
-              child: Text(context.qt('تم', 'Done')),
+              child: Text(l10n.doneAction),
             ),
         ]),
       ]),

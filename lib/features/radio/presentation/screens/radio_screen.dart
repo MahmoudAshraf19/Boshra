@@ -1,8 +1,13 @@
+import 'dart:ui' show FontFeature;
+
 import '../../../../core/error/error_handler.dart';
 import 'package:flutter/material.dart';
-import 'package:provider/provider.dart';
 import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 import '../providers/radio_provider.dart';
+import '../widgets/radio_image.dart';
+import '../widgets/radio_sheets.dart';
+import '../../data/radio_catalog.dart';
 import '../../../../core/theme/app_colors.dart';
 import '../../../../l10n/app_localizations.dart';
 
@@ -22,70 +27,12 @@ class _RadioScreenState extends State<RadioScreen> {
     });
   }
 
-  void _showRadioList(BuildContext context, RadioProvider provider) {
-    showModalBottomSheet(
-      context: context,
-      backgroundColor: Colors.transparent,
-      builder: (context) {
-        return Material(
-          color: Theme.of(context).scaffoldBackgroundColor,
-          borderRadius: const BorderRadius.vertical(top: Radius.circular(24)),
-          child: Column(
-            children: [
-              const SizedBox(height: 12),
-              Container(width: 40, height: 5, decoration: BoxDecoration(color: Colors.grey.withOpacity(0.3), borderRadius: BorderRadius.circular(10))),
-              const SizedBox(height: 16),
-              Text(
-                AppLocalizations.of(context)!.quranRadio,
-                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
-              ),
-              const SizedBox(height: 16),
-              Expanded(
-                child: ListView.builder(
-                  itemCount: provider.radios.length,
-                  itemBuilder: (context, index) {
-                    final radio = provider.radios[index];
-                    final isSelected = provider.selectedRadio?.id == radio.id;
-                    return ListTile(
-                      leading: ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: Image.network(
-                          radio.img,
-                          width: 50,
-                          height: 50,
-                          fit: BoxFit.cover,
-                          errorBuilder: (_, __, ___) => const Icon(Icons.radio),
-                        ),
-                      ),
-                      title: Text(
-                        radio.name,
-                        style: TextStyle(
-                          fontWeight: isSelected ? FontWeight.bold : FontWeight.normal,
-                          color: isSelected ? AppColors.lightGoldenAccent : null,
-                        ),
-                      ),
-                      trailing: isSelected && provider.isPlaying
-                          ? const Icon(Icons.equalizer, color: AppColors.lightGoldenAccent)
-                          : null,
-                      onTap: () {
-                        provider.playSpecificRadio(radio);
-                        Navigator.pop(context);
-                      },
-                    );
-                  },
-                ),
-              ),
-            ],
-          ),
-        );
-      },
-    );
-  }
-
   @override
   Widget build(BuildContext context) {
     final provider = context.watch<RadioProvider>();
-    final isAr = AppLocalizations.of(context)!.localeName == 'ar';
+    final l10n = AppLocalizations.of(context)!;
+    final radio = provider.selectedRadio;
+    final compact = MediaQuery.of(context).size.height < 680;
 
     return Scaffold(
       backgroundColor: Colors.black, // fallback
@@ -107,55 +54,77 @@ class _RadioScreenState extends State<RadioScreen> {
                   begin: Alignment.topCenter,
                   end: Alignment.bottomCenter,
                   colors: [
-                    Colors.black.withOpacity(0.3),
-                    Colors.black.withOpacity(0.6),
-                    Colors.black.withOpacity(0.8),
+                    Colors.black.withValues(alpha: 0.3),
+                    Colors.black.withValues(alpha: 0.6),
+                    Colors.black.withValues(alpha: 0.8),
                   ],
                 ),
               ),
             ),
           ),
-          
+
           SafeArea(
             child: Column(
               children: [
-                // Top padding instead of AppBar
                 const SizedBox(height: 16),
-                
+
                 if (provider.isLoading)
                   const Expanded(child: Center(child: CircularProgressIndicator(color: AppColors.lightGoldenAccent)))
                 else if (provider.error != null)
                   Expanded(child: ErrorRetryView(message: AppLocalizations.of(context)!.radioLoadFailed, onRetry: provider.retryLoad))
-                else if (provider.selectedRadio != null) ...[
-                  // Spacer to push content down
-                  const Spacer(flex: 3),
-                  
-                  // Radio Name
+                else if (radio != null) ...[
+                  const Spacer(flex: 2),
+
+                  // Artwork (disk-cached; falls back to a calm placeholder)
+                  RadioImage(
+                    url: radio.img,
+                    name: radio.name,
+                    size: compact ? 96 : 148,
+                    radius: 28,
+                  ),
+                  SizedBox(height: compact ? 14 : 22),
+
+                  // Radio name + favourite
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 24.0),
-                    child: Text(
-                      provider.selectedRadio!.name,
-                      style: const TextStyle(
-                        fontSize: 28,
-                        fontWeight: FontWeight.bold,
-                        color: Colors.white,
-                        fontFamily: 'AmiriQuran',
-                      ),
-                      textAlign: TextAlign.center,
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: Text(
+                            radio.name,
+                            style: const TextStyle(
+                              fontSize: 26,
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                              fontFamily: 'AmiriQuran',
+                            ),
+                            textAlign: TextAlign.center,
+                          ),
+                        ),
+                        IconButton(
+                          tooltip: provider.isFavorite(radio) ? l10n.radioRemoveFavorite : l10n.radioAddFavorite,
+                          icon: Icon(
+                            provider.isFavorite(radio) ? Icons.favorite_rounded : Icons.favorite_border_rounded,
+                            color: AppColors.lightGoldenAccent,
+                          ),
+                          onPressed: () {
+                            HapticFeedback.lightImpact();
+                            provider.toggleFavorite(radio);
+                          },
+                        ),
+                      ],
                     ),
                   ),
-                  const SizedBox(height: 8),
+                  const SizedBox(height: 4),
                   // Subtitle
                   Text(
-                    isAr ? 'القرآن الكريم - بث مباشر' : 'Holy Quran - Live Stream',
-                    style: const TextStyle(
-                      fontSize: 16,
-                      color: Colors.white70,
-                    ),
+                    '${radioKindLabel(l10n, RadioCatalog.kindOf(radio))} - ${l10n.radioLiveStream}',
+                    style: const TextStyle(fontSize: 15, color: Colors.white70),
                   ),
-                  
+
                   const Spacer(flex: 2),
-                  
+
                   // Progress Bar & Live Status
                   Padding(
                     padding: const EdgeInsets.symmetric(horizontal: 32.0),
@@ -163,7 +132,7 @@ class _RadioScreenState extends State<RadioScreen> {
                       crossAxisAlignment: CrossAxisAlignment.end,
                       children: [
                         Text(
-                          isAr ? 'مباشر' : 'LIVE',
+                          l10n.radioLiveBadge,
                           style: const TextStyle(
                             color: AppColors.lightGoldenAccent,
                             fontWeight: FontWeight.bold,
@@ -177,7 +146,7 @@ class _RadioScreenState extends State<RadioScreen> {
                             thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 6),
                             overlayShape: const RoundSliderOverlayShape(overlayRadius: 14),
                             activeTrackColor: AppColors.lightGoldenAccent,
-                            inactiveTrackColor: Colors.white.withOpacity(0.2),
+                            inactiveTrackColor: Colors.white.withValues(alpha: 0.2),
                             thumbColor: AppColors.lightGoldenAccent,
                           ),
                           child: Slider(
@@ -188,31 +157,22 @@ class _RadioScreenState extends State<RadioScreen> {
                       ],
                     ),
                   ),
-                  
-                  const SizedBox(height: 32),
-                  
+
+                  SizedBox(height: compact ? 16 : 28),
+
                   // Main Audio Controls
                   Row(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      // Previous
                       IconButton(
                         iconSize: 40,
                         icon: const Icon(Icons.skip_previous_rounded, color: Colors.white),
                         onPressed: () => provider.previousRadio(),
                       ),
                       const SizedBox(width: 24),
-                      // Play/Pause Big Button with real Buffering Indicator
+                      // Play/Pause with a real buffering indicator
                       GestureDetector(
-                        onTap: provider.isBuffering
-                            ? null
-                            : () {
-                                if (provider.isPlaying) {
-                                  provider.togglePlayPause();
-                                } else {
-                                  provider.playSelectedRadio();
-                                }
-                              },
+                        onTap: provider.isBuffering ? null : () => provider.togglePlayPause(),
                         child: Container(
                           width: 80,
                           height: 80,
@@ -229,14 +189,13 @@ class _RadioScreenState extends State<RadioScreen> {
                                   ),
                                 )
                               : Icon(
-                                  provider.isPlaying ? Icons.pause_rounded : Icons.play_arrow_rounded,
+                                  provider.isActive ? Icons.pause_rounded : Icons.play_arrow_rounded,
                                   size: 48,
                                   color: const Color(0xFF283618), // Dark olive color
                                 ),
                         ),
                       ),
                       const SizedBox(width: 24),
-                      // Next
                       IconButton(
                         iconSize: 40,
                         icon: const Icon(Icons.skip_next_rounded, color: Colors.white),
@@ -244,63 +203,19 @@ class _RadioScreenState extends State<RadioScreen> {
                       ),
                     ],
                   ),
-                  if (provider.playbackError != null) ...[
-                    const SizedBox(height: 16),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 24),
-                      child: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          const Icon(Icons.wifi_off_rounded, color: AppColors.lightGoldenAccent, size: 18),
-                          const SizedBox(width: 8),
-                          Flexible(
-                            child: Text(
-                              AppLocalizations.of(context)!.radioLoadFailed,
-                              style: const TextStyle(color: Colors.white70, fontSize: 13),
-                            ),
-                          ),
-                          const SizedBox(width: 8),
-                          TextButton(
-                            onPressed: () => provider.playSelectedRadio(),
-                            child: Text(
-                              AppLocalizations.of(context)!.tafsirRetry,
-                              style: const TextStyle(
-                                color: AppColors.lightGoldenAccent,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                  
-                  const Spacer(flex: 2),
-                  
-                  // Bottom Row: Volume & Playlist
+
+                  // Status line: reconnecting / paused for the Adhan / error
+                  _StatusLine(provider: provider, l10n: l10n),
+
+                  const Spacer(flex: 1),
+
+                  // Bottom row: sleep timer · volume · stations
                   Padding(
-                    padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 32.0),
+                    padding: const EdgeInsets.symmetric(horizontal: 12.0, vertical: 24.0),
                     child: Row(
                       children: [
-                        // Background Play info (audio service already keeps playing in background)
-                        IconButton(
-                          icon: const Icon(Icons.lock_clock, color: Colors.white70, size: 24),
-                          tooltip: isAr ? 'تشغيل في الخلفية' : 'Play in Background',
-                          onPressed: () {
-                            ScaffoldMessenger.of(context).hideCurrentSnackBar();
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              SnackBar(
-                                content: Text(
-                                  isAr
-                                      ? 'يمكنك متابعة التصفح أو قفل الشاشة وستستمر الإذاعة في الخلفية'
-                                      : 'You can switch apps or lock your screen; radio continues in the background',
-                                ),
-                                backgroundColor: AppColors.lightGoldenAccent,
-                              ),
-                            );
-                          },
-                        ),
-                        const SizedBox(width: 8),
+                        _SleepButton(provider: provider),
+                        const SizedBox(width: 4),
                         const Icon(Icons.volume_up_rounded, color: Colors.white, size: 24),
                         Expanded(
                           child: SliderTheme(
@@ -314,12 +229,14 @@ class _RadioScreenState extends State<RadioScreen> {
                             child: Slider(
                               value: provider.volume,
                               onChanged: (val) => provider.setVolume(val),
+                              onChangeEnd: (_) => provider.commitVolume(),
                             ),
                           ),
                         ),
                         IconButton(
+                          tooltip: l10n.radioStationsTitle,
                           icon: const Icon(Icons.queue_music_rounded, color: Colors.white, size: 28),
-                          onPressed: () => _showRadioList(context, provider),
+                          onPressed: () => showRadioListSheet(context),
                         ),
                       ],
                     ),
@@ -332,4 +249,104 @@ class _RadioScreenState extends State<RadioScreen> {
       ),
     );
   }
+}
+
+/// Moon button: opens the sleep-timer sheet; shows the countdown while a timer is running.
+class _SleepButton extends StatelessWidget {
+  final RadioProvider provider;
+  const _SleepButton({required this.provider});
+
+  @override
+  Widget build(BuildContext context) {
+    return ValueListenableBuilder<Duration?>(
+      valueListenable: provider.sleepRemaining,
+      builder: (context, left, _) {
+        final active = left != null;
+        return InkWell(
+          borderRadius: BorderRadius.circular(20),
+          onTap: () => showRadioSleepSheet(context),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 8),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                Icon(
+                  active ? Icons.bedtime_rounded : Icons.bedtime_outlined,
+                  color: active ? AppColors.lightGoldenAccent : Colors.white70,
+                  size: 24,
+                ),
+                if (active) ...[
+                  const SizedBox(width: 6),
+                  Text(
+                    formatRadioDuration(left),
+                    style: const TextStyle(
+                      color: AppColors.lightGoldenAccent,
+                      fontSize: 12,
+                      fontWeight: FontWeight.bold,
+                      fontFeatures: [FontFeature.tabularFigures()],
+                    ),
+                  ),
+                ],
+              ],
+            ),
+          ),
+        );
+      },
+    );
+  }
+}
+
+class _StatusLine extends StatelessWidget {
+  final RadioProvider provider;
+  final AppLocalizations l10n;
+  const _StatusLine({required this.provider, required this.l10n});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget? child;
+    if (provider.pausedForAdhan) {
+      child = _line(const Icon(Icons.mosque_rounded, color: AppColors.lightGoldenAccent, size: 18), l10n.radioAdhanPaused);
+    } else if (provider.reconnecting) {
+      child = _line(
+        const SizedBox(
+          width: 16,
+          height: 16,
+          child: CircularProgressIndicator(strokeWidth: 2, color: AppColors.lightGoldenAccent),
+        ),
+        l10n.radioReconnecting,
+      );
+    } else if (provider.playbackError != null) {
+      child = Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          const Icon(Icons.wifi_off_rounded, color: AppColors.lightGoldenAccent, size: 18),
+          const SizedBox(width: 8),
+          Flexible(
+            child: Text(l10n.radioPlaybackFailed, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+          ),
+          const SizedBox(width: 8),
+          TextButton(
+            onPressed: () => provider.playSelectedRadio(),
+            child: Text(
+              l10n.tafsirRetry,
+              style: const TextStyle(color: AppColors.lightGoldenAccent, fontWeight: FontWeight.bold),
+            ),
+          ),
+        ],
+      );
+    }
+    return Padding(
+      padding: const EdgeInsets.only(top: 16, left: 24, right: 24),
+      child: SizedBox(height: 36, child: child == null ? null : Center(child: child)),
+    );
+  }
+
+  Widget _line(Widget leading, String text) => Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          leading,
+          const SizedBox(width: 8),
+          Flexible(child: Text(text, style: const TextStyle(color: Colors.white70, fontSize: 13))),
+        ],
+      );
 }

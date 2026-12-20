@@ -251,6 +251,56 @@ class TafsirApiService {
             alQuranCloudKey: 'it.piccardo',
           ),
         ],
+      'id' => [
+          const TafsirEditionInfo(
+            id: 'id.indonesian',
+            displayName: 'Kementerian Agama RI',
+            author: 'Kementerian Agama Republik Indonesia',
+            isTranslation: true,
+            alQuranCloudKey: 'id.indonesian',
+          ),
+          const TafsirEditionInfo(
+            id: 'id.jalalayn',
+            displayName: 'Tafsir Jalalayn (Indonesia)',
+            author: 'Jalaluddin al-Mahalli & as-Suyuthi',
+            isTranslation: false,
+            alQuranCloudKey: 'id.jalalayn',
+          ),
+        ],
+      'tr' => [
+          const TafsirEditionInfo(
+            id: 'tr.diyanet',
+            displayName: 'Diyanet İşleri Meali',
+            author: 'Diyanet İşleri Başkanlığı',
+            isTranslation: true,
+            alQuranCloudKey: 'tr.diyanet',
+          ),
+          const TafsirEditionInfo(
+            id: 'tr.yazir',
+            displayName: 'Elmalılı Hamdi Yazır',
+            author: 'Elmalılı M. Hamdi Yazır',
+            isTranslation: true,
+            alQuranCloudKey: 'tr.yazir',
+          ),
+        ],
+      'bn' => [
+          const TafsirEditionInfo(
+            id: 'bn.bengali',
+            displayName: 'মুহিউদ্দীন খান',
+            author: 'মাওলানা মুহিউদ্দীন খান',
+            isTranslation: true,
+            alQuranCloudKey: 'bn.bengali',
+          ),
+        ],
+      'de' => [
+          const TafsirEditionInfo(
+            id: 'de.bubenheim',
+            displayName: 'Bubenheim & Elyas',
+            author: 'A. S. F. Bubenheim & N. Elyas',
+            isTranslation: true,
+            alQuranCloudKey: 'de.bubenheim',
+          ),
+        ],
       _ => [
           const TafsirEditionInfo(
             id: 'en.sahih',

@@ -1,0 +1,8 @@
+// Merge these into your existing rules.
+match /market/season { allow read: if true; }
+match /friday/{week}/votes/{uid} {
+  allow read: if request.auth != null;
+  allow create: if request.auth.uid == uid
+    && request.resource.data.keys().hasOnly(['c'])
+    && request.resource.data.c in [0, 1, 2];
+}

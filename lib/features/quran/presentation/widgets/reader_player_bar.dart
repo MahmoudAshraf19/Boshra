@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/playback/reader_playback.dart';
-import '../../data/quran_i18n.dart';
 import '../../data/quran_text_source.dart';
 import '../../data/reader_settings.dart';
 
@@ -19,8 +20,10 @@ class ReaderPlayerBar extends StatelessWidget {
         final cur = pb.current.value;
         if (cur == null && !pb.loading.value) return const SizedBox.shrink();
         final p = ReaderSettings.paletteOf(context);
-        final ar = context.isAr;
-        final surahName = cur == null ? '' : (ar ? QuranTextSource.meta(cur.surah).name : QuranTextSource.meta(cur.surah).englishName);
+        final l10n = AppLocalizations.of(context)!;
+        final lang = Localizations.localeOf(context).languageCode;
+        final isRtl = AppLocaleUtils.isRtlCode(lang);
+        final surahName = cur == null ? '' : (isRtl ? QuranTextSource.meta(cur.surah).name : QuranTextSource.meta(cur.surah).englishName);
         final bg = p.dark ? Color.alphaBlend(Colors.white.withValues(alpha: 0.08), p.bg) : Color.alphaBlend(p.accent.withValues(alpha: 0.10), Colors.white);
 
         return SafeArea(
@@ -41,8 +44,8 @@ class ReaderPlayerBar extends StatelessWidget {
                     Expanded(
                       child: Text(
                         cur == null
-                            ? context.qt('جارٍ التحميل…', 'Loading…')
-                            : '$surahName · ${context.qt('آية', 'Ayah')} ${qNum(cur.ayah, ar)}',
+                            ? l10n.loadingEllipsis
+                            : '$surahName · ${l10n.ayahLabel} ${AppLocaleUtils.formatDigits(cur.ayah, lang)}',
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: TextStyle(fontWeight: FontWeight.bold, color: p.fg, fontSize: 14),
@@ -51,7 +54,7 @@ class ReaderPlayerBar extends StatelessWidget {
                     _SleepChip(pb: pb, p: p),
                     IconButton(
                       visualDensity: VisualDensity.compact,
-                      tooltip: context.qt('إيقاف', 'Stop'),
+                      tooltip: l10n.stopAction,
                       icon: Icon(Icons.close_rounded, color: p.muted),
                       onPressed: pb.stop,
                     ),
@@ -60,7 +63,7 @@ class ReaderPlayerBar extends StatelessWidget {
                     ValueListenableBuilder<bool>(
                       valueListenable: pb.follow,
                       builder: (_, f, __) => IconButton(
-                        tooltip: context.qt('تابع التلاوة', 'Follow along'),
+                        tooltip: l10n.readerFollowAlongTip,
                         icon: Icon(f ? Icons.my_location_rounded : Icons.location_disabled_rounded,
                             color: f ? p.accent : p.muted),
                         onPressed: () => pb.setFollow(!f),
@@ -121,10 +124,11 @@ class _RepeatButton extends StatelessWidget {
     return AnimatedBuilder(
       animation: Listenable.merge([pb.repeatEach, pb.loopSurah, pb.autoNextSurah]),
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context)!;
         final on = pb.repeatEach.value != 1 || pb.loopSurah.value || pb.autoNextSurah.value;
         final n = pb.repeatEach.value;
         return IconButton(
-          tooltip: context.qt('التكرار', 'Repeat'),
+          tooltip: l10n.readerRepeatTip,
           icon: Stack(clipBehavior: Clip.none, children: [
             Icon(n == 1 ? Icons.repeat_rounded : Icons.repeat_one_rounded, color: on ? p.accent : p.muted),
             if (n >= 2 || n == 0)
@@ -150,6 +154,7 @@ class _RepeatButton extends StatelessWidget {
         animation: Listenable.merge([pb.repeatEach, pb.loopSurah, pb.autoNextSurah]),
         builder: (ctx, _) {
           final cs = Theme.of(ctx).colorScheme;
+          final l10n = AppLocalizations.of(ctx)!;
           Widget chip(int v, String label) => ChoiceChip(
                 label: Text(label),
                 selected: pb.repeatEach.value == v,
@@ -158,29 +163,29 @@ class _RepeatButton extends StatelessWidget {
           return Padding(
             padding: const EdgeInsets.fromLTRB(20, 0, 20, 20),
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(ctx.qt('تكرار كل آية', 'Repeat each ayah'),
+              Text(l10n.readerRepeatEachAyah,
                   style: TextStyle(fontWeight: FontWeight.bold, fontSize: 16, color: cs.onSurface)),
               const SizedBox(height: 4),
-              Text(ctx.qt('مفيد جدًا في الحفظ والمراجعة.', 'Great for memorising and reviewing.'),
+              Text(l10n.readerRepeatEachSub,
                   style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12)),
               const SizedBox(height: 10),
               Wrap(spacing: 8, children: [
-                chip(1, ctx.qt('بدون', 'Off')),
+                chip(1, l10n.readerRepeatOff),
                 chip(2, '×2'),
                 chip(3, '×3'),
                 chip(5, '×5'),
-                chip(0, ctx.qt('مستمر ∞', 'Endless ∞')),
+                chip(0, l10n.readerRepeatEndless),
               ]),
               const SizedBox(height: 8),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(ctx.qt('إعادة السورة', 'Loop the surah')),
+                title: Text(l10n.readerLoopSurah),
                 value: pb.loopSurah.value,
                 onChanged: pb.setLoopSurah,
               ),
               SwitchListTile(
                 contentPadding: EdgeInsets.zero,
-                title: Text(ctx.qt('الانتقال تلقائيًا للسورة التالية', 'Continue to the next surah')),
+                title: Text(l10n.readerAutoNextSurah),
                 value: pb.autoNextSurah.value,
                 onChanged: pb.setAutoNextSurah,
               ),
@@ -208,6 +213,7 @@ class _SleepChip extends StatelessWidget {
     return AnimatedBuilder(
       animation: Listenable.merge([pb.sleepLeft, pb.sleepAtSurahEnd]),
       builder: (context, _) {
+        final l10n = AppLocalizations.of(context)!;
         final left = pb.sleepLeft.value;
         final atEnd = pb.sleepAtSurahEnd.value;
         final on = left != null || atEnd;
@@ -216,7 +222,7 @@ class _SleepChip extends StatelessWidget {
           onPressed: () => _showSleepSheet(context),
           icon: Icon(Icons.bedtime_rounded, size: 18, color: on ? p.accent : p.muted),
           label: Text(
-            left != null ? _fmt(left) : (atEnd ? context.qt('نهاية السورة', 'End of surah') : context.qt('نوم', 'Sleep')),
+            left != null ? _fmt(left) : (atEnd ? l10n.readerEndOfSurah : l10n.readerSleepChip),
             style: TextStyle(fontSize: 12, color: on ? p.accent : p.muted),
           ),
         );
@@ -230,7 +236,8 @@ class _SleepChip extends StatelessWidget {
       useSafeArea: true,
       showDragHandle: true,
       builder: (ctx) {
-        final ar = ctx.isAr;
+        final l10n = AppLocalizations.of(ctx)!;
+        final lang = Localizations.localeOf(ctx).languageCode;
         Widget tile(String label, VoidCallback onTap, {IconData icon = Icons.timer_outlined}) => ListTile(
               leading: Icon(icon),
               title: Text(label),
@@ -245,16 +252,16 @@ class _SleepChip extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(20, 0, 20, 8),
               child: Align(
                 alignment: AlignmentDirectional.centerStart,
-                child: Text(ctx.qt('مؤقّت النوم', 'Sleep timer'),
+                child: Text(l10n.radioSleepTitle,
                     style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 16)),
               ),
             ),
             for (final m in const [10, 15, 30, 45, 60])
-              tile(ar ? '${qNum(m, true)} دقيقة' : '$m minutes', () => pb.setSleep(Duration(minutes: m))),
-            tile(ctx.qt('عند نهاية السورة', 'At the end of the surah'),
+              tile(l10n.radioSleepMinutes(AppLocaleUtils.formatDigits(m, lang)), () => pb.setSleep(Duration(minutes: m))),
+            tile(l10n.readerAtEndOfSurah,
                 () => pb.setSleep(null, atSurahEnd: true),
                 icon: Icons.flag_outlined),
-            tile(ctx.qt('إلغاء المؤقّت', 'Turn off'), () => pb.setSleep(null), icon: Icons.timer_off_outlined),
+            tile(l10n.radioSleepCancel, () => pb.setSleep(null), icon: Icons.timer_off_outlined),
             const SizedBox(height: 8),
           ]),
         );

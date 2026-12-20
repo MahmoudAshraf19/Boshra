@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_markdown/flutter_markdown.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
-import 'package:boshra/features/quran/data/quran_i18n.dart';
 import 'package:boshra/l10n/app_localizations.dart';
 import '../../../../core/providers/locale_provider.dart';
 import '../../../post/data/post_store.dart';
@@ -272,7 +271,7 @@ class TermsScreen extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        context.qt('أي استفسار بخصوص الشروط؟', 'Have questions about these terms?'),
+                        l10n.termsQuestionsPrompt,
                         style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 14),
                       ),
                       const SizedBox(height: 2),
@@ -290,7 +289,7 @@ class TermsScreen extends StatelessWidget {
                       await launchUrl(uri);
                     }
                   },
-                  child: Text(context.qt('مراسلة', 'Email')),
+                  child: Text(l10n.emailAction),
                 ),
               ],
             ),

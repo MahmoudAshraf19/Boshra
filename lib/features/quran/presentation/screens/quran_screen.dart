@@ -5,7 +5,6 @@ import '../../../../core/error/error_handler.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../data/models/quran_models.dart';
 import '../../data/playback/reader_playback.dart';
-import '../../data/quran_i18n.dart';
 import '../../data/quran_text_source.dart';
 import '../../data/repositories/quran_repository.dart';
 import '../../data/reader_settings.dart';
@@ -87,8 +86,7 @@ class _QuranScreenState extends State<QuranScreen> {
       _lastSajdaGlobal = cur.global;
       AppFeedback.message(
           context,
-          context.qt('۩ موضع سجدة تلاوة — يُستحب السجود عند سماعها.',
-              '۩ A place of prostration — it is recommended to prostrate when hearing it.'));
+          AppLocalizations.of(context)!.quranSajdaToast);
     }
   }
   
@@ -179,7 +177,7 @@ class _QuranScreenState extends State<QuranScreen> {
         leading: reading
             ? IconButton(
                 icon: Icon(Icons.arrow_back_ios_new_rounded, color: fg),
-                tooltip: context.qt('إغلاق السورة', 'Close Surah'),
+                tooltip: l10n.quranCloseSurahTip,
                 onPressed: _closeSurah,
               )
             : Builder(
@@ -213,14 +211,14 @@ class _QuranScreenState extends State<QuranScreen> {
         actions: [
           IconButton(
             icon: Icon(Icons.search_rounded, color: fg),
-            tooltip: context.qt('بحث في القرآن', 'Search the Quran'),
+            tooltip: l10n.quranSearchTip,
             onPressed: () => Navigator.of(context).push(MaterialPageRoute(builder: (_) => const QuranSearchScreen())),
           ),
           if (reading) ...[
             Builder(
               builder: (context) => IconButton(
                 icon: Icon(Icons.menu_book_rounded, color: fg),
-                tooltip: context.qt('قائمة السور', 'Surahs list'),
+                tooltip: l10n.quranSurahsListTip,
                 onPressed: () => Scaffold.of(context).openDrawer(),
               ),
             ),
@@ -262,7 +260,7 @@ class _QuranScreenState extends State<QuranScreen> {
                     color: pal.headerBg.withValues(alpha: 0.85),
                     shape: const CircleBorder(),
                     child: IconButton(
-                      tooltip: context.qt('إظهار الشريط', 'Show bars'),
+                      tooltip: l10n.quranShowBarsTip,
                       icon: Icon(Icons.visibility_rounded, color: pal.headerFg),
                       onPressed: () => ReaderSettings.focus.value = false,
                     ),
@@ -438,6 +436,7 @@ class _QuranScreenState extends State<QuranScreen> {
   /// Entry points to the new Quran features.
   Widget _featureGrid(BuildContext context) {
     final cs = Theme.of(context).colorScheme;
+    final l10n = AppLocalizations.of(context)!;
     Widget card(IconData icon, String title, String sub, Widget Function() page) => Expanded(
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
@@ -475,7 +474,7 @@ class _QuranScreenState extends State<QuranScreen> {
               Icon(Icons.search_rounded, color: cs.primary),
               const SizedBox(width: 10),
               Expanded(
-                child: Text(context.qt('ابحث بكلمة، أو آية، أو موضوع، أو بصوتك…', 'Search by word, ayah, topic, or voice…'),
+                child: Text(l10n.quranSearchBarPlaceholder,
                     style: TextStyle(color: cs.onSurfaceVariant)),
               ),
               Icon(Icons.mic_rounded, color: cs.primary),
@@ -484,19 +483,19 @@ class _QuranScreenState extends State<QuranScreen> {
         ),
         const SizedBox(height: 12),
         Row(children: [
-          card(Icons.auto_stories_rounded, context.qt('خطة الختمة', 'Khatma plan'),
-              context.qt('ورد يومي يناسبك', 'A daily wird that fits you'), () => const KhatmaScreen()),
+          card(Icons.auto_stories_rounded, l10n.khatmaPlanTitle,
+              l10n.quranCardKhatmaSub, () => const KhatmaScreen()),
           const SizedBox(width: 12),
-          card(Icons.bookmarks_rounded, context.qt('علاماتي', 'My marks'),
-              context.qt('علامات وتظليل وملاحظات', 'Bookmarks, highlights, notes'), () => const MarksScreen()),
+          card(Icons.bookmarks_rounded, l10n.marksScreenTitle,
+              l10n.quranCardMarksSub, () => const MarksScreen()),
         ]),
         const SizedBox(height: 12),
         Row(children: [
-          card(Icons.favorite_rounded, context.qt('آية لحالتك', 'Ayah for your mood'),
-              context.qt('آيات تناسب ما تشعر به', 'Ayahs that meet how you feel'), () => const MoodAyahScreen()),
+          card(Icons.favorite_rounded, l10n.moodAyahTitle,
+              l10n.quranCardMoodSub, () => const MoodAyahScreen()),
           const SizedBox(width: 12),
-          card(Icons.insights_rounded, context.qt('إحصائياتي', 'My statistics'),
-              context.qt('سنتك مع القرآن', 'Your year with the Quran'), () => const ReadingStatsScreen()),
+          card(Icons.insights_rounded, l10n.readingStatsTitle,
+              l10n.quranCardStatsSub, () => const ReadingStatsScreen()),
         ]),
       ]),
     );

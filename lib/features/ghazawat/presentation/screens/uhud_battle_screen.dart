@@ -5,6 +5,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 
+import 'package:boshra/core/utils/app_locale_utils.dart';
+import 'package:boshra/l10n/app_localizations.dart';
 import '../../data/badr_content.dart' show CaptionKind;
 import '../../data/uhud_content.dart';
 import '../../engine/badr_painter.dart' show BadrColors;
@@ -106,7 +108,9 @@ class _UhudBattleScreenState extends State<UhudBattleScreen> with SingleTickerPr
 
   @override
   Widget build(BuildContext context) {
-    final ar = Localizations.localeOf(context).languageCode == 'ar';
+    final lang = Localizations.localeOf(context).languageCode;
+    final ar = lang == 'ar';
+    final rtl = AppLocaleUtils.isRtlCode(lang);
     final mq = MediaQuery.of(context);
     final top = mq.padding.top + 112;
     final bottom = mq.padding.bottom + 236;
@@ -114,7 +118,7 @@ class _UhudBattleScreenState extends State<UhudBattleScreen> with SingleTickerPr
     return Scaffold(
       backgroundColor: BadrColors.bg0,
       body: Directionality(
-        textDirection: ar ? TextDirection.rtl : TextDirection.ltr,
+        textDirection: rtl ? TextDirection.rtl : TextDirection.ltr,
         child: Stack(
           children: [
             Positioned.fill(
@@ -182,6 +186,8 @@ class _TopHud extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
+    final rtl = Directionality.of(context) == TextDirection.rtl;
     final sim = UhudSim.instance;
     return Container(
       padding: EdgeInsets.fromLTRB(8, MediaQuery.of(context).padding.top + 4, 12, 10),
@@ -199,11 +205,11 @@ class _TopHud extends StatelessWidget {
             children: [
               IconButton(
                 onPressed: onBack,
-                icon: Icon(ar ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, color: Colors.white),
+                icon: Icon(rtl ? Icons.arrow_forward_rounded : Icons.arrow_back_rounded, color: Colors.white),
               ),
               Expanded(
                 child: Text(
-                  ar ? 'غزوة أُحُد' : 'The Battle of Uhud',
+                  l10n.ghazwaUhudName,
                   style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -215,7 +221,7 @@ class _TopHud extends StatelessWidget {
                   border: Border.all(color: BadrColors.gold.withAlpha(150)),
                 ),
                 child: Text(
-                  ar ? 'تجريبي' : 'Experimental',
+                  l10n.ghazawatExperimentalBadge,
                   style: const TextStyle(color: BadrColors.gold, fontSize: 11, fontWeight: FontWeight.w700),
                 ),
               ),
@@ -237,11 +243,11 @@ class _TopHud extends StatelessWidget {
                     Expanded(
                       child: _Side(
                         color: BadrColors.muslim,
-                        title: ar ? 'المسلمون' : 'Muslims',
+                        title: l10n.ghazwaMuslimsSide,
                         now: mNow,
                         total: kUMuslims,
                         chips: [
-                          if (mDead > 0) _chip(ar ? 'شهداء' : 'Martyrs', mDead, BadrColors.muslim),
+                          if (mDead > 0) _chip(l10n.ghazwaMartyrsLabel, mDead, BadrColors.muslim),
                         ],
                         visible: showM,
                       ),
@@ -250,11 +256,11 @@ class _TopHud extends StatelessWidget {
                     Expanded(
                       child: _Side(
                         color: BadrColors.quraysh,
-                        title: ar ? 'قريش' : 'Quraysh',
+                        title: l10n.ghazwaQurayshSide,
                         now: qNow,
                         total: kUQuraysh,
                         chips: [
-                          if (qDead > 0) _chip(ar ? 'قتلى' : 'Slain', qDead, BadrColors.quraysh),
+                          if (qDead > 0) _chip(l10n.ghazwaSlainLabel, qDead, BadrColors.quraysh),
                         ],
                         visible: showQ,
                       ),
@@ -358,6 +364,7 @@ class _Cards extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final l10n = AppLocalizations.of(context)!;
     final ch = UhudContent.chapterAt(t);
     final into = t - ch.start;
     // title card for the first ~3.2 s of each chapter (and the intro title)
@@ -381,7 +388,7 @@ class _Cards extends StatelessWidget {
                 children: [
                   if (ch.index > 0)
                     Text(
-                      ar ? 'المشهد ${ch.index}' : 'SCENE ${ch.index}',
+                      l10n.ghazwaSceneNum('${ch.index}'),
                       style: const TextStyle(color: BadrColors.gold, fontSize: 12, letterSpacing: 2, fontWeight: FontWeight.w700),
                     ),
                   const SizedBox(height: 4),
@@ -403,9 +410,7 @@ class _Cards extends StatelessWidget {
                   if (ch.index == 0) ...[
                     const SizedBox(height: 14),
                     Text(
-                      ar
-                          ? 'محاكاة تخيّلية — لا تُصوَّر فيها الذات الشريفة ولا الصحابة ولا الملائكة؛ الجنود نقاط، والنور رمز.'
-                          : 'An imaginary simulation — the Prophet ﷺ, the Companions and the angels are never depicted: soldiers are dots, light is a symbol.',
+                      l10n.ghazwaDisclaimer1,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white54, fontSize: 11.5, height: 1.5),
                     ),
@@ -428,29 +433,27 @@ class _Cards extends StatelessWidget {
                     const Icon(Icons.auto_awesome_rounded, color: BadrColors.gold, size: 30),
                     const SizedBox(height: 8),
                     Text(
-                      ar ? 'درسٌ لا يُنسى' : 'A lesson never forgotten',
+                      l10n.ghazwaUhudEndTitle,
                       style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.w800),
                     ),
                     const SizedBox(height: 18),
                     Row(
                       children: [
-                        Expanded(child: _stat('700', ar ? 'مسلم' : 'Muslims', BadrColors.muslim)),
-                        Expanded(child: _stat('3000', ar ? 'من قريش' : 'of Quraysh', BadrColors.quraysh)),
+                        Expanded(child: _stat('700', l10n.ghazwaMuslimsSide, BadrColors.muslim)),
+                        Expanded(child: _stat('3000', l10n.ghazwaQurayshSide, BadrColors.quraysh)),
                       ],
                     ),
                     const SizedBox(height: 12),
                     Row(
                       children: [
-                        Expanded(child: _stat('70', ar ? 'شهيدًا' : 'martyrs', BadrColors.muslim)),
-                        Expanded(child: _stat('22', ar ? 'قتيلًا من قريش' : 'Quraysh slain', BadrColors.quraysh)),
-                        Expanded(child: _stat('40', ar ? 'رامياً تركوا مواقعهم' : 'archers left their post', BadrColors.captive)),
+                        Expanded(child: _stat('70', l10n.ghazwaMartyrsLabel, BadrColors.muslim)),
+                        Expanded(child: _stat('22', l10n.ghazwaSlainLabel, BadrColors.quraysh)),
+                        Expanded(child: _stat('40', l10n.ghazwaUhudArchersStat, BadrColors.captive)),
                       ],
                     ),
                     const SizedBox(height: 14),
                     Text(
-                      ar
-                          ? 'الثبات على الأوامر يصنع النصر، ومخالفتها — ولو من أجل الغنيمة — تقلب الموازين. وتبقى أُحُد درسًا في الصبر والفداء.'
-                          : 'Holding to orders wins victories; abandoning them — even for spoils — turns the tide. Uhud remains a lesson in patience and devotion.',
+                      l10n.ghazwaUhudEndNote,
                       textAlign: TextAlign.center,
                       style: const TextStyle(color: Colors.white54, fontSize: 12, height: 1.5),
                     ),

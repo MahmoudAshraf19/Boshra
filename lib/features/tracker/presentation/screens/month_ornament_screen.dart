@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:screenshot/screenshot.dart';
 import 'package:share_plus/share_plus.dart';
+import 'package:boshra/core/utils/app_locale_utils.dart';
 import '../../../../core/services/telemetry.dart';
 import '../../../../l10n/app_localizations.dart';
 import '../../../sadaqa/presentation/screens/sadaqa_jariya_screen.dart';
@@ -111,14 +112,17 @@ class _MonthOrnamentScreenState extends State<MonthOrnamentScreen> {
       await file.writeAsBytes(bytes, flush: true);
       final code = await SadaqaJariyaScreen.inviteCode();
       Telemetry.log('ornament_share');
+      final l10n = AppLocalizations.of(context)!;
+      final lang = Localizations.localeOf(context).languageCode;
+      final monthLabel = AppLocaleUtils.hijriMonthName(_hm, lang);
       await Share.shareXFiles(
         [XFile(file.path, mimeType: 'image/png')],
-        text: '${t('زخرفة', 'Ornament of')} ${HijriCalendar.monthName(_hm, _ar)} $_hy ${t('هـ', 'AH')}\n${SadaqaJariyaScreen.link(code)}',
+        text: '${l10n.ornamentShareHeader(monthLabel, '$_hy')}\n${SadaqaJariyaScreen.link(code)}',
         sharePositionOrigin: origin,
       );
     } catch (_) {
       if (mounted) {
-        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(t('تعذّر إنشاء الصورة', 'Could not create the image'))));
+        ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(AppLocalizations.of(context)!.gratitudeImageError)));
       }
     } finally {
       if (mounted) setState(() => _sharing = false);
@@ -128,12 +132,14 @@ class _MonthOrnamentScreenState extends State<MonthOrnamentScreen> {
   @override
   Widget build(BuildContext context) {
     final l = AppLocalizations.of(context)!;
+    final lang = Localizations.localeOf(context).languageCode;
+    final monthLabel = AppLocaleUtils.hijriMonthName(_hm, lang);
     final names = [l.fajr, l.dhuhr, l.asr, l.maghrib, l.isha];
     final cs = Theme.of(context).colorScheme;
     final rtl = Directionality.of(context) == TextDirection.rtl;
     return Scaffold(
       appBar: AppBar(
-        title: Text(t('زخرفة الشهر', 'Ornament of the month')),
+        title: Text(l.ornamentScreenTitle),
         actions: [
           IconButton(
             onPressed: !_loaded || _sharing ? null : () => _share(names),
@@ -149,7 +155,7 @@ class _MonthOrnamentScreenState extends State<MonthOrnamentScreen> {
                 Row(children: [
                   IconButton(onPressed: () => _go(rtl ? 1 : -1), icon: Icon(rtl ? Icons.chevron_right_rounded : Icons.chevron_left_rounded)),
                   Expanded(
-                    child: Text('${HijriCalendar.monthName(_hm, _ar)} $_hy ${t('هـ', 'AH')}',
+                    child: Text('$monthLabel $_hy ${l.hijriEraSuffix}',
                         textAlign: TextAlign.center, style: const TextStyle(fontSize: 21, fontWeight: FontWeight.bold)),
                   ),
                   IconButton(onPressed: () => _go(rtl ? -1 : 1), icon: Icon(rtl ? Icons.chevron_left_rounded : Icons.chevron_right_rounded)),
@@ -159,11 +165,11 @@ class _MonthOrnamentScreenState extends State<MonthOrnamentScreen> {
                   borderRadius: BorderRadius.circular(26),
                   child: AspectRatio(
                     aspectRatio: 1,
-                    child: CustomPaint(painter: OrnamentPainter(masks: _masks, len: _len, hy: _hy, hm: _hm, monthName: HijriCalendar.monthName(_hm, _ar), year: '$_hy')),
+                    child: CustomPaint(painter: OrnamentPainter(masks: _masks, len: _len, hy: _hy, hm: _hm, monthName: monthLabel, year: '$_hy')),
                   ),
                 ),
                 const SizedBox(height: 12),
-                Center(child: Text(t('أضأت $_prayed من $_possible صلاة هذا الشهر', 'You lit $_prayed of $_possible prayers this month'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15))),
+                Center(child: Text(l.ornamentLitPrayers('$_prayed', '$_possible'), style: const TextStyle(fontWeight: FontWeight.bold, fontSize: 15))),
                 const SizedBox(height: 10),
                 Wrap(alignment: WrapAlignment.center, spacing: 12, runSpacing: 6, children: [
                   for (var i = 0; i < 5; i++)
@@ -175,8 +181,7 @@ class _MonthOrnamentScreenState extends State<MonthOrnamentScreen> {
                 ]),
                 const SizedBox(height: 12),
                 Text(
-                  t('كل حلقة صلاة، وكل بتلة يوم. كل ما تواظب تنوّر الزخرفة أكتر — وشكلها بيختلف كل شهر. شاركها أو خزّنها واستخدمها كخلفية للموبايل.',
-                      'Each ring is a prayer, each petal a day. The more you keep, the more it glows — and it looks different every month. Share it or save it as a phone wallpaper.'),
+                  l.ornamentDesc,
                   textAlign: TextAlign.center,
                   style: TextStyle(color: cs.onSurfaceVariant, fontSize: 12.5, height: 1.45),
                 ),
@@ -184,7 +189,7 @@ class _MonthOrnamentScreenState extends State<MonthOrnamentScreen> {
                 FilledButton.icon(
                   onPressed: _sharing ? null : () => _share(names),
                   icon: const Icon(Icons.ios_share_rounded),
-                  label: Text(t('شارك / احفظ كصورة', 'Share / save as image')),
+                  label: Text(l.ornamentShareSaveBtn),
                 ),
               ],
             ),

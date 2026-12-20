@@ -20,7 +20,16 @@ class NoahQuizzesScreen extends StatelessWidget {
     await Navigator.of(context).push<QuizOutcome>(MaterialPageRoute(
       builder: (_) => NoahQuizScreen(
         questions: qs.take(10).toList(),
-        title: const {'ar': 'التحدّي الختامي — نوح ﵇', 'en': 'Final challenge — Noah ﵇'},
+        title: const {
+          'ar': 'التحدّي الختامي — نوح عليه السلام',
+          'en': 'Final challenge — Noah (AS)',
+          'es': 'Reto final — Noé (la paz sea con él)',
+          'fa': 'چالش پایانی — نوح (ع)',
+          'fr': 'Défi final — Noé (paix sur lui)',
+          'hi': 'अंतिम चुनौती — नूह (अलैहिस्सलाम)',
+          'it': 'Sfida finale — Noè (la pace sia su di lui)',
+          'ur': 'آخری چیلنج — نوح علیہ السلام',
+        },
         isFinal: true,
       ),
     ));

@@ -164,6 +164,7 @@ class AdhanNativeService {
     required String body,
     required String rawSound,
     required String stopLabel,
+    String route = 'adhan',
   }) {
     return _broadcast('ACTION_TRIGGER_ADHAN', {
       'extra_notification_id': id,
@@ -171,6 +172,7 @@ class AdhanNativeService {
       'extra_body': body,
       'extra_raw_sound': rawSound,
       'extra_stop_label': stopLabel,
+      'extra_route': route,
     });
   }
 

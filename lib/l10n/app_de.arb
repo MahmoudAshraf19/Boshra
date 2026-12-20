@@ -1,0 +1,2736 @@
+{
+  "@@locale": "de",
+  "appTitle": "Boshra",
+  "onboarding1Title": "Boshra… Dein Begleiter auf dem Weg des Guten",
+  "onboarding1Desc": "Gestalte deinen Tag näher zu Allah, mit einfachen Schritten und Gottesdiensten, die dich stets begleiten.",
+  "onboarding2Title": "Alles für deine Anbetung an einem Ort",
+  "onboarding2Desc": "Koran, Gebetszeiten, Adhkar, Qibla und Bittgebete… in einer einfachen Erfahrung.",
+  "onboarding3Title": "Ein kleiner Schritt jeden Tag… hat eine große Wirkung",
+  "onboarding3Desc": "Baue deine Glaubensgewohnheiten auf und nutze die Momente deines Tages.",
+  "startJourney": "Reise starten",
+  "next": "Weiter",
+  "skip": "Überspringen",
+  "navHome": "Start",
+  "navQuran": "Koran",
+  "navAzkar": "Adhkar",
+  "navQibla": "Qibla",
+  "navRadio": "Radio",
+  "navMore": "Mehr",
+  "nextPrayerTitle": "{prayerName}",
+  "@nextPrayerTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "untilNextPrayer": "Bis {prayerName}",
+  "@untilNextPrayer": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "greeting": "Assalamu Alaikum👋",
+  "surahs": "Suren",
+  "juzs": "Dschuz",
+  "prayerSettingsTitle": "Gebets- & Adhan-Einstellungen",
+  "prePrayerAlertTitle": "Vorgebets-Erinnerung (vor dem Adhan)",
+  "minutesBeforeAdhan": "{minutes} Minuten vor dem Adhan",
+  "@minutesBeforeAdhan": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "enablePrayerAlertsTitle": "Gebetserinnerungen aktivieren",
+  "fajr": "Fajr",
+  "dhuhr": "Dhuhr",
+  "asr": "Asr",
+  "maghrib": "Maghrib",
+  "isha": "Ischa",
+  "ayahOfTheDay": "Vers des Tages",
+  "listen": "Anhören",
+  "tafseer": "Tafsir",
+  "surahAndVerse": "{surahName} • Vers {verseNumber}",
+  "@surahAndVerse": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "verseNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "dailyWird": "Vervollständige deinen täglichen Wird",
+  "morningAzkar": "Morgen-Adhkar",
+  "eveningAzkar": "Abend-Adhkar",
+  "continueReading": "Weiter",
+  "morningAzkarNotificationTitle": "Morgen-Adhkar 🌅",
+  "morningAzkarNotificationBody": "Beginne deinen Tag mit dem Gedenken an Allah",
+  "eveningAzkarNotificationTitle": "Abend-Adhkar 🌙",
+  "eveningAzkarNotificationBody": "Beende deinen Tag mit dem Gedenken an Allah",
+  "quickAccess": "Schnellzugriff",
+  "qibla": "Qibla",
+  "recitation": "Rezitation",
+  "quran": "Koran",
+  "quranRadio": "Koran-Radio",
+  "azkar": "Adhkar",
+  "continueReadingCardTitle": "Weiterlesen",
+  "surahName": "Sure {surahName}",
+  "@surahName": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      }
+    }
+  },
+  "ayahNumber": "Vers {number}",
+  "@ayahNumber": {
+    "placeholders": {
+      "number": {
+        "type": "String"
+      }
+    }
+  },
+  "selectedRecitationTitle": "Ausgewählte Rezitation",
+  "live": "Live",
+  "quranScreenTitle": "Der Heilige Koran",
+  "startQuranJourney": "Starte deine Reise mit dem Koran",
+  "openSurahAndRead": "Öffne eine Sure und beginne zu lesen",
+  "browseSurahs": "Suren durchsuchen",
+  "searchSurah": "Nach einer Sure suchen...",
+  "tabSurahs": "Suren",
+  "tabJuzs": "Dschuz",
+  "tabHizbs": "Hizb",
+  "meccan": "Mekkanisch",
+  "medinan": "Medinensisch",
+  "ayahsCount": "{count} Verse",
+  "tafsirOption": "Tafsir",
+  "recitationOption": "Rezitation",
+  "downloadOption": "Herunterladen",
+  "shareOption": "Teilen",
+  "infoOption": "Informationen",
+  "copyOption": "Kopieren",
+  "copiedSuccessfully": "Vers in die Zwischenablage kopiert",
+  "azkarScreenTitle": "Adhkar",
+  "azkarScreenSubtitle": "Nah bei Allah… in jedem Moment",
+  "azkarCategoryMorning": "Morgen-Adhkar",
+  "azkarCategoryMorningSub": "Gedenken für den Morgen",
+  "azkarCategoryEvening": "Abend-Adhkar",
+  "azkarCategoryEveningSub": "Gedenken für den Abend",
+  "azkarCategoryPrayer": "Nach dem Gebet",
+  "azkarCategoryPrayerSub": "Gedenken nach dem Gebet",
+  "azkarCategorySleep": "Adhkar vor dem Schlafen",
+  "azkarCategorySleepSub": "Gedenken vor dem Einschlafen",
+  "azkarCategoryProtection": "Schutz-Adhkar",
+  "azkarCategoryProtectionSub": "Für Schutz und innere Ruhe",
+  "azkarCategoryDaily": "Tägliche Adhkar",
+  "azkarCategoryDailySub": "Verschiedene Gedenken für den Tag",
+  "azkarAllCategories": "Alle Kategorien",
+  "quranMessageNotificationTitle": "Botschaft aus dem Koran 🌿",
+  "saveBookmark": "Lesezeichen speichern",
+  "bookmarkSavedSuccessfully": "Lesezeichen gespeichert bei Sure {surahName}, Vers {ayahNumber}",
+  "@bookmarkSavedSuccessfully": {
+    "placeholders": {
+      "surahName": {
+        "type": "String"
+      },
+      "ayahNumber": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaDirection": "Qibla-Richtung",
+  "qiblaAccurate": "Qibla ist genau ausgerichtet",
+  "youAreFacingQibla": "Du schaust jetzt in Richtung Qibla",
+  "qiblaCalibration": "Qibla-Kalibrierung",
+  "qiblaCalibrationDesc": "Bewege dein Telefon langsam in einer Achterbewegung, bis der Kompass kalibriert ist.",
+  "findingLocation": "Standort wird ermittelt...",
+  "locationPermissionError": "Standortzugriff nicht möglich. Bitte aktiviere GPS.",
+  "locationPermissionTitle": "Standortzugriff erlauben",
+  "locationPermissionDesc": "Wir benötigen deinen Standort, um die Qibla-Richtung anhand deiner aktuellen Position genau zu berechnen.",
+  "preciseQibla": "Präzise Qibla",
+  "exactLocation": "Dein genauer Standort",
+  "alwaysUpToDate": "Immer aktuell",
+  "allowLocationBtn": "Standortzugriff erlauben",
+  "notNow": "Nicht jetzt",
+  "startupLocationTitle": "Standortzugriff",
+  "startupLocationDescSaved": "Wir benötigen deinen Standort für genaue Gebetszeiten und die Qibla-Richtung.\n\nWenn du nicht zustimmst, verwenden wir deinen zuletzt gespeicherten Standort: {locationName}.",
+  "@startupLocationDescSaved": {
+    "placeholders": {
+      "locationName": {
+        "type": "String"
+      }
+    }
+  },
+  "startupLocationDescDefault": "Wir benötigen deinen Standort für genaue Gebetszeiten und die Qibla-Richtung.\n\nWenn du nicht zustimmst, verwenden wir den Standardstandort: Mekka, Saudi-Arabien.",
+  "moreScreenTitle": "Mehr",
+  "generalSettings": "Allgemein",
+  "appearance": "Erscheinungsbild",
+  "systemDefault": "Systemstandard",
+  "appLanguage": "App-Sprache",
+  "alertsSettings": "Hinweise",
+  "notifications": "Benachrichtigungen",
+  "adhanAndReminders": "Adhan & Gebetserinnerungen",
+  "dataAndStorage": "Daten & Speicher",
+  "storage": "Speicher",
+  "storageDesc": "Heruntergeladene Suren verwalten",
+  "infoAndSupport": "Info & Hilfe",
+  "privacyAndPermissions": "Datenschutz & Berechtigungen",
+  "aboutBoshra": "Über Boshra",
+  "downloadedOption": "Heruntergeladen",
+  "totalUsed": "Gesamt belegt",
+  "systemApp": "System (App-Größe)",
+  "downloadedSurahs": "Heruntergeladene Suren",
+  "cache": "Cache",
+  "manageDownloads": "Downloads verwalten",
+  "clearCache": "Cache leeren",
+  "clearAllDownloads": "Alle Downloads löschen",
+  "clearWarning": "Dadurch werden alle heruntergeladenen Inhalte entfernt. Dies kann nicht rückgängig gemacht werden.",
+  "notEnoughSpace": "Nicht genügend Speicherplatz (Limit von 3 GB erreicht).",
+  "clearCacheWarning": "Bist du sicher? Dadurch werden einige temporäre Daten wie dein gespeicherter Standort gelöscht.",
+  "clearAllData": "Alle Daten löschen",
+  "clearDataWarning": "Bist du sicher? Dadurch werden alle deine Daten, Einstellungen und Downloads gelöscht. Die App wird in den Ausgangszustand zurückgesetzt.",
+  "yesClear": "Ja, löschen",
+  "cancel": "Abbrechen",
+  "yourPrivacyMatters": "Deine Privatsphäre ist uns wichtig.",
+  "privacyRequestsDesc": "Boshra fordert nur die Berechtigungen an, die für seine Funktionen erforderlich sind.",
+  "permissions": "Berechtigungen",
+  "locationPermDesc": "Wird verwendet, um genaue Gebetszeiten zu berechnen und die Qibla-Richtung anhand deines Standorts zu bestimmen.",
+  "statusAllowed": "Erlaubt",
+  "statusDenied": "Abgelehnt",
+  "notificationsPermDesc": "Wird verwendet, um Gebetszeiten, Adhan-Hinweise und Adhkar-Erinnerungen zu senden.",
+  "yourData": "Deine Daten",
+  "yourDataDesc1": "Boshra erfordert kein Konto und keine Anmeldung.",
+  "yourDataDesc2": "Deine Einstellungen, heruntergeladenen Inhalte und lokalen App-Daten können auf deinem Gerät gespeichert werden, um die Funktionen der App bereitzustellen.",
+  "privacy": "Datenschutz",
+  "privacyPolicyDesc": "Erfahre, wie Boshra Informationen erhebt, verwendet, speichert und schützt.",
+  "termsAndConditions": "Nutzungsbedingungen",
+  "termsDesc": "Lies die Bedingungen für die Nutzung von Boshra.",
+  "dataAndPrivacy": "Daten & Datenschutz",
+  "dataPrivacyDesc": "Erfahre mehr über die von Boshra verarbeiteten Daten und deine Datenschutzeinstellungen.",
+  "permissionManagement": "Berechtigungsverwaltung",
+  "manageLocationPerm": "Standortberechtigung verwalten",
+  "manageLocationDesc": "Öffne deine Geräteeinstellungen, um den Standortzugriff zu ändern.",
+  "manageNotificationsPerm": "Benachrichtigungsberechtigung verwalten",
+  "manageNotificationsDesc": "Öffne deine Geräteeinstellungen, um den Benachrichtigungszugriff zu ändern.",
+  "localData": "Lokale Daten",
+  "clearLocalDataDesc": "Lokal gespeicherte Boshra-Daten von diesem Gerät entfernen.",
+  "clearDownloadsDesc": "Heruntergeladene Koran-Audios und andere Offline-Inhalte entfernen.",
+  "privacyNote": "Datenschutzhinweis",
+  "privacyNoteDesc": "Boshra verwendet den Standort nur für Funktionen, die ihn benötigen, wie Gebetszeiten und Qibla-Richtung.",
+  "boshraTagline": "Dein täglicher Begleiter für Koran, Gebet und Gedenken.",
+  "boshraAboutDesc": "Boshra ist ein islamischer Begleiter, der die tägliche Anbetung einfacher, ruhiger und zugänglicher macht.",
+  "whatYouCanDo": "Was du mit Boshra tun kannst",
+  "quranDesc": "Lies den Koran in einer klaren und angenehmen Leseansicht.",
+  "quranRecitation": "Koran-Rezitation",
+  "quranRecitationDesc": "Höre Koran-Rezitationen von deinem bevorzugten Rezitator.",
+  "azkarDesc": "Halte dein tägliches Gedenken mit übersichtlichen und leicht nutzbaren Adhkar stets griffbereit.",
+  "prayerTimesDesc": "Erhalte genaue Gebetszeiten basierend auf deinem Standort.",
+  "qiblaDesc": "Finde die Richtung der Kaaba mit dem Standort und Kompass deines Geräts.",
+  "reminders": "Erinnerungen",
+  "remindersDesc": "Erhalte rechtzeitige Erinnerungen, um den ganzen Tag verbunden zu bleiben.",
+  "appInfo": "App-Informationen",
+  "version": "Version",
+  "buildNumber": "Build",
+  "moreOptions": "Mehr",
+  "rateBoshra": "Boshra bewerten",
+  "rateBoshraDesc": "Unterstütze Boshra mit einer Bewertung.",
+  "shareBoshra": "Boshra teilen",
+  "shareBoshraDesc": "Teile Boshra mit Familie und Freunden.",
+  "contactUs": "Kontakt",
+  "contactUsDesc": "Nimm Kontakt mit Mahmoud Ashraf auf.",
+  "openSourceLicenses": "Open-Source-Lizenzen",
+  "openSourceDesc": "Sieh dir die Lizenzen der von Boshra verwendeten Open-Source-Software von Drittanbietern an.",
+  "madeWithCare": "Mit Sorgfalt erstellt für alle, die eine engere Verbindung zum Koran und zum Gedenken suchen.",
+  "locationText": "Standort",
+  "privacyPolicyText": "Datenschutzerklärung",
+  "clearLocalDataText": "Lokale Daten löschen",
+  "prayerTimesText": "Gebetszeiten",
+  "themeLight": "Hell",
+  "themeLightDesc": "Klare, warme cremefarbene Oberfläche",
+  "themeDark": "Dunkel",
+  "themeDarkDesc": "Tiefe olivdunkle Oberfläche",
+  "themeSystem": "System",
+  "themeSystemDesc": "Geräteeinstellungen folgen",
+  "soundType": "Benachrichtigungstyp",
+  "soundSilent": "Lautlos (kein Ton)",
+  "soundShort": "Kurzer Ton",
+  "soundAdhan": "Vollständiger Adhan",
+  "prePrayerAlertDesc": "Erinnere mich vor dem Adhan um",
+  "prayerNotifTitle": "Es ist Zeit für das {prayerName}-Gebet",
+  "@prayerNotifTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "prayerNotifBody": "Eile zum Gebet",
+  "prePrayerNotifTitle": "Das {prayerName}-Gebet steht bevor",
+  "@prePrayerNotifTitle": {
+    "placeholders": {
+      "prayerName": {
+        "type": "String"
+      }
+    }
+  },
+  "prePrayerNotifBody": "Noch {minutes} Minuten bis zum Adhan",
+  "@prePrayerNotifBody": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "notifDisabledTitle": "Benachrichtigungen sind deaktiviert",
+  "notifDisabledDesc": "Aktiviere Benachrichtigungen, damit Adhan und Erinnerungen dich pünktlich erreichen.",
+  "exactAlarmTitle": "Exakte Alarme sind deaktiviert",
+  "exactAlarmDesc": "Erlaube „Alarme & Erinnerungen“, damit der Adhan genau zur rechten Zeit ertönt.",
+  "openSettings": "Einstellungen öffnen",
+  "retry": "Erneut versuchen",
+  "errorGeneric": "Etwas ist schiefgelaufen. Bitte versuche es erneut.",
+  "errorNoInternet": "Keine Internetverbindung. Überprüfe deine Verbindung und versuche es erneut.",
+  "errorLoadFailed": "Inhalt konnte nicht geladen werden.",
+  "downloadingProgress": "Wird heruntergeladen…",
+  "downloadSuccess": "Erfolgreich heruntergeladen",
+  "downloadFailed": "Download fehlgeschlagen. Bitte versuche es erneut.",
+  "shareFailed": "Bild konnte nicht erstellt werden. Bitte versuche es erneut.",
+  "audioLoadFailed": "Audio konnte nicht abgespielt werden. Überprüfe deine Verbindung.",
+  "radioLoadFailed": "Radiosender konnten nicht geladen werden",
+  "continueReadingBtn": "Weiterlesen",
+  "permSetupTitle": "Verpasse kein Gebet mehr",
+  "permSetupSubtitle": "Erlaube einmalig einige Berechtigungen, damit Adhan und Erinnerungen immer pünktlich ankommen – auch wenn die App geschlossen ist.",
+  "permNotifTitle": "Benachrichtigungen",
+  "permNotifDesc": "Um Adhan, Gebetserinnerungen, Adhkar und Koran-Botschaften anzuzeigen.",
+  "permExactTitle": "Alarme & Erinnerungen",
+  "permExactDesc": "Ermöglicht Android, den Adhan auf die Minute genau auszulösen.",
+  "permBatteryTitle": "Uneingeschränkter Akku",
+  "permBatteryDesc": "Verhindert, dass das System die App in den Ruhezustand versetzt und Benachrichtigungen verwirft.",
+  "permAutostartTitle": "Autostart & Hintergrund",
+  "permAutostartDesc": "Deine Telefonmarke ({brand}) blockiert möglicherweise Hintergrund-Apps. Erlaube Boshra den Autostart und die Ausführung im Hintergrund.",
+  "@permAutostartDesc": {
+    "placeholders": {
+      "brand": {
+        "type": "String"
+      }
+    }
+  },
+  "permChannelsTitle": "Benachrichtigungskategorien & Ton",
+  "permChannelsDesc": "Einige Benachrichtigungskategorien sind deaktiviert. Aktiviere sie, um den Adhan zu hören.",
+  "permAllowAll": "Alle erlauben",
+  "permAllow": "Erlauben",
+  "permGranted": "Erlaubt",
+  "permContinue": "Weiter",
+  "permLater": "Später",
+  "permAllSet": "Alles bereit! Benachrichtigungen kommen zuverlässig an.",
+  "permMissingNote": "Einige Berechtigungen sind noch aus. Benachrichtigungen könnten verspätet oder gar nicht ankommen.",
+  "permFix": "Jetzt beheben",
+  "adhanStopAction": "Adhan stoppen",
+  "adhanBannerTitle": "Adhan-Banner",
+  "adhanBannerDesc": "Erscheint zur Adhan-Zeit oben auf dem Bildschirm und auf dem Sperrbildschirm mit einer Taste zum Stoppen.",
+  "adhanBannerPreview": "Banner-Vorschau",
+  "adhanBannerVerse": "Gewiss, das Gebet ist den Gläubigen zu festgesetzten Zeiten vorgeschrieben.",
+  "notifSettingsTitle": "Benachrichtigungen & Adhan",
+  "modeSilent": "Lautlos",
+  "modeShort": "Kurzer Hinweis",
+  "modeAdhan": "Vollständiger Adhan",
+  "modeSilentDesc": "Benachrichtigung ohne Ton",
+  "modeShortDesc": "Normaler Benachrichtigungston",
+  "modeAdhanDesc": "Vollständiger Adhan mit Stopp-Taste",
+  "minutesShort": "{minutes} Min.",
+  "@minutesShort": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "remindersSection": "Tägliche Erinnerungen",
+  "afterFajrDesc": "{minutes} Min. nach Fajr",
+  "@afterFajrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "afterAsrDesc": "{minutes} Min. nach Asr (vor Sonnenuntergang)",
+  "@afterAsrDesc": {
+    "placeholders": {
+      "minutes": {
+        "type": "int"
+      }
+    }
+  },
+  "ayahReminderTitle": "Vers des Tages",
+  "ayahReminderDesc": "Jeden Tag ein neuer Vers zur von dir gewählten Uhrzeit",
+  "reminderTime": "Uhrzeit",
+  "muadhinTitle": "Muezzin",
+  "atAdhanTime": "Zur Adhan-Zeit",
+  "advancedSection": "Genauigkeit & Berechnung",
+  "calcMethodTitle": "Berechnungsmethode",
+  "calcMethodAuto": "Automatisch (nach deinem Standort)",
+  "asrSchoolTitle": "Asr-Berechnung",
+  "asrStandard": "Standard (Schafi'i, Maliki, Hanbali)",
+  "asrHanafi": "Hanafi",
+  "adjustTimesTitle": "Zeiten feinabstimmen (Minuten)",
+  "testAdhanButton": "Adhan jetzt testen",
+  "locationFallbackWarning": "Dein Standort ist nicht verfügbar, daher werden die Zeiten für Mekka berechnet. Aktiviere den Standort für genaue Zeiten.",
+  "sadaqaJariyaTitle": "Laufende Wohltätigkeit",
+  "sadaqaHadith": "„Wer jemanden zum Guten anleitet, erhält denselben Lohn wie derjenige, der es tut.“",
+  "narratedByMuslim": "Überliefert von Muslim",
+  "yourInviteCode": "Dein Einladungscode",
+  "codeCopied": "Code kopiert",
+  "shareAppButton": "App teilen",
+  "shareViaWhatsApp": "Über WhatsApp teilen",
+  "startFirstShare": "Teile die App zum ersten Mal 🌱",
+  "sharedTimesCount": "Du hast die App {count}-mal geteilt — möge Allah es annehmen",
+  "haveFriendCode": "Hast du den Einladungscode eines Freundes?",
+  "recordedInviteFrom": "Einladung {code} gespeichert — möge Allah sie belohnen",
+  "invalidInviteCode": "Ungültiger Code (z. B. BSH-AB3K9)",
+  "ownInviteCodeError": "Das ist dein eigener Code 🙂",
+  "inviteShareMessage": "Ich nutze „Boshra“ für Adhan, Koran und Adhkar — sehr empfehlenswert 🌙\nTeile es als laufende Wohltätigkeit — „Wer jemanden zum Guten anleitet, erhält denselben Lohn wie derjenige, der es tut.“\n\n{link}\nEinladungscode: {code}",
+  "diagTitle": "Wird der Adhan ertönen?",
+  "diagAllGood": "Alles in Ordnung — der Adhan wird inschallah pünktlich ertönen",
+  "diagCanImprove": "Der Adhan sollte ertönen, aber {count} Punkt(e) können verbessert werden",
+  "diagProblemsFound": "{count} Problem(e) könnten den Adhan blockieren — behebe sie über die Schaltflächen unten",
+  "diagFix": "Beheben",
+  "diagTestAdhanNow": "Adhan jetzt testen",
+  "diagReschedule": "Neu planen",
+  "diagRecentEvents": "Letzte Ereignisse",
+  "diagNoEvents": "Noch keine Ereignisse",
+  "diagCopyReport": "Bericht für Support kopieren",
+  "diagReportCopied": "Support-Bericht kopiert",
+  "diagNotifications": "Benachrichtigungen",
+  "diagNotifEnabled": "Aktiviert",
+  "diagNotifBlocked": "Blockiert — der Adhan kann nicht angezeigt werden",
+  "diagEnable": "Aktivieren",
+  "diagChannels": "Benachrichtigungskanäle",
+  "diagChannelsAllEnabled": "Alle aktiviert",
+  "diagChannelMuted": "Ein Kanal ist in den Systemeinstellungen stummgeschaltet",
+  "diagOpenSettings": "Einstellungen öffnen",
+  "diagExactAlarms": "Exakte Alarme",
+  "diagExactAlarmsAllowed": "Erlaubt — Adhan ertönt auf die Sekunde genau",
+  "diagExactAlarmsNotAllowed": "Nicht erlaubt — der Adhan könnte verspätet sein",
+  "diagAllow": "Erlauben",
+  "diagBattery": "Akkuoptimierung",
+  "diagBatteryExempt": "App ist ausgenommen",
+  "diagBatteryMayKill": "Das System könnte die App im Hintergrund beenden",
+  "diagExempt": "Ausnehmen",
+  "diagPrayerMode": "Gebetsmodus",
+  "diagPrayerModeFullSilence": "Vollständige Stummschaltung bereit (Nicht-stören-Zugriff erteilt)",
+  "diagPrayerModeVibrateOnly": "Ohne „Nicht stören“-Zugriff können wir nur auf Vibration umschalten",
+  "diagGrantPermission": "Zugriff gewähren",
+  "diagAutostart": "Autostart",
+  "diagAutostartConfigured": "Konfiguriert ({brand})",
+  "diagAutostartNeeds": "{brand} beendet Hintergrund-Apps — Autostart aktivieren",
+  "diagOpen": "Öffnen",
+  "diagLocation": "Standort",
+  "diagLocationManual": "Manuelle Stadt: {city}",
+  "diagLocationApprox": "Ungefähr",
+  "diagLocationUnknown": "Unbekannt — Standardstadt wird verwendet",
+  "diagLocationGpsOff": "Standortdienst (GPS) ist aus",
+  "diagLocationDenied": "Standortberechtigung abgelehnt",
+  "diagLocationPermanentlyDenied": "Berechtigung dauerhaft abgelehnt — Einstellungen öffnen",
+  "diagLocationNoFix": "Gerät konnte keinen Standort ermitteln (schwaches Signal / Standortgenauigkeit aus)",
+  "diagLocationMock": "Ein simulierter Standort ist auf dem Gerät aktiv — ignoriert",
+  "diagLocationTzMismatch": "Standort widerspricht der Zeitzone des Geräts (simulierter Standort?)",
+  "diagFixLocation": "Standort korrigieren",
+  "diagSetLocation": "Festlegen",
+  "diagLastScheduling": "Letzte Planung",
+  "diagNeverScheduled": "Noch nie geplant",
+  "diagScheduleNow": "Jetzt planen",
+  "diagScheduleAlertsCount": "{count} Hinweise",
+  "diagScheduleIncomplete": "unvollständig (Offline-Berechnung)",
+  "diagScheduleError": "Fehler",
+  "diagNextAdhan": "Nächster Adhan",
+  "diagAllPrayersSilent": "Alle Gebete stehen auf kurz/lautlos (kein voller Adhan)",
+  "diagArmedAdhansCount": "{count} Adhans im System geplant",
+  "diagNoAdhanArmed": "Kein Adhan im Alarmsystem geplant! Tippe auf Planen",
+  "diagOfflineMode": "Offline-Modus",
+  "diagOfflineMonthsCached": "{count} Monate zwischengespeichert — funktioniert ohne Internet",
+  "diagOfflineMonthsOnly": "Nur {count} Monat zwischengespeichert (wird online automatisch ergänzt)",
+  "diagInternet": "Internet",
+  "diagInternetConnected": "Verbindung zum Gebetszeiten-Server besteht",
+  "diagInternetUnavailable": "Derzeit nicht verfügbar — zwischengespeicherte Zeiten reichen aus",
+  "diagTestAdhanTitle": "Adhan-Test",
+  "diagTestAdhanBody": "Wenn du das hörst, funktioniert alles",
+  "diagStop": "Stopp",
+  "diagAgoJustNow": "gerade eben",
+  "diagAgoMinutes": "vor {m} Min.",
+  "diagAgoHours": "vor {h} Std.",
+  "diagAgoDays": "vor {d} T.",
+  "zakatCalculatorTitle": "Zakat-Rechner",
+  "zakatCurrency": "Währung",
+  "zakatTodayPricesGram": "Heutige Preise (pro Gramm)",
+  "zakatRefresh": "Aktualisieren",
+  "zakatEditManually": "Manuell bearbeiten",
+  "zakatCouldNotLoadPrices": "Preise konnten nicht geladen werden (offline). Tippe auf ✏️, um den Grammpreis einzugeben.",
+  "zakatGold24": "Gold 24k",
+  "zakatGold21": "Gold 21k",
+  "zakatGold18": "Gold 18k",
+  "zakatSilver": "Silber",
+  "zakatGram": "g",
+  "zakatUsingManualPrices": "✏️ Deine manuellen Preise werden verwendet",
+  "zakatWorldPriceStamp": "Weltmarktpreis × Wechselkurs — aktualisiert {date}",
+  "zakatPriceOld": " (alt)",
+  "zakatNisab": "Nisab",
+  "zakatGoldNisab": "Gold (85 g)",
+  "zakatSilverNisab": "Silber (595 g)",
+  "zakatNisabExplanation": "Verwende den Nisab, dem deine vertrauenswürdige Gelehrtenmeinung folgt. Der Silber-Nisab ist niedriger und betrifft daher mehr Menschen.",
+  "zakatYourWealth": "Dein Vermögen",
+  "zakatCashSavings": "Bargeld, Ersparnisse & Bankkonten",
+  "zakatSharesInvestments": "Aktien & Investitionen",
+  "zakatTradeGoods": "Handelswaren (Marktwert)",
+  "zakatMoneyOwedToYou": "Forderungen (sicher einbringlich)",
+  "zakatDebtsDue": "Fällige Schulden (werden abgezogen)",
+  "zakatJewelleryNote": "Gelehrte sind sich bei Zakat auf getragenen Schmuck uneinig; hier wird er mitgezählt — lasse die Goldfelder leer, wenn du der anderen Ansicht folgst.",
+  "zakatTotalZakatableWealth": "Gesamtes zakatpflichtiges Vermögen",
+  "zakatEnterPriceForNisab": "Gib den Gold-/Silberpreis ein, um den Nisab zu berechnen",
+  "zakatNisabValue": "Nisab: {amount} {cur}",
+  "zakatDue25": "Fällige Zakat (2,5 %)",
+  "zakatHawlCondition": "Sofern ein vollständiges Mondjahr (Hawl) darüber vergangen ist.",
+  "zakatNotEligibleShort": "Unter dem Nisab (es fehlen {amount} {cur}) — derzeit keine Zakat fällig.",
+  "zakatCopyResult": "Ergebnis kopieren",
+  "zakatResultCopied": "Ergebnis kopiert",
+  "zakatYearlyReminder": "Jährliche Zakat-Erinnerung",
+  "zakatReminderExplanation": "Wähle das Datum, an dem dein Vermögen den Nisab erreicht hat. Wir erinnern dich eine Woche vor Ablauf des Mondjahres und am Tag selbst, jedes Jahr (≈354 Tage).",
+  "zakatSetDate": "Datum festlegen",
+  "zakatNextDue": "Nächste Fälligkeit: {date}",
+  "zakatScholarsDisclaimer": "Hinweis: Nur zur allgemeinen Orientierung. Für Sonderfälle (Aktien, Unternehmen, Schulden, Handelsimmobilien…) frage einen Gelehrten.",
+  "zakatManualPricesTitle": "Manuelle lokale Preise ({cur})",
+  "zakatManualPricesDesc": "Dein lokaler Juwelierpreis kann vom Weltmarktpreis abweichen. Gib deinen eigenen Grammpreis ein oder lasse das Feld leer für den automatischen Preis.",
+  "zakatGold24PerGram": "Gold 24k pro Gramm",
+  "zakatSilverPerGram": "Silber pro Gramm",
+  "zakatPickHawlHelp": "Datum, an dem dein Vermögen den Nisab erreichte",
+  "zakatSummaryShare": "Zakat — Boshra\nZakatpflichtiges Vermögen: {total} {cur}\nNisab ({nisabType}): {nisabVal} {cur}\nFällige Zakat (2,5 %): {due} {cur}",
+  "trackerTitle": "Gebets-Tracker",
+  "trackerTimeNotStarted": "Seine Zeit hat noch nicht begonnen 🌙",
+  "trackerLearningHabits": "🧠 Deine Gewohnheiten werden gelernt",
+  "trackerLearningDesc": "Erfasse deine Gebete mindestens 5 Tage lang, dann schlagen wir persönliche Verbesserungen vor (Auswertung erfolgt nur auf deinem Gerät).",
+  "trackerFajrSlips": "🌅 Fajr entgleitet dir: {missed} von den letzten {days} Tagen",
+  "trackerSleepReminderActive": "Deine Erinnerung zum frühen Schlafengehen ist jeden Abend um {time} aktiv 🌿",
+  "trackerSleepReminderSuggest": "Fajr zu verpassen liegt meist am späten Zubettgehen. Möchtest du eine abendliche Erinnerung zum frühen Schlafen?",
+  "trackerTurnOnTime": "Aktivieren ({time})",
+  "trackerNotNow": "Nicht jetzt",
+  "trackerChangeTime": "Uhrzeit ändern",
+  "trackerTurnOff": "Ausschalten",
+  "trackerPickAnotherTime": "Andere Uhrzeit wählen",
+  "trackerPrayerNearEnd": "⏰ {prayer} liegt meist kurz vor Ende seiner Zeit",
+  "trackerPrayerNearEndDesc": "Deine sanfte Erinnerung für {prayer} kommt jetzt früher (Mitte des Zeitfensters statt kurz vor Schluss).",
+  "trackerGreatConsistency": "✨ Tolle Beständigkeit",
+  "trackerWeakestPrayer": "🌿 Dein schwächstes Gebet: {prayer}",
+  "trackerNoPrayerSlipping": "Kein Gebet wird wiederholt verpasst. Weiter so!",
+  "trackerPrayerMissedCount": "In den letzten {days} Tagen {missed}-mal verpasst. Die sanfte Erinnerung hilft.",
+  "trackerTurnOffNudge": "Sanfte Erinnerung ausschalten",
+  "trackerTurnOnNudge": "Sanfte Erinnerung einschalten",
+  "trackerStopLearning": "Gewohnheiten nicht mehr lernen",
+  "trackerStartLearning": "Meine Gewohnheiten lernen",
+  "trackerStartStreakToday": "Starte deine Serie heute",
+  "trackerStreakDays": "{count}-Tage-Serie, alle fünf Gebete",
+  "trackerBestStreakStats": "Beste Serie: {best} — diese Woche: {pct} %",
+  "trackerToday": "Heute",
+  "trackerYesterday": "Gestern",
+  "trackerYourGarden": "Dein Garten 🌳",
+  "trackerGardenDesc": "Jedes Gebet hat einen Baum, der mit jedem Tag wächst, an dem du es einhältst",
+  "trackerDayUnit": "T.",
+  "trackerTodayPrayers": "Heutige Gebete",
+  "trackerPrayersOnDate": "Gebete am {date}",
+  "trackerPrayedMark": "Gebetet ✓",
+  "trackerNotMarked": "Nicht markiert",
+  "trackerThisWeek": "Diese Woche",
+  "trackerTotalPrayedCount": "Insgesamt erfasst: {count} Gebete",
+  "gardenTitle": "Mein Garten",
+  "gardenHomeCardTitle": "Dein Gebetsgarten 🌳",
+  "gardenEnterFull": "Deinen gesamten Garten betreten 🌿",
+  "gardenTooEarlySeed": "Zu früh… der Samen wartet 🌱",
+  "gardenChooseMonth": "Monat wählen",
+  "gardenOf": "Garten von",
+  "gardenHijriSuffix": "n. H.",
+  "gardenPerfectDaysCount": "{count} perfekte Tage",
+  "gardenBestStreakCount": "Beste Serie {count}",
+  "gardenBlessedForest": "Ein gesegneter Wald",
+  "gardenWeekNumber": "Woche {num}",
+  "gardenMsgFlourishing": "Maschallah! Ein blühender Garten 🌳🌳🌳",
+  "gardenMsgKeepGoing": "Ein schöner Garten — mach weiter, und er wird zu einem Wald 🌿",
+  "gardenMsgWaterToday": "Jedes Gebet gießt einen Baum. Starte heute 💧",
+  "gardenMsgWaitingFirst": "Der Garten wartet… dein erstes Gebet pflanzt den ersten Baum 🌱",
+  "plantStatusPrayedAt": "Gebetet ✓ um {time}",
+  "plantStatusPrayed": "Gebetet ✓",
+  "plantStatusPending": "Seine Zeit ist da — noch nicht erfasst 💧",
+  "plantStatusMissed": "Nicht erfasst — der Baum braucht Wasser",
+  "plantStatusUpcoming": "Seine Zeit ist noch nicht gekommen 🌱",
+  "plantStreakFruit": "Ein früchtetragender Baum! {streak} Tage in Folge bei {prayer} 🍎",
+  "plantStreakWeekPlus": "{streak} Tage in Folge bei {prayer} 🔥",
+  "plantStreakDayNum": "Tag {streak} deiner Serie bei {prayer}",
+  "plantWaterConsistency": "Jedes Gebet lässt den Baum wachsen — Beständigkeit ist sein Wasser 💧",
+  "plantUndo": "Rückgängig",
+  "plantWaterAction": "Ich habe gebetet — Baum gießen 💧",
+  "plantStageSeed": "Samen",
+  "plantStageSprout": "Keimling",
+  "plantStageSapling": "Setzling",
+  "plantStageYoungTree": "Junger Baum",
+  "plantStageTree": "Baum",
+  "plantStageFruitTree": "Obstbaum",
+  "treeCherryBlossom": "Kirschblüte",
+  "treeDatePalm": "Dattelpalme",
+  "treeOrangeTree": "Orangenbaum",
+  "treePomegranate": "Granatapfelbaum",
+  "treeCypress": "Zypresse",
+  "weeklySummaryTitle": "Wochenübersicht",
+  "weeklyShareAsImage": "Als Bild teilen",
+  "weeklyNoPrayersLogged": "Diese Woche noch keine Gebete erfasst. Starte in deinem Garten auf der Startseite 🌱",
+  "weeklyShareYourTree": "Teile deinen Wochenbaum",
+  "weeklyNotificationHint": "Jeden Freitagabend erhältst du eine Benachrichtigung mit deiner Wochenübersicht.",
+  "weeklyImageError": "Bild konnte nicht erstellt werden, bitte erneut versuchen",
+  "weeklyCardTitle": "Meine Wochenübersicht",
+  "weeklyCardTreeSubtitle": "Mein Gebetsbaum diese Woche 🌳",
+  "weeklyCardPercentLogged": "{pct} % meiner Gebete erfasst",
+  "weeklyCardStrongest": "Am stärksten: {prayer}",
+  "weeklyCardWeakest": "Am schwächsten: {prayer}",
+  "weeklyCardStreak": "🔥 {count}-Tage-Serie, alle fünf Gebete",
+  "weeklyCardAppBranding": "Boshra — Adhan, Adhkar & Koran",
+  "weeklySentencePrayed": "Du hast {total} von {max} gebetet",
+  "weeklySentenceStrongest": "am stärksten: {prayer}",
+  "weeklySentenceWeakest": "am schwächsten: {prayer}",
+  "amLabel": "vorm.",
+  "pmLabel": "nachm.",
+  "exactAlarmPermissionTitle": "Exakte Alarme",
+  "exactAlarmPermissionDesc": "Stellt sicher, dass der Adhan auf die Sekunde genau ertönt, auch im Ruhezustand oder bei gesperrtem Bildschirm",
+  "storagePermissionTitle": "Gerätespeicher",
+  "storagePermissionDesc": "Zum lokalen Speichern heruntergeladener Koran-Rezitationen für die Offline-Wiedergabe",
+  "notificationsPermissionFullDesc": "Für pünktliche Adhan-Gebetsbenachrichtigungen, Vorgebets-Hinweise und tägliche Adhkar-Erinnerungen",
+  "noCommercialTrackingDesc": "Boshra ist 100 % werbefrei, ohne kommerzielle Tracker, gewinnorientierte Analysen oder Datenmonetarisierung – bereitgestellt als reine laufende Wohltätigkeit (Sadaqa Dschariya).",
+  "quranRecitationsFeatureDesc": "Gefühlvolle Rezitationen bekannter Rezitatoren mit Tafsir, Verswiederholungen und Offline-Downloads",
+  "islamicRadiosFeatureTitle": "Islamische Radiosender",
+  "islamicRadiosFeatureDesc": "Livestream von über 165 Koran- und islamischen Radiosendern rund um die Uhr",
+  "prayerTimesFeatureDesc": "Genaue Gebetszeiten mit 9 bekannten Muezzin-Stimmen, Vorgebets-Erinnerungen und ausblendbaren Bannern",
+  "smartTasbeehFeatureTitle": "Smarter Tasbih",
+  "smartTasbeehFeatureDesc": "Interaktiver digitaler Tasbih-Zähler mit haptischem Feedback, Vorlagen und Verlaufsverfolgung",
+  "visitWebsite": "Unsere Website besuchen",
+  "visitWebsiteDesc": "Funktionen entdecken, Rezitationen herunterladen und mehr",
+  "viewMoreOnWebsite": "Mehr auf unserer Website ansehen",
+  "pressBackAgainToExit": "Zum Beenden erneut Zurück drücken",
+  "quickZakat": "Zakat",
+  "quickMemorise": "Auswendiglernen",
+  "quickGratitude": "Dankbarkeit",
+  "quickTheMoon": "Der Mond",
+  "discoverTitle": "Entdecken",
+  "prophetsCampaignsTitle": "Feldzüge des Propheten ﷺ",
+  "todaysFunTitle": "Heutige Herausforderungen",
+  "guessCompanionTitle": "Errate den Gefährten",
+  "todaysQuestionReady": "Heutige Frage",
+  "missedQuestionsCount": "{count} verpasst",
+  "@missedQuestionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "doneCheck": "Erledigt ✓",
+  "nameOfTheDayTitle": "Name des Tages",
+  "fridayChestTitle": "Freitagstruhe",
+  "readyToOpen": "Bereit zum Öffnen!",
+  "closedStatus": "Geschlossen",
+  "myQuranMarksTitle": "Meine Koran-Markierungen",
+  "viewAll": "Alle anzeigen",
+  "prayerModeIqamaTitle": "Gebetsmodus & Iqama",
+  "prayerModeIqamaSub": "Automatisch stumm nach dem Adhan + Erinnerung X Minuten nach dem Adhan",
+  "vibrationLightAlertsTitle": "Vibrations- & Lichthinweise",
+  "vibrationLightAlertsSub": "Optional — für alle, die sich nicht auf Ton verlassen möchten",
+  "willAdhanRingTitle": "Wird der Adhan ertönen?",
+  "willAdhanRingSub": "Grün/Rot-Prüfung aller Einstellungen, die den Adhan stummschalten könnten, mit Ein-Tipp-Behebung",
+  "smartTasbihTitle": "Smarter Tasbih",
+  "smartTasbihSub": "Echte Perlen mit Haptik • Nach-dem-Gebet-Set • Tagesziel & Statistiken",
+  "zakatCalcTitle": "Zakat-Rechner",
+  "zakatCalcSub": "Mit aktuellen Gold- & Silberpreisen in deiner Währung + jährlicher Erinnerung",
+  "prayerTrackerTitle": "Gebets-Tracker",
+  "prayerTrackerSub": "Erfasse deine Gebete und lass deine Bäume wachsen",
+  "myGardenTitle": "Mein Garten",
+  "myGardenSub": "Ein monatlicher Hidschri-Garten — ein Baum für jedes Gebet, jeden Tag",
+  "weeklySummarySub": "Deine Gebete diese Woche + dein Baum zum Teilen",
+  "shukranLillahTitle": "Schukran Lillah",
+  "shukranLillahSub": "Eine abendliche Frage: Welchen Segen hast du heute bemerkt?",
+  "letterToMyselfTitle": "Ein Brief an mich selbst",
+  "letterToMyselfSub": "Versiegelt bis zu einem Hidschri-Datum deiner Wahl",
+  "hijriDayStoryTitle": "Geschichte des Hidschri-Tages",
+  "hijriDayStorySub": "Ein historisches Ereignis oder ein Nutzen für jeden Tag",
+  "campaignsBetaTitle": "Feldzüge des Propheten ﷺ",
+  "campaignsBetaSub": "Animierte Kartenszenen — beginnend mit Badr",
+  "hijrahRoadBetaTitle": "Auf dem Weg der Hidschra (Beta)",
+  "hijrahRoadBetaSub": "Vorstellbare Simulation: Weg zur Höhle Thawr",
+  "theMoonTitle": "Der Mond",
+  "theMoonSub": "Mondphase und die Nacht der Mondsichel-Sichtung",
+  "qiblaShadowTitle": "Qibla-Schatten",
+  "qiblaShadowSub": "Der Tag, an dem die Sonne genau über der Kaaba steht",
+  "ongoingCharityTitle": "Laufende Wohltätigkeit",
+  "ongoingCharitySub": "Teile die App mit deinem Einladungscode",
+  "seasonThemeTitle": "Monat des Moments",
+  "seasonThemeSub": "Während des Radschab: ein mondbeschienener Startbildschirm, die Radschab → Ramadan-Karte und ruhigere Farben.",
+  "openRajabJourney": "Radschab-Reise öffnen",
+  "replayRajabIntro": "Szene „Mondsichel des Radschab“ erneut abspielen",
+  "livingThemeTitle": "Lebendiges Design",
+  "livingThemeSub": "Morgendämmerung, Sonnenaufgang, Mittag, Sonnenuntergang… Sonne und Mond an ihrem echten Stand in deiner Stadt.",
+  "azkarSearchHint": "Adhkar suchen (z. B. Reise, Regen)...",
+  "azkarNoResults": "Keine Ergebnisse gefunden",
+  "azkarEmptyCategory": "Keine Adhkar für diese Kategorie gefunden.",
+  "storageAppData": "App-Daten",
+  "storageBoshraLimit": "Boshra-Speicherlimit",
+  "radioLiveBadge": "Live",
+  "tafsirUnavailableNow": "Entschuldigung, der Tafsir ist derzeit nicht verfügbar.",
+  "privacyStatusActive": "Aktiv",
+  "privacyStatusOff": "Aus",
+  "privacyHeroTitle": "Deine Privatsphäre ist unser heiliges Vertrauen",
+  "privacyHeroBody": "Boshra ist 100 % kostenlos um Allahs willen, ohne Werbung, ohne Tracking und ohne Sammlung persönlicher Daten. Alles bleibt auf deinem Gerät – außer dem optionalen Boshra-Postfach, falls du es aktivierst.",
+  "privacyBadgeNoAccount": "Kein Konto",
+  "privacyBadgeLocalDefault": "Standardmäßig lokal",
+  "privacyBadgeZeroAds": "Keine Werbung",
+  "termsOfficialDoc": "Offizielle Nutzungsbedingungen",
+  "termsUpdatedDec2026": "Boshra • Aktualisiert: Dezember 2026",
+  "termsKeyPrinciples": "Zusammenfassung der Grundprinzipien:",
+  "termsPillFree": "100 % kostenloser Waqf",
+  "termsPillNoAds": "Niemals Werbung",
+  "termsPillPrivacy": "Volle Privatsphäre",
+  "termsPillVerified": "Geprüfte Inhalte",
+  "termsPillPost": "Optionales Boshra-Postfach",
+  "termsPillVoice": "Optionale Sprachsuche",
+  "termsPostRulesSub": "Nutzungs- & Sicherheitsrichtlinien für Inhalte",
+  "termsPostAutoModeration": "Briefe werden automatisch geprüft, um beleidigende Sprache, persönliche Daten, Links und Namen zu blockieren. Empfänger können jeden Brief zur sofortigen Entfernung melden; Wiederholungstäter werden gesperrt.",
+  "tafsirCachedOffline": "Offline gespeichert",
+  "tafsirTypeExegesis": "Tafsir",
+  "tafsirTypeTranslation": "Bedeutungsübersetzung",
+  "tafsirSourceLabel": "Quelle: {source}",
+  "@tafsirSourceLabel": {
+    "placeholders": {
+      "source": {
+        "type": "String"
+      }
+    }
+  },
+  "tafsirLoadError": "Tafsir konnte nicht geladen werden. Überprüfe deine Internetverbindung und versuche es erneut.",
+  "tafsirRetry": "Erneut versuchen",
+  "qiblaUnsupportedTitle": "Kompasssensor nicht verfügbar",
+  "qiblaUnsupportedDesc": "Dein Gerät liefert keine Magnetometer-Daten. Du kannst dich dennoch mithilfe der exakten Peilung vom wahren Norden unten zur Qibla ausrichten.",
+  "qiblaBearingFromNorth": "{degrees}° vom wahren Norden",
+  "@qiblaBearingFromNorth": {
+    "placeholders": {
+      "degrees": {
+        "type": "String"
+      }
+    }
+  },
+  "qiblaUsingCachedLocation": "Zuletzt gespeicherter Standort wird verwendet",
+  "radioSleepTitle": "Schlaftimer",
+  "radioSleepSubtitle": "Das Radio stoppt automatisch nach der von dir gewählten Zeit",
+  "radioSleepFade": "Sanftes Ausblenden",
+  "radioSleepFadeSub": "Die Lautstärke wird vor dem Stoppen sanft verringert",
+  "radioSleepCancel": "Timer abbrechen",
+  "radioSleepAdd15": "+15 Min.",
+  "radioSleepLeft": "Stoppt in {time}",
+  "@radioSleepLeft": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepMinutes": "{count} Min.",
+  "@radioSleepMinutes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioSleepOneHour": "1 Std.",
+  "radioSleepTwoHours": "2 Std.",
+  "radioSleepHours": "{count} Std.",
+  "@radioSleepHours": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "radioAdhanPause": "Radio beim Adhan pausieren",
+  "radioAdhanPauseSub": "Pausiert vorübergehend und läuft nach dem Adhan weiter",
+  "radioAdhanPaused": "Für den Adhan pausiert",
+  "radioLiveStream": "Livestream",
+  "radioStationsTitle": "Sender",
+  "radioSearchHint": "Nach Rezitator oder Sender suchen…",
+  "radioFilterAll": "Alle",
+  "radioFilterFavorites": "Favoriten",
+  "radioFilterRecent": "Zuletzt",
+  "radioNoResults": "Keine Ergebnisse",
+  "radioNoFavorites": "Tippe auf ♥, um einen Sender zu deinen Favoriten hinzuzufügen",
+  "radioNoRecent": "Du hast noch keinen Sender angehört",
+  "radioAddFavorite": "Zu Favoriten hinzufügen",
+  "radioRemoveFavorite": "Aus Favoriten entfernen",
+  "radioRiwayaLabel": "Leseart",
+  "radioReconnecting": "Verbindung wird wiederhergestellt…",
+  "radioPlaybackFailed": "Dieser Sender konnte gerade nicht abgespielt werden",
+  "radioContinueListening": "Weiterhören",
+  "radioTapToPlay": "Zum Abspielen tippen",
+  "radioKindQuran": "Koran",
+  "radioKindTafsir": "Tafsir",
+  "radioKindLectures": "Sira & Vorträge",
+  "radioKindHadith": "Hadith & Fiqh",
+  "radioKindDhikr": "Dhikr & Ruqya",
+  "radioKindTranslation": "Übersetzungen",
+  "radioKindNasheed": "Naschids",
+  "radioRiwayaWarsh": "Warsch",
+  "radioRiwayaQalun": "Qalun",
+  "radioRiwayaDuri": "Ad-Duri",
+  "radioRiwayaSusi": "As-Susi",
+  "radioRiwayaShuba": "Schu'ba",
+  "radioRiwayaBazzi": "Al-Bazzi",
+  "radioRiwayaQunbul": "Qunbul",
+  "homeRamadanLetterChip": "✉️ Ramadan-Brief",
+  "homeAtYourAgeChip": "🎂 In deinem Alter",
+  "homeDuaJarChip": "🫙 Dua-Glas",
+  "homeDailyBlessingsChip": "🌴 Tägliche Segnungen",
+  "khatmaAcceptedTitle": "Möge Allah deine Khatma annehmen 🎉",
+  "khatmaStartTitle": "Starte deine Khatma",
+  "khatmaStartSub": "Ein täglicher Wird, der zu deiner Zeit passt — wir verfolgen deinen Fortschritt.",
+  "khatmaTodayWirdTitle": "Heutiger Koran-Wird",
+  "khatmaStartsOn": "Startet am {date}",
+  "@khatmaStartsOn": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayDone": "Heutiger Wird erledigt ✓",
+  "khatmaPagesLeft": "Noch {count} Seiten",
+  "@khatmaPagesLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaContinueBtn": "Lesen",
+  "marksViewAllCount": "Alle Markierungen anzeigen ({count})",
+  "@marksViewAllCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "marksEmptyTitle": "Speichere deine Lieblingsverse",
+  "marksEmptyDesc": "Tippe beim Lesen auf einen beliebigen Vers, um ein Lesezeichen, eine Hervorhebung oder Notiz hinzuzufügen und ihn hier schnell wiederzufinden.",
+  "ayahLabel": "Vers",
+  "unknownLabel": "Unbekannt",
+  "termsQuestionsPrompt": "Hast du Fragen zu diesen Bedingungen?",
+  "emailAction": "E-Mail",
+  "sadaqaTitle": "Laufende Wohltätigkeit",
+  "sadaqaNarratedMuslim": "Überliefert von Muslim",
+  "sadaqaYourInviteCode": "Dein Einladungscode",
+  "sadaqaCodeCopied": "Code kopiert",
+  "sadaqaShareApp": "App teilen",
+  "sadaqaShareWhatsApp": "Über WhatsApp teilen",
+  "sadaqaFirstSharePrompt": "Teile die App zum ersten Mal 🌱",
+  "sadaqaSharedCount": "Du hast {count}-mal geteilt — möge Allah es annehmen",
+  "@sadaqaSharedCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sadaqaFriendCodePrompt": "Hast du den Einladungscode eines Freundes?",
+  "sadaqaInvalidCode": "Ungültiger Code (z. B. BSH-AB3K9)",
+  "sadaqaOwnCodeError": "Das ist dein eigener Code",
+  "sadaqaRecordedInvite": "Einladung {code} gespeichert — möge Allah sie belohnen",
+  "@sadaqaRecordedInvite": {
+    "placeholders": {
+      "code": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeTitle": "Schukran Lillah",
+  "gratitudePrompt": "Welchen Segen hast du heute bemerkt? 🤍",
+  "gratitudeHint": "z. B. eine ruhige Tasse Tee, ein Anruf meiner Mutter…",
+  "gratitudeSavedLabel": "Gespeichert ✓ — Alhamdulillah",
+  "gratitudeNightlyTitle": "Jeden Abend eine Frage",
+  "gratitudeNightlySub": "Eine ruhige Benachrichtigung eine Stunde nach Ischa (entfällt, wenn du heute schon geschrieben hast)",
+  "gratitudeMonthCardTitle": "Dankbarkeitskarte — {month} {year} n. H.",
+  "@gratitudeMonthCardTitle": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeMonthEmpty": "Diesen Monat noch keine Segnungen notiert. Die erste Zeile heute Abend startet die Karte 🌱",
+  "gratitudeMonthCount": "{count} Segnungen in diesem Monat — am Monatsende ist deine Karte bereit zum Teilen.",
+  "@gratitudeMonthCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeShareCard": "Monatskarte teilen",
+  "gratitudeHistoryTitle": "Deine Segnungen",
+  "gratitudeDeviceOnlyNote": "Alles, was du schreibst, bleibt ausschließlich auf deinem Gerät.",
+  "gratitudeImageError": "Bild konnte nicht erstellt werden",
+  "gratitudeCardHeader": "Segnungen im {month} {year} n. H.",
+  "@gratitudeCardHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardSubtitle": "Alhamdulillah für das, womit Er uns segnete 🤍",
+  "gratitudeCardMore": "und {count} weitere…",
+  "@gratitudeCardMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "gratitudeCardFooter": "Boshra-App",
+  "treasureTitle": "Schatztruhe",
+  "treasureMyCollection": "🗂️ Meine Sammlung ({opened}/{total})",
+  "@treasureMyCollection": {
+    "placeholders": {
+      "opened": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureReadyTitle": "Deine Freitagstruhe ist bereit!",
+  "treasureClosedTitle": "Die Truhe ist geschlossen",
+  "treasureReadySub": "Eine Überraschung darin: ein seltenes Bittgebet, ein Fakt oder eine kurze Geschichte",
+  "treasureNextInDays": "Nächste Truhe in {days} Tag(en)",
+  "@treasureNextInDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "treasureOpenBtn": "Truhe öffnen",
+  "treasureLocked": "Gesperrt",
+  "treasureKindDua": "🤲 Bittgebet",
+  "treasureKindFact": "💡 Fakt",
+  "treasureKindStory": "📖 Geschichte",
+  "treasureRarityRare": "Selten ⭐⭐⭐",
+  "treasureRaritySpecial": "Besonders ⭐⭐",
+  "treasureRarityCommon": "Gewöhnlich ⭐",
+  "treasureNewBanner": "🎉 Neuer Schatz!",
+  "namesOfAllahTitle": "Namen Allahs",
+  "namesTestYourself": "Teste dich selbst",
+  "namesMemorizedProgress": "{done} von {total} auswendig gelernt",
+  "@namesMemorizedProgress": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesFilterMemorized": "Auswendig gelernt",
+  "namesFilterRemaining": "Verbleibend",
+  "namesMemorizedCheck": "Gelernt ✓",
+  "namesMarkMemorized": "Ich habe ihn gelernt",
+  "namesLearnMore": "Mehr erfahren",
+  "namesPracticeScore": "Dein Ergebnis: {score} / {total}",
+  "@namesPracticeScore": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "namesPracticeQuestion": "Welcher Name Allahs bedeutet:",
+  "copiedToClipboard": "Kopiert",
+  "copy": "Kopieren",
+  "save": "Speichern",
+  "back": "Zurück",
+  "adhanChooseMuadhin": "Muezzin wählen",
+  "adhanMuadhinDesc": "Der ausgewählte Muezzin ertönt, wenn die Gebetszeit eintritt.",
+  "defaultLabel": "Standard",
+  "placeSearchHint": "Stadt, Stadtteil oder Adresse suchen…",
+  "placeLocateFailed": "Dieser Ort konnte nicht gefunden werden, versuche einen anderen",
+  "placeNoResults": "Keine Ergebnisse für „{query}“",
+  "@placeNoResults": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "mapCurrentLocFailed": "Dein aktueller Standort konnte nicht ermittelt werden",
+  "mapPrayerLocationLabel": "Standort für Gebetszeiten",
+  "mapFindingName": "Ortsname wird ermittelt…",
+  "mapPointOnMap": "Punkt auf der Karte",
+  "mapConfirmLocation": "Diesen Standort bestätigen",
+  "locHelpServiceOff": "Standortdienst (GPS) ist ausgeschaltet",
+  "locHelpPermissionDenied": "Standortberechtigung wurde nicht erteilt",
+  "locHelpMockLocation": "Das Telefon verwendet einen simulierten Standort",
+  "locHelpTzMismatch": "Standort widerspricht der Zeitzone des Geräts",
+  "locHelpInaccurate": "Das Telefon konnte keinen genauen Standort ermitteln",
+  "locHelpIntro": "Probiere diese Schritte der Reihe nach (löst ~95 % der Fälle):",
+  "locHelpStepCommon": "Stelle sicher, dass der Standort in den Schnelleinstellungen aktiviert ist.",
+  "locHelpStepGoogleAccuracy": "Einstellungen → Standort → Google-Standortgenauigkeit aktivieren.",
+  "locHelpStepAppPerm": "Einstellungen → Apps → Boshra → Berechtigungen → Standort: Bei Nutzung + Genauer Standort.",
+  "locHelpStepBattery": "Einstellungen → Akku → Boshra → uneingeschränkte Hintergrundaktivität erlauben.",
+  "locHelpStepSamsungAccuracy": "Einstellungen → Standort → Standortdienste → Genauigkeit verbessern: WLAN- und Bluetooth-Suche aktivieren.",
+  "locHelpStepPowerSaving": "Deaktiviere kurzzeitig den Energiesparmodus, tippe auf Erneut versuchen und warte ~20 Sek. am Fenster.",
+  "locHelpStepMockOff": "Falls in den Entwickleroptionen eine App für simulierte Standorte aktiv ist, deaktiviere sie.",
+  "locHelpStepHuawei": "Aktiviere: Einstellungen → Standort → Erweitert → Standortgenauigkeit verbessern.",
+  "locHelpOpenAccuracy": "Einstellungen für Standortgenauigkeit öffnen",
+  "locHelpOpenAppSettings": "App-Einstellungen (Berechtigungen)",
+  "locHelpChooseCity": "Stadt manuell wählen (100 % zuverlässig)",
+  "ayahSajdaNote": "Dieser Vers ist eine Stelle der Niederwerfung (Sadschdat at-Tilawa).",
+  "ayahPlayFromHere": "Ab hier abspielen (mitlesen)",
+  "ayahMarkHighlightNote": "Lesezeichen · Markierung · Notiz",
+  "surahInfoFetchFailed": "Entschuldigung, Informationen zu dieser Sure konnten nicht abgerufen werden.",
+  "surahInfoServerError": "Beim Verbinden mit dem Server ist ein Fehler aufgetreten.",
+  "storageOf3Gb": "von 3 GB",
+  "prayerLocUpdatedPrecisely": "Standort präzise aktualisiert ✓",
+  "prayerLocManual": "Manuell gewählt",
+  "prayerLocDefault": "Standardstandort (nicht genau)",
+  "prayerLocNetwork": "Ungefähr (Netzwerk) — bitte bestätige deine Stadt",
+  "prayerLocCached": "Zuletzt gespeicherter Standort",
+  "prayerLocAutoGps": "Automatisch (GPS)",
+  "prayerAlertTypeTitle": "Hinweistyp pro Gebet",
+  "prayerAlertTypeSub": "Vollständiger Adhan / kurzer Hinweis / lautlos — mit Live-Vorschau",
+  "openAction": "Öffnen",
+  "checkNowAction": "Jetzt prüfen",
+  "willAdhanWorkSub": "Berechtigungen, Akku, Standort und letzte Planung prüfen",
+  "chooseYourCityAction": "Deine Stadt wählen",
+  "updateMyLocationAction": "Meinen Standort aktualisieren",
+  "showOnMapAction": "Auf Karte anzeigen",
+  "changeCityAction": "Stadt ändern",
+  "wrongLocationAction": "Falscher Standort?",
+  "fridayRemindersTitle": "Freitags-Erinnerungen",
+  "fridayRemindersSub": "5 Hinweise: Segenswünsche für den Propheten ﷺ und Sure Al-Kahf (Donnerstagabend → Asr)",
+  "fridayRemindersTimes": "Do nach Ischa · vor Fajr · Sonnenaufgang · nach Dhuhr · nach Asr",
+  "aboutTitle": "Über Boshra",
+  "aboutTagline": "Dein täglicher islamischer Begleiter • 100 % kostenlos & werbefrei",
+  "aboutMissionTitle": "Unsere Mission",
+  "aboutMissionBody": "Boshra wurde als dein ruhiger spiritueller Rückzugsort erschaffen – vereint genaue Gebetszeiten und Adhan, Koranlesen und -nachdenken, Gebetsgewohnheiten durch deinen Gebetsgarten und den Boshra-Vogel sowie islamisches Wissen mit dem Sahaba-Quiz und den 99 Namen Allahs – alles in einer werbefreien Umgebung ohne Ablenkung.",
+  "aboutCoreFeatures": "Kernfunktionen",
+  "aboutFeatQuranTitle": "Der Heilige Koran & Tafsir",
+  "aboutFeatQuranSub": "Uthmanische Schrift, leicht verständlicher Tafsir, Surenverzeichnis und persönliche Khatma-Pläne.",
+  "aboutFeatAudioTitle": "Koran-Audio & Offline-Downloads",
+  "aboutFeatAudioSub": "Gefühlvolle Rezitationen bekannter Rezitatoren mit vollständigem Offline-Download der Suren.",
+  "aboutFeatPrayerTitle": "Genaue Gebetszeiten & Adhan",
+  "aboutFeatPrayerSub": "Präzise Berechnung, 9 bekannte Muezzin-Stimmen, ausblendbares Adhan-Banner und Vorgebets-Erinnerungen.",
+  "aboutFeatBirdTitle": "Boshra-Begleitvogel",
+  "aboutFeatBirdSub": "Ein interaktiver Begleiter, der deine Gebete teilt, die Moschee besucht und prophetische Geschenke bringt.",
+  "aboutFeatGardenTitle": "Gebetsgarten & Serien",
+  "aboutFeatGardenSub": "Ein wachsender spiritueller Garten mit eigenen Baumarten pro Gebet, der mit deiner täglichen Serie aufblüht.",
+  "aboutFeatQuizTitle": "Sahaba-Quiz (365 Tage)",
+  "aboutFeatQuizSub": "Jeden Tag eine Frage aus der Sira mit Schwierigkeitsgraden, Punkten und Ehrenmedaillen.",
+  "aboutFeatNamesTitle": "99 Namen Allahs",
+  "aboutFeatNamesSub": "Entdecke Bedeutungen, Erklärungen und spirituelle Betrachtungen der 99 Göttlichen Namen.",
+  "aboutFeatChestTitle": "Freitagstruhe & Wöchentliche Schätze",
+  "aboutFeatChestSub": "Wöchentliche Freitagsgeschenke, prophetische Sunnas und spirituelle Erinnerungen für den Dschumu'a.",
+  "aboutFeatTasbihTitle": "Smarter Tasbih & Adhkar",
+  "aboutFeatTasbihSub": "Morgen- und Abend-Adhkar, Hisn al-Muslim, mit haptischem digitalem Tasbih.",
+  "aboutFeatQiblaTitle": "Präziser Qibla-Kompass",
+  "aboutFeatQiblaSub": "Echtzeit-Kompass, der genau in Richtung der Heiligen Kaaba zeigt.",
+  "aboutFeatRadioTitle": "Über 165 islamische Live-Radios",
+  "aboutFeatRadioSub": "24/7-Streaming internationaler Koransender, Tafsir und islamischer Programme.",
+  "aboutFeatBattlesTitle": "Interaktive Schlachten-Simulatoren",
+  "aboutFeatBattlesSub": "Interaktive animierte Karten und historische Zusammenfassungen der frühen islamischen Feldzüge.",
+  "aboutFeatThemeTitle": "Lebendiges Himmels-Design",
+  "aboutFeatThemeSub": "Dynamische Ästhetik, die sich den realen Sonnenphasen und der Himmelsstimmung anpasst.",
+  "aboutConnectSection": "Kontakt & Unterstützung",
+  "aboutRateTitle": "Boshra bei Google Play bewerten",
+  "aboutRateSub": "Deine 5-Sterne-Bewertung hilft mehr Muslimen, Boshra zu entdecken",
+  "aboutShareTitle": "Boshra mit Liebsten teilen",
+  "aboutShareSub": "Teile den Lohn, indem du die App an Familie und Freunde weitergibst",
+  "aboutShareMessage": "Boshra: Dein täglicher islamischer Begleiter mit Koran, Adhan, Adhkar und Gebets-Tracker — 100 % kostenlos und werbefrei:\nhttps://play.google.com/store/apps/details?id=com.app.boshra",
+  "aboutWhatsappTitle": "WhatsApp-Support",
+  "aboutWhatsappSub": "Schlage neue Funktionen vor oder sende direkt Feedback",
+  "aboutEmailTitle": "E-Mail an den Entwickler",
+  "aboutLicensesTitle": "Open-Source-Lizenzen",
+  "aboutLicensesSub": "Open-Source-Bibliotheken von Drittanbietern, die Boshra ermöglichen",
+  "aboutLegalese": "Boshra ist ein kostenloser Waqf um Allahs willen • Der Umma gewidmet",
+  "aboutDevelopedBy": "Entwickelt von",
+  "aboutDeveloperName": "Ing. Mahmoud Ashraf",
+  "aboutDedicationBadge": "Sadaqa Dschariya • In liebevollem Gedenken",
+  "aboutDedicationPerson": "Bitte bete um Barmherzigkeit und Vergebung für die Verstorbene:\nBoshra Mohamed",
+  "aboutDedicationDua": "„Möge Allah ihr Seine umfassende Barmherzigkeit und Vergebung schenken, ihre Ruhestätte erleuchten und sie ohne Abrechnung in das höchste Paradies (Al-Firdaws) aufnehmen.“",
+  "aboutClosingDua": "„O Allah, mache dieses Werk rein um Deines Edlen Angesichts willen und zu einer laufenden Wohltätigkeit für mich, meine Eltern und jeden, der zu seiner Entwicklung und Verbreitung beigetragen hat.“",
+  "aboutVersionLine": "Version {version} (Build {build})",
+  "@aboutVersionLine": {
+    "placeholders": {
+      "build": {
+        "type": "String"
+      },
+      "version": {
+        "type": "String"
+      }
+    }
+  },
+  "aboutFooterLove": "Mit Hingabe für die Umma erschaffen 🤍",
+  "privacyPermsSectionTitle": "Berechtigungen & warum sie benötigt werden",
+  "privacyPermsSectionSub": "Wir fordern nur Berechtigungen an, die für genaue religiöse Funktionen unerlässlich sind:",
+  "privacyPermLocationTitle": "Standortzugriff (Optional)",
+  "privacyPermLocationReason": "Optional — wird verwendet, um genaue Gebetszeiten, die Qibla-Richtung (lokal) und nahegelegene Moscheen zu berechnen. Wenn du online bist, werden Koordinaten nur an den jeweils benötigten externen Dienst gesendet (AlAdhan, Open-Meteo sowie Google Maps/Places oder OpenStreetMap nur beim Öffnen der Karte oder der nächsten Moschee). Du kannst die Berechtigung ablehnen und jede Stadt manuell wählen.",
+  "privacyPermLocationStatus": "Optional • Manuelle Stadt unterstützt",
+  "privacyPermNotifTitle": "Benachrichtigungsberechtigung",
+  "privacyPermNotifReason": "Um den Adhan zu den Gebetszeiten, Vorgebets-Erinnerungen, tägliche Morgen-/Abend-Adhkar und einen Hinweis bei Eingang eines Briefs im Boshra-Postfach (falls aktiviert) abzuspielen.",
+  "privacyPermNotifStatus": "Adhan-Hinweise",
+  "privacyPermAlarmTitle": "Berechtigung für exakte Alarme",
+  "privacyPermAlarmReason": "Auf Android erforderlich, um den Adhan auf die Sekunde genau auszulösen – selbst im Ruhezustand des Geräts.",
+  "privacyPermAlarmStatus": "Exaktes Timing",
+  "privacyPermStorageTitle": "Speicherzugriff",
+  "privacyPermStorageReason": "Zum Speichern heruntergeladener Koran-Rezitationen für das spirituelle Hören offline ohne Internet.",
+  "privacyPermStorageStatus": "Offline-Audio",
+  "privacyPermMicTitle": "Mikrofon & Sprachsuche",
+  "privacyPermMicReason": "Wird optional nur genutzt, wenn du auf die Sprachsuche tippst, um in Koranversen zu suchen. Deine Stimme wird niemals aufgenommen, gespeichert oder an unsere Server gesendet.",
+  "privacyPermMicStatus": "Optional • Nur für die Suche",
+  "privacyPermBatteryTitle": "Ausnahme vom Energiesparmodus",
+  "privacyPermBatteryReason": "Verhindert, dass das Android-Energiemanagement Adhan-Alarme im Hintergrund beendet oder verzögert.",
+  "privacyPermBatteryStatus": "Hintergrund aktiv halten",
+  "privacyGuaranteesTitle": "Daten- & Datenschutzgarantien",
+  "privacyGuaranteesSub": "Grundsätze, bei denen wir keine Kompromisse eingehen:",
+  "privacyGuarLocalTitle": "Deine Daten bleiben auf deinem Gerät",
+  "privacyGuarLocalDesc": "Deine Gebete, Gartenfortschritte, Sahaba-Quizpunkte, Khatma-Pläne und Tasbih-Zählungen werden ausschließlich lokal auf deinem Gerät gespeichert. Die einzige Ausnahme ist das optionale Boshra-Postfach, das unten erläutert wird.",
+  "privacyGuarNoAdsTitle": "100 % nicht-kommerziell & werbefrei",
+  "privacyGuarNoAdsDesc": "Keine Werbenetzwerke, keine kommerziellen Tracking-SDKs und keinerlei Monetarisierung. Ein reiner Waqf um Allahs willen.",
+  "privacyGuarRadioTitle": "Öffentliche & autorisierte Streams",
+  "privacyGuarRadioDesc": "Islamische Live-Radiosender und Koran-Audios werden direkt von vertrauenswürdigen, öffentlich zugänglichen islamischen Streams übertragen.",
+  "privacyGuarExternalTitle": "Externe Dienste & GPS vs. IP",
+  "privacyGuarExternalDesc": "Boshra betreibt keinen Server, der deinen Standort speichert. Bei Bedarf werden Koordinaten direkt an AlAdhan (Gebetszeiten), Open-Meteo (Wetter & Zeitzone) und Google Maps/Places oder OpenStreetMap (nur beim Öffnen der Karte oder der nächsten Moschee) gesendet. Wird GPS abgelehnt, kann eine ungefähre Stadtermittlung per IP erfolgen. Edelmetall- & Wechselkurse für Zakat werden nur beim Öffnen von öffentlichen APIs abgerufen.",
+  "privacyZeroServerTitle": "Kein Serverkontakt vor Zustimmung",
+  "privacyZeroServerDesc": "Firebase, anonyme Anmeldung und Push-Benachrichtigungstokens werden niemals initialisiert oder gesendet, es sei denn, du aktivierst ausdrücklich das Boshra-Postfach.",
+  "privacyManageTitle": "Berechtigungen verwalten",
+  "privacyOpenAppPermsTitle": "App-Berechtigungseinstellungen öffnen",
+  "privacyOpenAppPermsSub": "Standort-, Mikrofon-, Speicher- und Benachrichtigungsberechtigungen in den Systemeinstellungen ändern",
+  "privacySystemNotifTitle": "System-Benachrichtigungseinstellungen",
+  "privacySystemNotifSub": "Benachrichtigungskanäle, Adhan-Töne und Sperrbildschirm-Banner konfigurieren",
+  "privacyReadTermsTitle": "Vollständige Nutzungsbedingungen lesen",
+  "privacyReadTermsSub": "Offizielle Nutzungsrichtlinien und Bedingungen für religiöse Inhalte",
+  "privacyFooterNote": "Wir schätzen deine Privatsphäre und Sicherheit genauso wie unsere eigene. Möge Allah unsere gemeinsamen guten Taten annehmen.",
+  "tasbihTitle": "Smarter Tasbih",
+  "tasbihGoalReached": "Maschallah! Tagesziel von {goal} erreicht 🎯",
+  "@tasbihGoalReached": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihNewBadge": "Neues Abzeichen",
+  "tasbihYourGift": "Dein Geschenk",
+  "tasbihMayAllahAccept": "Möge Allah es annehmen 🤍",
+  "tasbihSeqComplete": "Durchgang abgeschlossen — möge Allah es annehmen.\nUm 100 zu vervollständigen: „La ilaha illallah wahdahu la scharika lah, lahul-mulku wa lahul-hamdu wa huwa ala kulli schai’in qadir“",
+  "tasbihNextLabel": "Weiter",
+  "tasbihRestartTitle": "Zählung von null neu starten?",
+  "tasbihRestartBody": "Dein Gesamtstand bleibt in den Statistiken erhalten.",
+  "tasbihRestartAction": "Neu starten",
+  "tasbihSeqFixedToast": "Die Rundengröße ist während des Nach-dem-Gebet-Sets festgelegt",
+  "tasbihEyesFreeToast": "Blickfreier Modus — tippe überall",
+  "tasbihEyesFreeTip": "Blickfreier Modus",
+  "tasbihStatsTip": "Statistiken",
+  "tasbihSugFriday": "Es ist Freitag — sende viele Segenswünsche an den Propheten ﷺ",
+  "tasbihSugMorning": "Morgen-Set: Subhan Allah wa bihamdih ×100",
+  "tasbihSugEvening": "Abend-Set: Subhan Allah wa bihamdih ×100",
+  "tasbihSugNight": "Schließe deinen Tag mit Istighfar ab",
+  "tasbihSugTahlil": "Der beste Dhikr: La ilaha illallah",
+  "tasbihEndSetTip": "Set beenden",
+  "tasbihGoalRaised": "Tagesziel auf {goal} erhöht 💪",
+  "@tasbihGoalRaised": {
+    "placeholders": {
+      "goal": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihRoundsDoneCount": "{count} Runden geschafft",
+  "@tasbihRoundsDoneCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihUndoTip": "Eine Perle rückgängig machen",
+  "tasbihRoundPill": "Runde: {count}",
+  "@tasbihRoundPill": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihOpenCount": "Offene Zählung",
+  "tasbihResetTip": "Neu starten",
+  "tasbihGestureHint": "Überall tippen · oder nach oben wischen wie beim Ziehen einer Perle",
+  "tasbihExitTip": "Beenden",
+  "tasbihTodayWord": "heute",
+  "tasbihMyOwnDhikr": "Mein eigener Dhikr",
+  "tasbihTypeDhikrHint": "Gib deinen Dhikr oder dein Bittgebet ein",
+  "addAction": "Hinzufügen",
+  "tasbihCustomCountTitle": "Eigene Anzahl",
+  "tasbihCustomCountHint": "z. B. 700",
+  "doneAction": "Fertig",
+  "tasbihChooseDhikr": "Wähle deinen Dhikr",
+  "tasbihAfterPrayerSet": "Nach-dem-Gebet-Set",
+  "tasbihTodayAndAllTime": "Heute {today} · Gesamt {total}",
+  "@tasbihTodayAndAllTime": {
+    "placeholders": {
+      "today": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihDeleteDhikrTitle": "Diesen Dhikr löschen?",
+  "tasbihRoundSizeTitle": "Rundengröße",
+  "tasbihOpenInfinity": "Offen ∞",
+  "tasbihCustomLabel": "Benutzerdefiniert",
+  "tasbihSettingsTitle": "Tasbih-Einstellungen",
+  "tasbihHapticsLabel": "Haptik bei jeder Perle",
+  "tasbihHapticOff": "Aus",
+  "tasbihHapticSoft": "Sanft",
+  "tasbihHapticStrong": "Stark",
+  "tasbihClickSound": "Sanftes Klickgeräusch",
+  "tasbihDailyGoalLabel": "Tagesziel",
+  "tasbihBeadMaterialLabel": "Perlenmaterial — freigeschaltet durch Ziele & Abzeichen",
+  "tasbihNewTag": "Neu",
+  "tasbihBadgeEarned": "Glückwunsch — Abzeichen verdient ✓",
+  "tasbihBadgeGiftsTitle": "Geschenke dieses Abzeichens",
+  "tasbihUseItAction": "Verwenden",
+  "tasbihStatsTitle": "Tasbih-Statistiken",
+  "tasbihLast7Days": "Letzte 7 Tage",
+  "tasbihLast12Weeks": "Letzte 12 Wochen",
+  "tasbihByDhikr": "Nach Dhikr",
+  "tasbihYourBadges": "Deine Abzeichen",
+  "tasbihAllTimeTitle": "Dein gesamter Tasbih",
+  "tasbihTitlePrefix": "Titel",
+  "tasbihAllMilestonesPassed": "Du hast alle Meilensteine erreicht — möge Allah dich segnen 🤍",
+  "tasbihToReachNext": "Noch {left} bis {target}",
+  "@tasbihToReachNext": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "tasbihThisWeek": "Diese Woche",
+  "tasbihDayStreak": "Tage-Serie",
+  "tasbihBestStreak": "Beste Serie",
+  "tasbihRoundsLabel": "Runden geschafft",
+  "tasbihBestDay": "Bester Tag",
+  "tasbihGoalsReached": "Ziele erreicht",
+  "tasbihSalawatLabel": "Salawat",
+  "tasbihBadgesLabel": "Abzeichen",
+  "tasbihLessLabel": "Weniger",
+  "tasbihMoreLabel": "Mehr",
+  "tasbihEmptyStats": "Zähle deinen ersten Tasbih und jeder Dhikr erscheint hier 🌱",
+  "tasbihOtherAdhkar": "Weitere Adhkar",
+  "tasbihNextReward": "Deine nächste Belohnung",
+  "tasbihLeftWord": "Übrig",
+  "tasbihShareCardTitle": "Mein Tasbih auf Boshra",
+  "tasbihShareTodaySub": "Tasbih heute",
+  "deleteAction": "Löschen",
+  "settingsLabel": "Einstellungen",
+  "todayLabel": "Heute",
+  "shareAchievementTip": "Teilen",
+  "loadingEllipsis": "Wird geladen…",
+  "stopAction": "Stopp",
+  "readerFollowAlongTip": "Mitlesen",
+  "readerRepeatTip": "Wiederholen",
+  "readerRepeatEachAyah": "Jeden Vers wiederholen",
+  "readerRepeatEachSub": "Ideal zum Auswendiglernen und Wiederholen.",
+  "readerRepeatOff": "Aus",
+  "readerRepeatEndless": "Endlos ∞",
+  "readerLoopSurah": "Sure in Schleife abspielen",
+  "readerAutoNextSurah": "Mit nächster Sure fortfahren",
+  "readerSleepChip": "Schlaf",
+  "readerEndOfSurah": "Ende der Sure",
+  "readerAtEndOfSurah": "Am Ende der Sure",
+  "readerBgLabel": "Hintergrund",
+  "readerThemeAuto": "Auto",
+  "readerThemePaper": "Warmes Papier",
+  "readerThemeWarmNight": "Warme Nacht",
+  "readerThemeBlack": "Schwarz",
+  "readerThemeSky": "Dem Himmel folgen",
+  "readerThemeSkyHint": "Wechselt nach Maghrib bis Fajr basierend auf deinem Standort zu einer warmen Nachtseite.",
+  "readerFontLabel": "Schriftart",
+  "readerFontSizeLabel": "Schriftgröße",
+  "readerLineSpacingLabel": "Zeilenabstand",
+  "readerTajweedTitle": "Tadschwid-Farben",
+  "readerTajweedSub": "Farben stammen aus einem geprüften Tadschwid-Text.",
+  "readerTajweedMissingTitle": "Tadschwid-Daten nicht installiert",
+  "readerTajweedMissingBody": "Tadschwid-Farbdaten sind noch nicht enthalten; Regeln werden zur Wahrung der Genauigkeit niemals automatisch erraten.",
+  "readerAutoScrollTitle": "Automatisches Scrollen",
+  "readerFocusModeTitle": "Fokusmodus",
+  "readerFocusModeSub": "Blendet die obere und untere Leiste aus. Tippe auf das Augensymbol, um zurückzukehren.",
+  "okAction": "OK",
+  "marksScreenTitle": "Meine Markierungen",
+  "marksNewCollection": "Neue Sammlung",
+  "marksCollectionNameHint": "Name",
+  "marksCollectionLabel": "Sammlung",
+  "marksHighlightColorLabel": "Markierungsfarbe",
+  "marksNoteOptionalLabel": "Notiz (optional)",
+  "marksDeleteCollectionTitle": "Sammlung löschen?",
+  "marksDeleteCollectionBody": "Ihre Markierungen werden zu „Lesezeichen“ verschoben.",
+  "marksEmptyScreenHint": "Noch keine Markierungen.\nTippe beim Lesen auf einen Vers und dann auf „Lesezeichen · Markierung · Notiz“.",
+  "editAction": "Bearbeiten",
+  "marksListenAndFollow": "Hören & mitlesen",
+  "moodAyahTitle": "Vers für deine Stimmung",
+  "moodHowDoYouFeel": "Wie fühlst du dich gerade?",
+  "moodChooseSub": "Wähle aus, und wir zeigen dir Verse, die dich dort abholen.",
+  "moodWriteGratitude": "Heutige Dankbarkeit schreiben",
+  "moodShuffle": "Zufällig",
+  "moodAudioError": "Audio konnte nicht abgespielt werden",
+  "readingStatsTitle": "Meine Statistiken",
+  "readingStatsTodayTime": "Heute",
+  "readingStatsAyahsRead": "Verse gelesen/gehört",
+  "readingStatsCalendar": "Lesekalender",
+  "readingStatsYourYear": "Dein Jahr {year} mit dem Koran",
+  "@readingStatsYourYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsShareSummary": "Zusammenfassung teilen",
+  "readingStatsShareFailed": "Teilen fehlgeschlagen",
+  "readingStatsMyYear": "Mein Jahr {year} mit dem Koran",
+  "@readingStatsMyYear": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "readingStatsWithQuran": "mit dem Koran",
+  "readingStatsAyahsWord": "Verse",
+  "readingStatsActiveDays": "aktive Tage",
+  "readingStatsMostVisited": "Meistbesuchte Sure",
+  "readingStatsCompletedKhatmas": "Abgeschlossene Khatmas: {count}",
+  "@readingStatsCompletedKhatmas": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPlanTitle": "Khatma-Plan",
+  "khatmaSetupHeadline": "Starte eine Khatma, die zu dir passt",
+  "khatmaSetupSub": "Wir verteilen den Mushaf (604 Seiten) auf die Tage und verfolgen deinen Fortschritt beim Lesen.",
+  "khatmaPreset30Days": "30-Tage-Khatma",
+  "khatmaPresetRamadan": "Ramadan-Khatma",
+  "khatmaPreset3Months": "3-Monats-Khatma",
+  "khatmaPresetCustom": "Eigene Dauer",
+  "khatmaDaysCount": "{days} Tage",
+  "@khatmaDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDailyWirdApprox": "Dein täglicher Wird ≈ {pages} Seiten",
+  "@khatmaDailyWirdApprox": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaStartDate": "Startdatum",
+  "khatmaStartFromLast": "Ab meiner letzten Stelle beginnen",
+  "khatmaStartFromLastSub": "Andernfalls beginnen wir ganz am Anfang.",
+  "khatmaRemindAfterFajr": "Nach Fajr erinnern",
+  "khatmaAfterFajrBy": "Nach Fajr um",
+  "khatmaStartBtn": "Khatma starten",
+  "khatmaAheadBy": "{pages} Seiten vor dem Plan",
+  "@khatmaAheadBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaBehindBy": "{pages} Seiten im Rückstand",
+  "@khatmaBehindBy": {
+    "placeholders": {
+      "pages": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaDayOfTotal": "Tag {day} von {total}",
+  "@khatmaDayOfTotal": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaPagesProgress": "{read} / {target} Seiten",
+  "@khatmaPagesProgress": {
+    "placeholders": {
+      "read": {
+        "type": "String"
+      },
+      "target": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaTodayWirdShort": "Heutiger Wird",
+  "khatmaCatchUpNotice": "Du hast {behind} Seiten verpasst. Lies heute {remaining}, um aufzuholen, oder verteile sie auf die verbleibenden Tage ({perDay} Seiten pro Tag).",
+  "@khatmaCatchUpNotice": {
+    "placeholders": {
+      "behind": {
+        "type": "String"
+      },
+      "perDay": {
+        "type": "String"
+      },
+      "remaining": {
+        "type": "String"
+      }
+    }
+  },
+  "khatmaRespawnPlan": "Plan neu verteilen",
+  "khatmaOverdueNotice": "Der Planzeitraum ist abgelaufen und es sind noch Seiten übrig. Mit einem neuen 7-Tage-Plan fortfahren?",
+  "yesAction": "Ja",
+  "khatmasWord": "Khatmas",
+  "khatmaLast10NightsTitle": "Erinnerung an die letzten zehn Nächte des Ramadan",
+  "khatmaLast10NightsSub": "Jede Nacht nach Ischa eine Benachrichtigung, mit Hervorhebung der ungeraden Nächte.",
+  "khatmaFinishedBtn": "Ich habe sie beendet",
+  "khatmaDeletePlan": "Plan löschen",
+  "khatmaDeletePlanBody": "Dein Fortschritt in diesem Plan wird entfernt.",
+  "khatmaDuaText": "O Allah, erbarme Dich meiner durch den Koran und mache ihn für mich zu einer Rechtleitung, einem Licht und einer Barmherzigkeit.",
+  "khatmaStartNewBtn": "Neue Khatma starten",
+  "quranSajdaToast": "۩ Eine Stelle der Niederwerfung — es ist empfohlen, sich beim Hören niederzuwerfen.",
+  "quranCloseSurahTip": "Sure schließen",
+  "quranSearchTip": "Im Koran suchen",
+  "quranSurahsListTip": "Surenliste",
+  "quranShowBarsTip": "Leisten anzeigen",
+  "quranSearchBarPlaceholder": "Nach Wort, Vers, Thema oder per Sprache suchen…",
+  "quranCardKhatmaSub": "Ein täglicher Wird, der zu dir passt",
+  "quranCardMarksSub": "Lesezeichen, Markierungen, Notizen",
+  "quranCardMoodSub": "Verse passend zu deiner Stimmung",
+  "quranCardStatsSub": "Dein Jahr mit dem Koran",
+  "recitationBgEnabled": "Hintergrundwiedergabe aktiviert, du kannst deinen Bildschirm jetzt sperren",
+  "recitationCurrentAyah": "Aktueller Vers",
+  "recitationSelectReciter": "Rezitator wählen",
+  "searchRecitationFailed": "Rezitation konnte nicht abgespielt werden",
+  "searchPickSecondCompare": "Wähle einen zweiten Vers und tippe auf „Vergleichen“",
+  "searchFilterResults": "Ergebnisse filtern",
+  "searchSurahLabel": "Sure",
+  "searchAllSurahs": "Alle Suren",
+  "searchJuzLabel": "Dschuz",
+  "searchAllJuz": "Alle Dschuz",
+  "searchMakki": "Mekkanisch",
+  "searchMadani": "Medinensisch",
+  "clearAction": "Zurücksetzen",
+  "applyAction": "Anwenden",
+  "searchBoxHint": "Suche: Wort, Vers, Sure, Thema…",
+  "searchVoiceTip": "Sprachsuche",
+  "searchFilterTip": "Filter",
+  "searchPreparingIndex": "Koran-Index wird vorbereitet…",
+  "searchModeAnywhere": "Überall",
+  "searchModeStartsWith": "Beginnt mit",
+  "searchModeEndsWith": "Endet mit",
+  "searchScopeWholeQuran": "Ganzer Koran",
+  "searchScopeSharedByMe": "Von mir geteilt",
+  "searchCompareBanner": "Vergleich mit {surah} {ayah} — wähle einen weiteren Vers",
+  "@searchCompareBanner": {
+    "placeholders": {
+      "ayah": {
+        "type": "String"
+      },
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoMarksYet": "Noch keine Markierungen",
+  "searchNoSharedYet": "Du hast noch keinen Vers geteilt",
+  "searchScopeEmptySub": "Sie erscheinen hier und du kannst darin suchen.",
+  "searchVoiceClosest": "Ähnlichste Verse zu dem, was du gesagt hast: „{query}“",
+  "@searchVoiceClosest": {
+    "placeholders": {
+      "query": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDidYouMean": "Meintest du: {suggestion}?",
+  "@searchDidYouMean": {
+    "placeholders": {
+      "suggestion": {
+        "type": "String"
+      }
+    }
+  },
+  "searchForMoodPrefix": "Wenn du dich fühlst: {mood}",
+  "@searchForMoodPrefix": {
+    "placeholders": {
+      "mood": {
+        "type": "String"
+      }
+    }
+  },
+  "searchDirectResult": "Direktes Ergebnis",
+  "searchFromMarksNotes": "Aus deinen Markierungen & Notizen",
+  "searchPartialResults": "Kein Vers enthält alle Wörter — die {count} ähnlichsten",
+  "@searchPartialResults": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchResultsCount": "{count} Ergebnisse",
+  "@searchResultsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchNoResultsSub": "Versuche ein kürzeres Wort, ohne Vokalzeichen, oder lockere Modus / Filter.",
+  "searchShowMore": "Mehr anzeigen ({count})",
+  "@searchShowMore": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchSurahWordsTip": "Wörter der Sure",
+  "searchCuratedAyahsCount": "{count} ausgewählte Verse",
+  "@searchCuratedAyahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchRecentTitle": "Letzte Suchen",
+  "searchTryTyping": "Versuche einzugeben…",
+  "searchByMoodTitle": "Nach deiner Stimmung",
+  "searchTopicsTitle": "Themen",
+  "searchVoiceTileTitle": "Erinnerst du dich an einen Teil eines Verses? Rezitiere ihn",
+  "searchVoiceTileSub": "Wir schlagen die ähnlichsten Verse vor",
+  "micConsentTitle": "Sprachsuche im Koran",
+  "micConsentSub": "Rezitiere einen Teil eines Verses, an den du dich erinnerst, und finde ihn sofort",
+  "micPillNoRecord": "Keine Aufnahme",
+  "micPillInstant": "Sofort",
+  "micPillOptional": "Optional",
+  "micRow1Title": "Sprache-zu-Text nur für die Suche",
+  "micRow1Sub": "Das Mikrofon wird nur aktiviert, wenn du auf die Sprachsuche tippst.",
+  "micRow2Title": "Deine Privatsphäre bleibt geschützt",
+  "micRow2Sub": "Deine Stimme wird niemals aufgenommen, gespeichert oder an Boshra-Server gesendet.",
+  "micRow3Title": "Immer unter deiner Kontrolle",
+  "micRow3Sub": "Du kannst den Mikrofonzugriff jederzeit in den Geräteeinstellungen widerrufen.",
+  "micPermDeniedBanner": "Der Mikrofonzugriff wurde zuvor abgelehnt. Aktiviere ihn in den App-Einstellungen.",
+  "micDeniedOnceNote": "Berechtigung wurde nicht erteilt. Du kannst es erneut versuchen oder die Textsuche verwenden.",
+  "micAllowBtn": "Sprachsuche erlauben",
+  "micOpenSettingsBtn": "App-Einstellungen öffnen",
+  "notNowAction": "Nicht jetzt",
+  "voiceUnavailableErr": "Spracherkennung nicht verfügbar oder Mikrofonberechtigung wurde abgelehnt.",
+  "voiceRecitePrompt": "Rezitiere den Vers, an den du dich erinnerst",
+  "voiceListening": "Hört zu…",
+  "searchContextTip": "Kontext",
+  "searchSimilarAyahsTip": "Ähnliche Verse",
+  "searchCompareAction": "Vergleichen",
+  "searchWordStatsSummary": "Erscheint {occurrences}× in {ayahs} Versen in {surahs} Suren (alle Formen)",
+  "@searchWordStatsSummary": {
+    "placeholders": {
+      "ayahs": {
+        "type": "String"
+      },
+      "occurrences": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMakkiMadaniStats": "Mekkanisch: {makki} · Medinensisch: {madani}",
+  "@searchMakkiMadaniStats": {
+    "placeholders": {
+      "madani": {
+        "type": "String"
+      },
+      "makki": {
+        "type": "String"
+      }
+    }
+  },
+  "searchMoreSurahsCount": "+{count} weitere Suren",
+  "@searchMoreSurahsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "searchCompareTwoTitle": "Zwei Verse vergleichen",
+  "searchCompareDiffHint": "Unterschiedliche Wörter sind rot hervorgehoben",
+  "searchSimilarSheetTitle": "Verse, die diesem ähneln",
+  "searchNoSimilarFound": "Keine nahen Übereinstimmungen gefunden.",
+  "searchTopWordsTitle": "Häufigste Wörter in {surah}",
+  "@searchTopWordsTitle": {
+    "placeholders": {
+      "surah": {
+        "type": "String"
+      }
+    }
+  },
+  "searchTopWordsSub": "Abgeleitete Formen sind gruppiert · tippe auf ein Wort, um in der Sure zu suchen",
+  "hifzSystemBtn": "Auswendiglern-System",
+  "hifzSettingsTitle": "Einstellungen zum Auswendiglernen",
+  "hifzDailyTargets": "Tagesziele",
+  "hifzTimeLabel": "Uhrzeit",
+  "hifzDailyNewLabel": "Neues Auswendiglernen (ohne Ziel): {count} Verse / Tag",
+  "@hifzDailyNewLabel": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewPerSession": "Abschnitte pro Wiederholungssitzung: {count}",
+  "@hifzReviewPerSession": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMaxInterval": "Längster Abstand zwischen Wiederholungen: {days} Tage",
+  "@hifzMaxInterval": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzWhileLearning": "Beim Lernen",
+  "hifzRepeatListen": "Wiederholungen pro Vers: {count}",
+  "@hifzRepeatListen": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHintInReviews": "Hinweis bei Wiederholungen",
+  "hifzHintInReviewsSub": "Zeige die ersten Wörter des Abschnitts vor dem Rezitieren.",
+  "hifzRemindersSection": "Erinnerungen & Ermutigung",
+  "hifzDailyNewReminder": "Tägliche Erinnerung für neuen Abschnitt",
+  "hifzReviewReminder": "Wiederholungs-Erinnerung",
+  "hifzStreakProtection": "Serienschutz (wenn du noch nicht geübt hast)",
+  "hifzComebackTitle": "„Wir vermissen dich“ nach einer Pause",
+  "hifzComebackSub": "Ein sanfter Anstoß nach 2, 4, 7, 14 Tagen ohne Wiederholung.",
+  "hifzReminderFootnote": "Jede Erinnerung enthält einen ermutigenden Hadith oder Vers und wird automatisch abgebrochen, sobald du die Aufgabe erledigt hast.",
+  "hifzStatsTitle": "Statistiken & Erfolge",
+  "hifzAyahsMemorised": "Verse gelernt",
+  "hifzStrengthLabel": "Festigkeit",
+  "hifzReviewsDone": "Wiederholungen",
+  "hifzNewThisWeek": "Neue Verse diese Woche",
+  "hifzTotalTime": "Gesamtzeit",
+  "hifzExamAverage": "Prüfungsdurchschnitt",
+  "hifzLast30Days": "Letzte 30 Tage",
+  "hifzLegendNew": "Neu",
+  "hifzLegendReview": "Wiederholung",
+  "hifzExamsSection": "Prüfungen",
+  "hifzExamOral": "Mündlich",
+  "hifzExamQuiz": "Quiz",
+  "hifzAchievementsSection": "Erfolge",
+  "hifzSearchSurahHint": "Sure suchen…",
+  "hifzNewAchievementTitle": "Neuer Erfolg!",
+  "alhamdulillahAction": "Alhamdulillah",
+  "hifzToReviewLabel": "zu wiederholen",
+  "hifzTodaySummary": "Heute: {newAyahs} neu · {reviews} Wiederholungen",
+  "@hifzTodaySummary": {
+    "placeholders": {
+      "newAyahs": {
+        "type": "String"
+      },
+      "reviews": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBeginJourney": "Beginne deine Reise mit einem ersten Abschnitt 🌱",
+  "hifzReviewNowPrompt": "Wiederhole jetzt, bevor es verblasst",
+  "hifzReviewsDoneMsg": "Wiederholungen erledigt — Barakallahu fik 🌟",
+  "hifzStartReview": "Wiederholung starten",
+  "hifzLearnNewBtn": "Neu lernen",
+  "hifzYourGoalSection": "Dein Ziel",
+  "hifzSetGoalTitle": "Lernziel festlegen",
+  "hifzSetGoalSub": "Wähle was und bis wann — wir berechnen dein Tagespensum und erinnern dich.",
+  "hifzToolsSection": "Werkzeuge",
+  "hifzQuizTitle": "Quiz",
+  "hifzQuizSub": "Teste dich selbst",
+  "hifzOralSub": "Für Lehrer / Eltern",
+  "hifzMyMapTitle": "Mein Hifz",
+  "hifzMyMapSub": "Suren & Dschuz",
+  "hifzLast14Days": "Letzte 14 Tage",
+  "hifzWeakestPortions": "Deine schwächsten Abschnitte",
+  "hifzReviewThem": "Jetzt wiederholen",
+  "hifzGoalComplete": "Ziel erreicht — Alhamdulillah 🎉",
+  "hifzGoalOverdue": "Frist überschritten — passe das Ziel an oder verlängere es",
+  "hifzGoalAhead": "Im Plan — {amount} voraus",
+  "@hifzGoalAhead": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGoalBehind": "{amount} im Rückstand — ziehe das Tempo etwas an",
+  "@hifzGoalBehind": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStudyDaysLeft": "Noch {days} Lerntage",
+  "@hifzStudyDaysLeft": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAtYourPace": "bei deinem Tempo {date}",
+  "@hifzAtYourPace": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDayToday": "Heute ist Ruhetag 🌿",
+  "hifzTodayGoalProgress": "Heute: {perDay} · erledigt {done}",
+  "@hifzTodayGoalProgress": {
+    "placeholders": {
+      "perDay": {
+        "type": "String"
+      },
+      "done": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzEditGoal": "Ziel bearbeiten",
+  "hifzGoalScreenTitle": "Lernziel",
+  "hifzWhatToMemorise": "Was möchtest du auswendig lernen?",
+  "hifzRangeAmma": "Dschuz Amma",
+  "hifzRangeJuz2930": "Dschuz 29 & 30",
+  "hifzRangeWholeQuran": "Der ganze Koran",
+  "hifzRangeJuzRange": "Dschuz-Bereich",
+  "hifzRangeSurahRange": "Suren-Bereich",
+  "hifzFromJuz": "Von Dschuz",
+  "hifzToJuz": "Bis Dschuz",
+  "hifzStartFromEnd": "Am Ende des Bereichs beginnen",
+  "hifzStartFromEndSub": "Der übliche Weg für Anfänger: von An-Nas rückwärts bis An-Naba (kurze Suren zuerst).",
+  "hifzTimeframeSection": "Dein Zeitrahmen",
+  "hifzPickDateMode": "Ich wähle ein Datum",
+  "hifzPickPaceMode": "Ich wähle mein Tagestempo",
+  "hifzFinishByLabel": "Ich möchte fertig sein bis",
+  "hifzMyPacePerDay": "Mein Tempo: {amount} pro Tag",
+  "@hifzMyPacePerDay": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzRestDaysLabel": "Ruhetage (kein neues Auswendiglernen)",
+  "hifzDaySat": "Sa",
+  "hifzDaySun": "So",
+  "hifzDayMon": "Mo",
+  "hifzDayTue": "Di",
+  "hifzDayWed": "Mi",
+  "hifzDayThu": "Do",
+  "hifzDayFri": "Fr",
+  "hifzYourPlanSection": "Dein Plan",
+  "hifzAlreadyMemorisedRange": "Du hast diesen gesamten Bereich bereits auswendig gelernt 🎉 Wähle einen anderen.",
+  "hifzPlanTotalLabel": "Gesamt",
+  "hifzPlanDoneLabel": "erledigt",
+  "hifzPlanRemainingLabel": "Verbleibend",
+  "hifzPlanNewEachDay": "Neu pro Tag",
+  "hifzPageUnit": "Seite",
+  "hifzPlanFinishLabel": "Abschluss",
+  "hifzStudyDaysCount": "{days} Lerntage",
+  "@hifzStudyDaysCount": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzDailyTimeLabel": "Tägliche Zeit",
+  "hifzMinEstimate": "≈ {minutes} Min. (Schätzung)",
+  "@hifzMinEstimate": {
+    "placeholders": {
+      "minutes": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzHeavyPaceWarn": "⚠ Das ist ein hohes Tempo — wir empfehlen unter 12 Verse pro Tag. Erwäge einen längeren Zeitrahmen.",
+  "hifzSetGoalBtn": "Ziel festlegen",
+  "hifzUpdateGoalBtn": "Ziel aktualisieren",
+  "hifzGoalSavedSnack": "Ziel festgelegt — wir erinnern dich jeden Tag 💚",
+  "hifzRemoveGoalBtn": "Ziel entfernen",
+  "hifzAlsoSection": "Außerdem",
+  "hifzCurrentGoalLabel": "Dein aktuelles Ziel",
+  "hifzCompleteTag": "Abgeschlossen 🎉",
+  "hifzAheadByShort": "{amount} voraus",
+  "@hifzAheadByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzBehindByShort": "{amount} im Rückstand",
+  "@hifzBehindByShort": {
+    "placeholders": {
+      "amount": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzAddWhatIKnow": "Hinzufügen, was ich schon kann",
+  "hifzFullJuzSurahs": "{juz} vollständige Dschuz  ·  {surahs} vollständige Suren",
+  "@hifzFullJuzSurahs": {
+    "placeholders": {
+      "juz": {
+        "type": "String"
+      },
+      "surahs": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzJuzPlural": "Dschuz",
+  "hifzSurahsPlural": "Suren",
+  "hifzTapSurahHint": "Tippe auf eine Sure",
+  "hifzAyahsMemorisedRatio": "{done} / {total} Verse gelernt",
+  "@hifzAyahsMemorisedRatio": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNothingInSurahYet": "In dieser Sure noch nichts auswendig gelernt.",
+  "hifzAyahsRangeLabel": "Verse {from}–{to}",
+  "@hifzAyahsRangeLabel": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzNextReviewLabel": "nächste",
+  "hifzNowLabel": "jetzt",
+  "hifzReviewAction": "Wiederholen",
+  "hifzRemovePortionTitle": "Aus dem Gelernten entfernen?",
+  "hifzRemovePortionBody": "Dieser Abschnitt wird aus dem Wiederholungssystem entfernt.",
+  "hifzImportTitle": "Hinzufügen, was du schon kannst",
+  "hifzImportSub": "Wir teilen es in Abschnitte auf und verteilen die ersten Wiederholungen auf die kommenden Tage, damit sie sich nicht stapeln.",
+  "hifzJuzNum": "Dschuz {num}",
+  "@hifzJuzNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzFromPrefix": "Von",
+  "hifzToPrefix": "Bis",
+  "hifzHowWellKnow": "Wie gut beherrschst du es?",
+  "hifzLevelWeak": "Schwach",
+  "hifzLevelMedium": "Mittel",
+  "hifzLevelStrong": "Sicher",
+  "hifzAlreadyAddedRange": "Dieser Bereich wurde bereits hinzugefügt.",
+  "hifzPortionsAddedSnack": "{count} Abschnitte zu deinen Wiederholungen hinzugefügt 💚",
+  "@hifzPortionsAddedSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzReviewTitle": "Wiederholung",
+  "hifzAudioPlayError": "Audio konnte nicht abgespielt werden",
+  "hifzAudioConnError": "Audio konnte nicht abgespielt werden — überprüfe deine Verbindung",
+  "hifzNothingToReview": "Heute nichts zu wiederholen 🎉",
+  "hifzNothingToReviewSub": "Dein Gelerntes ist sicher. Lerne etwas Neues oder mache eine Prüfung.",
+  "hifzPracticeAgain": "Erneut üben",
+  "hifzReciteThenShow": "Rezitiere den ganzen Abschnitt aus dem Gedächtnis und tippe dann auf „Anzeigen“",
+  "hifzHintLabel": "Hinweis",
+  "hifzShowBtn": "Anzeigen",
+  "hifzRepeatedNext": "Wiederholt — weiter",
+  "hifzHowWellRecalled": "Wie gut konntest du es abrufen?",
+  "hifzGradeForgot": "Vergessen",
+  "hifzGradeHard": "Schwer",
+  "hifzGradeGood": "Gut",
+  "hifzGradeEasy": "Leicht",
+  "hifzSolidLabel": "Gefestigt",
+  "hifzSessionTime": "Sitzungsdauer",
+  "hifzLeftKeepGoing": "Noch {count} — weiter so",
+  "@hifzLeftKeepGoing": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnTitle": "Neu lernen",
+  "hifzLearnIntro": "Wir begleiten dich Schritt für Schritt: anhören, laut lesen, dann mit immer weniger Hinweisen abrufen.",
+  "hifzSuggestedToday": "Vorschlag für heute",
+  "hifzGoalShortLabel": "Ziel",
+  "hifzDayUnit": "Tag",
+  "hifzFromAyah": "Ab Vers",
+  "hifzToAyah": "Bis Vers",
+  "hifzLongPortionWarn": "Das ist lang — bis zu 15 Verse lassen sich leichter festigen.",
+  "hifzOverlapWarn": "Ein Teil dieses Bereichs ist bereits gelernt. Wähle einen anderen Bereich.",
+  "hifzStartMemorising": "Auswendiglernen starten",
+  "hifzStep1Listen": "1) Anhören",
+  "hifzStep1Hint": "Höre genau zu und lies den Text mit. Es wird {times}-mal wiederholt.",
+  "@hifzStep1Hint": {
+    "placeholders": {
+      "times": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep2Read": "2) Laut lesen",
+  "hifzStep2Hint": "Lies den Vers 3-mal laut und tippe jedes Mal auf „Ich habe ihn gelesen“.",
+  "hifzStep3Recall": "3) Abrufen — Stufe {level} von 4",
+  "@hifzStep3Recall": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzStep3FullHidden": "Vollständig verborgen. Rezitiere aus dem Gedächtnis und prüfe dann.",
+  "hifzStep3PartialHidden": "Einige Wörter sind verborgen. Ergänze den Vers aus dem Gedächtnis und prüfe dann.",
+  "hifzStep4Chain": "4) Verse verknüpfen",
+  "hifzStep4Hint": "Rezitiere Vers {from} bis {to} in einem Zug aus dem Gedächtnis und prüfe dann.",
+  "@hifzStep4Hint": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzKnowItTestMe": "Ich kann es — teste mich",
+  "hifzPlayBtn": "Abspielen",
+  "hifzIListenedNext": "Angehört — weiter",
+  "hifzSkipAudio": "Audio überspringen",
+  "hifzIReadItCount": "Ich habe ihn gelesen ({count}/3)",
+  "@hifzIReadItCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzGreatNext": "Super — weiter",
+  "hifzCheckBtn": "Prüfen",
+  "hifzTryAgainBtn": "Nochmal versuchen",
+  "hifzGotItBtn": "Verstanden",
+  "hifzOverlapSaveErr": "Konnte nicht gespeichert werden: überschneidet sich mit bereits Gelerntem.",
+  "hifzMemorisedDoneTitle": "Maschallah! Du hast es auswendig gelernt",
+  "hifzSrsReminderInfo": "Wir erinnern dich morgen an die Wiederholung, dann nach 3 Tagen, einer Woche… bis es fest sitzt, inschallah.",
+  "hifzTodayGoalDoneLine": "Heute: {todayNew} · Zielfortschritt {pct}",
+  "@hifzTodayGoalDoneLine": {
+    "placeholders": {
+      "todayNew": {
+        "type": "String"
+      },
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzLearnNextPortion": "Nächsten Abschnitt lernen",
+  "hifzExamTitle": "Prüfung",
+  "hifzScopeMine": "Mein Gelerntes",
+  "hifzScopeWeakest": "Meine schwächsten",
+  "hifzExamTooLittle": "Zu wenig Stoff. Lerne mehr auswendig oder wähle eine Sure bzw. einen Dschuz.",
+  "hifzExamPrepError": "Für diesen Bereich konnten keine Fragen vorbereitet werden.",
+  "hifzExamTestHeading": "Teste dein Auswendiglernen",
+  "hifzOralExaminerTab": "Mündlich (Prüfer)",
+  "hifzOralDesc": "Für Lehrer oder Eltern: Der Schüler rezitiert, der Prüfer liest mit und bewertet auf einer Skala bis 100.",
+  "hifzQuizDesc": "Abwechslungsreiche Fragen mit bewusst ähnlichen Antworten, um echtes Beherrschen zu prüfen.",
+  "hifzScopeSection": "Umfang",
+  "hifzNumPrompts": "Anzahl der Aufgaben",
+  "hifzNumQuestions": "Anzahl der Fragen",
+  "hifzOralAyahsPrompt": "Verse, die nach jeder Vorgabe rezitiert werden",
+  "hifzQuestionTypes": "Fragetypen",
+  "hifzTimedLabel": "Zeitlimit (30 Sek. pro Frage)",
+  "hifzStartExamBtn": "Prüfung starten",
+  "hifzRecentExams": "Letzte Prüfungen",
+  "hifzPlayAgain": "Nochmal spielen",
+  "hifzCorrectFeedback": "Richtig! ✓",
+  "hifzTimeUpFeedback": "Zeit abgelaufen ⏱",
+  "hifzRightAnswerLabel": "Die richtige Antwort:",
+  "hifzSeeResultBtn": "Ergebnis anzeigen",
+  "hifzNextBtn": "Weiter",
+  "hifzReadToStudent": "Lies dem Schüler diesen Vers vor:",
+  "hifzAskStudentContinue": "Bitte den Schüler, von Vers {from} bis {to} aus dem Gedächtnis fortzufahren.",
+  "@hifzAskStudentContinue": {
+    "placeholders": {
+      "from": {
+        "type": "String"
+      },
+      "to": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzShowAnswerExaminer": "Antwort für den Prüfer anzeigen",
+  "hifzScoreStudent": "Bewerte die Rezitation des Schülers:",
+  "hifzOralFlawless": "Fehlerfrei",
+  "hifzOralHesitant": "Zögernd",
+  "hifzOralMistakes": "Fehler",
+  "hifzOralFailed": "Nicht bestanden",
+  "hifzOralScoreOf": "{score} von {total} Punkten",
+  "@hifzOralScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzQuizScoreOf": "{score} von {total} richtig",
+  "@hifzQuizScoreOf": {
+    "placeholders": {
+      "score": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzResultExcellent": "Maschallah, sehr sicher gelernt 🌟",
+  "hifzResultGood": "Gut — wiederhole die schwachen Stellen, um sie zu festigen.",
+  "hifzResultNeedsWork": "Kein Problem — diese Prüfung zeigt, was noch Übung braucht. Es kommt bald wieder dran.",
+  "hifzYourAverage": "Dein Durchschnitt",
+  "hifzYourMistakesCount": "Deine Fehler ({count})",
+  "@hifzYourMistakesCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "hifzMissedAddedNote": "Die verfehlten Abschnitte wurden automatisch wieder zur heutigen Wiederholung hinzugefügt.",
+  "hifzSpotsToRevise": "Stellen zum Wiederholen",
+  "hifzNewExamBtn": "Neue Prüfung",
+  "hifzReviewNowCount": "Jetzt wiederholen ({count})",
+  "@hifzReviewNowCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTitle": "Errate den Gefährten",
+  "sahabaDiffEasy": "Leicht",
+  "sahabaDiffMedium": "Mittel",
+  "sahabaDiffHard": "Schwer",
+  "sahabaTodayDate": "Heute • {date}",
+  "@sahabaTodayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYesterdayDate": "Gestern • {date}",
+  "@sahabaYesterdayDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTwoDaysAgoDate": "Vor 2 Tagen • {date}",
+  "@sahabaTwoDaysAgoDate": {
+    "placeholders": {
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDaysAgoDate": "Vor {days} Tagen • {date}",
+  "@sahabaDaysAgoDate": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "date": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGreetMorning": "Guten Morgen",
+  "sahabaGreetAfternoon": "Guten Tag",
+  "sahabaGreetEvening": "Guten Abend",
+  "sahabaJourneyBeginsTitle": "Deine Reise beginnt jetzt",
+  "sahabaJourneyBeginsBody": "Beantworte die heutige Frage, um deine allererste Medaille zu verdienen.",
+  "sahabaStreakWaitingTitle": "Deine {days}-Tage-Serie wartet",
+  "@sahabaStreakWaitingTitle": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStreakWaitingBody": "Antworte vor Mitternacht, um sie zu behalten und +5 Bonuspunkte zu verdienen.",
+  "sahabaTodayReadyBody": "Die heutige Frage ist bereit. Ein paar Minuten machen einen großen Unterschied.",
+  "sahabaChestReadyTitle": "Deine Truhe ist bereit!",
+  "sahabaChestReadyBody": "Tägliche Aufgaben abgeschlossen. Öffne die Truhe in der Arena für kostenlose Joker.",
+  "sahabaAlmostRankTitle": "Fast ein neuer Rang",
+  "sahabaAlmostRankBody": "Nur noch {pts} Punkte bis zum Rang „{rank}“.",
+  "@sahabaAlmostRankBody": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountTitle": "Du hast {count} verpasste Fragen",
+  "@sahabaMissedCountTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedCountBody": "Jede richtige Antwort – auch bei einer älteren Frage – schaltet eine neue Medaille frei.",
+  "sahabaOutstandingTitle": "Herausragend",
+  "sahabaOutstandingBody": "Deine Trefferquote liegt bisher bei {pct} %. Weiter so!",
+  "@sahabaOutstandingBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDoneTodayTitle": "Gut gemacht heute",
+  "sahabaWellDoneTodayBody": "Jede Frage bringt dich den Geschichten der Gefährten näher. Bis morgen, inschallah.",
+  "sahabaSeerahRanks": "Sira-Ränge",
+  "sahabaSeerahRanksSub": "Jede richtige Antwort bringt dich dem nächsten Rang näher",
+  "sahabaYourRankUpper": "DEIN RANG",
+  "sahabaPointsUnit": "Punkte",
+  "sahabaPtsShort": "Pkt.",
+  "sahabaHighestRankReached": "👑 Du hast den höchsten Rang erreicht",
+  "sahabaPtsToRank": "Noch {pts} Pkt. bis {rank}",
+  "@sahabaPtsToRank": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      },
+      "rank": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStatAnswered": "Beantwortet",
+  "sahabaStatAccuracy": "Trefferquote",
+  "sahabaStatMedals": "Medaillen",
+  "sahabaArenaTitle": "Herausforderungs-Arena",
+  "sahabaArenaDefaultSub": "Tägliche 10 • Überleben • Aufgaben & Belohnungen",
+  "sahabaArenaChestSub": "🎁 Deine Truhe ist bereit! Jetzt öffnen",
+  "sahabaArenaDailyWaiting": "Deine Täglichen 10 warten",
+  "sahabaArenaDailyLeft": "Schließe die Täglichen 10 ab • noch {left}",
+  "@sahabaArenaDailyLeft": {
+    "placeholders": {
+      "left": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaArenaSurvivalBest": "Dein Überlebens-Rekord: {best}",
+  "@sahabaArenaSurvivalBest": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionOfDay": "🎯 Frage des Tages",
+  "sahabaPlusPts": "+{pts} Pkt.",
+  "@sahabaPlusPts": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaWellDone": "Gut gemacht!",
+  "sahabaNotThisTime": "Diesmal nicht",
+  "sahabaAnswerPrefix": "Antwort: {answer}",
+  "@sahabaAnswerPrefix": {
+    "placeholders": {
+      "answer": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaDidYouKnow": "Wusstest du schon?",
+  "sahabaNiceTry": "Guter Versuch! Jeder Tag ist eine neue Chance 🌿",
+  "sahabaMissedBtnLeft": "Verpasste Frage (noch {count})",
+  "@sahabaMissedBtnLeft": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaFinishedAll": "🎉 Du hast alle verfügbaren Fragen abgeschlossen",
+  "sahabaNewQuestionIn": "Neue Frage in ",
+  "sahabaAcedToday": "Du hast die heutige Herausforderung gemeistert!",
+  "sahabaAttemptDone": "Heutiger Versuch abgeschlossen",
+  "sahabaKeepStreakTomorrow": "Komm morgen wieder, um deine Serie zu halten 🔥",
+  "sahabaTomorrowNewChance": "Morgen ist eine neue Chance, inschallah",
+  "sahabaTomorrowQuestionIn": "Morgige Frage in ",
+  "sahabaAnswerMissedBtn": "Verpasste Frage beantworten ({count})",
+  "@sahabaAnswerMissedBtn": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaYourJourney": "Deine Reise",
+  "sahabaJourneySub": "Letzte {days} Tage • {ok} richtig",
+  "@sahabaJourneySub": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      },
+      "ok": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionTitle": "📅 Verpasste Fragen ({count})",
+  "@sahabaMissedSectionTitle": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaMissedSectionSub": "Beantworte sie jederzeit für halbe Punkte und schalte Medaillen frei",
+  "sahabaStartBtn": "Start",
+  "sahabaShowMoreBtn": "Mehr anzeigen",
+  "sahabaMedalsTitle": "🏅 Medaillen & Geschenke",
+  "sahabaAllMedalsCollected": "👑 Du hast alle Medaillen gesammelt, Maschallah!",
+  "sahabaNextMedalHint": "Eine richtige Antwort schaltet die nächste Medaille frei",
+  "sahabaLockedMedalSnack": "🔒 Noch {count} richtige Antworten für diese Medaille",
+  "@sahabaLockedMedalSnack": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCorrectExcl": "Richtig!",
+  "sahabaNewMedal": "Neue Medaille",
+  "sahabaNewRankUnlocked": "Neuer Rang freigeschaltet!",
+  "sahabaThanksBtn": "Danke!",
+  "sahabaMedalWord": "Medaille",
+  "sahabaYouBadge": "Du",
+  "sahabaStartingRank": "Startrang",
+  "sahabaPointsToGo": "Noch {pts} Punkte",
+  "@sahabaPointsToGo": {
+    "placeholders": {
+      "pts": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaGotItBadge": "Richtig gelöst",
+  "sahabaMissedBadge": "Verpasst",
+  "sahabaDiffUpToast": "Schwierigkeit erhöht: {level}",
+  "@sahabaDiffUpToast": {
+    "placeholders": {
+      "level": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaCombo5Toast": "KOMBO! 5 in Folge",
+  "sahabaOnFire3Toast": "Auf Erfolgskurs! 3 in Folge",
+  "sahabaInARowToast": "{count} in Folge, großartig!",
+  "@sahabaInARowToast": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaLeaveTitle": "Herausforderung verlassen?",
+  "sahabaLeaveDailyBody": "Die aktuelle Frage zählt als falsch. Du kannst den Rest heute später fortsetzen. Die Uhr läuft weiter.",
+  "sahabaLeaveSurvivalBody": "Dein aktueller Durchgang endet; dein Bestwert ist bereits gespeichert. Die Uhr läuft weiter.",
+  "sahabaKeepPlaying": "Weiterspielen",
+  "sahabaLeaveBtn": "Verlassen",
+  "sahabaArenaSubtitle": "Teste dein Wissen über die Gefährten unter Zeitdruck",
+  "sahabaBestLabel": "Rekord {best}",
+  "@sahabaBestLabel": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaSkipWord": "Überspringen",
+  "sahabaDaily10Title": "Tägliche 10",
+  "sahabaDaily10Sub": "Gleiche Fragen für alle • ein Versuch",
+  "sahabaContinueChallenge": "Fortsetzen • {done}/{total}",
+  "@sahabaContinueChallenge": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaStartChallengeBtn": "Herausforderung starten",
+  "sahabaDaily10Rule": "20 Sekunden pro Frage. Verlassen mitten in einer Frage zählt als falsch.",
+  "sahabaNextChallengeIn": "Nächste Herausforderung in ",
+  "sahabaCopyChallengeFriends": "Ergebnis kopieren & Freunde herausfordern",
+  "sahabaSurvivalTitle": "Überleben",
+  "sahabaSurvivalDesc": "3 Leben und immer schwerere Fragen: leicht, mittel, dann schwer. Wie weit kommst du?",
+  "sahabaStartSurvivalBtn": "Überleben starten",
+  "sahabaDailyQuestsTitle": "Tägliche Aufgaben",
+  "sahabaDailyQuestsSub": "Schließe alle ab, um die Truhe zu öffnen",
+  "sahabaQuestAnswerToday": "Heutige Frage beantworten",
+  "sahabaQuestFinishDaily10": "Tägliche 10 abschließen",
+  "sahabaQuest5InRow": "5 Richtige in Folge",
+  "sahabaChestStreak": "🔥 Truhen-Serie",
+  "sahabaChestWeekHint": "{progress}/7 • große Truhe an Tag 7",
+  "@sahabaChestWeekHint": {
+    "placeholders": {
+      "progress": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaChestOpenedToday": "Truhe heute geöffnet",
+  "sahabaOpenChestBtn": "Truhe öffnen (kostenlose Joker)",
+  "sahabaFinishQuestsChest": "Aufgaben abschließen, um die Truhe zu öffnen",
+  "sahabaGetReady": "Mach dich bereit…",
+  "sahabaSecondsShort": "{sec} Sek.",
+  "@sahabaSecondsShort": {
+    "placeholders": {
+      "sec": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNumOf": "Frage {num} von {total}",
+  "@sahabaQuestionNumOf": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaQuestionNum": "Frage {num}",
+  "@sahabaQuestionNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaTimeIsUpExcl": "Zeit abgelaufen!",
+  "sahabaWrongAnswer": "Falsche Antwort",
+  "sahabaResultsBtn": "Ergebnisse",
+  "sahabaGradePerfect": "Perfekt!",
+  "sahabaGradeExcellent": "Ausgezeichnet!",
+  "sahabaGradeGood": "Gut gemacht",
+  "sahabaGradeTomorrow": "Morgen läuft es besser",
+  "sahabaGradeNewRecord": "Neuer Rekord!",
+  "sahabaGradeChampion": "Sira-Meister",
+  "sahabaGradeWarrior": "Tapferer Kämpfer",
+  "sahabaGradeGoodStart": "Ein guter Anfang",
+  "sahabaDaily10ResultTitle": "Ergebnis der Täglichen 10",
+  "sahabaSurvivalOverTitle": "Überlebenslauf beendet",
+  "sahabaPersonalBestBadge": "Persönliche Bestleistung",
+  "sahabaCombo5TodayBadge": "Kombo ×5 heute",
+  "sahabaStatCorrect": "Richtig",
+  "sahabaStatWrong": "Falsch",
+  "sahabaStatYourBest": "Dein Rekord",
+  "sahabaStatTopStage": "Höchste Stufe",
+  "sahabaPlayAgainBtn": "Nochmal spielen",
+  "sahabaBackToArena": "Zurück zur Arena",
+  "sahabaGrandChest": "Große Truhe!",
+  "sahabaChestOpened": "Truhe geöffnet!",
+  "sahabaChestStreakDays": "🔥 Truhen-Serie: {days} Tage",
+  "@sahabaChestStreakDays": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "sahabaAwesomeBtn": "Großartig!",
+  "lifeUndoAction": "Rückgängig",
+  "lifeRamadanTitle": "Ramadan-Vorsätze",
+  "lifeRamadanCompletedToday": "🌙 Maschallah! Du hast die heutigen Vorsätze erfüllt",
+  "lifeIntentionRemoved": "Vorsatz entfernt",
+  "lifeSealTitle": "Vorsätze versiegeln 🔒",
+  "lifeSealBody": "Versiegelte Vorsätze bleiben bis zum 1. Ramadan verborgen und gesperrt und öffnen sich dann, damit du sie Tag für Tag verfolgen kannst. Du kannst auch danach noch neue hinzufügen.",
+  "lifeNotYetBtn": "Noch nicht",
+  "lifeSealBtn": "Versiegeln",
+  "lifeNextRamadanTitle": "Nächster Ramadan 🌙",
+  "lifeRollOverBody": "Dein Ergebnis ({pct} %) wird in deinem Verlauf gespeichert. Möchtest du die {count} unerledigten Vorsätze übernehmen?",
+  "@lifeRollOverBody": {
+    "placeholders": {
+      "pct": {
+        "type": "String"
+      },
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeStartFreshBtn": "Neu beginnen",
+  "lifeCarryOverBtn": "Übernehmen",
+  "lifeNewIntention": "Neuer Vorsatz",
+  "lifeEditIntention": "Vorsatz bearbeiten",
+  "lifeIntentionHint": "z. B. Den Koran zweimal vollständig lesen",
+  "lifeTrackDailyTitle": "Jeden Tag im Ramadan verfolgen",
+  "lifeTrackDailySub": "30 Felder, jeden Tag eins abhaken",
+  "lifeOneTimeGoalSub": "Ein einmaliges Ziel",
+  "lifeQuickIdeas": "Schnelle Ideen",
+  "lifeWriteFirstIntention": "Schreibe deinen ersten Vorsatz.\nJeder einzelne lässt sich verfolgen und bearbeiten.",
+  "lifeAddOneTap": "Mit einem Tipp hinzufügen",
+  "lifeUntilRamadan": "Bis Ramadan {year} n. H.",
+  "@lifeUntilRamadan": {
+    "placeholders": {
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeDaysWord": "Tage",
+  "lifePrepareRamadanSub": "Bereite dich jetzt vor; wer den Ramadan plant, begegnet ihm mit klarem Herzen und klaren Vorsätzen.",
+  "lifeSealedWaiting": "🔒 {count} versiegelte Vorsätze warten auf den 1. Ramadan",
+  "@lifeSealedWaiting": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealWrittenBtn": "Geschriebene Vorsätze versiegeln",
+  "lifeRamadanKareem": "Ramadan Karim 🌙",
+  "lifeDayOf30": "Tag {day} von 30",
+  "@lifeDayOf30": {
+    "placeholders": {
+      "day": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeLastTenBanner": "🌟 Die letzten zehn Nächte: strenge dich an und suche Lailat al-Qadr in den ungeraden Nächten.",
+  "lifeSmallDeedToday": "Kleine gute Tat für heute",
+  "lifeEidMubarakHeading": "🌙 Eid Mubarak. Wie lief es?",
+  "lifeAfterMsgGreat": "Maschallah! Ein gesegneter Ramadan. Möge Allah dich auch danach standhaft halten.",
+  "lifeAfterMsgGood": "Gute Schritte. Was du verpasst hast, lässt sich durch Beständigkeit ausgleichen.",
+  "lifeAfterMsgGentle": "Sei nicht traurig; Allah liebt kleine, beständige Taten. Starte im nächsten Ramadan neu.",
+  "lifeWriteNextRamadan": "Für den nächsten Ramadan schreiben",
+  "lifeNoIntentionsThisYear": "Keine Vorsätze in diesem Jahr. Starte jetzt für den nächsten Ramadan.",
+  "lifePastRamadans": "Deine vergangenen Ramadane",
+  "lifeIntentionsCount": "{count} Vorsätze",
+  "@lifeIntentionsCount": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSealedIntention": "Versiegelter Vorsatz",
+  "lifeDailyFreq": "Täglich",
+  "lifeOnceFreq": "Einmalig",
+  "lifeYourAgeTitle": "In deinem Alter",
+  "lifeGoalAtAge": "Mein Ziel mit {age} Jahren",
+  "@lifeGoalAtAge": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeGoalYearHint": "Was möchtest du in diesem Jahr erreichen?",
+  "lifeChangeBirthDate": "Geburtsdatum ändern",
+  "lifeGridTitle": "Dein Lebensraster",
+  "lifeGridSub": "Jeder Kreis ist ein Jahr. Jahre mit goldenem Punkt enthalten Geschichten. Tippe auf ein Jahr.",
+  "lifeDuaFortyTitle": "Das Bittgebet mit vierzig Jahren",
+  "lifeHadithLifespan": "„Die Lebensspanne meiner Umma liegt zwischen sechzig und siebzig Jahren, und nur wenige überschreiten sie.“ — At-Tirmidhi",
+  "lifeAgesApproxNote": "Altersangaben sind ungefähr; Historiker sind sich bei manchen uneinig.",
+  "lifeAgeIntro": "Entdecke, was die Gefährten und Gelehrten in deinem Alter taten",
+  "lifePickBirthDate": "Wähle dein Geburtsdatum",
+  "lifeChirp1": "Jeder Tag ist eine Chance. Frage dich: Was habe ich daraus gemacht?",
+  "lifeChirp2": "Die Gefährten waren Menschen wie du; sie haben einfach früh begonnen.",
+  "lifeChirp3": "Nutze deine Jugend vor dem Alter.",
+  "lifeHappyBirthday": "🎂 Alles Gute zum Geburtstag! Ein neues Jahr, ein neues Ziel",
+  "lifeYouAreLabel": "Du bist",
+  "lifeYearsUnit": "Jahre",
+  "lifeDaysLived": "gelebte Tage",
+  "lifePrayersPassed": "vergangene Gebete",
+  "lifeRamadansPassed": "Ramadane",
+  "lifeDaysToBirthday": "Noch {days} Tage bis zu deinem Geburtstag",
+  "@lifeDaysToBirthday": {
+    "placeholders": {
+      "days": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeRoleModelOfDay": "Vorbild des Tages · Alter {age}",
+  "@lifeRoleModelOfDay": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeSavedFilter": "Gespeichert",
+  "lifeSavedStoriesTitle": "⭐ Deine gespeicherten Geschichten",
+  "lifeAtAgeHeading": "Mit {age} Jahren",
+  "@lifeAtAgeHeading": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeYourAgeTag": " (du)",
+  "lifeNothingSavedYet": "Noch nichts gespeichert. Tippe auf ⭐ bei einer Geschichte.",
+  "lifeNoStoryAtAge": "Für dieses Alter ist keine Geschichte verzeichnet, aber hier sind die nächstgelegenen:",
+  "lifeAgeTagShort": "Alter {age}",
+  "@lifeAgeTagShort": {
+    "placeholders": {
+      "age": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeWhatLiesAhead": "Was vor dir liegt",
+  "lifeGoalThisYear": "Mein Ziel für dieses Jahr",
+  "lifeWriteOneGoalHint": "Schreibe ein Ziel, dem du dich in diesem Alter verpflichtest",
+  "lifeGoalYearPassed": "Ein Jahr ist vergangen. Hast du es geschafft? Tippe für ein neues Ziel",
+  "lifeDuaJarTitle": "Dua-Glas",
+  "lifeJarFullSnack": "🫙 Dein Glas ist heute voll. Möge Allah es annehmen",
+  "lifeWhoPrayFor": "Für wen möchtest du beten?",
+  "lifeNameOrDescHint": "Ein Name oder eine Beschreibung",
+  "lifeAddToJarBtn": "Ins Glas legen",
+  "lifeRemovedFromJar": "Aus dem Glas entfernt",
+  "lifeAddSomeoneBtn": "Jemanden hinzufügen",
+  "lifeJarEmptyTitle": "Dein Glas ist leer",
+  "lifePrayedForCount": "Für {done} von {total} gebetet",
+  "@lifePrayedForCount": {
+    "placeholders": {
+      "done": {
+        "type": "String"
+      },
+      "total": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBestStreakColon": "Beste Serie: {best}",
+  "@lifeBestStreakColon": {
+    "placeholders": {
+      "best": {
+        "type": "String"
+      }
+    }
+  },
+  "lifePrayedForAllBtn": "Für alle gebetet 🤲",
+  "lifeTodayJarComplete": "✨ Das heutige Glas ist vollständig",
+  "lifeSuggestedDuaTap": "Vorgeschlagenes Bittgebet · tippen für ein anderes",
+  "lifeJarEmptyBody": "Füge geliebte Menschen hinzu und kehre täglich zurück, um für sie zu beten. Das Bittgebet eines Muslims für seinen Bruder in dessen Abwesenheit wird erhört, und ein Engel spricht: „Amin, und für dich das Gleiche.“",
+  "lifePrayedTimes": "{count}-mal gebetet",
+  "@lifePrayedTimes": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsTitle": "Tägliche Segnungen",
+  "lifeBlessingsCompleteSnack": "🌴 Alhamdulillah, die 3 heutigen Segnungen sind vollständig",
+  "lifeNoOldBlessings": "Noch keine älteren Segnungen. Komm morgen wieder für Erinnerungen.",
+  "lifeStageSeed": "Ein Samen der Dankbarkeit",
+  "lifeStageSprout": "Ein Keimling der Dankbarkeit",
+  "lifeStageTree": "Ein Baum der Dankbarkeit",
+  "lifeStagePalm": "Eine Palme der Dankbarkeit",
+  "lifeBlessingsCounted": "{count} Segnungen gezählt",
+  "@lifeBlessingsCounted": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeTodayBlessingsHeading": "Heutige Segnungen ({count}/{max})",
+  "@lifeTodayBlessingsHeading": {
+    "placeholders": {
+      "count": {
+        "type": "String"
+      },
+      "max": {
+        "type": "String"
+      }
+    }
+  },
+  "lifeBlessingsVerseNote": "„Und wenn ihr die Gunst Allahs aufzählen wolltet, könntet ihr sie nicht erfassen.“ (16:18)\nAllahs Segnungen für uns sind unzählbar; wir halten jeden Tag bei dreien inne, einfach um unsere Herzen zu erinnern und Seine Gnade zu spüren.",
+  "lifeAlhamdulillahForHint": "Alhamdulillah für…",
+  "lifeBlessingsDoneBanner": "Alhamdulillah, du hast heute 3 Segnungen notiert — und Allahs Segnungen enden nie. Bis morgen mit dankbarem Herzen.",
+  "lifeRemindOldBlessing": "💌 Erinnere mich an einen alten Segen",
+  "lifePreviousDays": "Vorherige Tage",
+  "ghazawatTitle": "Feldzüge des Propheten ﷺ",
+  "ghazawatExperimentalBadge": "Experimentell",
+  "ghazawatSoonBadge": "Bald",
+  "ghazawatIntroBanner": "Experimentell: animierte Szenen, die jeden Feldzug auf seiner Karte nachstellen. Eine vorstellbare Simulation — der Prophet ﷺ, die Gefährten und die Engel werden niemals abgebildet.",
+  "ghazwaBadrName": "Die Schlacht von Badr",
+  "ghazwaUhudName": "Die Schlacht von Uhud",
+  "ghazwaKhandaqName": "Die Grabenschlacht",
+  "ghazwaFathName": "Die Eroberung Mekkas",
+  "ghazwaHunaynName": "Die Schlacht von Hunain",
+  "ghazwaMuslimsSide": "Muslime",
+  "ghazwaQurayshSide": "Quraisch",
+  "ghazwaConfederatesSide": "Verbündete",
+  "ghazwaIdolsSide": "Götzen",
+  "ghazwaMartyrsLabel": "Märtyrer",
+  "ghazwaSlainLabel": "Gefallene",
+  "ghazwaCaptivesLabel": "Gefangene",
+  "ghazwaSlainKhandama": "Gefallene bei Khandama",
+  "ghazwaSceneNum": "SZENE {num}",
+  "@ghazwaSceneNum": {
+    "placeholders": {
+      "num": {
+        "type": "String"
+      }
+    }
+  },
+  "ghazwaDisclaimer1": "Eine vorstellbare Simulation — der Prophet ﷺ, die Gefährten und die Engel werden niemals abgebildet: Soldaten sind Punkte, Licht ist ein Symbol.",
+  "ghazwaDisclaimer2": "Eine vorstellbare Simulation — der Prophet ﷺ, die Gefährten und die Engel werden niemals abgebildet: Soldaten sind Punkte (jeder Punkt = zwei Kämpfer), Licht ist ein Symbol.",
+  "ghazwaBadrEndTitle": "Sieg am 17. Ramadan",
+  "ghazwaBadrEndNote": "‘Ubayda ibn al-Harith zählt zu den Vierzehn: Er erlag seinen Wunden nach der Schlacht.",
+  "ghazwaUhudEndTitle": "Eine unvergessene Lehre",
+  "ghazwaUhudArchersStat": "Bogenschützen verließen ihren Posten",
+  "ghazwaUhudEndNote": "Das Befolgen von Befehlen bringt den Sieg; sie zu missachten — selbst wegen Beute — wendet das Blatt. Uhud bleibt eine Lehre in Geduld und Hingabe.",
+  "ghazwaKhandaqEndTitle": "Sieg durch Geduld & List",
+  "ghazwaKhandaqSiegeStat": "Nächte der Belagerung",
+  "ghazwaKhandaqEndNote": "Ein Graben, den sie aushoben, Geduld, die sie trug, eine List, die die Koalition spaltete, und ein Wind, der die Belagerung beendete.",
+  "ghazwaFathEndTitle": "Die größte Eroberung",
+  "ghazwaFathIdolsStat": "Götzen gestürzt",
+  "ghazwaFathDaysStat": "Tage in Mekka",
+  "ghazwaFathEndNote": "Sie betraten Mekka fast ohne Kampf — und er sprach zu seinen Bewohnern: „Geht — ihr seid frei.“",
+  "weeklyShareTooltip": "Als Bild teilen",
+  "weeklyEmptyPrompt": "Diese Woche noch keine Gebete erfasst. Starte in deinem Garten auf der Startseite 🌱",
+  "weeklyShareTreeBtn": "Teile deinen Wochenbaum",
+  "weeklyFridayNote": "Jeden Freitagabend erhältst du eine Benachrichtigung mit deiner Wochenübersicht.",
+  "ornamentScreenTitle": "Ornament des Monats",
+  "ornamentShareHeader": "Ornament von {month} {year} n. H.",
+  "@ornamentShareHeader": {
+    "placeholders": {
+      "month": {
+        "type": "String"
+      },
+      "year": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentLitPrayers": "Du hast diesen Monat {prayed} von {possible} Gebeten zum Leuchten gebracht",
+  "@ornamentLitPrayers": {
+    "placeholders": {
+      "prayed": {
+        "type": "String"
+      },
+      "possible": {
+        "type": "String"
+      }
+    }
+  },
+  "ornamentDesc": "Jeder Ring ist ein Gebet, jedes Blütenblatt ein Tag. Je mehr du einhältst, desto heller leuchtet es — und jeden Monat sieht es anders aus. Teile es oder speichere es als Hintergrundbild.",
+  "ornamentShareSaveBtn": "Teilen / als Bild speichern",
+  "hijriEraSuffix": "n. H."
+}

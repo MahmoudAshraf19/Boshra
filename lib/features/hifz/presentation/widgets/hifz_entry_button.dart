@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../../../quran/data/quran_i18n.dart';
+import '../../../../core/utils/app_locale_utils.dart';
+import '../../../../l10n/app_localizations.dart';
 import '../../data/hifz_store.dart';
 import '../screens/hifz_home_screen.dart';
 
@@ -46,13 +47,13 @@ class _HifzEntryButtonState extends State<HifzEntryButton> {
             child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
               const Icon(Icons.psychology_rounded, size: 22),
               const SizedBox(width: 8),
-              Text(context.qt('نظام الحفظ', 'Memorisation system'), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
+              Text(AppLocalizations.of(context)!.hifzSystemBtn, style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold)),
               if (due > 0) ...[
                 const SizedBox(width: 10),
                 Container(
                   padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 2),
                   decoration: BoxDecoration(color: cs.error, borderRadius: BorderRadius.circular(12)),
-                  child: Text(qNum(due, context.isAr), style: TextStyle(color: cs.onError, fontSize: 12, fontWeight: FontWeight.bold)),
+                  child: Text(AppLocaleUtils.formatDigits(due, Localizations.localeOf(context).languageCode), style: TextStyle(color: cs.onError, fontSize: 12, fontWeight: FontWeight.bold)),
                 ),
               ],
             ]),
